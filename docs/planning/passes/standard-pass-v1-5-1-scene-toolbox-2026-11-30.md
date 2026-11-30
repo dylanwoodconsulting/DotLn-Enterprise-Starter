@@ -245,9 +245,9 @@ The other rules of WS-003 are this pass's own or restate earlier decisions, and 
 
 ## Process cost
 
-Five research workers on the instance's `default` worker for Claude read the open orders, the scene's code and the scene's records. Six review launches on the `default` worker for Codex read the plan in two rounds, and one fresh `default` refuter judged it. Three more review launches were refused at once by the helper for a missing flag and started no worker, though the session's count includes them: fifteen uses against the cap of 40. The parent was the sole repository writer.
+Five research workers on the instance's `default` worker for Claude read the open orders, the scene's code and the scene's records. Six review launches on the `default` worker for Codex read the plan in two rounds, and a fresh `default` refuter judged it. A first refuter was stopped after 0 h 1 min, when the parent's own proofread changed the criteria, and its successor read the final text. Three more review launches were refused at once by the helper for a missing flag and started no worker, though the session's count includes them: sixteen uses against the cap of 40. The parent was the sole repository writer.
 
-The review receipts report 20,368,391 tokens across five of the six Codex sessions (2,095,356 and 4,609,809 in the first round's design and consistency reviews; 5,715,657, 1,582,713 and 6,364,856 in the second round's criteria, design and consistency); the first round's criteria session returned a report the helper refused and its count was not recorded. The reports print no host readback of the model. The parent session's readback gave 86,423,728 tokens at 17:12 UTC, nearly all cached input, from the transcript's message usage; its cost in money is unknown.
+The review receipts report 20,368,391 tokens across five of the six Codex sessions (2,095,356 and 4,609,809 in the first round's design and consistency reviews; 5,715,657, 1,582,713 and 6,364,856 in the second round's criteria, design and consistency); the first round's criteria session returned a report the helper refused and its count was not recorded. The reports print no host readback of the model. The parent session's readback gave 102,379,285 tokens at 17:32 UTC, nearly all cached input, from the transcript's message usage; its cost in money is unknown.
 
 The update's document gate took 0 h 1 min. The planning branch's first document gate waited 0 h 10 min behind another checkout's review gate on the same host and was stopped; the document check, the format check and the terms screen were run directly until the host's queue was free.
 
@@ -298,4 +298,16 @@ The three fixes that had not held were repaired with the second round's findings
 
 ### Independent refutation
 
-Pending.
+[Receipt 031](../refutations/2026-11-30-planning-7bc4eec6da09b5cb-031.md) records **aligned-with-findings** and zero holds. The fresh worker read the canonical pass-scope prompt for the subject at `599d309` and judged eleven orders and the sequence. It returned 0 h 13 min after its dispatch (822,874 ms as the host reported). The prompt marked the vision, the roles and the capability table unavailable, so the judgment rests on the standards and observations present in this instance, and it found the cost of doing nothing unknown for every order, since no cost row holds a measure.
+
+WO-047, WO-040, WO-018 and WO-032 are aligned. The seven known issues all stand on later road orders this pass did not change, the ones D6 has read again after WO-047 merges. The receipt records each with the observation that reopens it.
+
+| Order and criterion | The issue | What this pass decides |
+| --- | --- | --- |
+| WO-008 §6 | The provider swap by configuration alone is asserted in a document and exercised by no test. | The order's own known issues already say so. Carried as recorded. |
+| WO-045 §3 | The criterion holds the displayed cost, estimate and total to the engine's search trace, whose steps record only the cells expanded and opened, and the Cost line names no engine change. | A defect in the order's text. The pass after WO-047's merge amends its Cost line and non-goal when it reads the order again; WO-045 cannot activate before WO-040 merges. |
+| WO-035 §4 | A missing message fails closed where mined text used to render from its row. | The operator's direction under rule 9: a missing message is a visible failure. Carried as recorded. |
+| WO-046 §3 | The snapshot is pinned at core v1.4.0 while the kit is at v1.5.1. | The NoOp above: repinned at the pass before its activation. |
+| WO-017 §9 | With no pick and no delay the executor does not hand off. | D4's pattern reaches its rounds criterion when the order is read again; WO-017 waits on WO-008. |
+| WO-016 §5 | A local HTTP sink stands beside WO-017's exporter and file picker for the same flow from browser to file. | A design question for the pass that reads both orders again. |
+| WO-043 §5 and §6 | For four sources still in copyright the only guard on passages is the workers' own confirmation, and one label covers published and public-domain works alike. | Read again with the order; rule 23 leaves a verbatim passage to the order's own decision. |
