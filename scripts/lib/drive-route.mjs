@@ -1,8 +1,23 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import {
+  existsSync,
+  lstatSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from "node:fs";
+import { createRequire } from "node:module";
+import {
+  basename,
+  dirname,
+  isAbsolute,
+  join,
+  relative,
+  resolve,
+} from "node:path";
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { archivedCloseAttempts } from "./close-history.mjs";
-import { docPath } from "./config.mjs";
+import { checkoutDocPath, docPath } from "./config.mjs";
 import { resolveOrderWorktrees } from "./order-worktrees.mjs";
 import { localReleaseRecords } from "./release-tags.mjs";
 import {
@@ -12,8 +27,9 @@ import {
   REMOTE_READ_TIMEOUT_MS,
 } from "./github-repository.mjs";
 import { parseWorktrees, runGit, spawnGit } from "./git.mjs";
+import { containedRegularFile } from "./paths.mjs";
 import { readFindingsBlock } from "./review-findings.mjs";
-import { inHistory, mergedChange, partialClone } from "./merged-change.mjs";
+import { mergedChange, partialClone } from "./merged-change.mjs";
 import { LIFECYCLE_ROUTES as lifecycleRoutes } from "./lifecycle-actions.mjs";
 
 // The phrases a drive routes are the lifecycle's own table, kept beside its
@@ -34,6 +50,18 @@ const stopped = (reason, next) => ({
   phrase: null,
   stop: { reason, next },
 });
+// The drive's retained refusal and its account use the same wording.
+export const refusalWithReason = (refused, reason) =>
+  reason ? `${refused} The kit's reason: ${reason}` : refused;
+
+const requireRuntime = createRequire(import.meta.url);
+const localReadTimeout = 10000;
+
+const publishStep = (order, { branch, target }) => {
+  const targetFlags = target ? " --target-worktree --branch <type>/<slug>" : "";
+  return `${target ? "Target" : "Launchpad"} branch ${branch} has no record in this clone. In the launchpad checkout, supply the reviewed values and run:
+  npm run worktree -- publish ${order}${targetFlags} --title "<title>" --body-file <contained-reviewed-body-path>`;
+};
 
 // A close the host declined is not retried. The stop names the attended
 // command and, after a Codex decline, the one admitted re-entry, a Claude
@@ -100,6 +128,10 @@ export function routeOrder(state, events = [], facts = {}) {
       "operator-finding",
       "The recorded finding needs the operator's disposition.",
     );
+  const awaitingPublication =
+    state.phase === "closed" &&
+    !orderMerged(state, facts) &&
+    facts.unpublished?.length;
   if (facts.refused) return stopped("dispatch-refused", facts.refused);
   if (facts.released)
     return stopped(
@@ -155,6 +187,13 @@ export function routeOrder(state, events = [], facts = {}) {
       "budget-exhausted",
       "The declared drive budget is exhausted; stop and report spent against the configured keys.",
     );
+  if (awaitingPublication)
+    return stopped(
+      "awaiting-publish",
+      facts.unpublished
+        .map((branch) => publishStep(state.workOrderId, branch))
+        .join("\n"),
+    );
   if (state.phase === "closed" && !orderMerged(state, facts))
     return stopped(
       "awaiting-merge",
@@ -208,31 +247,257 @@ export const attemptFinished = (action, after) =>
       : Boolean(finishedPhases[action]?.includes(after.phase));
 
 export const driveRecordPath = (root, id) =>
-  docPath(root, "control", "local/drives", `${id}.json`);
+  checkoutDocPath(root, "control", "local/drives", `${id}.json`);
+export const driveOwnerPath = (primary, order) =>
+  `${driveRecordPath(primary, order)}.checkout`;
+const registrationsRoot = (primary) =>
+  resolve(
+    primary,
+    runGit(primary, ["rev-parse", "--git-common-dir"]),
+    "worktrees",
+  );
+const driveMarker = (directory, order) =>
+  join(directory, `dotln-drive-${order}`);
+
+// Git keeps this directory when the checkout goes offline or moves, and
+// removes it with the registration. A fresh worktree at the same path
+// gets no marker until it actually owns a drive.
+export function linkedDriveOwner(primary, worktree, order) {
+  const directory = realpathSync(
+    runGit(worktree, ["rev-parse", "--absolute-git-dir"]),
+  );
+  if (dirname(directory) !== realpathSync(registrationsRoot(primary)))
+    throw new Error("drive checkout no longer belongs to this repository");
+  const marker = driveMarker(directory, order);
+  if (!containedRegularFile(marker, directory))
+    writeFileSync(marker, "", { flag: "wx", mode: 0o600 });
+  return { worktree, registration: basename(directory) };
+}
+
+function recordedCheckout(primary, order) {
+  const file = driveOwnerPath(primary, order);
+  if (!containedRegularFile(file, primary)) {
+    if (!existsSync(file)) return null;
+    throw new Error("drive checkout record is not a contained file");
+  }
+  const { worktree, registration } =
+    JSON.parse(readFileSync(file, "utf8")) ?? {};
+  if (typeof worktree !== "string" || !isAbsolute(worktree))
+    throw new Error(
+      "drive checkout record must name an absolute worktree path",
+    );
+  // Earlier owner records name only the path. A drive that writes there
+  // again records the registration alongside it.
+  if (registration === undefined) return worktree;
+  if (
+    typeof registration !== "string" ||
+    !registration ||
+    registration !== basename(registration) ||
+    registration === "." ||
+    registration === ".."
+  )
+    throw new Error(
+      "invalid Git worktree registration in drive checkout record",
+    );
+  const root = registrationsRoot(primary);
+  const directory = join(root, registration);
+  if (!containedRegularFile(driveMarker(directory, order), root)) return null;
+  // Git's back-pointer follows a move and can be relative to the entry.
+  const gitfile = readFileSync(join(directory, "gitdir"), "utf8").trimEnd();
+  return dirname(resolve(directory, gitfile));
+}
+
+export class DriveCheckoutUnavailable extends Error {
+  constructor(primary, worktree, order) {
+    super(
+      `Restore the drive checkout ${JSON.stringify(relative(primary, worktree))} (relative to the primary checkout) to read the account for ${order}.`,
+    );
+  }
+}
+
+// Existing releases wrote the account where main was checked out. A new
+// drive in a linked main remembers that checkout so a branch switch can
+// still find its account, counters and cancellation file.
+export function driveRecordRoot({ main, primary = main }, order) {
+  let worktree;
+  try {
+    worktree = recordedCheckout(primary, order);
+  } catch (error) {
+    // A concurrent drive can clear the pointer, or Git can finish removing
+    // the registration, between the file check and the read.
+    if (error.code !== "ENOENT") throw error;
+  }
+  if (
+    worktree &&
+    (worktree === main ||
+      parseWorktrees(primary).some(
+        (row) => !row.bare && row.worktree === worktree,
+      ))
+  ) {
+    if (!existsSync(join(worktree, ".git")))
+      throw new DriveCheckoutUnavailable(primary, worktree, order);
+    if (existsSync(driveRecordPath(worktree, order))) return worktree;
+  }
+  if (
+    primary !== main &&
+    !existsSync(driveRecordPath(main, order)) &&
+    existsSync(driveRecordPath(primary, order))
+  )
+    return primary;
+  return main;
+}
 export function readDriveRecord(root, id) {
   const file = driveRecordPath(root, id);
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 }
-/** Whether the base holds the branch's change, as the target close judges
- * it; a clone that cannot answer is not merged. Status is a local read: in a
- * partial clone a patch's blobs would be fetched to compare it, so there only
- * the branch's own history is asked and the answer says nothing was compared
- * (`uncompared`); the close, which fetches anyway, judges the rest. */
-const changeInBase = (clone, branch, base) => {
-  try {
-    if (inHistory(clone, branch, base)) return { merged: true };
-    if (partialClone(clone)) return { merged: false, uncompared: true };
-    return { merged: mergedChange(clone, branch, base).merged };
-  } catch {
-    return { merged: false };
-  }
-};
-const ancestor = (root, branch, base) =>
-  spawnGit(["merge-base", "--is-ancestor", branch, base], {
+const localGit = (root, args, output = {}) =>
+  spawnGit(args, {
     cwd: root,
     stdio: "ignore",
-    timeout: 10000,
-  }).status === 0;
+    timeout: localReadTimeout,
+    ...output,
+  });
+const ancestry = (root, branch, base) =>
+  localGit(root, ["merge-base", "--is-ancestor", branch, base]).status;
+
+const targetGit = (clone, args, output = {}) =>
+  localGit(clone, [...HOST_GIT_READ, "--no-replace-objects", ...args], {
+    ...output,
+    // A partial clone may try to load a missing object even on a read.
+    // Disable transport for these local observations.
+    env: { ...process.env, GIT_ALLOW_PROTOCOL: "" },
+  });
+
+const targetText = (clone, args, input) => {
+  const result = targetGit(clone, args, {
+    stdio: "pipe",
+    encoding: "utf8",
+    input,
+  });
+  if (result.status === 0 && !result.stderr) return result.stdout;
+};
+
+/** Locally readable history can rule out the reviewed change if the base
+ * never moved or no base commit touched the paths the review changed.
+ * Include earlier base commits so a later revert does not hide a touch. */
+function partialBaseLacksChange(clone, head, base, activation) {
+  const baseTip = targetText(clone, [
+    "rev-parse",
+    "--verify",
+    `${base}^{commit}`,
+  ])?.trim();
+  if (!baseTip) return false;
+  if (baseTip === activation) return true;
+
+  const fork = targetText(clone, ["merge-base", head, baseTip])?.trim();
+  if (!fork) return false;
+  const reviewed = targetText(clone, [
+    "diff-tree",
+    "-r",
+    "--no-renames",
+    "--name-only",
+    "-z",
+    fork,
+    head,
+    "--",
+  ]);
+  const commits = targetText(clone, ["rev-list", `${fork}..${baseTip}`]);
+  if (reviewed === undefined || commits === undefined) return false;
+  const history = targetText(
+    clone,
+    [
+      "diff-tree",
+      "--stdin",
+      "-r",
+      "-m",
+      "--root",
+      "--no-commit-id",
+      "--no-renames",
+      "--name-only",
+      "-z",
+    ],
+    commits,
+  );
+  if (history === undefined) return false;
+  const reviewedPaths = reviewed.split("\0").filter(Boolean);
+  const basePaths = new Set(history.split("\0"));
+  return (
+    reviewedPaths.length > 0 &&
+    reviewedPaths.every((path) => !basePaths.has(path))
+  );
+}
+
+/** Whether the completed target change reached the base. In a partial clone
+ * the history can prove ancestry or rule out the change without reading
+ * patches. Other partial-clone cases wait for the close. */
+function changeInBase({ clone, branch, baseBranch, baseCommit }) {
+  const head = `refs/heads/${branch}`;
+  const base = `refs/remotes/origin/${baseBranch}`;
+  try {
+    const status = targetGit(clone, [
+      "merge-base",
+      "--is-ancestor",
+      head,
+      base,
+    ]).status;
+    if (status === 0) return { merged: true };
+    if (partialClone(clone))
+      return {
+        merged: false,
+        uncompared: true,
+        unread:
+          status !== 1 ||
+          !partialBaseLacksChange(clone, head, base, baseCommit),
+      };
+    if (status !== 1) return { merged: false, unread: true };
+    const { merged, unread } = mergedChange(clone, head, base);
+    return { merged, unread };
+  } catch {
+    return { merged: false, unread: true };
+  }
+}
+
+function launchpadPublicationMissing(main, branch) {
+  const ref = `refs/remotes/origin/${branch}`;
+  const read = localGit(main, ["for-each-ref", "--format=%(refname)", ref], {
+    stdio: ["ignore", "pipe", "pipe"],
+    encoding: "utf8",
+  });
+  // Broken refs can produce warnings even when Git exits successfully.
+  return (
+    read.status === 0 &&
+    !read.stderr &&
+    !read.stdout.split(/\r?\n/u).includes(ref)
+  );
+}
+
+function targetPublicationMissing(main, order) {
+  const directory = docPath(
+    main,
+    "control",
+    "local/target-publications",
+    order,
+  );
+  try {
+    // The control plane starts without a build. Only a store to inspect
+    // needs the publication runtime.
+    const store = lstatSync(directory, { throwIfNoEntry: false });
+    if (!store) return true;
+    if (!store.isDirectory()) return false;
+    const { WorkerStore } = requireRuntime(
+      "../../packages/skeleton/dist/src/worker-store.js",
+    );
+    const { decodeLog } = requireRuntime(
+      fileURLToPath(import.meta.resolve("@dotln/kernel")),
+    );
+    return !decodeLog(new WorkerStore(directory).read()).some(
+      (event) => event.type === "PullRequestOpened",
+    );
+  } catch {
+    // An unreadable publication record cannot establish absence.
+    return false;
+  }
+}
 // The order's control record as one revision holds it, or null when that
 // revision has no record of the order at all.
 function orderEventsAt(main, revision, order) {
@@ -251,15 +516,15 @@ function orderEventsAt(main, revision, order) {
     .map((line) => JSON.parse(line));
 }
 
-// Whether the base holds this exact pass, read from the order's own record
-// alone, as close asks of it: the order's worktree can be older than the
-// base, so a later order's newer events must not stop it reading a merge that
-// happened, and a base without this record has not received the order at all.
-function passAtBase(main, order, passed) {
+// Read only this order's control segment. A revision may hold events for
+// other orders that this checkout does not know how to fold.
+function passAtRevision(main, revision, order, passed) {
   return (
-    orderEventsAt(main, "origin/main", order)?.some(
+    orderEventsAt(main, revision, order)?.some(
       (row) =>
         row.type === "FinalReviewCompleted" &&
+        row.verdict === "pass" &&
+        row.finalReviewId === passed.finalReviewId &&
         row.recordedAt === passed.recordedAt,
     ) ?? false
   );
@@ -281,10 +546,15 @@ export function releaseHoldsActivation(main, tag, order, activation) {
 export function routeFacts(root, state, events = [], context = {}) {
   if (!state.workOrderId) return {};
   try {
-    const trees = resolveOrderWorktrees(root, state.workOrderId, {
-      worktrees: (context.worktrees ??= parseWorktrees(root)),
-    });
-    const drive = readDriveRecord(trees.main, state.workOrderId);
+    const trees =
+      context.trees ??
+      resolveOrderWorktrees(root, state.workOrderId, {
+        worktrees: (context.worktrees ??= parseWorktrees(root)),
+      });
+    const drive = readDriveRecord(
+      driveRecordRoot(trees, state.workOrderId),
+      state.workOrderId,
+    );
     // A drive's refusals and counts describe the log it last saw: a transition
     // recorded since, by hand or otherwise, has already moved past them.
     const current = drive?.factsAt === events.length;
@@ -451,12 +721,32 @@ export function routeFacts(root, state, events = [], context = {}) {
     const passed = events.findLast(
       (row) => row.type === "FinalReviewCompleted" && row.verdict === "pass",
     );
+    const head = `refs/heads/${branch}`;
+    const attempt = drive?.attempts?.at(-1);
+    // An attended commit settles the completed review's refusal without
+    // appending an event. Keep the original refusal on the drive's attempt.
+    if (
+      facts.refused &&
+      passed &&
+      attempt?.action === "final-review" &&
+      attempt.completed === true &&
+      attempt.phaseAfter === "closed" &&
+      facts.refused ===
+        refusalWithReason(attempt.refused, attempt.refusedReason) &&
+      passAtRevision(trees.main, head, state.workOrderId, passed)
+    )
+      delete facts.refused;
+    const launchpadAncestry = ancestry(
+      trees.main,
+      head,
+      "refs/remotes/origin/main",
+    );
     // Without the order's pass in hand there is nothing to find at the base:
     // a closed order always has one, so a read with no events is not merged.
     facts.merged =
-      (ancestor(trees.main, branch, "origin/main") &&
+      (launchpadAncestry === 0 &&
         passed !== undefined &&
-        passAtBase(trees.main, state.workOrderId, passed)) ||
+        passAtRevision(trees.main, "origin/main", state.workOrderId, passed)) ||
       // A close that deleted the branch found it merged: what it left
       // undone is its own to finish, never a merge to wait for.
       branchDeleted;
@@ -465,29 +755,47 @@ export function routeFacts(root, state, events = [], context = {}) {
     // a target branch still at its base has nothing to merge.
     // As the close reads it: the branch itself, one commit of the same
     // patch (a squash) or its commits replayed (a rebase).
-    const inBase =
-      state.repositoryId && !targetRemoved && trees.target
-        ? changeInBase(
-            trees.target.clone,
-            trees.target.branch,
-            `origin/${trees.target.baseBranch}`,
-          )
-        : { merged: false };
+    const target = state.repositoryId && !targetRemoved ? trees.target : null;
+    const inBase = target ? changeInBase(target) : { merged: false };
+    const activationAncestry =
+      target?.baseCommit && !inBase.unread
+        ? targetGit(target.clone, [
+            "merge-base",
+            "--is-ancestor",
+            `refs/heads/${target.branch}`,
+            target.baseCommit,
+          ]).status
+        : null;
     facts.targetMerged =
       !state.repositoryId ||
       targetRemoved ||
-      Boolean(
-        inBase.merged &&
-        !(
-          trees.target.baseCommit &&
-          ancestor(
-            trees.target.clone,
-            trees.target.branch,
-            trees.target.baseCommit,
-          )
-        ),
-      );
+      Boolean(inBase.merged && activationAncestry !== 0);
     if (inBase.uncompared) facts.targetUncompared = true;
+    // A records-only child can advance the branch after a review at its base.
+    const reviewedTarget = passed?.targetSubject;
+    if (
+      !orderMerged(state, facts) &&
+      localGit(trees.main, ["remote", "get-url", "origin"]).status === 0
+    ) {
+      const unpublished = [];
+      if (
+        launchpadAncestry === 1 &&
+        !facts.merged &&
+        launchpadPublicationMissing(trees.main, branch)
+      )
+        unpublished.push({ branch });
+      if (
+        target &&
+        activationAncestry === 1 &&
+        (!reviewedTarget ||
+          reviewedTarget.commit !== reviewedTarget.baseCommit) &&
+        !inBase.merged &&
+        !inBase.unread &&
+        targetPublicationMissing(trees.main, state.workOrderId)
+      )
+        unpublished.push({ branch: target.branch, target: true });
+      if (unpublished.length) facts.unpublished = unpublished;
+    }
     if (facts.merged) facts.cwd = facts.launchpad = trees.main;
     return facts;
   } catch (error) {
