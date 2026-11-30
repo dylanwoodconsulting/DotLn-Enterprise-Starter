@@ -441,6 +441,28 @@ an audience beyond the operator (2026-11-05, journal row
   operator likes, and they want more improvements to it (2026-11-09, journal
   row 2026-11-10T02:37:58Z, digest `4a4715d6…`; the sequence opens with the
   scene's orders).
+- **The scene's depth** (2026-11-30, journal row 2026-11-30T15:34:41Z, digest
+  `c0dc265f…`): the scene's base is good, and on closer inspection much of
+  what stands on it is thin. Beside the research-style Codex orders the
+  operator wants orders that add to the scene. The route they named: a
+  larger toolbox, more to set on each tool, more variants of what a tool
+  does, more of a run made visible, richer ways of acting on the field and
+  actors with more to them (WS-003 rule 2; WO-047 is the first).
+- **Tech demos that accumulate** (2026-11-30, journal row
+  2026-11-30T15:35:45Z, digest `7b19b3ab…`): much of the app is a set of
+  tech demos, and its capabilities should grow steadily. A game's feature
+  set is the model: a toolbox that is added to again and again, each
+  addition widening how the existing pieces work together, so that in time
+  the pieces amount to a game (WS-003 rules 3 and 4). An example they gave
+  is a demo of floating damage numbers in the manner of World of Warcraft's
+  default display: numbers that sometimes overlap and sometimes shove one
+  another aside, with a critical hit drawn bigger and kept on screen a
+  little longer (journal row 2026-11-30T15:36:41Z, digest `40164a1a…`).
+- **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
+  digest `e60b1385…`): the scene's actors should come to behave like
+  people: they chat, and they deal with one another and with their
+  surroundings the way the characters of The Sims do (two planned items of
+  WS-003's first phase).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).

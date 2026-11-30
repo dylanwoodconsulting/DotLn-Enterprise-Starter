@@ -4,10 +4,9 @@
 
 ## Proposed order
 
-- [x] [WO-037] — Shooting and bullets in the scene · **final-reviewed** · pair 1
-- [x] [WO-024] — Concept studies V: levels, loops and teams · **final-reviewed** · pair 1
-- [ ] [WO-008] — Authentication and permissions · **queued** · pair 2
-- [ ] [WO-040] — Standards pass III: the second movement batch's code and the first batch's residue · **queued** · pair 2
+- [ ] [WO-047] — Damage you can read, opened from a shelf of demo scenes · **queued** · pair 1
+- [ ] [WO-040] — Standards pass III: the second movement batch's code and the first batch's residue · **queued** · pair 1
+- [ ] [WO-008] — Authentication and permissions · **queued**
 - [ ] [WO-045] — The grid family and the A* study · **queued**
 - [ ] [WO-044] — Find the studies · **queued**
 - [ ] [WO-035] — Every string on screen through the message system · **queued**
@@ -31,11 +30,11 @@ Full evidence for the active and sequenced orders follows; the Open cards are in
 
 ### WS-001
 
-- [WO-003] — repository: self; base: 0fb82506395a935dd6ab77b7a7ad367f3d771418; phase: closed; verdict: pass; integration: current; stale: no; observed target: 0fb82506395a935dd6ab77b7a7ad367f3d771418.
+- [WO-003] — repository: self; base: bffd8d87bb203c5461dd66be1017da6f8dbd39f9; phase: closed; verdict: pass; integration: current; stale: no; observed target: bffd8d87bb203c5461dd66be1017da6f8dbd39f9.
 - [WO-004] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
-- [WO-011] — repository: self; base: 0fb82506395a935dd6ab77b7a7ad367f3d771418; phase: closed; verdict: pass; integration: current; stale: no; observed target: 0fb82506395a935dd6ab77b7a7ad367f3d771418.
+- [WO-011] — repository: self; base: bffd8d87bb203c5461dd66be1017da6f8dbd39f9; phase: closed; verdict: pass; integration: current; stale: no; observed target: bffd8d87bb203c5461dd66be1017da6f8dbd39f9.
 - [WO-005] — repository: dotln-angular; base: 651d76ff68e9b3a38fe770226deb634bca28b54c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
-- [WO-012] — repository: self; base: 0fb82506395a935dd6ab77b7a7ad367f3d771418; phase: closed; verdict: pass; integration: current; stale: no; observed target: 0fb82506395a935dd6ab77b7a7ad367f3d771418.
+- [WO-012] — repository: self; base: bffd8d87bb203c5461dd66be1017da6f8dbd39f9; phase: closed; verdict: pass; integration: current; stale: no; observed target: bffd8d87bb203c5461dd66be1017da6f8dbd39f9.
 - [WO-006] — repository: dotln-angular; base: 5102783f5cf575a6b487e75ed9bb0c064d6dbd9c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-007] — repository: dotln-angular; base: 90fa6e8d879cb499107ff79d1051c200d17c1cbc; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-013] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
@@ -46,7 +45,7 @@ Full evidence for the active and sequenced orders follows; the Open cards are in
 - [WO-008] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-017] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-018] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
-- [WO-025] — repository: self; base: 0fb82506395a935dd6ab77b7a7ad367f3d771418; phase: closed; verdict: pass; integration: current; stale: no; observed target: 0fb82506395a935dd6ab77b7a7ad367f3d771418.
+- [WO-025] — repository: self; base: bffd8d87bb203c5461dd66be1017da6f8dbd39f9; phase: closed; verdict: pass; integration: current; stale: no; observed target: bffd8d87bb203c5461dd66be1017da6f8dbd39f9.
 - [WO-026] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-020] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-021] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
@@ -73,7 +72,11 @@ Separate track; outside the proposed serial order.
 - [WO-029] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-030] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - [WO-031] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
-- [WO-032] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
+- [WO-032] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: draft; verdict: unknown; integration: current; stale: no; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
+
+### WS-003
+
+- [WO-047] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: draft; verdict: unknown; integration: current; stale: no; observed target: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 
 ## Active
 
@@ -81,22 +84,23 @@ None.
 
 ## Open
 
-### WO-008
+### WO-047
 
-[WO-008 — Authentication and permissions for DotLn-Angular, legitimate from the Angular side: &#96;auth&#96; with an OpenID Connect authorization-code-with-PKCE client behind a port, in-memory token handling with single-flight refresh, expiry and invalid-token paths, the auth and permission stores, route and feature permission checks from a declared adjacency list, the mocked identity provider through MSW, and the failure-case matrix in unit and e2e tests](WO-008-authentication-and-permissions.md)
+[WO-047 — Damage you can read, opened from a shelf: health, damage and critical hits over the scene's fire tools, numbers that float off a hit, overlap or push one another aside and grow for a critical one, health bars and layers that switch, the shooting order's three boarded readings made true, and two demo scenes beside The Twenty](WO-047-scene-damage-you-can-read.md)
 
 - State: draft.
-- Repository: dotln-angular @ 6eef542987ab2183817baba329a64373cb61b157.
+- Repository: dotln-angular @ b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - Application target: unassigned.
 - Dependencies: typed; dependency-ready.
-- References: WO-007: hard (met) — the events, interceptors, stores and MSW wiring this order extends; merged on 2026-10-24 as DotLn-Angular #5.
+- References: WO-036: hard (met) — the field steps, walls and routes the Gauntlet scene carries and the geometry a bullet stops at; WO-037: hard (met) — the launcher, bullets, hits, knockout and re-forming the damage model extends, with the text layer's hit rows, the inspector's fire view and the rail's fight group.
 - Verification: none recorded.
 - Final review: none recorded.
 - Release: none recorded.
-- Model: any capable model; state the model and effort actually run (07-execution-guide.md §Model-specific notes).
+- Model: any capable model; state the model and effort actually run (07-execution-guide.md §Model-specific notes). The order is written for the operator's Codex capacity (WS-003 rule 9): the executor and its workers on the instance's &#96;default&#96; worker for Codex, which &#96;npm run worker -- list&#96; prints. The attended phrases on either host and &#96;drive: WO-047 --host codex&#96; are admitted.
 - Effort: executor xhigh; verifier xhigh; reviewer xhigh.
 - Track: delivery
-- Authority: [docs/work-orders/WO-008-authentication-and-permissions.md](WO-008-authentication-and-permissions.md)
+- Review ladder: paired
+- Authority: [docs/work-orders/WO-047-scene-damage-you-can-read.md](WO-047-scene-damage-you-can-read.md)
 
 ### WO-040
 
@@ -114,6 +118,23 @@ None.
 - Effort: executor xhigh; verifier xhigh; reviewer xhigh.
 - Track: delivery
 - Authority: [docs/work-orders/WO-040-standards-pass-movement-second-batch.md](WO-040-standards-pass-movement-second-batch.md)
+
+### WO-008
+
+[WO-008 — Authentication and permissions for DotLn-Angular, legitimate from the Angular side: &#96;auth&#96; with an OpenID Connect authorization-code-with-PKCE client behind a port, in-memory token handling with single-flight refresh, expiry and invalid-token paths, the auth and permission stores, route and feature permission checks from a declared adjacency list, the mocked identity provider through MSW, and the failure-case matrix in unit and e2e tests](WO-008-authentication-and-permissions.md)
+
+- State: draft.
+- Repository: dotln-angular @ 6eef542987ab2183817baba329a64373cb61b157.
+- Application target: unassigned.
+- Dependencies: typed; dependency-ready.
+- References: WO-007: hard (met) — the events, interceptors, stores and MSW wiring this order extends; merged on 2026-10-24 as DotLn-Angular #5.
+- Verification: none recorded.
+- Final review: none recorded.
+- Release: none recorded.
+- Model: any capable model; state the model and effort actually run (07-execution-guide.md §Model-specific notes).
+- Effort: executor xhigh; verifier xhigh; reviewer xhigh.
+- Track: delivery
+- Authority: [docs/work-orders/WO-008-authentication-and-permissions.md](WO-008-authentication-and-permissions.md)
 
 ### WO-045
 
@@ -308,7 +329,7 @@ None.
 [WO-032 — Concept research V: ten more Gödel, Escher, Bach concepts and ten more Team Topologies concepts, drawn by the &#96;relations&#96; family WO-024 lands, authored and checked by the research track's workers with no new page, family or design round](WO-032-concept-research-geb-and-team-topologies.md)
 
 - State: draft.
-- Repository: dotln-angular @ eb9d227483e30164105da077f50673789d1e5c9f.
+- Repository: dotln-angular @ b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - Application target: unassigned.
 - Dependencies: typed; dependency-ready.
 - References: WO-024: hard (met) — the relations family and its relationsModel builder, the absent-material rule, the two study and model directories, the two message scopes and the settled look this batch reuses, with the analogy rule and WO-020's record, check, composite, route and fan-out procedure.
@@ -358,3 +379,4 @@ None.
 [WO-044]: WO-044-find-the-studies.md
 [WO-045]: WO-045-grid-family-and-a-star-study.md
 [WO-046]: WO-046-machinery-view-what-core-has.md
+[WO-047]: WO-047-scene-damage-you-can-read.md

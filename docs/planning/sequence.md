@@ -6,11 +6,10 @@ Two entries between blank lines are a lane pair; the entries after the last
 pair run one at a time.
 
 <!-- dotln-work-order-sequence:start -->
-- WO-037 — Shooting and bullets in the scene
-- WO-024 — Concept studies V: levels, loops and teams
+- WO-047 — Damage you can read, opened from a shelf of demo scenes
+- WO-040 — Standards pass III: the second movement batch's code and the first batch's residue
 
 - WO-008 — Authentication and permissions
-- WO-040 — Standards pass III: the second movement batch's code and the first batch's residue
 
 - WO-045 — The grid family and the A* study
 

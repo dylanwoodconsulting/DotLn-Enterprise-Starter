@@ -4,6 +4,30 @@ Statuses: `adopted`, `preserved`, `raw`, `superseded`, `transformed`, `rejected`
 
 Insert this instance's dated sessions below, newest first.
 
+## 2026-11-30 — planning pass: starter v1.5.1, the scene's toolbox as a workstream and its first wave filed for a day of Codex capacity
+
+The [planning record](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)
+records the release taken on the operator's request, WS-003 and its layout,
+WO-047 filed at the head of the sequence as one design, the corrections to
+the five orders that can run beside it and the dispositions from WO-037 and
+WO-024. The
+dispatch is `docs/intake/notes/planning-2026-11-30-upstream-and-codex-queue-order.md`,
+SHA-256 `432cff55974ea5c33a649c75667cb91fc9c2862395967442c545d76164c81d04`.
+The operator's four directions on the scene are
+`docs/intake/notes/planning-2026-11-30-scene-cool-stuff.md`, SHA-256
+`c0dc265f609016e2dd1b072c684a4e101dc1d425a2f1b8c9d0aff003667e9764`;
+`docs/intake/notes/planning-2026-11-30-tech-demos-toolbox.md`, SHA-256
+`7b19b3abdf523c44c3b4bb00c7d4c08080d391f99176a8e8ceaa00065a5275c5`;
+`docs/intake/notes/planning-2026-11-30-scrolling-combat-text.md`, SHA-256
+`40164a1a276669c75e25624c3abceb9e9cfe5a70f5fb8f331ec0620ed8a84d79`; and
+`docs/intake/notes/planning-2026-11-30-human-style-interactions.md`, SHA-256
+`e60b13853744ef0dae16a46b76e73629d7244a86663cdbc4fabf7169385f8d4a`. The
+operator's merge confirmation is
+`docs/intake/notes/planning-2026-11-30-update-merged.md`, SHA-256
+`21e012275527412f87733e7c7541151b9dc5a1ccdf510defde22aff3b48c4538`. The
+operator's ideas enter WS-003 and the operator record, not the ledger,
+because the pass was not an ideation dispatch.
+
 ## 2026-11-19 — planning pass: starter v1.4.0, the queue after walls and ways, and the machinery view at the new core release
 
 The [planning record](../planning/passes/standard-pass-v1-4-0-2026-11-19.md)

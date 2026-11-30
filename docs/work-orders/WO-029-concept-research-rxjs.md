@@ -43,7 +43,7 @@ register rows `FUP-862baf0e83c307d0` and `FUP-85de3e8d18bab62a`, fired by
 that direction and allocated to WO-028 to WO-032. Planner-synthesized by the
 2026-11-04 planning pass
 ([planning document](../planning/passes/standard-pass-v0-115-0-research-track-2026-11-04.md)
-§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure.
+§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the counts of studies and families at the target's `main`, the membership assertion's rewrite named, and the draft at verified written as a named step of the verification (WO-024-D031).
 **Depends on:** WO-021 merged (hard: the `marbles` family, the marble
 contract and spec helper, the executable rule and the RxJS study directory
 this batch reuses; WO-020's record, check, composite, route and fan-out
@@ -169,7 +169,8 @@ idle between batches.
   which `study-models.spec.ts` compares with the records' model paths and
   `ToolsFacade` reads) gain this batch's entries before any check runs;
   `tools/studies.test.mjs` keeps the first batch's membership check and gains
-  this batch's; `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
+  this batch's, the work's exact-equality assertion there rewritten to hold
+  both batches' ids as WO-028's was; `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
   counts from the integrated `studies-summary.json` rather than a new global
   pin; the catalog's visual baselines (`catalog.visual.spec.ts`,
   `catalog-{360,768,1440}.png`) are regenerated for the changed shelf counts
@@ -187,7 +188,7 @@ remaining core operators (axis: WO-021's reason stands, the patterns' rows
 relate to the operators); the concepts chosen by the planner's taste (axis:
 the rule is checkable against the data).
 
-Live-run surfaces at the base: the catalog with a hundred studies in the message system, the five landed families, the forty movement studies (the first batch reshaped by WO-034), the twenty enterprise studies with the `states` register as WO-039 reshaped them, the one model-study loader `loadModelStudy(id, family)` in the tools test kit, which the RxJS localization spec imports, the RxJS study directory and the addressable readings.
+Live-run surfaces at the base: the catalog with 120 studies in the message system, the six landed families, the forty movement studies (the first batch reshaped by WO-034), the twenty enterprise studies with the `states` register as WO-039 reshaped them, the one model-study loader `loadModelStudy(id, family)` in the tools test kit, which the RxJS localization spec imports, the RxJS study directory and the addressable readings.
 
 **Deliverables:** the twenty records and executable modules with marble
 specs; the summary rows; the coverage row; `docs/evidence/WO-029/` with
@@ -208,17 +209,20 @@ its screenshots.
 2. The authors' brief into `fan-out.md` from WO-021's brief, with the
    work's index, the twenty rows, the marble contract and spec helper, the
    authoring date and the launch form of this host; dispatch the ten authors; merge the twenty drafts into the work's record
-   chunk and register each model in `study-models.ts`. Copy the work’s
+   chunk and register each model in `study-models.ts`. Write
+   `studies-summary.json` with `npm run studies:check -- --write-summary` as
+   soon as the drafts are merged: the loader returns nothing for an id the
+   summary lacks, so no spec that loads a record passes before it. Copy the work’s
    English study messages into the matching scope of
    `libs/features/tools/testing/src/lib/study-en.json` and run
-   `node --test tools/i18n-copies.test.mjs`. Check: `npx nx test tools` exits 0 over
-   the modules' specs.
+   `node --test tools/i18n-copies.test.mjs`. Check: each new module's spec and the registry case of
+   `study-models.spec.ts` pass, each run alone.
 3. Dispatch the two critics; dispose the findings; rewrite through the same
    authors or apply the bounded corrections in the parent under the profile;
-   set `checked`. Regenerate `studies-summary.json` with the existing
-   `npm run studies:check -- --write-summary` writer on this batch’s first
-   integration and again after a sibling merges. Check: `npm run studies:check` exits 0 over
-   `studies/rxjs/`.
+   set `checked`. Regenerate `studies-summary.json` with the same writer after the
+   critics' corrections and again after a sibling merges. Check: `npm run studies:check` exits 0 over
+   `studies/rxjs/`, and
+   the registry case of `study-models.spec.ts` passes, run alone.
 4. The link check into `docs/evidence/WO-029/README.md`. Check: every URL has
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: RxJS shows forty studied on the
@@ -327,7 +331,11 @@ each.
 - The draft pull request is opened at the verification pass as every target
   order's is (core WO-221's `--draft` form; its workflow runs are a
   final-review obligation read from `docs/evidence/WO-029/preview-pr.json`,
-  never a criterion); whether the operator reads twenty records before the
+  never a criterion). Opening it is a named step of the verification
+  (WO-024-D031): once `verification-result pass` is recorded, the verifier's
+  session runs the profile's draft command from the launchpad root with the
+  branch and title step 10 names and a body written under
+  `docs/evidence/WO-029/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored
   on-screen field is a message key in

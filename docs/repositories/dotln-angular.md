@@ -6,9 +6,9 @@
 | Base branch | `main` |
 | Application | `apps/dotln`, with its browser tests in `apps/dotln-e2e` |
 | Evidence root | `docs/dotln/` in the target |
-| Workstream | [WS-001](../workstreams/WS-001-dotln-angular.md), which holds the outcome, the house rules and the component taxonomy |
-| Last reviewed target source | `6eef542987ab2183817baba329a64373cb61b157`, WO-036's merge (#19), 2026-11-15 |
-| Latest target release | `DotLn Angular v0.12.0`, published 2026-11-15 from that merge |
+| Workstream | [WS-001](../workstreams/WS-001-dotln-angular.md), which holds the outcome, the house rules and the component taxonomy; [WS-003](../workstreams/WS-003-scene-toolbox.md) holds what the scene gains next |
+| Last reviewed target source | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5`, WO-024's merge (#21), 2026-11-21 |
+| Latest target release | `DotLn Angular v0.14.0`, published 2026-11-21 from that merge |
 
 A session on an order whose `**Repository:**` line names `dotln-angular` reads this
 profile. The profile is the repo-native convention authority for sessions acting in
@@ -34,7 +34,7 @@ platform's repository.
 The menu has three groups today. **Scene** is the soldier scene at the root
 route. **Machinery** holds the actor board at `/board` and a placeholder page at
 `/machinery`. **Tools** links the catalog at `/tools/catalog`, six works read as a
-shelf, contents and a reading at `/tools/catalog/<tool id>`, a hundred of its concepts with an
+shelf, contents and a reading at `/tools/catalog/<tool id>`, 120 of its concepts with an
 authored study; `/tools` is a home page above it.
 
 The app owns its data and its API. The board keeps the `uifa-board-v1` response
@@ -110,6 +110,9 @@ Nx commands. Playwright starts its own server at `http://127.0.0.1:4200`, refuse
 to reuse an existing process, and checks the heading, document title and absence
 of page errors. The e2e target builds the local Storybook as a dependency.
 Baselines under the e2e source tree are tracked inputs, not disposable output.
+Orders running side by side on one host share those ports: Playwright serves the
+app on 4200 and Storybook on 6006 and reuses no server, so a browser run waits for
+a sibling order's to end and is run again when a port was taken.
 
 The `workspace-tools` project's uncached `lint` target runs, in this order,
 `check:templates`, `check:tokens`, `check:kits`, `i18n:check`,
@@ -322,6 +325,10 @@ neither the engine nor the feature. The field skin is a token layer under
 through `html:has()`; `[data-full-bleed]` in the app's styles is the one rule that
 is not a token.
 
+[WS-003](../workstreams/WS-003-scene-toolbox.md) holds what the scene gains next: its
+layout says what exists, what the operator asked for and the planned items in their
+phases.
+
 ### Board data and state
 
 The board reads the app's own `GET <apiBaseUrl>/uifa-board-v1` through the API, the
@@ -437,6 +444,10 @@ The route, draft at verified, is:
 
 1. Once `verification-result pass` places the order in `verified`, the verifier
    opens the draft from the launchpad root before the final-review dispatch.
+   This is a step of every order's verification, whether or not the order's
+   text names it: the session that records the pass opens the draft and files
+   the order's `preview-pr.json` before it ends, because the kit admits the
+   draft form in no later phase (WO-024-D031).
 
    ```sh
    node scripts/worktree.mjs publish WO-NNN --target-worktree --draft --branch <type>/<slug> --title <title> --body-file <path>
@@ -682,6 +693,8 @@ here) and in Git. Earlier versions of this profile are in
 | `DotLn Angular v0.11.0` | WO-023 | #17 | `f99580f10803bfaa5abae7cd8b0af3b6eeaf8ed3` | 2026-11-08T00:51:05Z |
 | `DotLn Angular v0.11.1` | WO-039 | #18 | `eb9d227483e30164105da077f50673789d1e5c9f` | 2026-11-08T21:12:53Z |
 | `DotLn Angular v0.12.0` | WO-036 | #19 | `6eef542987ab2183817baba329a64373cb61b157` | 2026-11-15T23:31:07Z |
+| `DotLn Angular v0.13.0` | WO-037 | #20 | `08b4a7f717dedf5e7c971b1e7d700697ba61f44f` | 2026-11-19T14:47:51Z |
+| `DotLn Angular v0.14.0` | WO-024 | #21 | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` | 2026-11-21T07:10:47Z |
 
 | Area | Order |
 | --- | --- |
@@ -694,11 +707,13 @@ here) and in Git. Earlier versions of this profile are in
 | The reading surface over the catalog and the Arrive study | WO-019 |
 | The scene engine and soldier scene | WO-015 |
 | Field geometry, editable walls and obstacles, route search, following and replay | WO-036 |
+| Streaks, the two animation aims, counted hits, knockout and squad re-formation | WO-037 |
 | The study record, the `motion` and `timeline` families and the movement studies | WO-020 |
 | The `marbles` family and the RxJS studies | WO-021 |
 | The `flow` family and the messaging studies | WO-022 |
 | The shared description-object helpers and number formatter the study presentations share, and the study guards | WO-034 |
 | The `states` family, the enterprise pattern studies and their executable models | WO-023 |
+| The `relations` family and the Gödel, Escher, Bach and Team Topologies studies | WO-024 |
 | The enterprise presentations' compiler-checked lookup tables, the `states` builder's inferred transition, the one model-study loader, the chart axes and the narrow register's heading rule | WO-039 |
 
 ### Recovery context
