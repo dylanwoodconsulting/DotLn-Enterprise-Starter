@@ -461,8 +461,8 @@ an audience beyond the operator (2026-11-05, journal row
 - **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
   digest `e60b1385…`): the scene's actors should come to behave like
   people: they chat, and they deal with one another and with their
-  surroundings the way the characters of The Sims do (WO-047's parts C and
-  D are the first).
+  surroundings the way the characters of The Sims do (two planned items of
+  WS-003's first phase).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).

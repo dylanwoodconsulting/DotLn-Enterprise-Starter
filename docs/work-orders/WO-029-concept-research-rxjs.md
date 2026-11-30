@@ -212,14 +212,16 @@ its screenshots.
    chunk and register each model in `study-models.ts`. Copy the work’s
    English study messages into the matching scope of
    `libs/features/tools/testing/src/lib/study-en.json` and run
-   `node --test tools/i18n-copies.test.mjs`. Check: `npx nx test tools` exits 0 over
-   the modules' specs.
+   `node --test tools/i18n-copies.test.mjs`. Check: each new module's spec passes when run alone. The whole Tools project
+   is run after step 3 regenerates the summary, because `study-models.spec.ts`
+   holds the registry to the summary's model paths.
 3. Dispatch the two critics; dispose the findings; rewrite through the same
    authors or apply the bounded corrections in the parent under the profile;
    set `checked`. Regenerate `studies-summary.json` with the existing
    `npm run studies:check -- --write-summary` writer on this batch’s first
    integration and again after a sibling merges. Check: `npm run studies:check` exits 0 over
-   `studies/rxjs/`.
+   `studies/rxjs/`, and
+   `npx nx test tools` exits 0.
 4. The link check into `docs/evidence/WO-029/README.md`. Check: every URL has
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: RxJS shows forty studied on the

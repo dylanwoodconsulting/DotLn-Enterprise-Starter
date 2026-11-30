@@ -8,8 +8,9 @@ Insert this instance's dated sessions below, newest first.
 
 The [planning record](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)
 records the release taken on the operator's request, WS-003 and its layout,
-WO-047 filed at the head of the sequence, the corrections to the five orders
-that can run beside it and the dispositions from WO-037 and WO-024. The
+WO-047 filed at the head of the sequence as one design, the corrections to
+the five orders that can run beside it and the dispositions from WO-037 and
+WO-024. The
 dispatch is `docs/intake/notes/planning-2026-11-30-upstream-and-codex-queue-order.md`,
 SHA-256 `432cff55974ea5c33a649c75667cb91fc9c2862395967442c545d76164c81d04`.
 The operator's four directions on the scene are

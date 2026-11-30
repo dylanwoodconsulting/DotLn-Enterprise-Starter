@@ -4,7 +4,7 @@
 
 ## Proposed order
 
-- [ ] [WO-047] — The scene's toolbox, first wave: numbers, needs, talk and a demo shelf · **queued** · pair 1
+- [ ] [WO-047] — Damage you can read, opened from a shelf of demo scenes · **queued** · pair 1
 - [ ] [WO-040] — Standards pass III: the second movement batch's code and the first batch's residue · **queued** · pair 1
 - [ ] [WO-008] — Authentication and permissions · **queued**
 - [ ] [WO-045] — The grid family and the A* study · **queued**
@@ -86,13 +86,13 @@ None.
 
 ### WO-047
 
-[WO-047 — The scene's toolbox, first wave: damage numbers that float, crowd and grow for a critical hit over a health model; props, needs and the catalog's goal-oriented tools, so a unit looks after itself; conversations, ties and shouts cast by reach; a unit card, a command on a unit and switchable layers; and a shelf of four demo scenes beside The Twenty, all on seams built first with every existing output unchanged](WO-047-scene-toolbox-first-wave.md)
+[WO-047 — Damage you can read, opened from a shelf: health, damage and critical hits over the scene's fire tools, numbers that float off a hit, overlap or push one another aside and grow for a critical one, health bars and layers that switch, the shooting order's three boarded readings made true, and two demo scenes beside The Twenty](WO-047-scene-damage-you-can-read.md)
 
 - State: draft.
 - Repository: dotln-angular @ b6e47f16bf8a1f7a31bb70282ca72ed615c029d5.
 - Application target: unassigned.
 - Dependencies: typed; dependency-ready.
-- References: WO-036: hard (met) — the field steps, the tile graph, the route planning and the geometry list this order's props, errands and scent extend; WO-037: hard (met) — the launcher, bullets, hits, knockout and re-forming the damage model extends, with the text layer's hit rows, the inspector's fire view and the rail's fight group.
+- References: WO-036: hard (met) — the field steps, walls and routes the Gauntlet scene carries and the geometry a bullet stops at; WO-037: hard (met) — the launcher, bullets, hits, knockout and re-forming the damage model extends, with the text layer's hit rows, the inspector's fire view and the rail's fight group.
 - Verification: none recorded.
 - Final review: none recorded.
 - Release: none recorded.
@@ -100,7 +100,7 @@ None.
 - Effort: executor xhigh; verifier xhigh; reviewer xhigh.
 - Track: delivery
 - Review ladder: paired
-- Authority: [docs/work-orders/WO-047-scene-toolbox-first-wave.md](WO-047-scene-toolbox-first-wave.md)
+- Authority: [docs/work-orders/WO-047-scene-damage-you-can-read.md](WO-047-scene-damage-you-can-read.md)
 
 ### WO-040
 
@@ -379,4 +379,4 @@ None.
 [WO-044]: WO-044-find-the-studies.md
 [WO-045]: WO-045-grid-family-and-a-star-study.md
 [WO-046]: WO-046-machinery-view-what-core-has.md
-[WO-047]: WO-047-scene-toolbox-first-wave.md
+[WO-047]: WO-047-scene-damage-you-can-read.md

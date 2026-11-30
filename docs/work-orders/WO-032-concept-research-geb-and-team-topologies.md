@@ -188,7 +188,8 @@ unstudied, 185 and 382 of them related to by other rows.
   `ToolsFacade` reads) gain this batch's entries before any check runs;
   `tools/studies.test.mjs` keeps the first batch's membership check and gains
   this batch's, the work's exact-equality assertion there rewritten to hold
-  both batches' ids as WO-028's was; `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
+  both batches' ids as WO-028's was. The first batch's checks, a `relations` drawing for every record and no executable outside its four mechanisms, are scoped to that batch's ids, and this batch's own expectations are added: its seven executable records, and each record its critics leave without a drawing, with the recorded reason.
+  Also, `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
   counts from the integrated `studies-summary.json` rather than a new global
   pin; the catalog's visual baselines (`catalog.visual.spec.ts`,
   `catalog-{360,768,1440}.png`) are regenerated for the changed shelf counts
@@ -230,14 +231,16 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
    chunk and register each model in `study-models.ts`. Copy the work’s
    English study messages into the matching scope of
    `libs/features/tools/testing/src/lib/study-en.json` and run
-   `node --test tools/i18n-copies.test.mjs`. Check: `npx nx test tools` exits 0 over
-   the models' specs.
+   `node --test tools/i18n-copies.test.mjs`. Check: each new module's spec passes when run alone. The whole Tools project
+   is run after step 3 regenerates the summary, because `study-models.spec.ts`
+   holds the registry to the summary's model paths.
 3. Dispatch the two critics; dispose the findings; rewrite through the same
    authors or apply the bounded corrections in the parent under the profile;
    set `checked`. Regenerate `studies-summary.json` with the existing
    `npm run studies:check -- --write-summary` writer on this batch’s first
    integration and again after a sibling merges. Check: `npm run studies:check` exits 0 over
-   `studies/geb/` and `studies/tt/`.
+   `studies/geb/` and `studies/tt/`, and
+   `npx nx test tools` exits 0.
 4. The link check into `docs/evidence/WO-032/README.md`. Check: every URL has
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: Gödel, Escher, Bach and Team
@@ -246,7 +249,10 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
    read from `studies-summary.json`, as the Design's inventory rule has it);
    the organizational-sensing case asserts the trial's duration and its
    comparable-ticket count in the step that reports the results, both read
-   from the record's parameters (WO-024-D029);
+   from the record's parameters and checked against parameters that differ
+   from one another, since the shipped record's review and trial counts are
+   both 3 and a placeholder bound to the wrong one renders the same bytes
+   (WO-024-D029, D030);
    Recursion's study steps its levels under reduced motion with the text
    equivalent naming the level; BlooP opens from the contents and the FlooP
    link opens its reading; Exactly one owning team per part of the system
@@ -322,9 +328,9 @@ each.
    organizational-sensing case asserting the trial's duration and its
    comparable-ticket count in its results step from the record's
    parameters, with `docs/evidence/WO-032/controls.json` recording that
-   case's exit codes when the duration shown in the results message alone
-   is changed in a scratch copy: not zero with the new assertion, zero with
-   it reverted; axe at the
+   case's exit codes when the results message's ticket-count placeholder is
+   bound to the review count in a scratch copy: not zero with the new
+   assertion, zero with it reverted; axe at the
    board spec's threshold and no horizontal overflow at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620;
    `npm run test:tooling` exits 0 with `tools/studies.test.mjs` holding the
    first batch's membership check and this batch's; and the regenerated

@@ -8496,6 +8496,16 @@
             "WO-047"
           ],
           "at": "2026-11-30T16:10:21.665Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "allocated",
+          "reason": "2026-11-30 planning pass (docs/planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md, Register): WO-047 owns the readings. Down units counts the focus units that are down and the units their shots put down, each once; its criterion 6 holds the case that selects the shooters first, with a control.",
+          "reopenWhen": "WO-047 is withdrawn or verified without the reading.",
+          "targets": [
+            "WO-047"
+          ],
+          "at": "2026-11-30T16:50:14.003Z"
         }
       ]
     },
@@ -8522,6 +8532,16 @@
             "WO-047"
           ],
           "at": "2026-11-30T16:10:21.660Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "allocated",
+          "reason": "2026-11-30 planning pass (docs/planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md, Register): WO-047 owns the fire view. Before Apply the view states that hits already taken count toward a knockout and how many pieces are at or past the count; its criterion 6 holds the case with a control. Sides and friendly fire are a planned item of WS-003's phase 2.",
+          "reopenWhen": "WO-047 is withdrawn or verified without the sentence, or sides and friendly fire are planned.",
+          "targets": [
+            "WO-047"
+          ],
+          "at": "2026-11-30T16:50:13.998Z"
         }
       ]
     },
@@ -8555,6 +8575,16 @@
             "WO-047"
           ],
           "at": "2026-11-30T16:10:21.668Z"
+        },
+        {
+          "sourceRevision": 2,
+          "status": "allocated",
+          "reason": "2026-11-30 planning pass (docs/planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md, Register): WO-047 owns the fire view. It opens on the values the selected standing pieces share, says mixed where they differ, and a change to one setting applies without changing the target; its criterion 6 holds each with a control.",
+          "reopenWhen": "WO-047 is withdrawn or verified without the view.",
+          "targets": [
+            "WO-047"
+          ],
+          "at": "2026-11-30T16:50:14.005Z"
         }
       ]
     },
@@ -8603,6 +8633,14 @@
           "reopenWhen": "The pass after WO-047's merge reads the later road orders, or one of the seven is moved ahead of WO-047 or activated.",
           "targets": [],
           "at": "2026-11-30T16:10:21.672Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-11-30 planning pass (docs/planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md, D4 and D6): the pattern is written as WS-003 rule 8 and applied in WO-047's criterion 11, which keeps every pick and records how the rounds stood at handoff, whether ended, delayed, declined, ended without a pick or left unanswered, with the candidate that shipped. Seven filed orders (WO-008, WO-044, WO-045, WO-046, WO-016, WO-017, WO-018) still carry the older pattern; WO-047 changes files five of them name, and the pass after its merge reads them again.",
+          "reopenWhen": "The pass after WO-047's merge reads the later road orders, or one of the seven is moved ahead of WO-047 or activated.",
+          "targets": [],
+          "at": "2026-11-30T16:50:14.008Z"
         }
       ]
     },
