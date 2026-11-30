@@ -91,8 +91,10 @@ D2). The road's order is each planning pass's reading and the operator moves
 an entry with a word. The scene leads: as the app stands it is the one
 part of it the operator likes, and they want more improvements to it (the
 operator on 2026-11-09, journal row 2026-11-10T02:37:58Z, digest
-`4a4715d6…`; D16). WO-036 supplied the field geometry and route tools. WO-037 now runs first
-with WO-024. WO-008, the last member of the purpose’s critical path, follows with WO-040.
+`4a4715d6…`; D16). WO-036 supplied the field geometry and route tools and WO-037 the
+shooting. What the scene gains next is its own workstream,
+[WS-003](WS-003-scene-toolbox.md), whose first member WO-047 leads the sequence
+beside WO-040. WO-008, the last member of the purpose’s critical path, follows.
 Its authentication prerequisite merged on 2026-10-24. The road then continues
 to the machinery view of what core has,
 WO-046; the twin's first lane, WO-017; the later replay of a recorded
@@ -103,13 +105,14 @@ finds it. The order header names the activation base.
 Two road orders do not share a pair because each brings comparison rounds
 the operator attends (rule 25), not because their files collide: `nx.json`
 last changed with WO-006 and `tsconfig.base.json` with WO-015, and a new
-library's lines there merge mechanically. Each pair has independent prerequisites. The first pair shares the app’s
-English catalog and its Tools testing copy. Either order can open its verified
+library's lines there merge mechanically. The one pair today is WO-047 beside WO-040, and the two share no file: WO-047
+works in the scene and types catalog rows of AI for Games, WO-040 in the studies
+and their catalogs. Either order can open its verified
 draft first. After one sibling merges, the remaining branch integrates target
 `main`, reconciles shared files and repeats the affected checks before landing.
 The operator may run a pair one at a time (the 2026-10-30 second pass, D9).
 
-**Side work.** The side members are the concept-study batch WO-024, the
+**Side work.** The side members are the
 standards pass WO-040 (rule 31), the `grid` family with its A* study WO-045,
 the studies' discovery WO-044 and the message-system order WO-035. A study
 batch adds records, one visual family and its evidence and edits no
@@ -123,11 +126,9 @@ track's batches (WS-002) run apart from both lanes on spare Codex capacity.
 | Member | Depends on |
 | --- | --- |
 | WO-008 | WO-007 (the interceptors and stores it extends; merged) |
-| WO-024 | WO-020, WO-039 and WS-002's WO-028 (the study record, the reshaped enterprise batch its four executable models copy and the study message system; all merged) |
 | WO-040 | WO-034, WO-039 and WS-002's WO-028 (the reshape rule, the one loader and the second movement batch it reshapes; all merged; the edge on WO-028 lives in the order's block and this table, since the kit admits a workstream edge only from a member) |
 | WO-016 | WO-013 (the machinery route; merged) and WO-046 (the page at `/machinery`, the machinery data-access library, the snapshot schema and the miner) |
 | WO-045 | WO-036 (the merged pathfinding module and avoidance policy) and WO-040 (it reshapes the two avoidance studies this order edits) |
-| WO-037 | WO-036 (field geometry and route state, merged) |
 | WO-044 | WO-019 (the reading surface; merged); WO-024 by reference (two more works' studies its lists must show) |
 | WO-035 | WS-002's WO-028 (the study message system; merged) and WO-044 (the studied page it routes through the translator); WO-023 and WO-024 by reference (the scopes it finds) |
 | WO-017 | WO-008 (the gated `/twin` route) |
@@ -823,7 +824,7 @@ split into simulation, presentation and entry, released as `DotLn Angular
 v0.10.0` (WS-002's WO-028); the gate tools and standing documents saying
 and checking what is so, the board count reading a marker wherever a
 defect is boarded, `check:scripts` failing on a missing or stale row and
-the title workflow leaving a gitmoji-and-subject title as written, released as `DotLn Angular v0.10.1` (WO-027); the first standards pass, the first movement batch's twenty presentations reshaped with every output unchanged, the study guards tightened, the drawing's marks tidied and the wall study shown doing its avoidance, released as `DotLn Angular v0.10.2` (WO-034); twenty enterprise application pattern studies, sixteen stepped in `states` registers from small executable models and four structural, each naming where the app embodies it, released as `DotLn Angular v0.11.0` (WO-023); the second standards pass, the enterprise batch's sixteen presentations on compiler-checked lookup tables and shared helpers, the `states` builder inferring a move's transition, one model-study loader, Foreign Key Mapping's read limit repaired and the narrow register's headings decided, every other output unchanged, released as `DotLn Angular v0.11.1` (WO-039). The scene now includes WO-036’s editable field geometry, route searches and saved paths, released in `DotLn Angular v0.12.0`. The table shows delivered work and the remaining members in the
+the title workflow leaving a gitmoji-and-subject title as written, released as `DotLn Angular v0.10.1` (WO-027); the first standards pass, the first movement batch's twenty presentations reshaped with every output unchanged, the study guards tightened, the drawing's marks tidied and the wall study shown doing its avoidance, released as `DotLn Angular v0.10.2` (WO-034); twenty enterprise application pattern studies, sixteen stepped in `states` registers from small executable models and four structural, each naming where the app embodies it, released as `DotLn Angular v0.11.0` (WO-023); the second standards pass, the enterprise batch's sixteen presentations on compiler-checked lookup tables and shared helpers, the `states` builder inferring a move's transition, one model-study loader, Foreign Key Mapping's read limit repaired and the narrow register's headings decided, every other output unchanged, released as `DotLn Angular v0.11.1` (WO-039). The scene now includes WO-036’s editable field geometry, route searches and saved paths, released in `DotLn Angular v0.12.0`, WO-037’s shooting, two animation aims, counted hits and a knockout that re-forms a squad, released as `DotLn Angular v0.13.0`, and WO-024’s `relations` family with ten Gödel, Escher, Bach and ten Team Topologies studies, released as `DotLn Angular v0.14.0`. The table shows delivered work and the remaining members in the
 sequence's order, then the later members with their reopening conditions
 (the planning document of 2026-10-24 §10 carries the NoOp records):
 
@@ -840,9 +841,10 @@ sequence's order, then the later members with their reopening conditions
 | WO-039 standards pass II | nothing new on screen but the narrow register's state headings, which keep two thirds of their size at 360 and break a longer name across two lines; the enterprise batch's code read as the example an executable-model batch copies, Foreign Key Mapping's limit counting what it should | merged; DotLn-Angular #18, `DotLn Angular v0.11.1` |
 | WO-036 walls and ways | walls and obstacles drawn on the field, a squad routing around them, replanning, a no-route state they can read, head-on pairs parting, a crowd that comes to rest | merged in DotLn-Angular #19 and released as `DotLn Angular v0.12.0`. [Evidence](../evidence/WO-036/README.md) |
 | WO-037 shooting and bullets | three units marking a crossing piece, two animation aims, a wall that stops the volley, counted hits and a knockout that re-forms the squad | merged in DotLn-Angular #20 and released as `DotLn Angular v0.13.0`. [Evidence](../evidence/WO-037/README.md) |
-| WO-024 levels, loops and teams | ten Gödel, Escher, Bach and ten Team Topologies concepts, each stepped as a map of named things and the relationships between them, four with a small mechanism the reader can change | final-reviewed; its DotLn-Angular pull request on `feat/levels-loops-and-teams-studies` awaits the operator's merge. [Evidence](../evidence/WO-024/README.md) |
+| WO-024 levels, loops and teams | ten Gödel, Escher, Bach and ten Team Topologies concepts, each stepped as a map of named things and the relationships between them, four with a small mechanism the reader can change | merged in DotLn-Angular #21 and released as `DotLn Angular v0.14.0`. [Evidence](../evidence/WO-024/README.md) |
+| WO-047 the scene's toolbox, first wave ([WS-003](WS-003-scene-toolbox.md)) | numbers that lift off a hit and grow for a critical one, people with needs who eat, rest, play and talk, a card that reads one of them, a command given to one, and four demo scenes beside The Twenty | filed in WS-003; leads the sequence beside WO-040 |
 | WO-008 authentication and permissions | sign-in through the mocked provider, an account page that says in prose who is signed in and what they may do, a denied page that names the missing permission, a session that refreshes once and ends cleanly | filed |
-| WO-040 standards pass III | nothing new on screen but nineteen flow state sentences that read as English; both movement batches reading as one example | filed beside WO-008 |
+| WO-040 standards pass III | nothing new on screen but nineteen flow state sentences that read as English; both movement batches reading as one example | filed beside WO-047 |
 | WO-045 the grid family and the A* study | the A* search stepped cell by cell with its heuristic switched off and on; the inspector's link from a tool to its study; the two avoidance studies showing what the scene runs | filed after WO-040 |
 | WO-044 find the studies | every studied concept on one page by work and chapter; each work a link on the Tools home; studied counts in the contents; a mark on a nearby link that leads to another study | filed |
 | WO-035 every string on screen through the message system | nothing changed on screen; the catalog's mined text arriving through the message system, a missing message a visible failure | filed |
@@ -901,7 +903,7 @@ enters that reading (the operator's restatement of 2026-11-09, journal row 2026-
 | WO-021 | merged   | DotLn-Angular #12, `DotLn Angular v0.8.0`, its records #48; [evidence](../evidence/WO-021/README.md) |
 | WO-022 | merged | DotLn-Angular #13, `DotLn Angular v0.9.0`, its records #50; [evidence](../evidence/WO-022/README.md) |
 | WO-023 | merged | DotLn-Angular #17, `DotLn Angular v0.11.0`, its records #67; [evidence](../evidence/WO-023/README.md) |
-| WO-024 | final-reviewed | its DotLn-Angular pull request on `feat/levels-loops-and-teams-studies` awaits the operator's merge; [evidence](../evidence/WO-024/README.md) |
+| WO-024 | merged | DotLn-Angular #21, `DotLn Angular v0.14.0`, its records #81; [evidence](../evidence/WO-024/README.md) |
 | WO-027 | merged   | DotLn-Angular #15, `DotLn Angular v0.10.1`, its records #61; [evidence](../evidence/WO-027/README.md) |
 | WO-034 | merged | DotLn-Angular #16, `DotLn Angular v0.10.2`, its records #66; [evidence](../evidence/WO-034/README.md) |
 | WO-035 | filed    | [the order](../work-orders/WO-035-catalog-text-through-messages.md) |

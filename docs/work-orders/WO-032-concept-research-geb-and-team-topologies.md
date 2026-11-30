@@ -9,7 +9,7 @@ attended phrases on either host are admitted.
 **Effort:** executor xhigh; verifier xhigh; reviewer xhigh.
 **Track:** delivery
 **Release classification:** none; a target order records no launchpad release.
-**Repository:** dotln-angular @ eb9d227483e30164105da077f50673789d1e5c9f
+**Repository:** dotln-angular @ b6e47f16bf8a1f7a31bb70282ca72ed615c029d5
 **Target release classification:** minor
 **Target release notes:** reviewed
 **Cost:** adds ten records under `libs/shared/catalog/src/studies/geb/` and
@@ -49,7 +49,7 @@ the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122
 D5): the base set to WO-039's merge, and the dependency and the known
 issues say that this batch, which lands as data through `relationsModel`,
 owes no standards pass over WO-024's batch before it runs (D3), and the
-record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure.
+record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the base set to WO-024's merge and the waits on that merge removed, the residue reading of WO-024's hand-written code recorded, the browser spec's pin and the membership assertion's rewrite named, WO-024-D029 carried in, and the draft at verified written as a named step of the verification (WO-024-D031).
 **Depends on:** WO-024 merged (hard: the `relations` family and its
 `relationsModel` builder, which WO-024 builds builder-first so that each
 study is data the builder draws and no study has a presentation module of
@@ -61,10 +61,9 @@ WO-024's merge and this batch: under the rule on standards passes as the
 2026-11-09 pass restated it (D3; WS-001 rule 31 with WS-002 rule 6's gate on
 a work's next batch), a batch that lands as data through a family builder
 owes no standards pass of its own, and this batch's twenty studies are data
-passed to `relationsModel`. The base above is WO-039's merge (#18, released
-as `DotLn Angular v0.11.1`), set by the 2026-11-09 pass; the pass after
-WO-024 merges may set it to WO-024's merge, and step 1 integrates the
-target's current `main` in any case.
+passed to `relationsModel`. The base above is WO-024's merge (DotLn-Angular #21, released
+as `DotLn Angular v0.14.0`), set by the 2026-11-30 pass, and step 1
+integrates the target's current `main` in any case.
 **Workstream:** WS-002
 
 <!-- dotln-dependencies:start -->
@@ -112,11 +111,11 @@ works' remaining vocabulary describes the platform's levels and its roles;
 what they decide is which concept to put on the machinery view or a toy
 next.
 
-**Observed gap (dated 2026-11-04 at `55b59c9`):** the catalog carries 573
-Gödel, Escher, Bach rows and 637 Team Topologies rows, none studied at this
-base; WO-024 (filed, in the lane pair at the front of WS-001's sequence)
-studies ten of each and lands the `relations` family; 563 and 627 rows are
-unstudied beyond WO-024's, 185 and 382 of them related to by other rows.
+**Observed gap (dated 2026-11-04 at `55b59c9`; WO-024's merge read on
+2026-11-30 at `b6e47f1`):** the catalog carries 573 Gödel, Escher, Bach rows
+and 637 Team Topologies rows; WO-024, merged as DotLn-Angular #21, studied
+ten of each and landed the `relations` family; 563 and 627 rows are
+unstudied, 185 and 382 of them related to by other rows.
 
 **Design:**
 
@@ -188,7 +187,8 @@ unstudied beyond WO-024's, 185 and 382 of them related to by other rows.
   which `study-models.spec.ts` compares with the records' model paths and
   `ToolsFacade` reads) gain this batch's entries before any check runs;
   `tools/studies.test.mjs` keeps the first batch's membership check and gains
-  this batch's; `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
+  this batch's, the work's exact-equality assertion there rewritten to hold
+  both batches' ids as WO-028's was; `apps/dotln-e2e/src/catalog.spec.ts` derives its studied
   counts from the integrated `studies-summary.json` rather than a new global
   pin; the catalog's visual baselines (`catalog.visual.spec.ts`,
   `catalog-{360,768,1440}.png`) are regenerated for the changed shelf counts
@@ -206,7 +206,7 @@ missing material missing); the concepts chosen by the planner's taste (axis:
 the rule is checkable against the data).
 
 Live-run surfaces at the base: the catalog with WO-024's twenty studies, the
-`relations` family and the addressable readings, once WO-024 has merged.
+`relations` family and the addressable readings.
 
 **Deliverables:** the twenty records with their models and specs where
 executable; the summary rows; the two coverage rows; `docs/evidence/WO-032/`
@@ -241,7 +241,8 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
 4. The link check into `docs/evidence/WO-032/README.md`. Check: every URL has
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: Gödel, Escher, Bach and Team
-   Topologies each show twenty studied on the shelf and in the contents;
+   Topologies each show twenty studied on the shelf and in the contents (the
+   spec's pin of ten studied in each of the two works becomes twenty);
    Recursion's study steps its levels under reduced motion with the text
    equivalent naming the level; BlooP opens from the contents and the FlooP
    link opens its reading; Exactly one owning team per part of the system
@@ -337,23 +338,23 @@ each.
 
 **Known issues and carry-ins:**
 
-- **Waits for WO-024, and for no standards pass.** This order activates
-  only after WO-024 has merged into the target's `main` (step 1 refuses
-  otherwise); the pass after that merge may set the base to WO-024's merge
-  and adjust the lists if WO-024's further substitutions took one of these
-  twenty (then the first of the Design's next rows for that work takes its
-  place, recorded in the decisions). WO-024 builds the `relations` family
-  builder-first (the 2026-11-09 pass, D5): each study is data passed to
+- **WO-024 has merged, and no standards pass stands before this batch.**
+  WO-024 merged as DotLn-Angular #21 on 2026-11-21 and none of its
+  substitutions took one of these twenty. Each study is data passed to
   `relationsModel`, which owns the presentation, as `marbleModel` and
-  `flowModel` do for the stream works, whose batches have needed no
-  standards pass over their study modules. Under the rule on standards
-  passes as that pass restated it (D3), a batch that lands as data through a
-  family builder owes no pass of its own, so no standards pass over
-  WO-024's batch gates this one. A pass is filed where
-  hand-written code has measured residue: should the pass after WO-024
-  merges measure residue in that order's hand-written code (`relationsModel`
-  or the four executable models' simulations), it files that standards pass
-  and says whether this order waits for it.
+  `flowModel` do for the stream works, so the batch owes no pass of its
+  own (the 2026-11-09 pass, D3). The 2026-11-30 pass read WO-024's
+  hand-written code against WS-001 rule 31 and measured no residue:
+  `relationsModel` runs 67 lines, no function of `relations.ts`,
+  `relations-layout.ts` or the four simulations takes more than four
+  positional parameters, and the studies' lint ceiling holds. It filed no
+  standards pass, and this order waits for none.
+- **A carry-in from WO-024** (WO-024-D029, `FUP-535d067f6a90b148`): the
+  organizational-sensing browser check asserts the trial's duration and its
+  comparable-ticket count in the step that reports the results, reading
+  both from the record's parameters, where today it reads the duration only
+  in the step that approves the trial. The change is in
+  `apps/dotln-e2e/src/catalog.spec.ts`, which step 5 edits.
 - **The operator's touchpoints** (WS-002 rule 4): `drive: WO-032 --host
   codex` from the launchpad's main checkout; the merge of the target's pull
   request and of the launchpad's records pull request when the drive stops
@@ -366,14 +367,18 @@ each.
   admitted on either host.
 - **Beside the road** (WS-002 rule 5): this order edits `studies/geb/`,
   `studies/tt/`, their model directories, the summary, two coverage rows and
-  one e2e case, surfaces disjoint from every sequenced order's once WO-024
-  has merged except the shared
+  one e2e case, surfaces disjoint from every sequenced order's except the
+  shared
   registry `study-models.ts`, the summary and the e2e counts, which the
   integration reconciles; it may run in its own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
 - The draft pull request is opened at the verification pass as every target
   order's is (core WO-221's `--draft` form; its workflow runs are a
   final-review obligation read from `docs/evidence/WO-032/preview-pr.json`,
-  never a criterion); whether the operator reads twenty records before the
+  never a criterion). Opening it is a named step of the verification
+  (WO-024-D031): once `verification-result pass` is recorded, the verifier's
+  session runs the profile's draft command from the launchpad root with the
+  branch and title step 10 names and a body written under
+  `docs/evidence/WO-032/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored
   on-screen field is a message key in the works' catalogs

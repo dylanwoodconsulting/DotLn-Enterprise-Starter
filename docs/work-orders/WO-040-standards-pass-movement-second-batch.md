@@ -79,7 +79,7 @@ the forty RxJS and messaging modules dropped with its criterion clause and
 named as a rejected alternative; a shared `motion` builder named as a
 rejected alternative; a step that rewords `catalog-rules.md`'s
 standards-pass sentence to WS-001 rule 31 as it now reads; and the pair
-WO-036 in place of WO-024.
+WO-036 in place of WO-024. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): WO-047 as the order it runs beside in place of WO-008, the count of studies and the rule sentence's lines at the target's `main`, and the draft at verified written as a named step of the verification (WO-024-D031).
 **Depends on:** WO-034 merged (hard: the reshape rule, the shared
 formatter, the description-object shape, the tightened corpus test and the
 crawl this order is held to; merged as DotLn-Angular #16, released as
@@ -258,7 +258,7 @@ counted lines.
   pass that reads a landed batch whose presentation is hand-written per
   study (a batch that lands as data through a family builder owes none,
   the 2026-11-09 pass, D3); `catalog-rules.md`'s standards-pass sentence
-  (lines 154 to 155 at `eb9d227`) is reworded to WS-001 rule 31 as the
+  (lines 154 to 155 at `eb9d227`, lines 160 to 161 at `b6e47f1`) is reworded to WS-001 rule 31 as the
   launchpad now states it (step 10).
 
 Rejected: a parameter-count lint rule or a lower line ceiling (axis:
@@ -283,7 +283,7 @@ is cut); leaving the nineteen labels
 to a stream standards pass of their own (axis: one cycle for one subsystem,
 and the rewording is the only stream change a rule asks for today).
 
-Live-run surfaces at the base: the catalog with a hundred studies; the
+Live-run surfaces at the base: the catalog with 120 studies; the
 forty movement studies in the `motion` and `timeline` families; the forty
 stream studies in `marbles` and `flow`.
 
@@ -330,7 +330,7 @@ and sizes; the nineteen reworded labels with their specs;
    `node --test tools/i18n-copies.test.mjs` pass.
 9. The adapted crawl after over the inventory's studies into `dom-after.json` and the diff into `dom-diff.json`; the comparator's control (the base crawl against a copy of it with one unrelated text node changed) recorded with its exit code. Check: zero differing text nodes outside the nineteen sentences step 8 lists; the control exits non-zero.
 10. The write-back of the standards-pass rule to the target's
-    `docs/ai-reference/catalog-rules.md`: the sentence at lines 154 to 155
+    `docs/ai-reference/catalog-rules.md`: the sentence at lines 160 to 161
     that says a dedicated standards pass reads each landed batch and the
     code added since the preceding pass is reworded to WS-001 rule 31 as
     the launchpad now states it: a standards pass is filed where landed code
@@ -424,8 +424,8 @@ audits, the two placeholder reports, `dom-diff.json`, `label-sweep.json`,
 
 **Known issues and carry-ins:** WO-039 supplied the loader used by the flow
 specs. The pinned target includes that merge and WO-036. WO-040 pairs with
-WO-008. Its standards work stays in the studies and their messages, while
-WO-008 owns the authentication feature. After either sibling merges, the remaining branch integrates target
+WO-047. Its standards work stays in the studies and their messages, while
+WO-047 works in the scene and types catalog rows of AI for Games. After either sibling merges, the remaining branch integrates target
 `main` and repeats the affected checks before it lands. A research batch
 that lands first (WO-029 or WO-030) adds keys to `studyRxjs/en.json` or
 `studyEip/en.json` beside the nineteen this order rewords; this order integrates the target's `main` before its handoff and again before its final publish, reruns the stream specs, recaptures the before-crawl at the new base and records the sibling's regenerated catalog baselines as the sibling's. The next Movement research batch
@@ -442,7 +442,7 @@ paired comparison runs (rule 25); the use criterion reads code and two
 studies. This order activates only on a launchpad whose starter carries
 core WO-221's `--draft` form; the draft pull request and its workflow runs
 are a final-review obligation read from
-`docs/evidence/WO-040/preview-pr.json`, never a criterion. `Target release
+`docs/evidence/WO-040/preview-pr.json`, never a criterion. Opening the draft is a named step of the verification (WO-024-D031): once `verification-result pass` is recorded, the verifier's session runs the profile's draft command from the launchpad root with the branch and title step 12 names and a body written under `docs/evidence/WO-040/`, and files `preview-pr.json` before it ends. `Target release
 classification: patch` and `Target release notes: reviewed` are set under
 WO-012's declared policy.
 

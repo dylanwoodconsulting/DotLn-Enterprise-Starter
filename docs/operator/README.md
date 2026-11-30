@@ -441,6 +441,27 @@ an audience beyond the operator (2026-11-05, journal row
   operator likes, and they want more improvements to it (2026-11-09, journal
   row 2026-11-10T02:37:58Z, digest `4a4715d6…`; the sequence opens with the
   scene's orders).
+- **The scene's depth** (2026-11-30, journal row 2026-11-30T15:34:41Z, digest
+  `c0dc265f…`): the scene's base is good, and on closer inspection much of
+  what stands on it is thin. Beside the research-style Codex orders the
+  operator wants orders that add to the scene, and the route is more tools,
+  more options, more variations, more visualizations, deeper interactions
+  and more complex actors (WS-003 rule 2; WO-047 is the first).
+- **Tech demos that accumulate** (2026-11-30, journal row
+  2026-11-30T15:35:45Z, digest `7b19b3ab…`): much of the app is tech demos,
+  so what it is able to do keeps increasing. As with the features any game
+  needs, the toolbox keeps being added to and the ways its pieces interact
+  keep widening across each new function, until a game is made (WS-003
+  rules 3 and 4). The operator's example of such a demo is scrolling combat
+  text, damage numbers shown much as World of Warcraft shows them by
+  default: how the numbers appear and deal with one another, overlapping or
+  pushing one another aside, and how a critical hit's number is larger and
+  stays on screen longer (journal row 2026-11-30T15:36:41Z, digest
+  `40164a1a…`).
+- **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
+  digest `e60b1385…`): the actor scene incorporates human-style
+  interactions: chatting, and interactions in the style of The Sims
+  (WO-047's parts C and D are the first).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).
