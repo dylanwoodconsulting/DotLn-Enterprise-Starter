@@ -441,6 +441,10 @@ The route, draft at verified, is:
 
 1. Once `verification-result pass` places the order in `verified`, the verifier
    opens the draft from the launchpad root before the final-review dispatch.
+   This is a step of every order's verification, whether or not the order's
+   text names it: the session that records the pass opens the draft and files
+   the order's `preview-pr.json` before it ends, because the kit admits the
+   draft form in no later phase (WO-024-D031).
 
    ```sh
    node scripts/worktree.mjs publish WO-NNN --target-worktree --draft --branch <type>/<slug> --title <title> --body-file <path>

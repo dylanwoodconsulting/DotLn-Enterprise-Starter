@@ -242,7 +242,11 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: Gödel, Escher, Bach and Team
    Topologies each show twenty studied on the shelf and in the contents (the
-   spec's pin of ten studied in each of the two works becomes twenty);
+   spec's pin of ten studied in each of the two works gives way to the count
+   read from `studies-summary.json`, as the Design's inventory rule has it);
+   the organizational-sensing case asserts the trial's duration and its
+   comparable-ticket count in the step that reports the results, both read
+   from the record's parameters (WO-024-D029);
    Recursion's study steps its levels under reduced motion with the text
    equivalent naming the level; BlooP opens from the contents and the FlooP
    link opens its reading; Exactly one owning team per part of the system
@@ -314,7 +318,13 @@ each.
    lists each study's analogy as checked and confirms that no record
    characterizes the operator or quotes either book. Worker accounting
    remains the profile's process duty.
-5. `npx nx e2e dotln-e2e` exits 0 and includes the step 5 cases, axe at the
+5. `npx nx e2e dotln-e2e` exits 0 and includes the step 5 cases, the
+   organizational-sensing case asserting the trial's duration and its
+   comparable-ticket count in its results step from the record's
+   parameters, with `docs/evidence/WO-032/controls.json` recording that
+   case's exit codes when the duration shown in the results message alone
+   is changed in a scratch copy: not zero with the new assertion, zero with
+   it reverted; axe at the
    board spec's threshold and no horizontal overflow at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620;
    `npm run test:tooling` exits 0 with `tools/studies.test.mjs` holding the
    first batch's membership check and this batch's; and the regenerated

@@ -53,7 +53,7 @@ Five research workers read the fourteen open orders, the scene's code and the sc
 
 **D4. A rounds criterion records whatever the operator does.** WO-024-D027 asked this pass to rewrite the pattern. WS-003 rule 8 states it and WO-047's criterion 18 applies it: picks and an ending word, a delay, a declined round or an ending without a pick, or no word by handoff, each with the candidate that shipped.
 
-**D5. The draft at verified is a named step.** WO-024-D031 asked for it in each open DotLn-Angular order. The six orders that can activate before the next pass carry it: WO-047, WO-040 and WO-029 to WO-032.
+**D5. The draft at verified is a named step.** WO-024-D031 asked for it in each open DotLn-Angular order. The six orders written to run today carry it in their own text: WO-047, WO-040 and WO-029 to WO-032. For every other order the profile's publish route now says the step belongs to its verification whether or not its text names it, since WO-008, WO-044, WO-046 and WO-018 are dependency-ready and the sequence grants no activation authority.
 
 | Order | What changed |
 | --- | --- |
@@ -63,7 +63,7 @@ Five research workers read the fourteen open orders, the scene's code and the sc
 | WO-031 | the membership assertion's rewrite named; the draft step |
 | WO-032 | the base set to WO-024's merge and its waits removed; the residue reading recorded; the browser spec's pin named; WO-024-D029 carried in; the draft step |
 
-**D6. The nine later road orders are read again after WO-047 merges, not today.** The digests found stale statements in WO-008, WO-044, WO-045, WO-035, WO-046, WO-016, WO-017, WO-018 and WO-043: counts, line references, lane partners, and WO-046's pin at core v1.4.0. None of the nine can activate before the next pass without the operator moving it, and WO-047 changes the scene files, message catalogs and baselines that five of them name, so a correction made today would be stale at its merge. D4's pattern and D5's step reach their rounds criteria and verifications in that pass.
+**D6. The nine later road orders are read again after WO-047 merges, not today.** The digests found stale statements in WO-008, WO-044, WO-045, WO-035, WO-046, WO-016, WO-017, WO-018 and WO-043: counts, line references, lane partners, and WO-046's pin at core v1.4.0. WO-047 changes the scene files, message catalogs and baselines that five of them name, so a correction made today would be stale at its merge. Four of the nine are dependency-ready and could be activated sooner on the operator's word; D5's step holds for them through the profile, and D4's pattern reaches their rounds criteria in that pass, or in the order's own amendment if one is activated first.
 
 ## Register
 
@@ -76,7 +76,7 @@ The register held eight rows without a disposition, all from the two closes.
 | WO-024-D029, the results step's assertion | Allocate to WO-032 | Its step 5 edits the browser spec that holds the check. Reopen if WO-032 is withdrawn. |
 | WO-024-D028, the crossing arrows | Defer | No other relations drawing shows the crowding and the comparisons are not resumed. WO-032 adds twenty such drawings, read at the operator's sizes. Reopen as the row states. |
 | WO-024-D027, the rounds criterion's pattern | Defer, part done | D4. Seven filed orders still carry the older pattern. Reopen at the pass after WO-047's merge, or when one of the seven is moved ahead of it. |
-| WO-024-D031, the draft as a named step | Defer, part done | D5. Nine filed orders still lack it. The same reopening. |
+| WO-024-D031, the draft as a named step | Defer, part done | D5. Nine filed orders do not name it in their own text; the profile's route holds for them meanwhile. The same reopening. |
 
 No untriaged row remains. The rows that reopen on the operator's play (crowd lateness, first-arrival credit, a routed formation) did not fire: the operator asked for depth and named none of them, and a routed formation is a planned item of WS-003's phase 3.
 
@@ -138,7 +138,7 @@ WS-003 is new. WS-001 says what merged, points to WS-003 for the scene's growth 
 ```json
 [
   {
-    "rule": "The scene's depth: the base is good and much of what stands on it is thin on closer inspection; beside the research-style Codex orders the operator wants orders that add more tools, options, variations, visualizations, deeper interactions and more complex actors.",
+    "rule": "The scene's depth: the base is good and much of what stands on it is thin on closer inspection; beside the research-style Codex orders the operator wants orders that deepen the scene along the six routes they named.",
     "document": "docs/operator/README.md",
     "section": "The app and its subject",
     "message": {
@@ -148,7 +148,7 @@ WS-003 is new. WS-001 says what merged, points to WS-003 for the scene's growth 
     "captureDigest": "sha256:c0dc265f609016e2dd1b072c684a4e101dc1d425a2f1b8c9d0aff003667e9764"
   },
   {
-    "rule": "Tech demos that accumulate: what the app can do keeps increasing, the toolbox keeps being added to and the ways its pieces interact keep widening, until a game is made.",
+    "rule": "Tech demos that accumulate: the app's capabilities grow steadily, each addition widening how the existing pieces work together, until the pieces amount to a game.",
     "document": "docs/operator/README.md",
     "section": "The app and its subject",
     "message": {
@@ -158,7 +158,7 @@ WS-003 is new. WS-001 says what merged, points to WS-003 for the scene's growth 
     "captureDigest": "sha256:7b19b3abdf523c44c3b4bb00c7d4c08080d391f99176a8e8ceaa00065a5275c5"
   },
   {
-    "rule": "The example of a demo: scrolling combat text, damage numbers that overlap or push one another aside, a critical hit's number larger and longer on screen.",
+    "rule": "The example of a demo: floating damage numbers that sometimes overlap and sometimes shove one another aside, a critical hit drawn bigger and kept longer.",
     "document": "docs/operator/README.md",
     "section": "The app and its subject",
     "message": {
@@ -168,7 +168,7 @@ WS-003 is new. WS-001 says what merged, points to WS-003 for the scene's growth 
     "captureDigest": "sha256:40164a1a276669c75e25624c3abceb9e9cfe5a70f5fb8f331ec0620ed8a84d79"
   },
   {
-    "rule": "Human-style actors: the actor scene incorporates chatting and interactions in the style of The Sims.",
+    "rule": "Human-style actors: the scene's actors come to behave like people, chatting and dealing with one another as the characters of The Sims do.",
     "document": "docs/operator/README.md",
     "section": "The app and its subject",
     "message": {
@@ -178,7 +178,7 @@ WS-003 is new. WS-001 says what merged, points to WS-003 for the scene's growth 
     "captureDigest": "sha256:e60b13853744ef0dae16a46b76e73629d7244a86663cdbc4fabf7169385f8d4a"
   },
   {
-    "rule": "WS-003 rule 2, depth along six routes: a member adds tools, options, variations, visualizations, interactions or richer actors and says which.",
+    "rule": "WS-003 rule 2, depth along six routes: a member deepens the scene along the routes the operator named and says which it takes.",
     "document": "docs/workstreams/WS-003-scene-toolbox.md",
     "section": "Rules",
     "message": {

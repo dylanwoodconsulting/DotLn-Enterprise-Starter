@@ -172,9 +172,10 @@ Apply then drops the target (D013).
 
 - **The parts and their order.** A, the seams, comes first because every
   other part leans on it, and it changes no output. B, damage you can read,
-  and C, lives of their own, each stand on A alone; B comes first because
-  the floating labels it builds carry C's and D's text. D, talk, needs C's
-  needs and errands. E, the demo shelf, shows B, C and D together. A part
+  stands on A alone. C, lives of their own, stands on A and B: care reads
+  the health B adds, a heal is one of B's labels and the need bars are drawn
+  by B's painter. D, talk, stands on B and C: its speech is B's labels and
+  its topics read C's needs. E, the demo shelf, shows B, C and D together. A part
   ends on its steps' cases, each run alone, with what it regenerates clean
   and its messages in parity; the executor's role text gives each part its
   review ladder, opened with `--since` at the checkpoint the part before
@@ -182,25 +183,43 @@ Apply then drops the target (D013).
   target gate, which is that step's evidence. The executor states the bound
   the order needs once, at its start (step 1), and does not ask again part
   by part. A session may end at a part's boundary; the standing file says
-  where the work is. A part can be cut on the operator's word: the cut
-  amends this order, the part's criteria leave with it, and its item returns
-  to WS-003's layout as a planned item.
+  where the work is. A part can be cut on the operator's word, from the end
+  backwards, since each part leans on those before it; A and B are the base
+  and are not cut apart. A cut of E takes steps 36 to 38, 40 and 41, the
+  demo cases of step 39 and criteria 13 and 14, and criterion 1's session is
+  then performed in The Twenty with the tools applied by hand. A cut of D
+  takes E's Night watch as well, with steps 29 to 35, criteria 10 to 12 and
+  the two meetings of criterion 17 that need talk; Camp then ships without
+  talk. A cut of C takes D, Camp and Night watch, with steps 18 to 28,
+  criteria 7 to 9 and 18 and the rest of criterion 17, and the midpoint's
+  complete run moves to part B's end. Steps 42 to 45 stay in every case.
+  The cut amends this order and each cut item returns to WS-003's layout as
+  a planned item.
 - **New state is inert until a step asks for it.** Every field this order
   adds to a unit, the state or the frame has a default under which the
   engine does what it does at the base, so a composition saved before this
   order replays to the same frames and the three existing known outcomes
   keep their `hashes`. New fields are optional or defaulted wherever a study
   under `libs/features/tools/src/lib/studies` builds engine state, so no
-  study file changes. `hashFrame` folds in what moves a run (health, an
-  errand's place, a need) only where it is present, as it folds in bullets.
+  study file changes. `hashFrame` folds in what moves a run only where it
+  differs from that default, as it folds in bullets only where there are
+  any: a unit's health once it has lost some, an errand once one is set, a
+  need once a goal tool has given the unit a mind. A unit at full health
+  with no errand and no mind hashes as it did at the base.
 - **Part A. Events.** `SceneEvent` is a discriminated union in `types.ts`
   whose members carry the tick, the unit, a position and numbers only: a
   topic, an action or a prop is a code the feature names through messages.
   `SimulationState.events` and `SceneFrame.events` hold the events of a
   fixed window of recent ticks, so one frame is drawable with no history and
-  a restart or a replay shows the same labels. Events change no run and are
-  not hashed; `isAtRest` is false while one is inside the window. `scoreHit`
-  emits a hit and a knockout emits a down.
+  a restart or a replay shows the same labels. The events are a feed for
+  drawing and for the text layer, and the engine never reads them back:
+  what a later decision needs, such as when a unit was last hit or what
+  shout it heard, is kept on the unit as state with its own constant for
+  how long it counts, and work still to come, such as a queued delivery, is
+  state too. The feed's window is therefore a display constant that changes
+  no run and is not hashed. `isAtRest` is false while the feed holds an
+  event, so a label is never left hanging; that delays a pause and changes
+  no state. `scoreHit` emits a hit and a knockout emits a down.
 - **Part A. Errands.** `UnitState.errand` is a unit's own destination: a
   point, a unit by its roster number or a prop by its shape number, with an
   action code and whether a command or the unit's own mind set it. One
@@ -208,7 +227,12 @@ Apply then drops the target (D013).
   `towardObjective`, `weightsOf`, `goalOf` and `planUnit` ask it: a unit
   with an errand heads there instead of the objective, arrives as Arrive
   does, and plans a route with its own path settings or the defaults when
-  the field has shapes. The step `errand.go` sets one from the page, handled
+  the field has shapes, unless the errand is local as scent's is (part C).
+  An errand ends in one place in the code: when it is done, when a command
+  or a newer choice replaces it, when its prop is cleared or when its unit
+  or its target unit goes down; ending it frees the place it held at a
+  prop. A command's errand comes before a mind's, whichever policy the mind
+  has. The step `errand.go` sets one from the page, handled
   as `objective.set` is: a step the page makes and no rail tool, in the
   transform enum and the scene's kind lists beside it.
 - **Part A. Layers and scenes.** `SceneRendererOptions` gains the set of
@@ -246,10 +270,13 @@ Apply then drops the target (D013).
   the frame's events, the frame number and the label options to placed
   labels in field units: it holds no state, so a restart or a replay
   draws the same labels. Three placements: `overlap`, each label rises on
-  its own path; `push`, a new label pushes the older ones on its unit
-  upward so no two boxes meet; and `mixed`, the default, ordinary labels
-  may overlap and a critical label claims its box and pushes the rest
-  aside. A critical label is larger and stays longer by the options'
+  its own path; `push`, one pass over the visible labels in a fixed order,
+  by tick and then by roster number, lifts each label until its box meets
+  none placed before it, whatever unit it belongs to; and `mixed`, the
+  default, in which ordinary labels may overlap and the same pass keeps
+  every label clear of a critical label's box. The boxes are the ones the
+  painter draws: the mapper exports their dimensions and the painter reads
+  them. A critical label is larger and stays longer by the options'
   factors. A heal is a label in its own tone with a plus sign. Under reduced
   motion a label is drawn where it stands for the frame shown and moves
   only when the operator steps. Every label has its row in the text layer:
@@ -276,7 +303,10 @@ Apply then drops the target (D013).
   `path.follow` read a mode from the parameters a step carries.
   `mind.scent` (`aifg-a:356`) plans nothing: each prop's signal spreads
   through the tile graph, weakening by `signal-decay` a cell and stopped by
-  walls, and the unit climbs the signal of its most insistent need. A choice
+  walls, and the unit climbs the signal of its most insistent need. Its
+  errand is local: the destination is the centre of the neighbouring cell
+  with the strongest signal, read again as the unit moves, with no route
+  planned, and it feeds the same steering every other errand feeds. A choice
   sets an errand; a unit at a prop uses it for the prop's time while the
   need falls; a full prop makes a unit wait or choose again. A unit with no
   pressing need does what its other tools say. The activities heading,
@@ -300,8 +330,9 @@ Apply then drops the target (D013).
   relieves company, and the nearest voiced unit is an action it can choose.
   A line is an event with a topic and a variant, both codes: the topic
   follows what happened to the speaker (a hit, someone going down, a
-  pressing need, the prop it is at, a shout it heard, or small talk) and the
-  variant is drawn from the seed. The feature maps each code to a message
+  pressing need, the prop it is at, a shout it heard, or small talk), read
+  from the speaker's own state and never from the feed, and the variant is
+  drawn from the seed. The feature maps each code to a message
   under `scene.talk`, with the partner's label as a named placeholder; the
   engine exports the table of topics and variants so a spec holds the
   messages to it. A conversation raises the tie between its two units, and
@@ -318,7 +349,10 @@ Apply then drops the target (D013).
   how many deliveries leave it each tick; a shout that finds the queue full
   is dropped and counted. Deferred delivery and queue draining
   (`aifg-b:263`) sets the ticks a delivery is held and the most that drain
-  in a tick, the lower of the two drain settings holding. Event casting
+  in a tick, the lower of the two drain settings holding. A delivery falls
+  due after its hold and leaves on the first tick from then that the drain
+  allows, in the order the shouts were posted and then by roster number.
+  Event casting
   (`aifg-b:264`) sets how far the shout carries and how many hear it,
   nearest first. Notification delay (`aifg-b:277`) sets how many ticks
   after its delivery a unit hears it. A unit that hears a shout turns
@@ -335,11 +369,12 @@ Apply then drops the target (D013).
   compositions are listed for the open scene only; `parseExport` already
   refuses another scene's. Numbers, Camp and Night watch each have a known
   outcome that pins their frame hashes and holds what the demo is for.
-- **New meets old (WS-003 rule 4).** Four meetings are tested: a unit that
-  is hit says a line about it; a hungry unit leaves a conversation for the
-  cookfire; a heal at the aid post is a label drawn by the mapper that draws
-  damage; and a trial of two goal policies reports a discontentment series
-  with its first divergence.
+- **New meets old (WS-003 rule 4).** The table after this list names, for
+  each capability the order adds, two capabilities already in the scene
+  that it works with; each meeting is a case, and the evidence README says
+  which. Two meetings among the new capabilities are tested as well: a
+  hungry unit leaves a conversation for the cookfire, and a heal at the aid
+  post is a label placed by the mapper that places damage.
 - **Design brief and the first pair** (WS-001 rule 25, at the operator's
   sizes, rule 29): the field stays the subject and the chrome recedes. A:
   the unit card is docked at the top of the right column above the tool
@@ -365,6 +400,16 @@ Apply then drops the target (D013).
   in its private copy of the target. The executor integrates what they
   return, stays the one writer of both worktrees and keeps the profile's
   accounting (§Run content workers).
+
+| What this order adds | It meets | And it meets |
+| --- | --- | --- |
+| Health, damage and floating numbers | the fire tools: a volley's hits carry amounts in the text layer's hit rows | knockout and re-forming: a piece at zero health leaves its formation, which closes up |
+| Props, needs and the goal tools | walls and routes: a walled-off prop is reached by a planned route | the trial compare: two goal policies from one seed give a `discontentment` series and a first divergence |
+| Scent | walls: a sealed region reads no signal | saved compositions: an exported `mind.scent` step imports and replays to the same frames |
+| The unit card and the command | selection: the card reads the selected unit and a command applies to the selection | saved compositions: an exported `errand.go` step imports and replays at its tick |
+| Talk | the fire tools: a unit that is hit says a line about it | the text layer: every line drawn on the field is listed there in the order said |
+| Casting | the fire tools: a hit makes its victim shout | restart and replay: a restarted run delivers the same shouts to the same hearers on the same ticks |
+| The demo shelf | saved compositions: each scene lists and keeps its own | the tool request: `?scene=` with `?tool=` opens the demo with that tool armed |
 
 Rejected: one order for each part (axis: the five share the engine's state,
 the frame, the painter and three message files, so five orders would run
@@ -510,7 +555,11 @@ screenshots; the documents.
     messages. Check: in `composites.spec.ts` the case in which a switch is
     reached and changed by keyboard, run alone.
 17. Part B's end: `npm run i18n:check` and
-    `node --test tools/i18n-copies.test.mjs` exit 0; the part's ladder.
+    `node --test tools/i18n-copies.test.mjs` exit 0; the scene baselines the
+    part changed regenerated on macOS with `npx nx e2e-visual dotln-e2e --
+    --update-snapshots=all`, each image read at reading size before it is
+    accepted and listed in the evidence README with what changed; the
+    part's ladder. Check: `npx nx e2e-visual dotln-e2e` exits 0.
 
 **Part C, lives of their own (steps 18 to 28).**
 
@@ -576,10 +625,11 @@ screenshots; the documents.
     did instead, as the Design states; the other implementation removed
     with its record. Check: `docs/evidence/WO-047/design/comparisons.md`
     exists and names the pair.
-28. Part C's end, the midpoint: `npm run i18n:check` exits 0; one complete
-    run, `node scripts/target-gate.mjs WO-047 --review`, recorded as this
-    step's evidence; the part's ladder. Check: a passing row for every
-    declared command.
+28. Part C's end, the midpoint: `npm run i18n:check` exits 0; the scene
+    baselines the part changed regenerated as in step 17; the Preflight
+    line; then one complete run, `node scripts/target-gate.mjs WO-047
+    --review`, recorded as this step's evidence; the part's ladder. Check:
+    a passing row for every declared command.
 
 **Part D, talk (steps 29 to 35).**
 
@@ -615,7 +665,8 @@ screenshots; the documents.
     `needs.spec.ts` and the floating-labels spec. Check: each runs alone
     and passes.
 35. Part D's end: `npm run i18n:check` and
-    `node --test tools/i18n-copies.test.mjs` exit 0; the part's ladder.
+    `node --test tools/i18n-copies.test.mjs` exit 0; the scene baselines the
+    part changed regenerated as in step 17; the part's ladder.
 
 **Part E, the demo shelf (steps 36 to 45).**
 
@@ -644,19 +695,20 @@ screenshots; the documents.
     behind a wall; a line said and listed; a shout and its hearers; a heal;
     each demo opening from the shelf and from `?scene=`; a saved fire step
     and a saved goal step reloaded; axe; no overflow at 360, 768, 1440,
-    about 2080 by 1460 and 3840 by 1620; then the scene's baselines
-    regenerated on macOS with `npx nx e2e-visual dotln-e2e --
-    --update-snapshots=all`, one new baseline for each demo at 1440, each
-    image read at reading size before it is accepted. Check:
+    about 2080 by 1460 and 3840 by 1620; then the scene baselines the part
+    changed regenerated as in step 17, with one new baseline for each demo
+    at 1440. Check:
     `npx nx e2e dotln-e2e` and `npx nx e2e-visual dotln-e2e` exit 0.
 40. `libs/features/scene/src/lib/containers/scene-page/scene-page.stories.ts`
     gains a story for a demo, which `apps/dotln-e2e/src/storybook.spec.ts`
     renders. Check: that spec's scene cases pass.
-41. A sample of the frame time of Night watch playing in the served
-    production build at about 2080 by 1460, from the browser's performance
-    timeline, into `docs/evidence/WO-047/perf.md` with how it was taken.
-    Check: the file names the build, the size, the sample's length and the
-    reading.
+41. Two samples of frame time in the served production build at about 2080
+    by 1460, from the browser's performance timeline, into
+    `docs/evidence/WO-047/perf.md` with how each was taken: Night watch as
+    it opens, and Gauntlet's twenty units given a goal tool, a voice and a
+    fire step with every layer switched on, the heaviest load a scene of
+    this order carries. Check: the file names the build, the size, each
+    sample's units, layers and length, and its reading.
 42. The walkthrough as WO-020 step 11, under `docs/evidence/WO-047/`, with
     screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620.
     Check: the files exist.
@@ -716,8 +768,9 @@ once each.
    export whose kept trial predates this order's three metrics restore and
    import with them as `null` series.
 3. **Part A. The seams.** In the engine's specs, a hit emits one event that
-   the frame carries for the window and no longer, and the frame hash of a
-   run is the same with and without its events; a unit with an errand to a
+   the frame carries for the window and no longer, the frame hash of a run
+   is the same with and without its events, and a run's units after the
+   same ticks are equal under two lengths of the feed's window; a unit with an errand to a
    point arrives there while its neighbours make for the objective, and
    plans a route round a wall with the default path settings where it has
    none of its own; an `errand.go` step in an exported composition imports
@@ -734,7 +787,8 @@ once each.
    `damage` leaves every unit's health at its maximum and knocks out only
    by `knockout-hits`.
 5. **Part B. Numbers on the field and in the text layer.** In the
-   floating-labels spec, over the frames of one volley: under `push` no two
+   floating-labels spec, over the frames of one volley at targets standing
+   within a label's width of one another: under `push` no two
    labels' boxes meet on any frame; under `overlap` at least one pair
    meets; under `mixed` no label's box meets a critical label's box; a
    critical label's size and its stay exceed an ordinary label's by the
@@ -760,15 +814,20 @@ once each.
    utility chooses a different prop from Simple selection, and in another
    the timed policy chooses a different prop from Overall utility; a use
    lowers the need at the prop's relief for the prop's time; a unit that
-   finds a prop full waits or chooses another; a unit whose way to a prop
-   is walled plans a route round the wall; care rises as health falls, and
+   finds a prop full waits or chooses another; a prop cleared while one
+   unit is heading to it and another is using it ends both errands and
+   leaves no place held; a command given to a unit on an errand of its own
+   replaces that errand; a unit whose way to a prop is walled plans a route
+   round the wall; care rises as health falls, and
    a use of the aid post restores health and emits a heal; and two runs
    from one seed make the same choices at the same ticks.
 8. **Part C. Scent.** In `scent.spec.ts`: a prop's signal is weaker in each
    cell farther from it along the tile graph, the cells of a region sealed
    by walls read none, and a unit under `mind.scent` reaches the prop of
    its most insistent need by moving each time to a cell of stronger
-   signal. The unit card states the strength of the scent where the
+   signal, with no route planned for it, and leaves the scent for a
+   command; and an exported composition with a `mind.scent` step imports
+   and replays to the same frames. The unit card states the strength of the scent where the
    selected unit stands, as the layer's text equivalent.
 9. **Part C. The card and the command.** A composite spec asserts that the
    card states one selected unit's health, its needs, what it is doing and
@@ -784,18 +843,23 @@ once each.
     window says a line whose topic is the hit, and a unit with a pressing
     food need says one whose topic is food; the tie between two units is
     higher after their conversation, and a unit choosing between two
-    partners in reach chooses the one with the higher tie; and two runs
+    partners in reach chooses the one with the higher tie; each line said
+    is a row of the text layer's chatter, in the order said; and two runs
     from one seed say the same lines at the same ticks.
 11. **Part D. Casting.** In `casting.spec.ts`: a voiced unit that is hit
     shouts; the shout is heard by the units within the caster's
     `delivery-radius`, nearest first up to its `recipient-limit`, and by no
-    other; a delivery is held `delivery-delay` ticks and heard
-    `notification-delay` ticks after it is delivered; with
-    `deliveries-per-tick` at 1, two shouts of one tick are delivered on
-    successive ticks, and with `drain-limit` below `deliveries-per-tick`
-    the lower holds; a shout posted to a queue at its `queue-capacity` is
-    dropped and counted; and a unit that hears a shout faces it on the
-    frame it hears.
+    other; a delivery falls due `delivery-delay` ticks after its shout and
+    is made on the first tick from then on which the drain allows it, in
+    the order the shouts were posted and then by the hearer's roster
+    number, and its hearer hears it `notification-delay` ticks after it is
+    made, so that with `deliveries-per-tick` at 1 two shouts of one tick
+    are heard on successive ticks and neither sooner than its two delays
+    allow; with `drain-limit` below `deliveries-per-tick` the lower holds;
+    a shout posted to a queue at its `queue-capacity` is dropped and
+    counted; a restarted run delivers the same shouts to the same hearers
+    on the same ticks; and a unit that hears a shout faces it on the frame
+    it hears.
 12. **Part D. Every line is a message.** A mapper spec enumerates the
     engine's exported table of topics and variants and finds a `scene.talk`
     message for each; `npm run i18n:check` exits 0 and
@@ -805,7 +869,8 @@ once each.
 13. **Part E. Scenes beside The Twenty.** `npm run check:fixtures` validates
     the four definitions under `scene-v1` and The Twenty under `scene-v0`.
     A facade spec asserts that `?scene=camp` opens Camp with its bundled
-    composition, that an unknown id opens The Twenty with a notice, that
+    composition and, with `?tool=` beside it, with that tool armed, that an
+    unknown id opens The Twenty with a notice, that
     the saved compositions listed are the open scene's, and that an export
     from one scene is refused in another by the refusal `parseExport`
     already gives.
@@ -835,23 +900,26 @@ once each.
     pass with the typed rows and the rewritten summary; and
     `npx nx lint scene-engine` passes the module-boundary rule with the new
     modules importing nothing outside the engine.
-17. **New meets old (WS-003 rule 4).** Four cases pass: a unit that is hit
-    says a line about it; a unit in a conversation whose food need becomes
-    pressing leaves for the cookfire; a heal at the aid post is placed by
-    the floating-labels mapper as a hit's label is; and a trial of Simple
-    selection against Overall utility from one seed reports a
-    `discontentment` series for each branch and a first divergence frame.
+17. **New meets old (WS-003 rule 4).** For each row of the Design's table
+    of meetings, `docs/evidence/WO-047/README.md` names the spec file and
+    the case for each of the row's two meetings, and each case passes.
+    Two meetings among the new capabilities pass as well: a unit in a
+    conversation whose food need becomes pressing leaves for the cookfire,
+    and a heal at the aid post is placed by the floating-labels mapper as
+    a hit's label is.
 18. **The design rounds, whatever the operator did (WS-001 rule 25; WS-003
     rule 8).** `docs/evidence/WO-047/design/comparisons.md` records the
     first pair (A the docked card, B the floating card) at about 2080 by
-    1460 and at 360, and one of these in the decisions file: every later
-    round with its pick and the operator's word that ended the rounds; the
-    operator's word that delayed the rounds; the round the operator
-    declined or the word that ended the rounds without a pick, with that
-    round's pair; or, where the operator gave no word by handoff, the times
-    the pair was presented. In each case the decisions name the candidate
-    that shipped (the last picked, or A where none was) and the removed
-    implementation's files, and `ls` on each prints nothing.
+    1460 and at 360 and every later pair, and the decisions file keeps
+    every pick the operator made, round one's included, and how the rounds
+    stood at handoff, which is one of these: the operator's word that
+    ended them; the operator's word that delayed them; the round the
+    operator declined, or the word that ended them without a pick, with
+    that round's pair; or, where a pair went unanswered by handoff, the
+    first or a later one, that pair and the times it was presented. In
+    each case the decisions name the candidate that shipped, the last one
+    picked or A where none was, and the removed implementation's files,
+    and `ls` on each prints nothing.
 19. **Build and dependencies.** `npx nx build dotln --configuration=production`
     exits 0 within the declared budgets, `npm run check:bundle` passes, and
     `package.json`'s `dependencies` keys equal the integrated base's.
@@ -927,7 +995,7 @@ order's.
 
 **Operator-review assumptions:** the operator accepts health with a default
 of 100 and a default damage of 10, so a default volley now takes a piece
-down after ten hits; the three placements with `mixed` as the default until
+down after ten ordinary hits, and sooner where one is critical; the three placements with `mixed` as the default until
 they change it; the five props and four needs as the first set; lines of
 talk written by the executor as messages, to be reworded freely; twenty as
 the largest roster of a demo scene; judges the first pair and ends, delays
