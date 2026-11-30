@@ -613,14 +613,21 @@ test("foreground CLI dispatch binds the actual roleless hook session and preserv
     // succeeded. Both sides of a call retain the ordinary tool observation.
     const controlStorePath = join(root, "scripts/lib/control-store.mjs");
     const controlStore = readFileSync(controlStorePath, "utf8");
-    const readControlEntry = "export const readControl = (root, revision) => {";
-    assert.ok(controlStore.includes(readControlEntry));
+    const fixtureControl = controlStore.replace(
+      "export const readControl =",
+      "const fixtureReadControl =",
+    );
+    assert.notEqual(fixtureControl, controlStore);
     writeFileSync(
       controlStorePath,
-      controlStore.replace(
-        readControlEntry,
-        `${readControlEntry}\n  if (process.env.DOTLN_FIXTURE_CONTROL_READ_FAILURE && process.argv[1]?.includes('/.claude/hooks/')) throw new Error('fixture journal read failed');`,
-      ),
+      fixtureControl +
+        `
+export function readControl(...args) {
+  if (process.env.DOTLN_FIXTURE_CONTROL_READ_FAILURE && process.argv[1]?.includes('/.claude/hooks/'))
+    throw new Error('fixture journal read failed');
+  return fixtureReadControl(...args);
+}
+`,
     );
     try {
       for (const failedEvent of ["PreToolUse", "PostToolUse"]) {
@@ -2988,6 +2995,35 @@ test("WO-254 every emitted role root carries the question's two pathways and the
         `${file.path} holds ${id}`,
       );
 });
+
+test("the installed router can start in the primary checkout when no checkout holds main", () => {
+  const files = harnessInstallation().files;
+  for (const host of [".claude", ".agents"]) {
+    const router = files.find(
+      (file) => file.path === `${host}/skills/dotln-router/SKILL.md`,
+    );
+    assert.match(
+      router.contents,
+      /primary checkout when no checkout holds main/u,
+    );
+  }
+});
+
+for (const [role, phrase] of [
+  ["reviewer", "A publish that a stop or the host declines is not tried again"],
+  ["router", "awaiting-publish"],
+]) {
+  test(`reviewed publication: emitted ${role} root`, () => {
+    const files = harnessInstallation().files;
+    for (const host of [".claude", ".agents"]) {
+      const path = `${host}/skills/dotln-${role}/SKILL.md`;
+      assert.ok(
+        files.find((file) => file.path === path)?.contents.includes(phrase),
+        `${path} must hold ${phrase}`,
+      );
+    }
+  });
+}
 
 test("WO-281 criterion 3: the final reviewer's root, as emit installs it on each host, says once and in the rule record's words that a changed standing passage its reader cannot follow returns to repair, and product 07 states the same clause", () => {
   const rule = sharedRuleText("document-kinds");
@@ -22772,7 +22808,7 @@ test("WO-276 criterion K3 (the order's known issue): with a fragment that adds a
   }
 });
 
-test("WO-276 criterion P2: a prompt's facts carry the day's use beside a declared figure, the stopping advisory at or above it and unknown for a dollar estimate no price can make; with no figure they are the facts printed before", () => {
+test("WO-276 criterion P2: a prompt's facts carry the day's use beside a declared figure, at or above it that it is reached and ends no turn, and unknown for a dollar estimate no price can make; with no figure they are the facts printed before", () => {
   const root = fixture();
   try {
     beginHarnessSession(root, "synthetic-session", "executor");
@@ -22855,11 +22891,12 @@ test("WO-276 criterion P2: a prompt's facts carry the day's use beside a declare
       /^Day's use \(\d{4}-\d{2}-\d{2}, local calendar day\): 1650 tokens of a daily figure of 2000000 tokens\.$/u,
     );
     assert.deepEqual(others(below), others(before));
-    // At or above it: the stopping advisory.
+    // At or above it: the line says that the figure is reached and ends no
+    // turn.
     declare({ daily: { tokens: 1650 } });
     assert.match(
       day(facts())[0],
-      /1650 tokens of a daily figure of 1650 tokens\. The daily figure is reached: finish the step in hand, write the standing and end the turn\. This is advisory and refuses nothing\.$/u,
+      /1650 tokens of a daily figure of 1650 tokens\. The daily figure is reached\. It is stated for the operator and ends no turn: go on with the order\.$/u,
     );
     // A dollar figure and a day no price can estimate: the tokens, and
     // unknown for the estimate.

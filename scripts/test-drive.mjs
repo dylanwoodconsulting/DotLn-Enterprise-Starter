@@ -7,6 +7,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -16,20 +17,24 @@ import {
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
+import { appendEvent } from "@dotln/kernel";
+import { WorkerStore } from "../packages/skeleton/dist/src/worker-store.js";
 import {
   launchPhase,
   researchCommandKind,
   commandFailed,
 } from "./lib/drive-transport.mjs";
 import { tmpdir } from "node:os";
-import { delimiter, dirname, join } from "node:path";
+import { delimiter, dirname, join, relative } from "node:path";
 import {
   awaitingCloseStop,
+  driveOwnerPath,
   driveRecordPath,
   fetchMergedBases,
   lifecycleRoutes,
   readDriveRecord,
   releaseHoldsActivation,
+  refusalWithReason,
   routeOrder,
   routeFacts,
 } from "./lib/drive-route.mjs";
@@ -46,7 +51,6 @@ import {
   lifecycleRefusal,
   lifecycleRefusalReason,
   refusalFindings,
-  refusalWithReason,
   withoutAbsolutePaths,
 } from "./lib/drive-diagnostics.mjs";
 import { stopRefusal } from "../packages/skeleton/src/stops.mjs";
@@ -101,9 +105,11 @@ import {
 import {
   actorArgs,
   closeOrder,
+  commitInstanceRecords,
   fixture,
   git,
   restoreFixturePolicies,
+  withFixture,
 } from "./lib/target-worktree-fixture.mjs";
 import { forgetTargetWorktree } from "./lib/target-worktrees.mjs";
 import { orderWorktreeGrants } from "./lib/order-worktree-grants.mjs";
@@ -128,6 +134,347 @@ import {
 } from "./lib/drive-worker.mjs";
 import { releaseCloseCommand, runGit, shellQuote } from "./lib/git.mjs";
 import { createFixtureRoot } from "./lib/temporary-roots.mjs";
+import { installLaterConfiguration } from "./fixtures/later-configuration.mjs";
+
+// Record each delivered phase outside the drive's own account. A denial
+// from the stand-in host ends the drive after that launch.
+async function installRecordingHost(f) {
+  const kit = await import(
+    pathToFileURL(join(f.orderRoot, "scripts/lib/harness.mjs"))
+  );
+  write(f.orderRoot, "CLAUDE.md", "# Fixture floor\n");
+  kit.emitHarness(f.orderRoot, {
+    runtimeRoot: f.orderRoot,
+    overlay: kit.readBuildOverlay(f.orderRoot),
+  });
+  const seen = join(f.base, "launches.jsonl");
+  const bin = join(f.base, "stand-in-bin");
+  write(
+    bin,
+    "claude",
+    `#!${process.execPath}
+const fs = require("node:fs");
+fs.appendFileSync(${JSON.stringify(seen)}, JSON.stringify({cwd: process.cwd(), phrase: process.argv.at(-1)}) + "\\n");
+console.log(JSON.stringify({type: "system", subtype: "permission_denied", tool_name: "Read", tool_use_id: "read", decision_reason_type: "classifier"}));
+`,
+  );
+  chmodSync(join(bin, "claude"), 0o755);
+  return {
+    env: { PATH: [bin, f.env.PATH].join(delimiter) },
+    launches: () =>
+      readFileSync(seen, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line)),
+  };
+}
+
+for (const variant of ["later configuration", "primary checkout off main"]) {
+  for (const action of ["status", "drive"]) {
+    test(`${action} from the control plane reaches an order with ${variant}`, async (t) => {
+      const base = realpathSync(
+        createFixtureRoot(join(tmpdir(), "dotln-drive-checkout-")),
+      );
+      t.after(() => rmSync(base, { recursive: true, force: true }));
+      const later = variant === "later configuration";
+      const f = fixture(base, { selfOrder: later });
+      if (!later) f.mapClone();
+      f.start();
+      if (later) {
+        const orders = `${f.config.roots.control}/order-events`;
+        renameSync(
+          join(f.orderRoot, f.config.roots.control, "orders"),
+          join(f.orderRoot, orders),
+        );
+        await installLaterConfiguration(f.orderRoot, {
+          roots: { ...f.config.roots, orders },
+          drive: { sandbox: "off" },
+        });
+      } else {
+        // An order already in flight can still run the older main-only
+        // checkout lookup when its own status projects a drive route.
+        const module = join(f.orderRoot, "scripts/lib/order-worktrees.mjs");
+        const original = readFileSync(module, "utf8");
+        const declaration = "export function resolveOrderWorktrees(";
+        assert.ok(original.includes(declaration));
+        writeFileSync(
+          module,
+          original.replace(declaration, "function resolveForFixture(") +
+            `
+export function resolveOrderWorktrees(root, ...args) {
+  if (!parseWorktrees(root).some(row => row.branch === "refs/heads/main"))
+    throw new Error("no main-branch control-plane worktree found");
+  return resolveForFixture(root, ...args);
+}
+`,
+        );
+        git(f.main, "switch", "-qc", "planning/fixture");
+      }
+      // Ask the order's own kit which phase the operator would dispatch.
+      const next = JSON.parse(
+        f.ok(
+          f.resume(
+            ["status", "--json", "--work-order", "WO-999"],
+            {},
+            later ? f.orderRoot : f.target,
+          ),
+        ),
+      );
+      assert.equal(next.phase, "active");
+      if (!later) assert.equal(next.route.stop.reason, "dispatch-refused");
+      const state = JSON.parse(
+        f.ok(f.call(f.main, f.main, "drive", ["status", "WO-999"])),
+      );
+      assert.equal(state.phase, next.phase);
+      assert.equal(state.route.action, "next");
+      if (action === "status") return;
+
+      const host = await installRecordingHost(f);
+      const output = f.call(
+        f.main,
+        f.main,
+        "drive",
+        ["WO-999", "--host", "claude"],
+        host.env,
+      );
+      f.ok(output);
+      assert.deepEqual(host.launches(), [
+        { cwd: later ? f.orderRoot : f.target, phrase: "resume: next" },
+      ]);
+      const record = JSON.parse(
+        readFileSync(
+          join(f.main, f.config.roots.control, "local/drives/WO-999.json"),
+          "utf8",
+        ),
+      );
+      assert.equal(record.sandbox, "host");
+      assert.equal(record.attempts.length, 1);
+      assert.equal(record.attempts[0].action, state.route.action);
+    });
+  }
+}
+
+test("a thrown phase setup failure prints the saved stop and its account", () =>
+  withFixture(
+    (f) => {
+      f.start();
+      // The order has no installed harness. A real drive records the setup
+      // failure before it can launch a phase worker.
+      const drive = f.call(f.main, f.main, "drive", [
+        "WO-999",
+        "--host",
+        "claude",
+      ]);
+      assert.equal(drive.status, 1, drive.stdout);
+      const record = readDriveRecord(f.main, "WO-999");
+      assert.equal(record.stop.reason, "dispatch-refused");
+      const why = f
+        .ok(f.call(f.main, f.main, "drive", ["why", "WO-999"]))
+        .trim();
+      assert.ok(why.includes("No phase worker started"), why);
+      assert.equal(
+        drive.stderr.trim(),
+        `Drive stopped: ${record.stop.next}\nLast recorded drive:\n${why}`,
+      );
+      const changedHost = f.call(f.main, f.main, "drive", [
+        "WO-999",
+        "--host",
+        "codex",
+      ]);
+      assert.equal(changedHost.status, 1);
+      assert.ok(
+        changedHost.stderr.trim().endsWith(`Last recorded drive:\n${why}`),
+      );
+      assert.deepEqual(readDriveRecord(f.main, "WO-999"), record);
+    },
+    { selfOrder: true },
+  ));
+
+test("a drive started on the primary keeps its account when a linked checkout takes main", () =>
+  withFixture(
+    (f) => {
+      f.start();
+      git(f.main, "switch", "-qc", "planning/account");
+      const drive = f.call(f.main, f.main, "drive", [
+        "WO-999",
+        "--host",
+        "claude",
+      ]);
+      assert.equal(drive.status, 1);
+      const previous = readDriveAccount(f.main, "WO-999");
+      assert.ok(
+        previous.some((line) => line.includes("No phase worker started")),
+      );
+      const linked = join(f.base, "linked-main");
+      git(f.main, "worktree", "add", "-q", linked, "main");
+      assert.deepEqual(readDriveAccount(linked, "WO-999"), previous);
+      f.ok(f.call(linked, linked, "bootstrap", []));
+      const reentry = f.call(linked, linked, "drive", [
+        "WO-999",
+        "--host",
+        "codex",
+      ]);
+      assert.equal(reentry.status, 1);
+      assert.ok(reentry.stderr.includes(previous[0]), reentry.stderr);
+      assert.ok(!existsSync(driveRecordPath(linked, "WO-999")));
+
+      // Before fallback routing, the two checkouts could each hold their
+      // own account. A released kit writing in linked main used that file.
+      const earlier = readDriveRecord(f.main, "WO-999");
+      const linkedFile = driveRecordPath(linked, "WO-999");
+      mkdirSync(dirname(linkedFile), { recursive: true });
+      writeFileSync(linkedFile, JSON.stringify({ ...earlier, host: "codex" }));
+      assert.match(readDriveAccount(linked, "WO-999")[0], /on codex\./u);
+      // A drive using the earlier owner format saved only the checkout path.
+      writeFileSync(
+        driveOwnerPath(f.main, "WO-999"),
+        JSON.stringify({ worktree: linked }),
+      );
+      const resumed = f.call(linked, linked, "drive", [
+        "WO-999",
+        "--host",
+        "codex",
+      ]);
+      assert.equal(resumed.status, 1);
+      const linkedAccount = readDriveAccount(linked, "WO-999");
+      assert.match(linkedAccount[0], /on codex\./u);
+      git(linked, "switch", "-qc", "planning/linked");
+      assert.deepEqual(readDriveAccount(f.main, "WO-999"), linkedAccount);
+      const moved = join(f.base, "moved-owner");
+      git(f.main, "worktree", "move", linked, moved);
+      git(f.main, "worktree", "add", "-q", "--detach", linked, "main");
+      assert.deepEqual(readDriveAccount(f.main, "WO-999"), linkedAccount);
+      git(f.main, "worktree", "remove", "--force", moved);
+      assert.deepEqual(readDriveAccount(f.main, "WO-999"), previous);
+    },
+    { selfOrder: true },
+  ));
+
+test("status, why and a phase launch recover after Git removes the drive's linked checkout", async (t) => {
+  const base = realpathSync(
+    createFixtureRoot(join(tmpdir(), "dotln-drive-removed-checkout-")),
+  );
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const f = fixture(base, { selfOrder: true });
+  f.start();
+  const host = await installRecordingHost(f);
+  const drive = (root, args) =>
+    f.ok(f.call(root, root, "drive", args, host.env));
+  const start = ["WO-999", "--host", "claude"];
+  const phase = { cwd: f.orderRoot, phrase: "resume: next" };
+  git(f.main, "switch", "-qc", "planning/owner");
+  const linked = join(base, "linked-main");
+  git(f.main, "worktree", "add", "-q", linked, "main");
+  f.ok(f.call(linked, linked, "bootstrap", []));
+  drive(linked, start);
+  assert.deepEqual(host.launches(), [phase]);
+  assert.match(drive(linked, ["why", "WO-999"]), /Attempt 1: resume: next/u);
+  const ownerFile = driveOwnerPath(f.main, "WO-999");
+  const owner = readFileSync(ownerFile, "utf8");
+
+  git(f.main, "worktree", "remove", "--force", linked);
+  git(f.main, "switch", "-q", "main");
+  const status = JSON.parse(drive(f.main, ["status", "WO-999"]));
+  assert.equal(status.phase, "active");
+  assert.equal(status.route.action, "next");
+  assert.match(drive(f.main, ["why", "WO-999"]), /no drive of this order/u);
+  assert.equal(readFileSync(ownerFile, "utf8"), owner);
+
+  // The fresh checkout has no drive account. Even offline, it must not
+  // reinstate the old refusal before the next drive replaces the account.
+  git(f.main, "worktree", "add", "-q", "--lock", "--detach", linked, "main");
+  assert.ok(!existsSync(driveRecordPath(linked, "WO-999")));
+  renameSync(linked, linked + "-offline");
+  assert.equal(
+    JSON.parse(drive(f.main, ["status", "WO-999"])).route.action,
+    "next",
+  );
+  assert.match(drive(f.main, ["why", "WO-999"]), /no drive of this order/u);
+  drive(f.main, start);
+  assert.ok(!existsSync(ownerFile));
+  assert.deepEqual(host.launches(), [phase, phase]);
+  const account = drive(f.main, ["why", "WO-999"]);
+  assert.match(account, /Attempt 1: resume: next/u);
+
+  renameSync(linked + "-offline", linked);
+  assert.equal(drive(f.main, ["why", "WO-999"]), account);
+});
+
+test("an offline registered drive owner is named and its account returns when remounted", () =>
+  withFixture(
+    (f) => {
+      f.start();
+      git(f.main, "switch", "-qc", "planning/owner");
+      const linked = join(f.base, "drive-", "worktrees", "linked account");
+      git(f.main, "worktree", "add", "-q", "--lock", linked, "main");
+      f.ok(f.call(linked, linked, "bootstrap", []));
+      // The missing phase harness stops this drive after it writes its account.
+      const start = ["WO-999", "--host", "claude"];
+      assert.equal(f.call(linked, linked, "drive", start).status, 1);
+      const why = ["why", "WO-999"];
+      const account = f.ok(f.call(f.main, f.main, "drive", why));
+      assert.match(account, /No phase worker started/u);
+      renameSync(linked, linked + "-offline");
+      const ownerPath = relative(f.main, linked);
+      const status = JSON.parse(
+        f.ok(f.call(f.main, f.main, "drive", ["status", "WO-999"])),
+      );
+      assert.equal(status.route.stop.reason, "dispatch-refused");
+      assert.ok(
+        status.route.stop.next.includes(ownerPath),
+        status.route.stop.next,
+      );
+      for (const args of [why, start]) {
+        const result = f.call(f.main, f.main, "drive", args);
+        assert.equal(result.status, 1);
+        assert.ok(result.stderr.includes(ownerPath), result.stderr);
+      }
+      assert.ok(!readDriveRecord(f.main, "WO-999"));
+      renameSync(linked + "-offline", linked);
+      assert.equal(f.ok(f.call(f.main, f.main, "drive", why)), account);
+    },
+    { selfOrder: true },
+  ));
+
+test("a drive names the configuration file when the order's control root is malformed", () =>
+  withFixture(
+    (f) => {
+      f.start();
+      write(
+        f.orderRoot,
+        "dotln.config.json",
+        JSON.stringify({
+          ...f.config,
+          roots: { ...f.config.roots, control: "../outside" },
+        }),
+      );
+      const result = f.call(f.main, f.main, "drive", ["WO-999"]);
+      assert.equal(result.status, 1);
+      assert.match(
+        result.stderr,
+        /invalid DotLn configuration in dotln\.config\.json: roots\.control/u,
+      );
+    },
+    { selfOrder: true },
+  ));
+
+test("a registered main checkout on an unavailable volume preserves the order grant", () =>
+  withFixture((f) => {
+    f.mapClone();
+    f.start();
+    git(f.main, "switch", "-qc", "planning/grant");
+    const linked = join(f.base, "linked-main");
+    git(f.main, "worktree", "add", "--lock", linked, "main");
+    renameSync(linked, linked + "-offline");
+    assert.deepEqual(
+      new Set(orderWorktreeGrants(f.main, "WO-999")),
+      new Set([f.orderRoot, f.target]),
+    );
+    const status = JSON.parse(
+      f.ok(f.call(f.main, f.main, "drive", ["status", "WO-999"])),
+    );
+    assert.equal(status.route.action, "next");
+  }));
 
 test("fixture policy restoration preserves changed settings without disclosing their contents", () => {
   const base = realpathSync(
@@ -281,7 +628,7 @@ test("WO-287 criterion A4: the driver starts a phase past the drive's budget whe
         record,
         saveRecord: () => (state.saved += 1),
         budget,
-        trees: { launchpad },
+        trees: { main: launchpad, launchpad },
         directory,
         session,
         ...limits,
@@ -422,7 +769,7 @@ test("WO-287 criterion A4: a phase admitted within the drive's budget whose Code
         record: { exhausted: false },
         saveRecord: () => {},
         budget,
-        trees: { launchpad },
+        trees: { main: launchpad, launchpad },
         directory,
         session,
         ...limits,
@@ -1546,6 +1893,339 @@ test("drive facts describe the log they saw, and a never-driven order's history 
     rmSync(base, { recursive: true, force: true });
   }
 });
+
+const closedPublicationOrder = { phase: "closed", workOrderId: "WO-999" };
+const publicationPass = {
+  type: "FinalReviewCompleted",
+  workOrderId: closedPublicationOrder.workOrderId,
+  verdict: "pass",
+  recordedAt: "2026-11-25T00:00:00.000Z",
+};
+const launchpadPublish =
+  'npm run worktree -- publish WO-999 --title "<title>" --body-file <contained-reviewed-body-path>';
+const targetPublish =
+  'npm run worktree -- publish WO-999 --target-worktree --branch <type>/<slug> --title "<title>" --body-file <contained-reviewed-body-path>';
+
+function assertPublicationStop(label, stop, command) {
+  process.stdout.write(`${label}: ${stop.reason}\n${stop.next}\n`);
+  assert.equal(
+    stop.reason,
+    command ? "awaiting-publish" : "awaiting-merge",
+    stop.next,
+  );
+  if (command) {
+    assert.match(stop.next, /wo-999/u);
+    assert.match(stop.next, /no record in this clone/u);
+    assert.ok(stop.next.includes(command), stop.next);
+    assert.doesNotMatch(stop.next, /merge/iu);
+    assert.equal(stopNeedsAccount(stop), true);
+  }
+}
+
+function launchpadPublicationFixture(base, { commit = true } = {}) {
+  const f = fixture(base);
+  git(f.main, "worktree", "add", "-qb", "wo-999", f.orderRoot);
+  write(
+    f.orderRoot,
+    "records/state/orders/WO-999.jsonl",
+    `${JSON.stringify(publicationPass)}\n`,
+  );
+  if (commit) {
+    git(f.orderRoot, "add", "-A");
+    git(f.orderRoot, "commit", "-qm", "Reviewed launchpad branch");
+  }
+  return f;
+}
+
+for (const scenario of ["launchpad branch absent", "main has no origin"]) {
+  test(`reviewed publication: ${scenario}`, () => {
+    const base = realpathSync(
+      createFixtureRoot(join(tmpdir(), "dotln-drive-publication-")),
+    );
+    try {
+      const f = launchpadPublicationFixture(base);
+      const withOrigin = scenario === "launchpad branch absent";
+      if (!withOrigin) git(f.main, "remote", "remove", "origin");
+      const events = [publicationPass];
+      const facts = routeFacts(f.orderRoot, closedPublicationOrder, events);
+      assertPublicationStop(
+        scenario,
+        routeOrder(closedPublicationOrder, events, facts).stop,
+        withOrigin ? launchpadPublish : undefined,
+      );
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+}
+
+test("reviewed publication: a denied publish keeps its drive and status handoff", async () => {
+  const base = realpathSync(
+    createFixtureRoot(join(tmpdir(), "dotln-drive-denied-publish-")),
+  );
+  try {
+    const f = launchpadPublicationFixture(base);
+    let passed = false;
+    const status = () => {
+      const state = {
+        ...closedPublicationOrder,
+        phase: passed ? "closed" : "verified",
+      };
+      const events = passed ? [publicationPass] : [];
+      const route = routeOrder(
+        state,
+        events,
+        routeFacts(f.orderRoot, state, events),
+      );
+      return {
+        phase: state.phase,
+        route: { ...route, eventCount: events.length },
+      };
+    };
+    const result = await driveLoop({
+      record: {
+        workOrder: "WO-999",
+        host: "codex",
+        attempts: [],
+        incomplete: {},
+      },
+      status,
+      launch: (route) => {
+        assert.equal(route.action, "final-review");
+        passed = true;
+        return {
+          exitCode: 1,
+          error: true,
+          cause: "native-permission-refused",
+          refused: "The host denied a call the phase worker made.",
+          declined: {
+            tool: "exec_command",
+            shape: commandShape(launchpadPublish),
+            decisionSource: "classifier",
+          },
+        };
+      },
+      saveRecord: (record) =>
+        write(
+          f.main,
+          "records/state/local/drives/WO-999.json",
+          JSON.stringify(record),
+        ),
+    });
+    assertPublicationStop("denied publish", result.stop, launchpadPublish);
+    assert.equal(result.attempts.length, 1);
+    assert.equal(result.attempts[0].declined.decisionSource, "classifier");
+    assert.equal(result.attempts[0].completed, true);
+    const after = status();
+    assert.deepEqual(after.route.stop, result.stop);
+    const account = driveAccount({
+      order: "WO-999",
+      record: result,
+      status: after,
+    });
+    assert.ok(
+      account.includes(
+        "Next: run the publish command above from the launchpad checkout.",
+      ),
+    );
+    assert.match(account.join("\n"), /host.*denied/iu);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("reviewed publication: an attended commit supersedes a retained final-review refusal", () => {
+  const base = realpathSync(
+    createFixtureRoot(join(tmpdir(), "dotln-drive-retained-refusal-")),
+  );
+  try {
+    const f = launchpadPublicationFixture(base, { commit: false });
+    const events = [publicationPass];
+    const refused = "The host denied the commit after recording the pass.";
+    const record = {
+      workOrder: "WO-999",
+      factsAt: events.length,
+      refused,
+      attempts: [
+        {
+          action: "final-review",
+          completed: true,
+          phaseAfter: "closed",
+          refused,
+          declined: { tool: "exec_command", decisionSource: "rule" },
+        },
+      ],
+    };
+    write(
+      f.main,
+      "records/state/local/drives/WO-999.json",
+      JSON.stringify(record),
+    );
+    const status = () =>
+      routeFacts(f.orderRoot, closedPublicationOrder, events);
+    assert.equal(
+      routeOrder(closedPublicationOrder, events, status()).stop.reason,
+      "dispatch-refused",
+    );
+    git(f.orderRoot, "add", "-A");
+    git(f.orderRoot, "commit", "-qm", "Commit reviewed changes attended");
+    const current = status();
+    assertPublicationStop(
+      "attended commit",
+      routeOrder(closedPublicationOrder, events, current).stop,
+      launchpadPublish,
+    );
+    git(f.orderRoot, "push", "-qu", "origin", "wo-999");
+    assertPublicationStop(
+      "attended push",
+      routeOrder(closedPublicationOrder, events, status()).stop,
+    );
+    assert.deepEqual(readDriveRecord(f.main, "WO-999"), record);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+for (const scenario of [
+  "target log absent",
+  "target opened",
+  "target in base",
+  "target unchanged",
+]) {
+  test(`reviewed publication: ${scenario}`, () => {
+    const base = realpathSync(
+      createFixtureRoot(join(tmpdir(), "dotln-drive-target-publication-")),
+    );
+    try {
+      const f = fixture(base);
+      if (scenario === "target log absent") {
+        const currentBase = git(f.clone, "rev-parse", "origin/main");
+        const authority = readFileSync(join(f.main, f.order), "utf8");
+        write(f.main, f.order, authority.replace(f.baseCommit, currentBase));
+        git(f.main, "add", f.order);
+        git(f.main, "commit", "-qm", "Pin the current target base");
+        git(f.main, "push", "-q", "origin", "main");
+      }
+      f.mapClone();
+      f.start();
+      if (scenario !== "target unchanged") {
+        write(f.target, "reviewed.txt", "Reviewed target change.\n");
+        git(f.target, "add", "reviewed.txt");
+        git(f.target, "commit", "-qm", "fix: reviewed target branch");
+      }
+      closeOrder(f);
+      if (scenario === "target unchanged") {
+        write(
+          f.orderRoot,
+          "records/evidence/WO-999/decisions.md",
+          "# Decisions\n\nThe target stays at its reviewed base.\n",
+        );
+        write(
+          f.main,
+          `${f.config.roots.control}/local/terms.txt`,
+          "refuse: Private Fixture Term\n",
+        );
+      }
+      commitInstanceRecords(f, "Passing final review");
+      if (scenario === "target unchanged") {
+        assert.equal(git(f.target, "rev-parse", "HEAD"), f.baseCommit);
+        f.ok(f.resume(["target-records", ...actorArgs]));
+        assert.equal(git(f.target, "rev-parse", "HEAD^"), f.baseCommit);
+        commitInstanceRecords(f, "File the reviewed target's records");
+      }
+      git(f.orderRoot, "push", "-qu", "origin", "wo-999");
+      const store = new WorkerStore(
+        docPath(f.main, "control", "local/target-publications", "WO-999"),
+      );
+      if (scenario === "target opened") {
+        const workstreamId = "WO-999";
+        const { event } = appendEvent(store.read(), {
+          schemaVersion: 1,
+          type: "PullRequestOpened",
+          occurredAt: Date.parse(publicationPass.recordedAt),
+          actorId: "target-publish-host",
+          workstreamId,
+          correlationId: workstreamId,
+          payload: {
+            repositoryId: "dotln-fixture/target",
+            number: 1,
+            headSha: git(f.target, "rev-parse", "HEAD"),
+          },
+        });
+        store.acquire();
+        try {
+          store.append(event);
+        } finally {
+          store.release();
+        }
+      }
+      if (scenario === "target in base") {
+        git(
+          f.clone,
+          "merge",
+          "--no-ff",
+          "-m",
+          "Merge reviewed target",
+          "wo-999",
+        );
+        git(f.clone, "push", "-q", "origin", "main");
+      }
+      const state = { ...closedPublicationOrder, repositoryId: "target" };
+      const events = readFileSync(
+        docPath(f.orderRoot, "orders", "WO-999.jsonl"),
+        "utf8",
+      )
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line));
+      const checkStop = (label, command) => {
+        const facts = routeFacts(f.orderRoot, state, events);
+        assert.equal(facts.merged, false);
+        if (scenario === "target unchanged")
+          assert.equal(facts.targetMerged, false);
+        assertPublicationStop(
+          label,
+          routeOrder(state, events, facts).stop,
+          command,
+        );
+      };
+      checkStop(
+        scenario,
+        scenario === "target log absent" ? targetPublish : undefined,
+      );
+      if (scenario === "target unchanged") {
+        const status = JSON.parse(f.ok(f.resume(["status", "--json"])));
+        assertPublicationStop("canonical status", status.route.stop);
+      }
+      if (scenario === "target log absent") {
+        const plain = f.ok(f.resume(["status"]));
+        assert.match(plain, /Route for WO-999: awaiting-publish/u);
+        assert.ok(plain.includes(targetPublish));
+        store.acquire();
+        store.release();
+        checkStop("existing store without events", targetPublish);
+        git(f.clone, "config", "remote.origin.promisor", "true");
+        checkStop("partial target with its activation base", targetPublish);
+        write(f.clone, "unrelated.txt", "Unrelated later change.\n");
+        git(f.clone, "add", "unrelated.txt");
+        git(f.clone, "commit", "-qm", "Add an unrelated file to the base");
+        git(f.clone, "push", "-q", "origin", "main");
+        checkStop("partial target with a disjoint later base", targetPublish);
+        git(f.clone, "merge", "--squash", "wo-999");
+        git(f.clone, "commit", "-qm", "Squash the reviewed change");
+        git(f.clone, "push", "-q", "origin", "main");
+        checkStop("partial target whose base touched the reviewed paths");
+        git(f.clone, "revert", "--no-edit", "HEAD");
+        git(f.clone, "push", "-q", "origin", "main");
+        checkStop("partial target with a reverted squash");
+        git(f.clone, "remote", "remove", "origin");
+        checkStop("target base read unavailable");
+      }
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+}
 
 test("an order reads as merged once its pass reaches the base, however its records moved", () => {
   const base = realpathSync(
@@ -3306,10 +3986,19 @@ test("concurrent runDrive entries admit only one lifecycle runner", async () => 
       await hold;
       return { stop: { reason: "fixture-endpoint" } };
     };
+    git(f.main, "switch", "-qc", "planning/concurrent");
     const first = runDrive(f.main, "WO-999", {}, execute);
     await acquired;
     await assert.rejects(
       runDrive(f.main, "WO-999", {}, execute),
+      /Another drive of WO-999 is already running/,
+    );
+    const linked = join(base, "linked-main");
+    git(f.main, "worktree", "add", "-q", linked, "main");
+    await assert.rejects(
+      runDrive(linked, "WO-999", {}, async () =>
+        assert.fail("second runner admitted"),
+      ),
       /Another drive of WO-999 is already running/,
     );
     release();
