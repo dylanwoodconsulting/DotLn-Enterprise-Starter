@@ -19,8 +19,8 @@ criteria, two more than the count product 07 asks a pass to justify. One
 verification can hold them because the order is one design with one outcome
 on one page: three of the twelve are the house's fixed criteria (the use
 session, the rounds and the gates), and each of the other nine is one
-behaviour with its command, its rows and a control, six of them settled by a
-single spec file run alone.
+behaviour with its command, its rows and a control, most of them settled by
+one project's unit tests.
 **Cost:** adds to `libs/shared/scene-engine` the modules `events.ts` and
 `vitals.ts` with their specs and extends `types.ts`, `simulation.ts`,
 `interpreter.ts`, `projectiles.ts`, `metrics.ts`, `hash.ts` and
@@ -475,7 +475,8 @@ once each.
    their words; a UI issue at about 2080 by 1460 or 3840 by 1620 fails here
    (rule 29).
 2. **A run saved before this order replays to the same frames.** Shown by
-   the engine's `known-outcome.spec.ts` and the stored-scene spec.
+   `npx nx run-many -t test -p scene-engine scene scene-data-access tools`
+   and the two `git diff` commands of its rows.
    - The `hashes` arrays of `trial-known-outcome.json`,
      `walls-known-outcome.json` and `range-known-outcome.json` equal their
      arrays at the latest integrated `main`.
@@ -494,7 +495,7 @@ once each.
    Control: with a full-health unit's health folded into `hashFrame`, the
    known-outcome case fails.
 3. **A hit takes health, and a critical hit takes more.** Shown by
-   `vitals.spec.ts`.
+   `npx nx test scene-engine`.
    - A hit by a bullet of damage 10 on a unit at 100 leaves it at 90.
    - A critical hit at multiplier 2 leaves it at 80.
    - A unit whose health reaches zero reads `down`, and its two-level
@@ -506,9 +507,9 @@ once each.
 
    Control: with the critical draw taken from `Math.random`, the last row's
    case fails.
-4. **Labels are placed by one pure pass.** Shown by the floating-labels
-   spec, over the frames of one volley at targets standing within a label's
-   width of one another.
+4. **Labels are placed by one pure pass.** Shown by `npx nx test scene`,
+   over the frames of one volley at targets standing within a label's width
+   of one another.
    - Under `overlap`, at least one pair of boxes meets.
    - Under `push`, no two boxes meet, whatever units they belong to.
    - Under `mixed`, no box meets a critical label's box.
@@ -519,8 +520,8 @@ once each.
      every frame of its stay.
 
    Control: with the pass skipped, the `push` row's case fails.
-5. **What is drawn can be read.** Shown by the mapper spec and an e2e case
-   in Numbers.
+5. **What is drawn can be read.** Shown by `npx nx test scene` and, in
+   Numbers, `npx nx e2e dotln-e2e`.
    - A hit's row in the text layer carries its amount.
    - A critical hit's row carries a word that is a message with named
      placeholders.
@@ -531,7 +532,8 @@ once each.
    Control: with the amount left out of the row mapper, the first row's
    case fails.
 6. **The fire view and Down units read what is so (WO-037-D011, D012 and
-   D013).** Shown by one case for each row.
+   D013).** Shown by `npx nx test scene-engine` and `npx nx test scene`, one
+   case for each row.
    - With a shooter and a unit it put down both selected, where that
      shooter put down a second unit and another shooter a third, Down
      units reads two.
@@ -546,8 +548,8 @@ once each.
      live run and after an export and replay.
 
    Control: each row's case fails with only that row's fix reverted.
-7. **The layers switch.** Shown by `scene-canvas.spec.ts`,
-   `composites.spec.ts` and an e2e case.
+7. **The layers switch.** Shown by `npx nx test scene` and
+   `npx nx e2e dotln-e2e`.
    - Driven with `numbers` off and `health` on, the canvas renderer makes
      no call of the label painter and still calls the vitals painter, and
      with them the other way round, the reverse.
@@ -559,8 +561,8 @@ once each.
 
    Control: with the label painter called whatever the set holds, the
    first row's case fails.
-8. **Another scene opens beside The Twenty.** Shown by `scene.facade.spec.ts`
-   and `npm run check:fixtures`.
+8. **Another scene opens beside The Twenty.** Shown by `npx nx test scene`,
+   `npx nx test scene-data-access` and `npm run check:fixtures`.
    - `?scene=numbers` opens Numbers with its bundled composition.
    - With `?tool=<id>` beside it, that tool is armed.
    - An unknown id opens The Twenty with a notice.
@@ -574,8 +576,8 @@ once each.
 
    Control: with the store keeping only the open scene's compositions on a
    save, the fourth row's case fails.
-9. **The demos the shelf opens are the demos that are pinned.** Shown by the
-   engine's and the feature's `known-outcome.spec.ts`.
+9. **The demos the shelf opens are the demos that are pinned.** Shown by
+   `npx nx test scene-engine` and `npx nx test scene`.
    - `numbers-known-outcome.json` reproduces its frame hashes across two
      runs of the definition and composition files the provider opens, and
      holds a critical hit and a unit down.
