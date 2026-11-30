@@ -1,83 +1,83 @@
 {
   "schemaVersion": 1,
-  "subjectSourceHash": "sha256:13e440a4bdb5e156243fc9b6cd4fa117de420216b714c61a883aed8795a56f3a",
+  "subjectSourceHash": "sha256:a10b0a6125fe035848b0a8c54ec1d6b026d8772090a02aa867364c036e4ecc75",
   "acceptances": [],
-  "observedAt": "2026-11-30T16:21:56.057Z",
-  "subjectRevision": "8f8890c2a0118e9ad80b9c98962f7e21a7a00eca",
+  "observedAt": "2026-11-30T16:50:31.716Z",
+  "subjectRevision": "f2ee54997336f9ab901f156b9850400147df660b",
   "rows": [
     {
       "workOrder": "WO-047",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-040",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-008",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-045",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-044",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-035",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-046",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-017",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-016",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-018",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-043",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-029",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-030",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-031",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     },
     {
       "workOrder": "WO-032",
-      "observedAt": "2026-11-30T16:21:56.057Z",
+      "observedAt": "2026-11-30T16:50:31.716Z",
       "metrics": null
     }
   ],
@@ -1039,7 +1039,7 @@
             "path": ".claude/skills/dotln-planner/SKILL.md",
             "skillBytes": 26921,
             "bytes": 34673,
-            "fixedReadBytes": 78030,
+            "fixedReadBytes": 78015,
             "fixedReads": [
               {
                 "selector": "docs/product/07-execution-guide.md#Operator-opened planning pass",
@@ -1051,7 +1051,7 @@
                 "selector": "docs/planning/sequence.md",
                 "startLine": 1,
                 "endLine": 29,
-                "bytes": 979
+                "bytes": 964
               }
             ],
             "fixedReadCause": null,
@@ -1266,7 +1266,7 @@
             "path": ".agents/skills/dotln-planner/SKILL.md",
             "skillBytes": 26921,
             "bytes": 34673,
-            "fixedReadBytes": 78030,
+            "fixedReadBytes": 78015,
             "fixedReads": [
               {
                 "selector": "docs/product/07-execution-guide.md#Operator-opened planning pass",
@@ -1278,7 +1278,7 @@
                 "selector": "docs/planning/sequence.md",
                 "startLine": 1,
                 "endLine": 29,
-                "bytes": 979
+                "bytes": 964
               }
             ],
             "fixedReadCause": null,
