@@ -245,8 +245,57 @@ The other rules of WS-003 are this pass's own or restate earlier decisions, and 
 
 ## Process cost
 
-Pending the second review round and the refutation.
+Five research workers on the instance's `default` worker for Claude read the open orders, the scene's code and the scene's records. Six review launches on the `default` worker for Codex read the plan in two rounds, and one fresh `default` refuter judged it. Three more review launches were refused at once by the helper for a missing flag and started no worker, though the session's count includes them: fifteen uses against the cap of 40. The parent was the sole repository writer.
+
+The review receipts report 20,368,391 tokens across five of the six Codex sessions (2,095,356 and 4,609,809 in the first round's design and consistency reviews; 5,715,657, 1,582,713 and 6,364,856 in the second round's criteria, design and consistency); the first round's criteria session returned a report the helper refused and its count was not recorded. The reports print no host readback of the model. The parent session's readback gave 86,423,728 tokens at 17:12 UTC, nearly all cached input, from the transcript's message usage; its cost in money is unknown.
+
+The update's document gate took 0 h 1 min. The planning branch's first document gate waited 0 h 10 min behind another checkout's review gate on the same host and was stopped; the document check, the format check and the terms screen were run directly until the host's queue was free.
+
+The largest cost was the pass's own error. It read product 07's planning section before it took the update that changed that section, drafted the scene order in a form the update had retired, and paid a review round on that draft before the consistency reviewer named the change. The recut and a second round followed. A pass that takes an update reads the changed planning text again before it drafts.
 
 ## Validation
 
-Pending the second review round and the refutation.
+The starter update passed kit verification, the harness check, the lineage check and all 15 document tasks before its merge.
+
+### The reviews
+
+Two rounds on the `default` Codex worker, one batch a role. The reports are in this branch's ignored review lane.
+
+| Round | Subject | Report | Findings |
+| --- | --- | --- | --- |
+| 1 | the five-part draft, tree `032b9de5` against the merge base | `round-1-design.md` | 10, none blocking |
+| 1 | the same | `round-1-criteria.refused.md` | 9; the helper refused the report for the sentence above its Items table and recorded none for the round |
+| 1 | the same | `round-1-consistency.md` | 14, of them 11 blocking |
+| 2 | the recut, tree `360c726c` against the merge base | `round-1-criteria.md`, a fresh review whose Items table places all six of the operator's messages | 12, of them 10 blocking |
+| 2 | the recut against the first round's tree | `round-2-design.md` | 1 blocking; of the 10 rechecked, 8 held and 2 had not |
+| 2 | the same | `round-2-consistency.md` | 4 blocking; of the 14 rechecked, 13 held and 1 had not |
+
+`self-review: found 50; fixed 42; recorded 8`
+
+The three fixes that had not held were repaired with the second round's findings. The eight recorded findings concern the two planned items and are written into the design kept for them.
+
+| Subject | Findings | What was done |
+| --- | --- | --- |
+| The order's form | consistency 1.13; design 1.2 | Recut as one design in twelve criteria (D3); the later items' dependencies are in WS-003's layout. |
+| Baselines before a gate | design 1.1; criteria 1.8; consistency 1.2 | WO-047 regenerates its baselines in step 19, before the Preflight line and the gates of step 23. |
+| The feed and what a run reads | design 1.3 and its recheck; consistency 2.4 | The feed is for drawing; `isAtRest` does not read it; the page holds its pause only for a visible label; a hit with no damage raises none, with a live-clock row in criterion 2. |
+| Health and the frame hash | design 1.4 | Health is folded in only once a unit has lost some. |
+| Label placement | design 1.8; criteria 1.2; criteria 2.5 | One pass over every visible label with the painter's boxes; the feed outlasts the longest stay; rows for both. |
+| Reading what is drawn | criteria 2.6; criteria 2.7 | One entry a hit; a renderer spec shows a switched-off layer is not painted. |
+| The carry-ins | criteria 2.3; criteria 2.4 | A change to one setting is a step for each group of pieces that differ; the Down units case has two shooters and an overlapping selection. |
+| Scenes and saved runs | criteria 2.1; criteria 2.2 | The store keeps every scene's compositions; an older export replays through the import path with no default filled in. |
+| The demos | consistency 1.6; consistency 1.14; consistency 2.2; consistency 2.3; criteria 2.8 | Pinned from the files and the seed the provider opens; formatted as the existing outcomes are; the story's id added to the storybook spec. |
+| The rounds | criteria 1.4; consistency 1.12; design 2.1 | WS-003 rule 8, WO-047's criterion 11 and one sentence in WS-001 rule 25 agree: the last pick ships, or the first-named where none was made. |
+| New meets old | criteria 1.3; consistency 1.11 | WS-003 rule 4 restated; WO-047's Design names each meeting and the criterion that shows it. |
+| The operator's words | criteria 1.6 | The six routes are paraphrased in the operator record and WS-003. |
+| An assumption's wording | criteria 1.9 | Ten ordinary hits, and sooner where one is critical. |
+| The draft step in orders not touched | design 1.6 | The profile's publish route makes it a step of every order's verification. |
+| The two planned items | design 1.5; design 1.9; criteria 1.1; criteria 1.7; consistency 1.1; consistency 1.3; consistency 1.4; consistency 1.5; the recheck of design 1.2 | Recorded in the design kept for them: one end for an errand, scent as a local errand, the dispatcher's order, the scene-tool test, a kind with its handler, the comparison's own series, rest with work pending; WO-047 names the same filing trigger as the layout. |
+| The frame sample | design 1.10 | Two samples, one of twenty units with both layers on. |
+| The research orders | design 1.7; criteria 1.5; consistency 1.7 to 1.10 and the recheck of 1.7; criteria 2.9; criteria 2.12; consistency 2.1 | The summary is written before any spec that loads a record; the first batch's checks are scoped to its ids; the studied count is read from the summary; WO-024-D029 has controls that tell a wrong binding from a right one; a step's check is one case. |
+| WO-040 | criteria 2.10 | The unchanged-output crawl records the drawings' coordinates and has a control of its own. |
+| Orders side by side | criteria 2.11 | The profile and D3 say they share two ports for their browser checks. |
+
+### Independent refutation
+
+Pending.
