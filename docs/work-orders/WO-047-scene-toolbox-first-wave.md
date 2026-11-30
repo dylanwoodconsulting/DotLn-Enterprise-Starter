@@ -25,11 +25,14 @@ composites `layer-switches`, `unit-card`, `command-menu`, `chatter` and
 groups `live` and `talk`, and four scene definitions with their bundled
 compositions and three known outcomes under a new `scene-v1.schema.json`;
 types six catalog rows (`aifg-a:346`, `aifg-a:349`, `aifg-a:350`,
-`aifg-a:351`, `aifg-a:356`, `aifg-b:265`), makes three typed rows runnable
-(`aifg-b:261`, `aifg-b:264`, `aifg-b:277`) and gives `aifg-a:161` three
-parameters, so the rail grows from thirty-three tools to forty-two; grows
-the transform enum by four kinds (`mind.goals`, `mind.select`, `mind.scent`,
-`channel.talk`); adds three metrics (`damage`, `health`, `discontentment`)
+`aifg-a:351`, `aifg-a:356`, `aifg-b:265`), makes the five typed
+`channel.policy` rows that name the soldier scene runnable (`aifg-b:261`,
+`aifg-b:262`, `aifg-b:263`, `aifg-b:264`, `aifg-b:277`) and gives
+`aifg-a:161` three parameters, so the rail grows from thirty-three tools to
+forty-four; grows the transform enum by five kinds (`errand.go`,
+`mind.goals`, `mind.select`, `mind.scent`, `channel.talk`) and makes the
+scene-tool test in `libs/shared/models/src/lib/toolbox.ts` read a row's
+scene face; adds three metrics (`damage`, `health`, `discontentment`)
 and regenerates the three existing known outcomes for them with their frame
 hashes unchanged; adds messages to `apps/dotln/public/i18n/en.json` and the
 testing copies `scene-en.json` and `tools-en.json`; e2e cases, regenerated
@@ -149,8 +152,13 @@ and `planUnit` plans to that objective. No prop exists: the field steps are
 a need, a decision or a voice: `steeringOf` reads weights and a priority
 order, and `UnitActivity` is idle, moving, arrived, stalled, formed, blocked
 or down. Six rows of the catalog's goal-oriented behaviour and one of its
-inter-agent communication are untyped, and three typed `channel.policy`
-rows (`aifg-b:261`, `aifg-b:264`, `aifg-b:277`) are refused by the engine.
+inter-agent communication are untyped, and five typed `channel.policy`
+rows that name `units-on-terrain` (`aifg-b:261` to `aifg-b:264` and
+`aifg-b:277`) are refused by the engine. `isSceneTool` in
+`libs/shared/models/src/lib/toolbox.ts` asks only whether a typed row's
+kind is one the scene runs, and about a hundred rows of the messaging,
+enterprise, RxJS and Team Topologies works carry `channel.policy` for a
+channels scene that does not exist.
 One layer can be switched, Show search, by a checkbox in
 `unit-inspector.html`; the inspector reads the chosen tool and never a
 unit. The page offers one scene: `provide-scene-feature.ts` provides
@@ -201,7 +209,8 @@ Apply then drops the target (D013).
   with an errand heads there instead of the objective, arrives as Arrive
   does, and plans a route with its own path settings or the defaults when
   the field has shapes. The step `errand.go` sets one from the page, handled
-  as `objective.set` is: a step the page makes and no rail tool.
+  as `objective.set` is: a step the page makes and no rail tool, in the
+  transform enum and the scene's kind lists beside it.
 - **Part A. Layers and scenes.** `SceneRendererOptions` gains the set of
   layers to draw and `SceneLayerId` names them; `scene-layers.ts` is the one
   injectable that holds the switches and the label options, persisted with
@@ -235,7 +244,7 @@ Apply then drops the target (D013).
   without changing the target (D013).
 - **Part B. Floating labels.** `floating-labels.ts` is a pure mapper from
   the frame's events, the frame number and the label options to placed
-  labels in field units: it holds no state, so a step back or a replay
+  labels in field units: it holds no state, so a restart or a replay
   draws the same labels. Three placements: `overlap`, each label rises on
   its own path; `push`, a new label pushes the older ones on its unit
   upward so no two boxes meet; and `mixed`, the default, ordinary labels
@@ -297,13 +306,23 @@ Apply then drops the target (D013).
   engine exports the table of topics and variants so a spec holds the
   messages to it. A conversation raises the tie between its two units, and
   a unit choosing a partner prefers the higher tie.
-- **Part D. Casting.** The three typed `channel.policy` rows are interpreted
-  for units. A voiced unit that is hit, or within reach of a unit going
-  down, shouts. Event casting (`aifg-b:264`) sets how far the shout carries
-  and how many hear it, nearest first; Notification delay (`aifg-b:277`)
-  sets how many ticks later they hear; Event manager (`aifg-b:261`) sets the
-  queue the deliveries wait in and how many leave it each tick. A unit that
-  hears a shout turns toward it, and its next line is about it. Layers:
+- **Part D. Casting.** The five typed `channel.policy` rows that name the
+  soldier scene are interpreted for units, and only those. `isSceneTool` and
+  its copy in `check-catalog.mjs` come to ask that a row's `faces.scene`
+  holds `units-on-terrain` as well as that its kind is one the scene runs,
+  so the `channel.policy` rows of the other works stay what they are and
+  every row the test admitted at the base is admitted still. A voiced unit
+  that is hit, or within reach of a unit going down, shouts, and the shout
+  is posted to one dispatcher. Event manager and Event manager
+  implementation (`aifg-b:261`, `aifg-b:262`) set the queue's capacity and
+  how many deliveries leave it each tick; a shout that finds the queue full
+  is dropped and counted. Deferred delivery and queue draining
+  (`aifg-b:263`) sets the ticks a delivery is held and the most that drain
+  in a tick, the lower of the two drain settings holding. Event casting
+  (`aifg-b:264`) sets how far the shout carries and how many hear it,
+  nearest first. Notification delay (`aifg-b:277`) sets how many ticks
+  after its delivery a unit hears it. A unit that hears a shout turns
+  toward it, and its next line is about it. Layers:
   speech, drawn by the floating labels with the push placement so no two
   bubbles meet; ties as lines whose weight follows the tie; and a shout's
   ring out to its reach. The text layer gains the chatter: who said what to
@@ -410,7 +429,10 @@ screenshots; the documents.
 3. `types.ts` (`Errand`, `UnitState.errand`), the new `errands.ts`,
    `simulation.ts` (`towardObjective`, `weightsOf`, `goalOf`),
    `path-following.ts` (`planUnit`) and `interpreter.ts` (the step
-   `errand.go` and its least values). Check: in the new `errands.spec.ts`
+   `errand.go`, its least values and its place in `interpretedKinds`), with
+   `errand.go` in the enum of
+   `libs/shared/catalog/src/schema/tool-v1.schema.json`, in `TransformKind`
+   and in both `sceneTransformKinds`, by a recorded decision. Check: in the new `errands.spec.ts`
    the case in which one unit with an errand to a point arrives there while
    its neighbours make for the objective, run alone.
 4. `libs/shared/scene-engine/src/public_api.ts` exports the new types and
@@ -508,8 +530,8 @@ screenshots; the documents.
     signal. Check: in the new `scent.spec.ts` the case in which the cells
     behind a sealed wall read no signal, run alone.
 21. `tools-aifg-a.json` (the five rows typed),
-    `libs/shared/catalog/src/schema/tool-v1.schema.json` (the enum's four
-    kinds, by a recorded decision), `TransformKind` and
+    `libs/shared/catalog/src/schema/tool-v1.schema.json` (the three `mind`
+    kinds in the enum, by a recorded decision), `TransformKind` and
     `sceneTransformKinds` in `libs/shared/models/src/lib/toolbox.ts`,
     `sceneTransformKinds` in `tools/scripts/catalog/check-catalog.mjs`,
     `interpretedKinds`, and
@@ -524,7 +546,7 @@ screenshots; the documents.
     and `tools-en.json`. Check: `node --test tools/i18n-copies.test.mjs`
     exits 0.
 23. `metrics.ts` (`discontentment`), the known outcomes regenerated as in
-    step 11, and `libs/shared/scene-engine/src/lib/trial.ts` unchanged.
+    step 11.
     Check: in `needs.spec.ts` the case in which a trial of two policies
     from one seed reports a first divergence, run alone.
 24. The prop tool: `models/scene-view-model.ts` (`FieldToolId`),
@@ -571,6 +593,10 @@ screenshots; the documents.
     shout reaches the nearest units within its reach up to its limit and no
     other, run alone.
 31. `libs/shared/catalog/src/data/tools-aifg-b.json` (`aifg-b:265` typed),
+    `tool-v1.schema.json` and `TransformKind` (`channel.talk`),
+    `isSceneTool` in `toolbox.ts` and its copy in `check-catalog.mjs` (a
+    row's scene face read), both `sceneTransformKinds` and
+    `interpretedKinds` (`channel.talk` and `channel.policy`),
     `mappers/tool-mapper.ts` (`isRunnable` and a channel selection read as
     its units; the group `talk`), `RailGroupId`, `catalog-summary.json` as
     in step 21, `reading-mapper.ts`, `scene-labels.ts` and the messages in
@@ -595,7 +621,8 @@ screenshots; the documents.
 
 36. Under `libs/features/scene/src/testing/fixtures/`: `scene-numbers.json`,
     `scene-camp.json`, `scene-watch.json` and `scene-gauntlet.json`
-    (`scene-v1`), a bundled composition beside each, their names in
+    (`scene-v1`), a bundled composition beside each
+    (`scene-numbers.composition.json` and its three siblings), their names in
     `fixtureNames` of `check-scene-fixtures.mjs`, and
     `provide-scene-feature.ts` listing them. Check: `npm run check:fixtures`
     exits 0.
@@ -622,8 +649,9 @@ screenshots; the documents.
     --update-snapshots=all`, one new baseline for each demo at 1440, each
     image read at reading size before it is accepted. Check:
     `npx nx e2e dotln-e2e` and `npx nx e2e-visual dotln-e2e` exit 0.
-40. The scene page's stories, with one for a demo, so the storybook spec
-    renders them. Check: the storybook spec's scene cases pass.
+40. `libs/features/scene/src/lib/containers/scene-page/scene-page.stories.ts`
+    gains a story for a demo, which `apps/dotln-e2e/src/storybook.spec.ts`
+    renders. Check: that spec's scene cases pass.
 41. A sample of the frame time of Night watch playing in the served
     production build at about 2080 by 1460, from the browser's performance
     timeline, into `docs/evidence/WO-047/perf.md` with how it was taken.
@@ -761,15 +789,19 @@ once each.
 11. **Part D. Casting.** In `casting.spec.ts`: a voiced unit that is hit
     shouts; the shout is heard by the units within the caster's
     `delivery-radius`, nearest first up to its `recipient-limit`, and by no
-    other; they hear it `notification-delay` ticks after it; with
+    other; a delivery is held `delivery-delay` ticks and heard
+    `notification-delay` ticks after it is delivered; with
     `deliveries-per-tick` at 1, two shouts of one tick are delivered on
-    successive ticks; and a unit that hears a shout faces it on the frame
-    it hears.
+    successive ticks, and with `drain-limit` below `deliveries-per-tick`
+    the lower holds; a shout posted to a queue at its `queue-capacity` is
+    dropped and counted; and a unit that hears a shout faces it on the
+    frame it hears.
 12. **Part D. Every line is a message.** A mapper spec enumerates the
     engine's exported table of topics and variants and finds a `scene.talk`
     message for each; `npm run i18n:check` exits 0 and
-    `node --test tools/i18n-copies.test.mjs` passes; and the workspace's
-    template check passes, so no template of this order holds literal text.
+    `node --test tools/i18n-copies.test.mjs` passes; and
+    `npm run check:templates` passes, so no template of this order holds
+    literal text.
 13. **Part E. Scenes beside The Twenty.** `npm run check:fixtures` validates
     the four definitions under `scene-v1` and The Twenty under `scene-v0`.
     A facade spec asserts that `?scene=camp` opens Camp with its bundled
@@ -790,11 +822,15 @@ once each.
     each regenerated or new baseline with what changed in it, every one a
     `scene-*.png`.
 16. **The rail and the catalog agree.** The rail offers exactly the AI for
-    Games rows that are typed with a kind in `interpretedKinds` (the facade
-    spec compares the offered ids with `sceneTools('aifg')` filtered by
-    `isRunnable`), the five goal rows in `live` and the four channel rows
-    in `talk`; the every-tool-at-defaults case passes with every parameter
-    read; `interpretedKinds` equals `sceneTransformKinds` in `models` and in
+    Games rows that are typed with a kind in `interpretedKinds` and name
+    `units-on-terrain` in their scene face (the facade spec compares the
+    offered ids with `sceneTools('aifg')` filtered by `isRunnable`), the
+    five goal rows in `live` and the six channel rows in `talk`; a models
+    spec asserts that every typed row of the twelve kinds the scene ran at
+    the integrated base is still a scene tool and that no row whose scene
+    face lacks `units-on-terrain` is one, and `catalog-summary.json` lists
+    scene tools for no work but AI for Games; the every-tool-at-defaults
+    case passes with every parameter read; `interpretedKinds` equals `sceneTransformKinds` in `models` and in
     `check-catalog.mjs`; `npm run catalog:check` and `npx nx test catalog`
     pass with the typed rows and the rewritten summary; and
     `npx nx lint scene-engine` passes the module-boundary rule with the new

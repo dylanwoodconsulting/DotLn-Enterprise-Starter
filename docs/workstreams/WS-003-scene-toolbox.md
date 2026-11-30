@@ -43,7 +43,7 @@ The operator plays with the scene and finds the base good and what stands on it 
 | 1 | Seams: events in the frame, a unit's own errand, switchable layers, scenes beyond The Twenty | nothing | nothing |
 | 1 | Damage you can read: health, damage, critical hits, floating numbers, health bars | the seams | nothing |
 | 1 | Lives of their own: props, needs and the goal-oriented tools, a unit card, a command on a unit | the seams | nothing |
-| 1 | Talk: conversations, ties, shouts cast by reach and the three event rows | lives of their own | nothing |
+| 1 | Talk: conversations, ties, shouts cast by reach and the five event rows | lives of their own | nothing |
 | 1 | The demo shelf: four scenes that open, play and combine the items above | all of phase 1 | nothing |
 | 2 | Targets and threats: Pursue, Evade and Flee with a chosen unit; an objective for each squad; patrol queues | phase 1's errand | sides and sight |
 | 2 | Sides and sight: teams, line of sight, sight cones, targets chosen by the unit, alert levels | phase 1's health | targets and threats |
