@@ -462,7 +462,12 @@ changes the other.
     nothing else (the operator's direction of 2026-11-07 in WO-023's
     execution, capture SHA-256 `8bf3461a…`; WO-023-D008; restated on
     2026-11-09, journal row 2026-11-10T02:12:55Z, digest `2e85ed3e…`; the
-    2026-11-09 pass, D13). (The operator's correction
+    2026-11-09 pass, D13). The first-named candidate ships only where no
+    pick has been made: after a pick, a delay, a declined round or an
+    unanswered pair leaves the last candidate picked in place (a planner's
+    reading, which the operator can strike; the
+    [2026-11-30 pass](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md#orders-filed-and-amended),
+    D4). (The operator's correction
     of 2026-10-26 in WO-019, capture SHA-256 `5742f0a7…`, entry 1;
     WO-019-D003, D008, D009, D012 and D014; the 2026-10-28 pass, D4; the
     pair's size from the operator's direction of 2026-11-04, capture SHA-256

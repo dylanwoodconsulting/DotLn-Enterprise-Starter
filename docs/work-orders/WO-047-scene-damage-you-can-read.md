@@ -156,9 +156,16 @@ defaults and an Apply then drops the target (D013).
   fixed window of recent ticks, so one frame is drawable with no history and
   a restart or a replay shows the same labels. The feed is for drawing and
   for the text layer, and the engine never reads it back: its window is a
-  display constant that changes no run and is not hashed. `isAtRest` is
-  false while the feed holds an event, so a label is never left hanging;
-  that delays a pause and changes no state. `scoreHit` emits a hit with its
+  display constant that changes no run and is not hashed, at least as long
+  as the longest stay the label options allow with a critical label's
+  factor, the options' bounds being derived from it; and `isAtRest` does
+  not read it: a run is at rest when its simulation has no work left.
+  The page's own pause is what waits for a label: `SceneFacade` holds its
+  pause while a label of a layer that is switched on is still inside its
+  stay, so no label is left hanging, and with the layers off it pauses as
+  it does at the base. A hit that carries no damage raises no label, so a
+  composition saved before this order pauses on the tick it paused on
+  before. `scoreHit` emits a hit with its
   amount and whether it was critical, and a unit going down emits a down.
 - **Health, damage and critical hits.** A unit has `health` and `maxHealth`
   (100 where its definition names none). A launcher has `damage`,
@@ -177,7 +184,10 @@ defaults and an Apply then drops the target (D013).
   already taken count toward a knockout and how many pieces are at or past
   the count (D012). The fire view opens on the values the selected standing
   pieces share, says mixed where they differ as the speed control does, and
-  a change to one setting applies without changing the target (D013).
+  a change to one setting applies without changing the target: where the
+  selected pieces differ, it is recorded as one step for each group of
+  pieces that share a target and settings, each carrying its own values
+  with the one changed, so no piece takes another's mark (D013).
 - **Floating labels.** `floating-labels.ts` is a pure mapper from the
   frame's events, the frame number and the label options to placed labels in
   field units: it holds no state, so a restart or a replay draws the same
@@ -191,24 +201,29 @@ defaults and an Apply then drops the target (D013).
   larger and stays longer by the options' factors. Under reduced motion a
   label is drawn where it stands for the frame shown and moves only when
   the operator steps.
-- **What is drawn can be read.** Every label has its row in the text layer
-  (G1): a hit's row gains its amount and, for a critical hit, a word that is
-  a message with named placeholders, and a unit that has lost health reads
-  its health there. Health bars are a layer over the units that have lost
+- **What is drawn can be read.** Every hit is read in the text layer (G1),
+  one entry a hit, so two hits on one unit in one tick read as two: each
+  carries its amount and, for a critical hit, a word that is a message with
+  named placeholders, and a unit that has lost health reads its health
+  there. Health bars are a layer over the units that have lost
   health.
 - **Layers.** `SceneRendererOptions` gains the set of layers to draw and
   `SceneLayerId` names them, `numbers` and `health` first. `scene-layers.ts`
   is the one injectable that holds the switches and the label options
   (placement, size and stay), persisted with the scene's persisted state
   (I1), with its test kit. The composite `layer-switches` offers them, by
-  pointer and by keyboard. Show search stays where it is.
+  pointer and by keyboard. A layer that is switched off is not painted: the
+  canvas renderer calls a layer's painter only when its id is in the set.
+  Show search stays where it is.
 - **Scenes beside The Twenty.** `scene-v1.schema.json` admits a roster of
   one to twenty units and a unit's `maxHealth`; `scene-v0.schema.json` and
   `scene-twenty.json` stay byte for byte, and `check-scene-fixtures.mjs`
   judges a definition by the version it declares. The page opens the scene
   `?scene=<id>` names, The Twenty by default, and an unknown id opens The
-  Twenty with a notice. Saved compositions are listed for the open scene
-  only; `parseExport` already refuses another scene's.
+  Twenty with a notice. Saved compositions are kept for every scene and
+  listed for the open scene only: the store keeps the whole array, so a
+  save in one scene drops none of another's. `parseExport` already refuses
+  another scene's.
 - **The shelf and its two demos.** Numbers (eight units: three shooters,
   three targets standing close together, two bystanders) and Gauntlet
   (twenty units among walls, with routes and a volley), each a `scene-v1`
@@ -216,7 +231,10 @@ defaults and an Apply then drops the target (D013).
   reads. The composite `demo-shelf` lists them with The Twenty; opening one
   loads its definition and composition and plays, or waits for a step under
   reduced motion. Each demo has a known outcome that replays the very files
-  the provider opens, so what is pinned is what ships.
+  the provider opens, from the seed the bundled composition carries, as
+  opening it does, so what is pinned is what ships. Numbers' composition
+  carries a seed other than its definition's, so a pin taken from the wrong
+  one fails.
 - **New meets old (WS-003 rule 4).** Health and the numbers work with the
   fire tools (a volley's hits carry amounts, criterion 3 and criterion 5),
   with a knockout's re-forming (a piece at zero health leaves its formation,
@@ -297,8 +315,8 @@ compositions and the two known outcomes; the regenerated and new baselines;
 2. `libs/shared/scene-engine/src/lib/types.ts` (`SceneEvent`, `events` on
    `SimulationState` and `SceneFrame`), the new `events.ts` (emitting, the
    window, pruning), `simulation.ts` (`advance` prunes, `frameOf` carries
-   them, `isAtRest` reads them) and `projectiles.ts` (`scoreHit` emits a hit
-   and a down). Check: in `projectiles.spec.ts` the case in which a hit
+   them, `isAtRest` left as it is) and `projectiles.ts` (`scoreHit` emits a
+   hit and a down). Check: in `projectiles.spec.ts` the case in which a hit
    emits one event that leaves the frame after the window passes, run alone.
 3. The new `vitals.ts`, `types.ts` (`health`, `maxHealth`, `Unit.maxHealth`,
    the launcher's three settings, the bullet's damage and critical flag, the
@@ -315,9 +333,10 @@ compositions and the two known outcomes; the regenerated and new baselines;
    `scene.facade.spec.ts` the every-offered-tool-at-its-defaults case, run
    alone.
 5. `libs/shared/scene-engine/src/public_api.ts` exports the new types and
-   functions and removes none. Check: `npx nx test tools` passes with
+   functions and removes none. Check:
    `git diff --stat <integrated base> -- libs/features/tools/src/lib/studies`
-   printing nothing.
+   prints nothing, and one movement study's spec that builds engine state
+   passes, run alone; the whole Tools project runs in the Preflight line.
 6. D011: `metrics.ts` (`downUnits`), `types.ts` and `projectiles.ts` (the
    shooter credited with a unit it puts down). Where a known outcome's
    `downUnits` series changes under the new reading, the fixture is
@@ -327,9 +346,9 @@ compositions and the two known outcomes; the regenerated and new baselines;
    Down units, run alone.
 7. D012 and D013: `libs/features/scene/src/lib/mappers/inspector-mapper.ts`,
    `composites/unit-inspector/unit-inspector.html`, `scene.facade.ts` (the
-   fire view opening on shared values, mixed, one setting applied without
-   the target changing; the sentence on hits already taken) and their
-   messages. Check: one new case for each, run alone.
+   fire view opening on shared values, mixed, one setting applied as a step
+   for each group of pieces that differ; the sentence on hits already
+   taken) and their messages. Check: one new case for each, run alone.
 8. The new `libs/features/scene/src/lib/mappers/floating-labels/floating-labels.ts`
    and its spec. Check: the case in which no two boxes meet under `push` on
    any frame of a volley at targets standing close together, run alone.
@@ -347,9 +366,12 @@ compositions and the two known outcomes; the regenerated and new baselines;
     `facades/scene-layers.ts` with its kit in
     `libs/features/scene/testing/src/lib/scene-test-kits.ts`,
     `wrappers/scene-canvas/scene-canvas.ts`, the new
-    `composites/layer-switches/`, `containers/scene-page/scene-page.html`
-    and the messages. Check: in `composites.spec.ts` the case in which a
-    switch is reached and changed by keyboard, run alone.
+    `composites/layer-switches/`, `containers/scene-page/scene-page.html`,
+    `scene.facade.ts` (the pause held while a label of a switched-on layer
+    is inside its stay), a new `canvas-scene-renderer.spec.ts` beside the
+    renderer and the messages. Check: in that spec the case in which the
+    renderer, driven with `numbers` off and `health` on, makes no call of
+    the label painter and still calls the vitals painter, run alone.
 12. The new `libs/features/scene/src/testing/fixtures/scene-v1.schema.json`,
     `tools/scripts/check-scene-fixtures.mjs` (a definition judged by its
     declared version, The Twenty's roster rule kept for that id) and
@@ -368,16 +390,16 @@ compositions and the two known outcomes; the regenerated and new baselines;
     them. Check: `npm run check:fixtures` exits 0.
 15. The new `composites/demo-shelf/`, `scene.facade.ts` (opening a scene
     with its composition),
-    `libs/features/scene-data-access/src/lib/scene-store.ts` (saved
-    compositions listed for the open scene), `scene-page.html` and the
+    `libs/features/scene-data-access/src/lib/scene-store.ts` (every
+    scene's compositions kept, the open scene's listed), `scene-page.html` and the
     messages (a title, what to watch and what to try for each scene).
     Check: in `scene.facade.spec.ts` the case in which opening Numbers lists
     none of The Twenty's saved compositions, run alone.
 16. `numbers-known-outcome.json` and `gauntlet-known-outcome.json`, written
     by the engine's `known-outcome.spec.ts` under `WRITE_SCENE_FIXTURES=1`
-    from the definition and bundled composition files of step 14, replayed
-    by the feature's `known-outcome.spec.ts` from the same files and listed
-    in `fixtureNames`. Check: a second run leaves both files byte-identical.
+    from the definition and bundled composition files of step 14 and the
+    composition's seed, replayed by the feature's `known-outcome.spec.ts`
+    from the same files and listed in `fixtureNames`; both are formatted with the target's formatter, and the write-and-format command the scene guide gives for the three existing outcomes gains the two. Check: a second write and format leaves both files byte-identical, and `npx nx format:check` passes.
 17. The first rendered pair (A the transport row, B the strip above the
     rail) at about 2080 by 1460 and 360, read at 3840 by 1620, presented as
     A then B with the round named; the rounds, or the record of what the
@@ -462,6 +484,12 @@ once each.
      libs/features/scene/src/testing/fixtures/scene-v0.schema.json` exits 0.
    - `git diff --stat <integrated base> -- libs/features/tools/src/lib/studies`
      prints nothing and `npx nx test tools` passes.
+   - An export saved before this order, whose fire step carries no
+     `damage`, imported through the page's import path, replays to the
+     frame hashes pinned for it at the base, with its hits counted and
+     every unit at full health.
+   - The same export, played on the live clock, pauses on the tick it
+     paused on at the base.
 
    Control: with a full-health unit's health folded into `hashFrame`, the
    known-outcome case fails.
@@ -487,6 +515,8 @@ once each.
    - A critical label's box is larger and it stays longer, by the options'
      factors.
    - Two calls with the same frame return equal placements.
+   - At the longest stay the options allow, a critical label is placed on
+     every frame of its stay.
 
    Control: with the pass skipped, the `push` row's case fails.
 5. **What is drawn can be read.** Shown by the mapper spec and an e2e case
@@ -495,43 +525,55 @@ once each.
    - A critical hit's row carries a word that is a message with named
      placeholders.
    - A unit that has lost health reads its health in its row.
+   - Two hits on one unit in one tick, one of them critical, are read as
+     two, each with its amount, and the critical one is named.
 
    Control: with the amount left out of the row mapper, the first row's
    case fails.
 6. **The fire view and Down units read what is so (WO-037-D011, D012 and
    D013).** Shown by one case for each row.
-   - With the shooters selected, Down units counts the units their shots
-     put down.
+   - With a shooter and a unit it put down both selected, where that
+     shooter put down a second unit and another shooter a third, Down
+     units reads two.
    - Before Apply, the fire view says that hits already taken count and how
      many pieces are at or past the count.
    - Opened on pieces that already have a mark, the fire view shows their
      current target and settings.
    - Where the selected pieces differ, it reads mixed.
    - A change to one setting applies without the target changing.
+   - With two selected shooters marking different units, a change to the
+     rate alone leaves each its own mark and its other settings, in the
+     live run and after an export and replay.
 
    Control: each row's case fails with only that row's fix reverted.
 7. **The layers switch.** Shown by `scene-canvas.spec.ts`,
    `composites.spec.ts` and an e2e case.
-   - With `numbers` switched off the renderer receives a layer set without
-     it, and with it on, with it.
+   - Driven with `numbers` off and `health` on, the canvas renderer makes
+     no call of the label painter and still calls the vitals painter, and
+     with them the other way round, the reverse.
    - Each switch is reached and changed by keyboard.
    - A switch turned off is still off after a reload.
+   - With `numbers` on, the page does not pause while a label is inside its
+     stay; with it off, it pauses when the simulation is at rest, as at the
+     base.
 
-   Control: with the layer set not passed to the renderer, the first row's
-   case fails.
+   Control: with the label painter called whatever the set holds, the
+   first row's case fails.
 8. **Another scene opens beside The Twenty.** Shown by `scene.facade.spec.ts`
    and `npm run check:fixtures`.
    - `?scene=numbers` opens Numbers with its bundled composition.
    - With `?tool=<id>` beside it, that tool is armed.
    - An unknown id opens The Twenty with a notice.
-   - A composition saved in Numbers is not listed in The Twenty.
+   - A composition saved in Numbers is not listed in The Twenty, and a
+     composition saved in each scene is still listed there after the
+     scenes are switched and the page is reloaded.
    - An export from one scene is refused in another by the refusal
      `parseExport` already gives.
    - The Twenty validates under `scene-v0`, the two demos under `scene-v1`,
      and a `scene-v1` roster above twenty is refused.
 
-   Control: with the open scene's id left out of the list's filter, the
-   fourth row's case fails.
+   Control: with the store keeping only the open scene's compositions on a
+   save, the fourth row's case fails.
 9. **The demos the shelf opens are the demos that are pinned.** Shown by the
    engine's and the feature's `known-outcome.spec.ts`.
    - `numbers-known-outcome.json` reproduces its frame hashes across two
@@ -539,8 +581,12 @@ once each.
      holds a critical hit and a unit down.
    - `gauntlet-known-outcome.json` does the same, and holds a route planned
      round a wall and a bullet ended on one.
+   - The run the page makes when Numbers is opened from the shelf has the
+     frame hashes and the critical hits of `numbers-known-outcome.json`,
+     whose composition carries a seed other than its definition's.
 
    Control: with one step of a bundled composition changed, that demo's
+   case fails; and with the pin taken from the definition's seed, Numbers'
    case fails.
 10. **The page holds at every size.** Shown by `npx nx e2e dotln-e2e` and
     `npx nx e2e-visual dotln-e2e`.
@@ -604,7 +650,12 @@ and `docs/evidence/WO-047/host-qualification.md`.
   `node --test tools/i18n-copies.test.mjs` before it lands.
 - **What comes after it in WS-003.** Lives of their own and talk are planned
   items designed against this order's feed, layers, labels and shelf; a
-  pass files each when this order is released.
+  pass files lives of their own when this order is released, and talk when
+  that one is.
+- **Beside other orders on one host.** Playwright serves the app on 4200
+  and Storybook on 6006 and reuses no server, so a browser run waits for a
+  sibling order's to end and is run again when a port was taken; a failure
+  to bind a port is no finding about this order.
 - **Baselines are macOS pixels.** The scene's baselines are tracked for
   darwin and CI reads them on macOS; a session on another system records
   that it regenerated none and leaves step 19 to a session on macOS before

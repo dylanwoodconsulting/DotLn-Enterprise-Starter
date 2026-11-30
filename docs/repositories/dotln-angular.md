@@ -110,6 +110,9 @@ Nx commands. Playwright starts its own server at `http://127.0.0.1:4200`, refuse
 to reuse an existing process, and checks the heading, document title and absence
 of page errors. The e2e target builds the local Storybook as a dependency.
 Baselines under the e2e source tree are tracked inputs, not disposable output.
+Orders running side by side on one host share those ports: Playwright serves the
+app on 4200 and Storybook on 6006 and reuses no server, so a browser run waits for
+a sibling order's to end and is run again when a port was taken.
 
 The `workspace-tools` project's uncached `lint` target runs, in this order,
 `check:templates`, `check:tokens`, `check:kits`, `i18n:check`,

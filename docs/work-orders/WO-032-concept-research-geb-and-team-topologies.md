@@ -228,19 +228,20 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
 2. The authors' brief into `fan-out.md` from WO-024's brief, with each
    work's index, the twenty rows, the analogy and absent-material rules, the
    authoring date and the launch form of this host; dispatch the ten authors; merge the twenty drafts into the work's record
-   chunk and register each model in `study-models.ts`. Copy the work’s
+   chunk and register each model in `study-models.ts`. Write
+   `studies-summary.json` with `npm run studies:check -- --write-summary` as
+   soon as the drafts are merged: the loader returns nothing for an id the
+   summary lacks, so no spec that loads a record passes before it. Copy the work’s
    English study messages into the matching scope of
    `libs/features/tools/testing/src/lib/study-en.json` and run
-   `node --test tools/i18n-copies.test.mjs`. Check: each new module's spec passes when run alone. The whole Tools project
-   is run after step 3 regenerates the summary, because `study-models.spec.ts`
-   holds the registry to the summary's model paths.
+   `node --test tools/i18n-copies.test.mjs`. Check: each new module's spec and the registry case of
+   `study-models.spec.ts` pass, each run alone.
 3. Dispatch the two critics; dispose the findings; rewrite through the same
    authors or apply the bounded corrections in the parent under the profile;
-   set `checked`. Regenerate `studies-summary.json` with the existing
-   `npm run studies:check -- --write-summary` writer on this batch’s first
-   integration and again after a sibling merges. Check: `npm run studies:check` exits 0 over
+   set `checked`. Regenerate `studies-summary.json` with the same writer after the
+   critics' corrections and again after a sibling merges. Check: `npm run studies:check` exits 0 over
    `studies/geb/` and `studies/tt/`, and
-   `npx nx test tools` exits 0.
+   the registry case of `study-models.spec.ts` passes, run alone.
 4. The link check into `docs/evidence/WO-032/README.md`. Check: every URL has
    a status.
 5. e2e `apps/dotln-e2e/src/catalog.spec.ts`: Gödel, Escher, Bach and Team
@@ -328,9 +329,10 @@ each.
    organizational-sensing case asserting the trial's duration and its
    comparable-ticket count in its results step from the record's
    parameters, with `docs/evidence/WO-032/controls.json` recording that
-   case's exit codes when the results message's ticket-count placeholder is
-   bound to the review count in a scratch copy: not zero with the new
-   assertion, zero with it reverted; axe at the
+   case's exit codes over parameters that differ from one another: zero as
+   written; not zero with the duration shown in the results message changed
+   in a scratch copy, where the assertion at the base still passes; and not
+   zero with the ticket-count placeholder bound to the review count; axe at the
    board spec's threshold and no horizontal overflow at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620;
    `npm run test:tooling` exits 0 with `tools/studies.test.mjs` holding the
    first batch's membership check and this batch's; and the regenerated
