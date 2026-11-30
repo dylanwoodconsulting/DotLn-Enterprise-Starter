@@ -311,3 +311,5 @@ WO-047, WO-040, WO-018 and WO-032 are aligned. The seven known issues all stand 
 | WO-017 §9 | With no pick and no delay the executor does not hand off. | D4's pattern reaches its rounds criterion when the order is read again; WO-017 waits on WO-008. |
 | WO-016 §5 | A local HTTP sink stands beside WO-017's exporter and file picker for the same flow from browser to file. | A design question for the pass that reads both orders again. |
 | WO-043 §5 and §6 | For four sources still in copyright the only guard on passages is the workers' own confirmation, and one label covers published and public-domain works alike. | Read again with the order; rule 23 leaves a verbatim passage to the order's own decision. |
+
+The terms screen found no line that needed reading in context. The plan check holds receipt 031 against the committed subject, and the document check, the format check and the index check pass on the final tree. The document gate is run on that tree before the publish.
