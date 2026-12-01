@@ -12,7 +12,7 @@ This branch files the instance records of WO-047, damage you can read. The soldi
 
 ## Validation
 
-- The target's registered review gate (install, lint, type check, unit tests, format, build, e2e and visual) passed at the reviewed tree with no tracked-byte mutation. The review ran it twice, once after each repair. On the draft pull request, CI's checks, visual and title runs passed at the verified tree.
+- The target's registered review gate (install, lint, type check, unit tests, format, build, e2e and visual) passed at the reviewed tree with no tracked-byte mutation. The review ran it twice, once after each repair. On the draft pull request, CI's checks, visual and title runs passed at the verified tree, and they passed again on the published head `196d57f`.
 - All twelve criteria are met, none waived and none recorded defective. Criterion 1, which the executor left for the verifier's session, is met by VER-001's walkthrough in the served production build at 360, 768, 1440, 2080 by 1460 and 3840 by 1620. The final review read that session's screenshots at the operator's two sizes and did not repeat it.
 - The two repairs change no behavior. One rewords the sentence that counts pieces at a knockout threshold so it reads correctly at one. The other takes the scene's path from the route enum where the facade had spelled it.
 - Gates in this worktree: no launchpad code changed, so no complete launchpad run is owed. `npm run test:docs` passed after the review's last record edit.
@@ -20,6 +20,6 @@ This branch files the instance records of WO-047, damage you can read. The soldi
 ## Limits and follow-ups
 
 - Carried to planning from this order: the design rounds for where Scenes and Layers live, delayed with the controls beside playback shipped (`FUP-53b1e09874d73d98`); the field height given up when both are open, which those rounds own (`FUP-2e5992b92947a5bf`); and amounts that hide the pieces under a crowded column (`FUP-e7ae5330e0c32ade`). The wording follow-up `FUP-3b1af5be02be054a` is settled by the review's repair.
-- The final publish replaces the draft's head with the reviewed commits and the records commit, so CI runs again on that head. Its result is recorded in the host observations after the publish.
+- The final publish replaced the draft's head with the reviewed commits and the records commit. The browser session was not repeated on that head: CI's runs there and the review gate's rows are its evidence, and the [host observations](../../evidence/WO-047/host-qualification.md) record both.
 - A review thread on pull request 22 that names a defect returns the order through `resume: fix`.
 - After both merges, the operator fast-forwards `main`, runs `node scripts/bootstrap.mjs` and dispatches `resume: release close` there. That closes the target worktree with the no-release outcome for the launchpad and cuts the target's minor release with the reviewed notes.
