@@ -1,0 +1,290 @@
+{
+  "executedAt": "2026-11-30T20:51:38.338426+00:00",
+  "controls": [
+    {
+      "criterion": "2",
+      "file": "libs/shared/scene-engine/src/lib/hash.ts",
+      "before": "if (unit.health < unit.maxHealth)",
+      "planted": "if (unit.health <= unit.maxHealth)",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "known-outcome.spec.ts",
+        "-t",
+        "reproduces the committed frame hashes and metric series"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 reproduces the committed frame hashes and metric series 59ms"
+    },
+    {
+      "criterion": "3",
+      "file": "libs/shared/scene-engine/src/lib/vitals.ts",
+      "before": "draw.value * 100",
+      "planted": "Math.random() * 100",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "vitals.spec.ts",
+        "-t",
+        "replays the same mix"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 replays the same mix of critical and ordinary hits at the same ticks from one seed 7ms"
+    },
+    {
+      "criterion": "4",
+      "file": "libs/features/scene/src/lib/mappers/floating-labels/floating-labels.ts",
+      "before": "return clearEarlier(label, placed, options.placement, frame.field, 0.2 * scale);",
+      "planted": "return label;",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "floating-labels.spec.ts",
+        "-t",
+        "keeps boxes across nearby targets"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 keeps boxes across nearby targets apart under push on every frame of a volley 5ms"
+    },
+    {
+      "criterion": "5",
+      "file": "libs/features/scene/src/lib/mappers/frame-mapper.ts",
+      "before": "amount: event.amount",
+      "planted": "amount: 0",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "mappers.spec.ts",
+        "-t",
+        "keeps the amount, critical flag"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 keeps the amount, critical flag and health for two same-tick contacts 6ms"
+    },
+    {
+      "criterion": "6.1",
+      "file": "libs/shared/scene-engine/src/lib/metrics.ts",
+      "before": "(units.includes(unit) || (unit.downedBy !== null && focusSet.has(unit.downedBy)))",
+      "planted": "units.includes(unit)",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "vitals.spec.ts",
+        "-t",
+        "counts each selected or credited"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 counts each selected or credited down piece once and excludes another shooter\u2019s mark 5ms"
+    },
+    {
+      "criterion": "6.2",
+      "file": "libs/features/scene/src/lib/mappers/inspector-mapper.ts",
+      "before": "? input.units.filter((unit) => unit.hits >= input.params['knockout-hits']).length",
+      "planted": "? 0",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "scene.facade.spec.ts",
+        "-t",
+        "counts pieces already at"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 counts pieces already at the proposed knockout count before Apply 36ms"
+    },
+    {
+      "criterion": "6.3",
+      "file": "libs/features/scene/src/lib/mappers/fire-settings.ts",
+      "before": "target: live.target ?? (preserveIdle ? unmarkedTarget : 0)",
+      "planted": "target: 0",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "scene.facade.spec.ts",
+        "-t",
+        "opens on the standing piece"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 opens on the standing piece\u2019s mark and current settings 34ms"
+    },
+    {
+      "criterion": "6.4",
+      "file": "libs/features/scene/src/lib/mappers/fire-settings.ts",
+      "before": "return { params, mixed, steps };",
+      "planted": "return { params, mixed: new Set<string>(), steps };",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "scene.facade.spec.ts",
+        "-t",
+        "reads mixed marks"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 reads mixed marks and settings, and a shared rate 35ms"
+    },
+    {
+      "criterion": "6.5",
+      "file": "libs/features/scene/src/lib/facades/scene.facade.ts",
+      "before": "steps.every((step) => this.#apply(step))",
+      "planted": "steps.every((step) => this.#apply({ ...step, params: { ...step.params, target: 0 } }))",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "scene.facade.spec.ts",
+        "-t",
+        "changes one fire setting"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 changes one fire setting without dropping the selected mark 36ms"
+    },
+    {
+      "criterion": "6.6",
+      "file": "libs/features/scene/src/lib/mappers/fire-settings.ts",
+      "before": "const key = JSON.stringify(params);",
+      "planted": "const key = 'all';",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "scene.facade.spec.ts",
+        "-t",
+        "records separate settings"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 records separate settings for two marks and keeps both in the live run and its export 36ms"
+    },
+    {
+      "criterion": "7",
+      "file": "libs/features/scene/src/lib/wrappers/scene-canvas/canvas-scene-renderer.ts",
+      "before": "if (layers?.has('numbers')) {",
+      "planted": "{",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene/vite.config.mts",
+        "--maxWorkers=1",
+        "canvas-scene-renderer.spec.ts",
+        "-t",
+        "calls only the enabled painter"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 calls only the enabled painter when numbers and health are switched independently 41ms"
+    },
+    {
+      "criterion": "8",
+      "file": "libs/features/scene-data-access/src/lib/scene-store.ts",
+      "before": "compositions: [...state.compositions, payload]",
+      "planted": "compositions: [...state.compositions.filter((entry) => entry.sceneId === payload.sceneId), payload]",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/features/scene-data-access/vite.config.mts",
+        "--maxWorkers=1",
+        "scene-store.spec.ts",
+        "-t",
+        "saves both scenes"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 saves both scenes and lists only the requested scene after a reload 16ms"
+    },
+    {
+      "criterion": "9.steps",
+      "file": "libs/features/scene/src/testing/fixtures/scene-numbers.composition.json",
+      "before": "\"damage\": 10",
+      "planted": "\"damage\": 11",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "known-outcome.spec.ts",
+        "-t",
+        "the numbers demo bundled on the shelf"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 replays the shipped composition twice to the pinned frames and contacts 12ms"
+    },
+    {
+      "criterion": "9.seed",
+      "file": "libs/shared/scene-engine/src/lib/known-outcome.spec.ts",
+      "before": "{ ...scene, seed: composition.seed }, composition.steps, frames",
+      "planted": "scene, composition.steps, frames",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "known-outcome.spec.ts",
+        "-t",
+        "the numbers demo bundled on the shelf"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 replays the shipped composition twice to the pinned frames and contacts 12ms"
+    },
+    {
+      "criterion": "9.horizon",
+      "file": "libs/features/scene/src/testing/fixtures/scene-numbers.composition.json",
+      "before": "      }\n    ],\n    \"note\": \"\"",
+      "planted": "      },\n      {\"at\":300,\"toolId\":\"aifg-a:161\",\"kind\":\"combat.fire\",\"selection\":[\"unit-01\"],\"params\":{\"target\":4,\"rate\":7}}\n    ],\n    \"note\": \"\"",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "--config",
+        "libs/shared/scene-engine/vite.config.mts",
+        "--maxWorkers=1",
+        "known-outcome.spec.ts",
+        "-t",
+        "the numbers demo bundled on the shelf"
+      ],
+      "cleanExit": 0,
+      "faultExit": 1,
+      "result": "\u00d7 replays the shipped composition twice to the pinned frames and contacts 11ms"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Numbers, Gauntlet and a saved run
+
+Executor walkthrough, 2026-11-30 UTC. The executor repeated the walkthrough on the optimized Angular build `main-ADGVYVSF.js` in a fresh Chromium context after the final review round’s fixes. Reduced motion held each frame for a direct comparison. All actions used the public page controls.
+
+1. Opened The Twenty, imported a pre-damage three-shooter run through the transfer form and saved it. Its saved list had one composition.
+2. Opened Numbers from Scenes. Its saved list was empty. Stepped to frame 83. The strip read nine shots and six hits. Above the target cluster, a gold **16** and **12** stood taller than a pale **10**. The gold numbers lingered up the field after the shorter ordinary numbers faded. The text layer read “Frame 52 · Critical hit · 16 damage” for unit-05, alongside “Health 328 of 360”. Unit-04 had an ordinary “Frame 52 · 10 damage”. [2080 × 1460](walkthrough/numbers-2080.png) · [360 × 900](walkthrough/numbers-360.png)
+3. Kept frame 83 still. Increased number size from 2.5 to 4 and stay from 48 to 120 frames. Overlap left the amounts piled on the same pieces, with one amount covering another. Push separated the ordinary amounts as well as the critical ones into a rising column. Mixed kept the large gold figures clear while the ordinary figures could meet. Each placement produced different canvas pixels with the simulation held on exactly the same tick. [Overlap at 1440 × 900](walkthrough/numbers-overlap-1440.png) · [Push](walkthrough/numbers-push-1440.png) · [Mixed](walkthrough/numbers-mixed-1440.png)
+4. Used Space on Damage numbers, Tab to Health bars and Space again. Reloaded. Both switches still read off. Restored both, stepped the reloaded Numbers composition to frame 202, and read unit-04 as down with “Health 0 of 70” and six hits taken.
+5. Opened Aiming and shooting, selected the already firing unit-02 and read its mark as unit-05. Raised critical chance from 30 to 100 percent and applied it. The target still read unit-05. Saved the edited Numbers composition. [Fire inspector at 768 × 900](walkthrough/fire-inspector-768.png)
+6. Opened Gauntlet. Its saved list was empty. Stepped to frame 116 and selected unit-04. Its row read “centre · running · moving · on its path”. The field's text counted 25 shots in flight, eight hit sparks and twelve wall or obstacle marks. The selected route bent around the wall. [3840 × 1620](walkthrough/gauntlet-3840.png)
+7. Reopened The Twenty from the shelf. Its one saved composition returned with the same title, “Aiming and shooting”. The Numbers save remained scoped to Numbers.
+
+The verifier owns the independent walkthrough and the account of it in the verification report.

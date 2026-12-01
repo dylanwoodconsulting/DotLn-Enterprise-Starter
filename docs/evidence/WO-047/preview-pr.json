@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "workOrder": "WO-047",
+  "repository": "DylanBWood/DotLn-Angular",
+  "number": 22,
+  "url": "https://github.com/DylanBWood/DotLn-Angular/pull/22",
+  "baseBranch": "main",
+  "headBranch": "feat/scene-damage-numbers",
+  "draft": {
+    "publication": "draft",
+    "publisher": {
+      "command": "node scripts/worktree.mjs publish WO-047 --target-worktree --draft --branch feat/scene-damage-numbers --title \"feat: add health, critical hits and floating damage numbers to the soldier scene, with a shelf of demo scenes\" --body-file docs/evidence/WO-047/draft-body.md",
+      "session": "the verifying Claude Code session, after verification-result pass (VerificationCompleted for VER-001 at 2026-11-30T22:59:55.629Z)",
+      "output": "Pushed draft feat/scene-damage-numbers at a97c9953dbd3b267cf75b90be85b1d86efa9d1b2 and opened draft pull request #22 on github.com/DylanBWood/DotLn-Angular; HEAD and the index are unchanged.",
+      "source": "docs/evidence/WO-047/host-qualification.md, where the verifying session recorded the invocation, the hook's decision and the host's"
+    },
+    "readBack": {
+      "command": "gh pr view 22 --repo DylanBWood/DotLn-Angular --json number,url,isDraft,state,headRefName,baseRefName,headRefOid,title",
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "a97c9953dbd3b267cf75b90be85b1d86efa9d1b2"
+    },
+    "headSha": "a97c9953dbd3b267cf75b90be85b1d86efa9d1b2",
+    "parent": "b6e47f16bf8a1f7a31bb70282ca72ed615c029d5",
+    "tree": "6215ca37036817c6924bbe22f8441b3ddd6fe620",
+    "titleAsPublished": "feat: add health, critical hits and floating damage numbers to the soldier scene, with a shelf of demo scenes",
+    "body": "docs/evidence/WO-047/draft-body.md",
+    "verification": {
+      "id": "VER-001",
+      "path": "docs/verifications/WO-047/VER-001.md",
+      "verdict": "pass",
+      "treeHash": "6215ca37036817c6924bbe22f8441b3ddd6fe620"
+    },
+    "targetGate": "target-gate:0873c89e-c4dc-4f9b-9342-a66a977c9836"
+  },
+  "finalReview": {
+    "observedAt": "2026-11-30T23:52Z",
+    "source": "the final review read the pull request back from the forge: one GraphQL query for its state, reviews, comments, review threads and title events, and gh run list --repo DylanBWood/DotLn-Angular --branch feat/scene-damage-numbers for its workflow runs",
+    "state": "OPEN",
+    "isDraft": true,
+    "headSha": "a97c9953dbd3b267cf75b90be85b1d86efa9d1b2",
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "CLEAN",
+    "reviews": 0,
+    "comments": 0,
+    "reviewThreads": 0,
+    "titleEvents": [
+      {
+        "at": "2026-11-30T23:00:59Z",
+        "actor": "github-actions",
+        "previousTitle": "feat: add health, critical hits and floating damage numbers to the soldier scene, with a shelf of demo scenes",
+        "currentTitle": ":sparkles: feat: add health, critical hits and floating damage numbers to the soldier scene, with a shelf of demo scenes"
+      }
+    ],
+    "workflowRuns": [
+      {
+        "workflow": "CI",
+        "runId": 46532624372,
+        "event": "pull_request",
+        "headSha": "a97c9953dbd3b267cf75b90be85b1d86efa9d1b2",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "checks",
+            "conclusion": "success",
+            "startedAt": "2026-11-30T23:00:51Z",
+            "completedAt": "2026-11-30T23:16:58Z"
+          },
+          {
+            "name": "visual",
+            "conclusion": "success",
+            "startedAt": "2026-11-30T23:00:51Z",
+            "completedAt": "2026-11-30T23:05:00Z"
+          }
+        ]
+      },
+      {
+        "workflow": "Pull request title",
+        "runId": 46532624376,
+        "event": "pull_request",
+        "headSha": "a97c9953dbd3b267cf75b90be85b1d86efa9d1b2",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "title",
+            "conclusion": "success",
+            "startedAt": "2026-11-30T23:00:51Z",
+            "completedAt": "2026-11-30T23:01:02Z"
+          }
+        ]
+      }
+    ],
+    "threads": [],
+    "routes": "No review, comment or review thread existed when the final review read the pull request, so no item needed a route. The title workflow decorated the draft's conventional title with its gitmoji; the final publish sets the reviewed title, a gitmoji and a subject, which the workflow leaves as written."
+  }
+}
