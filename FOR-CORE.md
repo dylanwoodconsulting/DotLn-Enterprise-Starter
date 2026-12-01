@@ -259,3 +259,26 @@ verification. The route used: the reviewer wrote a small behavioral repair
 in the order's surfaces with a regression case and withdrew it before
 relying on any gate row. The verified tree stood, and the defect stayed a
 follow-up with the repair's approach recorded on its decision.
+
+## 2026-12-01 — WO-047 — the follow-up procedure a reviewer is told to read before recording a disposition is not carried, and the command prints no request shape
+
+```json
+{ "kit": "v1.5.1", "stopsNextOrder": false, "answered": null }
+```
+
+The final review repaired a boarded defect and had to settle its register
+row. Product 07's §Retained planning follow-ups says to read the follow-up
+procedure when recording a choice and links `docs/planning/followups.md`,
+which an exported instance does not carry; `UPSTREAM.md` lists the page as
+referenced and not carried. `npm run plan -- followups --help` printed the
+usage, which names `--apply <request.json or batch.json>` and no field of
+the request, and the source's refusal of a wrong shape reads `stale
+register revision or request shape`, naming no field either. Expected: the
+usage line or the refusal names the seven fields of a request
+(`expectedRevision`, `id`, `sourceRevision`, `status`, `reason`,
+`reopenWhen`, `targets`), the statuses and the rule that a decision's
+`reopens` object adds a source revision the request must name, or the
+export carries the procedure page. Route used: the reviewer read the shape
+in `scripts/lib/planning-followups.mjs`, wrote the request under the
+ignored control directory and applied it, and the row settled on the first
+try.

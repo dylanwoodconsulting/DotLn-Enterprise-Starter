@@ -310,6 +310,11 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 | Public study imports for route search | `libs/shared/scene-engine/src/public_api.ts` exposes the graph and search functions. Wall casting and avoidance remain internal until WO-045. |
 | Page, facade and mappers | `libs/features/scene/src/lib/containers/scene-page/scene-page.ts`, `libs/features/scene/src/lib/facades/scene.facade.ts`, `libs/features/scene/src/lib/mappers/` |
 | Rail of the thirty-three tools the engine runs | `libs/features/scene/src/lib/composites/toolbox-rail/toolbox-rail.ts`, `libs/features/scene/src/lib/mappers/rail-mapper.ts` |
+| Health, seeded critical draws and the frame's contact feed | `libs/shared/scene-engine/src/lib/vitals.ts`, `events.ts` and `projectiles.ts` |
+| Floating label placement, health bars and text equivalents | `libs/features/scene/src/lib/mappers/floating-labels/`, `wrappers/scene-canvas/label-painter.ts`, `vitals-painter.ts` and `mappers/frame-mapper.ts` |
+| Fire settings and marks for the current selection | `libs/features/scene/src/lib/mappers/fire-settings.ts` |
+| Three scenes, their compositions and their replay pins | `libs/features/scene/src/lib/providers/provide-scene-feature.ts`, `composites/demo-shelf/` and `libs/features/scene/src/testing/fixtures/` |
+| Two independently persisted layer switches and label settings | `libs/features/scene/src/lib/facades/scene-layers.ts` and `composites/layer-switches/` |
 | Renderer seam, with text and null painters beside it | `libs/features/scene/src/lib/renderers/scene-renderer.ts` |
 | Canvas painter behind the drawing wrapper | `libs/features/scene/src/lib/wrappers/scene-canvas/canvas-scene-renderer.ts` |
 | Scene store and persisted compositions | `libs/features/scene-data-access/src/lib/scene-store.ts`, `libs/features/scene-data-access/src/lib/stored-scene.ts` |
