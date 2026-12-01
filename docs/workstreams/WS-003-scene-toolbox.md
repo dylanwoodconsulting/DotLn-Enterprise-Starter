@@ -22,13 +22,13 @@ Each rule as it stands, with the record that set it. WS-001's house rules bind e
 
 ### What exists
 
-The scene is one page at `/scene` over a pure engine ([the profile's map](../repositories/dotln-angular.md#the-soldier-scene); the target's `docs/dev-reference/architecture/scene.md`). At the target's `main` of 2026-11-21 (`b6e47f1`, `DotLn Angular v0.14.0`):
+The scene is one page at `/scene` over a pure engine. WO-047's change over the target's `main` at `b6e47f1` is verified and final-reviewed, and DotLn-Angular #22 carries it to the operator's merge. The list below reads the scene as that change leaves it. [Scene map](../repositories/dotln-angular.md#the-soldier-scene).
 
 - **Tools.** Thirty-three rail tools, all AI for Games rows, in six groups: move, ways, group, avoid, form and fight. Three have no parameter and seven have one. Four of the five cost tools change no route, because the layers they weigh are uniform. Moving targets behaves as The firing solution does. Eight more rows are typed with kinds the engine refuses (`ground.influence`, `ground.frag`), and five event rows typed `channel.policy` name the soldier scene and are refused too.
-- **Actors.** One kind, the unit. All twenty share one speed, acceleration and radius. A unit has steering weights, a route, a launcher, a hit count and a down flag. It has no health, no senses, no needs and no decisions of its own, and one objective serves the whole field.
-- **Visualizations.** The canvas draws routes, the search, formation slots, avoidance rays, trails, streaks and sparks. One layer can be switched (Show search). Nothing draws live steering, ranges, targets or the tile grid, and the inspector reads a tool, never a unit.
+- **Actors.** Units carry health, a seeded launcher, a hit count and a down flag. Damage can retire a unit at zero. The existing hit-count setting also retires a unit. One objective still serves the field.
+- **Visualizations.** The canvas draws routes, search, formation slots, avoidance rays, trails, streaks and sparks. Numbers and health bars have independent persistent switches. Each damaging contact is readable in the unit list. Critical labels stand apart in Mixed placement. Push and Overlap are also available.
 - **Interactions.** Select, marquee, objective by click, send by right-click, a fire target by click, walls and obstacles by drag, and a text layer that mirrors each. Play, pause, a one-frame step and restart. No dragging of units, no command on a unit, no speed or step back.
-- **Scenes.** One definition, The Twenty, whose schema fixes twenty units. Saved compositions and trials. No presets.
+- **Scenes.** The shelf opens The Twenty under its original twenty-unit schema, Numbers with eight pieces and Gauntlet with twenty. Each demo has a bundled composition and a replay pin. Each scene lists its own saved compositions.
 
 The catalog holds 768 AI for Games rows, 108 of them in Decision Making, 65 in Tactical and Strategic AI and 25 in World Interfacing, none of which the scene runs.
 
@@ -56,9 +56,9 @@ The first item is filed as WO-047. The second and third are designed, with the f
 
 ### What is unknown
 
-- **Whether the frame budget holds** with twenty actors and every layer on, and with a larger roster if phase 2 asks for one. No sample of the scene exists (`perf:sample` does not cover it). WO-047 records two in the served production build, one of them twenty units firing with its layers on, and the later items' heat layers and any larger roster are sized from them.
+- **Whether the frame budget holds** as heat layers or more units are added. WO-047 records timings with Numbers open and with twenty Gauntlet units firing. [Production frame samples](../evidence/WO-047/perf.md).
 - **Which demo the operator wants next.** Their play after WO-047 lands decides the order of what follows.
-- **Whether sides are two or many, and whether friendly fire exists.** The operator's word before the sides item is filed; WO-037-D012 waits on the same answer.
+- **Whether sides are two or many, and whether friendly fire exists.** The operator decides the sides design before that item is filed. WO-047 implements the prior-hit count from WO-037-D012.
 - **Whether Face and Align need a turning model** the engine lacks: a unit's heading follows its velocity today. A reading of `steering.ts` and the two studies before the targets item is filed settles it.
 - **How the floating numbers should feel.** WO-047 ships three placements as options; the default is the operator's to change after playing.
 
@@ -80,7 +80,7 @@ The edges in the block below run from the member to the orders it depends on.
 
 | Member | State | Evidence |
 | ------ | ----- | -------- |
-| WO-047 | filed | [the order](../work-orders/WO-047-scene-damage-you-can-read.md) |
+| WO-047 | final-reviewed; DotLn-Angular #22 awaits the operator's merge | [evidence](../evidence/WO-047/README.md) |
 
 <!-- dotln-workstream:start -->
 { "id": "WS-003", "members": [{ "workOrderId": "WO-047", "repositoryId": "dotln-angular" }], "edges": [{ "from": "WO-047", "to": "WO-036", "relation": "hard" }, { "from": "WO-047", "to": "WO-037", "relation": "hard" }] }

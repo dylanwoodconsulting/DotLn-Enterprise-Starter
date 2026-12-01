@@ -8731,6 +8731,89 @@
           "at": "2026-11-30T16:10:21.674Z"
         }
       ]
+    },
+    {
+      "id": "FUP-53b1e09874d73d98",
+      "key": "decision:docs/evidence/WO-047/decisions.md#wo-047-d005",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "e22481f65e19a2778d7dd8c80feb2a09143a6d23c0605aba26606dc013a8a6a0",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d005",
+          "title": "WO-047-D005: Resume WO-047's delayed shelf and layer-control design rounds with the saved A/B pair at the operator's direction.",
+          "summary": "{ \"id\": \"WO-047-D005\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: next\", \"decision\": \"Keep candidate A beside playback and delay the design rounds at the operator's request.\", \"evidence\": [ \"Round one was presented on 2026-11-30 at 18:47:25 UTC, A then B, at 2080 × 1460 and 360 × 900. Both were inspected at 3840 × 1620. design/comparisons.md links all six images.\", \"The operator answered “Delay the design rounds”. There was no pick. The order's fallback retained A and removed libs/features/scene/src/lib/composites/above-rail-controls/above-rail-controls.ts. Listing that file produced no output. The page's import and rail-slot use were removed.\" ], \"rejected\": [ { \"option\": \"Choose B for the ",
+          "missing": false
+        },
+        {
+          "hash": "d859562185eaa44949374ae1b495430547fc26c27c7274d3f39a295080def9ab",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d005",
+          "title": "WO-047-D005: Resume WO-047's delayed shelf and layer-control design rounds with the saved A/B pair at the operator's direction.",
+          "summary": "{ \"id\": \"WO-047-D005\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: next\", \"decision\": \"Keep candidate A beside playback and delay the design rounds at the operator's request.\", \"evidence\": [ \"Round one was presented on 2026-11-30 at 18:47:25 UTC, A then B, at 2080 × 1460 and 360 × 900. Both were inspected at 3840 × 1620. design/comparisons.md links all six images.\", \"The operator selected the delay option for round one (ignored capture docs/intake/notes/wo-047-design-round-one-2026-11-30.md, SHA-256 38102ee9457214bb4428e210649d98a8a71573011e72f9dfb25b7f6e681e1187). There was no pick. The order's fallback retained A and removed libs/features/scene/src/lib/composites/above-rail-controls/above-r",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-e7ae5330e0c32ade",
+      "key": "decision:docs/evidence/WO-047/decisions.md#wo-047-d013",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "20854583a0a6277692a8bfd6c351b81d91d93f1359ca7b605c944a58ee746587",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d013",
+          "title": "WO-047-D013: Paint damage amounts so a standing piece's glyph and role name stay visible under a label, keeping the mapper's box geometry (VER-001 F1).",
+          "summary": "{ \"id\": \"WO-047-D013\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: verify\", \"decision\": \"Board the masking of standing pieces by opaque damage-label boxes as a follow-up. It breaks no acceptance criterion.\", \"evidence\": [ \"VER-001 F1, reproduced in docs/evidence/WO-047/ver-001-reproductions.md: in Gauntlet at 2080 × 1460 with the default layer settings, held near frame 150, rising columns of amounts cover the glyphs and role names of the pieces just above the struck ones. In Numbers at size 4 and stay 120, held at frame 175, the Mixed and Push columns continue below the contact and cover the three targets.\", \"Criterion 4 judges boxes against boxes. The verifier checked every frame of both shi",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-3b1af5be02be054a",
+      "key": "decision:docs/evidence/WO-047/decisions.md#wo-047-d014",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "6266baef2dc5ccf532f24534990fac991f0cdd28690db9c0dee54add82720e58",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d014",
+          "title": "WO-047-D014: Reword scene.inspector.knockoutCount so it reads correctly at every count, in apps/dotln/public/i18n/en.json and the testing copy scene-en.json (VER-001 F2).",
+          "summary": "{ \"id\": \"WO-047-D014\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: verify\", \"decision\": \"Board the knockout-count sentence's wording at a count of one as a follow-up. Criterion 6's second row holds.\", \"evidence\": [ \"VER-001 F2, reproduced in docs/evidence/WO-047/ver-001-reproductions.md: in The Twenty, with WO-037's three-shooter volley imported and stepped to frame 60, unit-03 selected and Hits to knock out set to 1, the fire view reads that 1 pieces have reached the threshold. The app's messages have no plural support, and the house's other count messages avoid agreement.\", \"The sentence states that earlier hits count toward a knockout and gives the number of pieces at or past the threshold",
+          "missing": false
+        },
+        {
+          "hash": "5937d5616a11b93cf9bbd1523aebf0ddad5a20342ad727966a76e2b017961b1e",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d014",
+          "title": "WO-047-D014: Reword scene.inspector.knockoutCount so it reads correctly at every count, in apps/dotln/public/i18n/en.json and the testing copy scene-en.json (VER-001 F2).",
+          "summary": "{ \"id\": \"WO-047-D014\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: verify\", \"decision\": \"Board the knockout-count sentence's wording at a count of one as a follow-up. Criterion 6's second row holds.\", \"evidence\": [ \"VER-001 F2, reproduced in docs/evidence/WO-047/ver-001-reproductions.md: in The Twenty, with WO-037's three-shooter volley imported and stepped to frame 60, unit-03 selected and Hits to knock out set to 1, the fire view reads that 1 pieces have reached the threshold. The app's messages have no plural support, and the house's other count messages avoid agreement.\", \"The sentence states that earlier hits count toward a knockout and gives the number of pieces at or past the threshold",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 2,
+          "status": "settled",
+          "reason": "WO-047's final review (docs/evidence/WO-047/decisions.md#wo-047-d016): the review reworded scene.inspector.knockoutCount in apps/dotln/public/i18n/en.json and the testing copy scene-en.json so the count is a labelled figure that needs no agreement, the repair rule VER-001 F2 named. The registered review gate passed at the reviewed tree with the edit, and the change ships in the order's own pull request.",
+          "reopenWhen": "The fire view shows a count of pieces in words that must agree with the number.",
+          "targets": [],
+          "at": "2026-12-01T00:00:38.923Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-2e5992b92947a5bf",
+      "key": "decision:docs/evidence/WO-047/decisions.md#wo-047-d015",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "37399262f49131a2a9e0d23820ae84e36bc4e0bf9244d06ab9b6597ef0800a9c",
+          "ref": "docs/evidence/WO-047/decisions.md#wo-047-d015",
+          "title": "WO-047-D015: In WO-047's delayed design rounds, place Scenes and Layers so opening them leaves no empty chrome while the field gives up height (VER-001 F3).",
+          "summary": "{ \"id\": \"WO-047-D015\", \"date\": \"2026-11-30\", \"dispatch\": \"resume: verify\", \"decision\": \"Carry the field height lost to open disclosures into WO-047's delayed design rounds as a follow-up. It is no failing UI issue at the operator's sizes.\", \"evidence\": [ \"VER-001 F3, reproduced in docs/evidence/WO-047/ver-001-reproductions.md: with Scenes and Layers both open, the field's canvas is 833 of 1,620 CSS px tall at 3840 × 1620 (1,230 closed) and 678 of 1,460 at 2080 × 1460 (1,070 closed). The area under the instrument strip beside the open controls is empty. Choosing a scene closes the shelf, and with only Layers open the field keeps 1,077 and 917 px.\", \"With both disclosures open, no size from 36",
+          "missing": false
+        }
+      ],
+      "dispositions": []
     }
   ]
 }
