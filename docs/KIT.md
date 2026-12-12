@@ -948,12 +948,40 @@ which cites the decision).
 
 #### How a session reaches the target
 
+For an order filed with `**Repository:** <id>`, `worktree start` fetches
+the registered base branch from the target clone's `origin`. The new
+worktree starts at the fetched commit. If the fetch fails or times out,
+the start names the cached remote-tracking commit and its date. With no
+`origin`, it uses the clone's local base branch and gives the same advisory.
+A filed pin starts at its specified commit. The activation records the
+commit for every later phase.
+
+The start creates the target worktree with the clone's Git hooks off, for
+a pinned order too. A `post-checkout` hook does not run then. If the
+repository relies on one to prepare a new worktree, run that step in the
+worktree after the start. Later Git commands there use the repository's
+hooks as usual.
+
+A partial clone can hold the cached commit while some files are still on
+the remote. After the fetch fails or times out, the start checks that the
+clone has everything needed to check out that commit. If an object is
+missing, the command names it and stops before creating either worktree.
+Restore the required objects in the registered clone and rerun the
+printed command. The retry uses the saved commit even if the remote
+branch has advanced. [Target order bases and activation in the execution guide](product/07-execution-guide.md#where-the-control-plane-finds-its-documents)
+
 - `worktree start` prints sessions starting in the launchpad for Codex
   (`codex --add-dir <target>`), Copilot (`copilot --allow-tool …`) and
   Claude Code (`claude`, then `resume: next`).
 - The `Next (run manually)` block also starts Codex in the launchpad with
   `--add-dir`; starting inside the target selects its separate worker
   bundle.
+- A drive starts the executor, verifier and final reviewer in the
+  registered target worktree, including any repair. Their calls encounter
+  the guards installed there. Release close runs in the launchpad's main
+  checkout. A target session using the Read tool can read ordinary files
+  in that checkout, including the kit guide and the order's cited sources.
+  [Target guard rules](#what-a-hook-does-in-this-instance)
 - Claude's executor-only `target-worktree` grant reads the current order's
   unique local target registration on each judged write, requires this
   physical launchpad binding and phase `active` or `repairing`, and admits
@@ -1183,6 +1211,7 @@ An absent section keeps the existing defaults.
 | `plan-first` | Off | Plan-first adds an operator review of the proposed change before implementation ([Plan-first mode](#plan-first-mode)). |
 | `private-destination` | Off | Private-destination changes only the exported instance's known §Secrets paragraph: it admits the owner's ordinary project links and identifiers inside that instance. |
 | `desktop-control` | Off | Desktop-control admits desktop control and the operator's own browser sessions ([What runs here, and what does not](#what-runs-here-and-what-does-not)). It still requires the operator's explicit request in the session after the instance elects it. |
+| `continue-unfinished-turn` | Off | Asks the host, once in a dispatch, to continue an executor's, verifier's or reviewer's turn that ends with the dispatch unfinished and nothing recorded that needs you. Its conditions are below. |
 | `auto-update-upstream` | Off | This instance's standing opt-out of the rule that no planning or entropy pass takes a newer starter release unasked ([Taking upstream updates](#taking-upstream-updates)). |
 | `verbatim-operator-words` | Off | The switch the paraphrase rule had before its stop had a level. Where you write no `stops` line for `verbatim-operator-words`, electing it makes the stop advise and declining it (`false`) makes it refuse ([The operator's words are paraphrased](#the-operators-words-are-paraphrased)). |
 | `host-codex`, `host-copilot` | Off unless this instance's control log attests the host | Emit that host's surfaces ([Host support](#host-support)). |
@@ -1202,7 +1231,7 @@ An absent section keeps the existing defaults.
 - The Clean Room and Secrets sections of your `CLAUDE.md` are your own
   text: no stop and no line of the build overlay names them.
 
-Two features have conditions of their own:
+Three features have conditions of their own:
 
 - **Private-destination.** A customized §Secrets paragraph requires review
   before the election can be emitted. Turning the election off restores the
@@ -1213,10 +1242,60 @@ Two features have conditions of their own:
   nowhere else. An overlay that names `tinkerer-economy` refuses the emit,
   the feature table and the elections read until the entry is removed and
   the election made there.
+- **Continue-unfinished-turn.** Elect it with
+  `"features": { "continue-unfinished-turn": true }`. The Stop hook reads
+  the line at each Stop, so it takes effect at the session's next Stop with
+  no emit.
+  - _When it asks._ A session dispatched to execute, repair, verify or
+    review sometimes ends a turn with its dispatch unfinished. Where no
+    task of its own is running, and all you wrote in that turn was a
+    question or a `conversation only:` message, or nothing, the hook asks
+    the host to continue the turn. It asks once in a dispatch. A turn you
+    wrote anything else in ends as before: you may have told the session
+    to stop, and the kit reads the form of a message and never its words.
+  - _What the session reads._ The request carries one rule: the order's id
+    and phrase have recorded no completion; where you told the session to
+    stop or wait and have not since told it to go on, it says so in one
+    line and ends the turn; otherwise it takes the route it would
+    recommend and goes on, or says in one line what only you can do. The
+    host shows the request as a Stop hook's error.
+  - _When it asks for nothing._ The host reports the turn as already
+    continuing from a Stop hook; an earlier Stop of the dispatch asked;
+    another session holds the worktree's writer; or the order's plan is
+    proposed and not approved. The hook then prints its line that names
+    the unfinished dispatch, as it does where the feature is off. Where
+    the session's journal does not hold the whole dispatch, because it is
+    missing or empty, has lost its rows from the dispatch's start, or holds
+    a row since that start that cannot be parsed, the hook can tell neither
+    what you wrote nor whether it already asked, so it neither asks nor
+    prints that line. A journal that the dispatch's own hook began holds
+    the whole dispatch.
+  - _When a record cannot be read._ Where the session's journal, the
+    order's control log or the reservation cannot be read, or one of the
+    Stop's completion checks fails to run, the hook asks nothing and
+    reports that failure in place of its summary.
+  - _The writer._ A session that is sent back keeps the worktree's writer
+    reservation, or takes it where no session holds it. Where a host
+    ignores the request, the session holds the reservation until its next
+    Stop or until its process ends, and
+    `node scripts/harness.mjs writer --show` names it. Claude Code's
+    hook reference has a Stop hook's blocking decision continue the turn;
+    what Copilot does with the request is unobserved, and Codex keeps its
+    own continuation.
+  - _What is recorded._ Each Stop row of the session's journal holds
+    `operatorInTurn`, the class of what you wrote in the turn that ended,
+    and `continuationRequested`, whether that Stop asked. The first row
+    that the hook beginning a dispatch writes holds `opensDispatch`, the
+    dispatch's start.
 
 Decisions:
 [passes take no update unasked, and the opt-out](evidence/WO-258/decisions.md#wo-258-d005),
-[committed text paraphrases the operator, and the opt-out](evidence/WO-259/decisions.md#wo-259-d005).
+[committed text paraphrases the operator, and the opt-out](evidence/WO-259/decisions.md#wo-259-d005),
+[a turn that leaves a dispatch unfinished is sent back once](../UPSTREAM.md#upstream-pointers),
+[what a Stop does where a record cannot be read](../UPSTREAM.md#upstream-pointers),
+[a journal that does not hold the whole dispatch](../UPSTREAM.md#upstream-pointers),
+[a journal the dispatch's own hook began](../UPSTREAM.md#upstream-pointers),
+[the host's page on a blocking Stop decision](../UPSTREAM.md#upstream-pointers).
 
 ### Host support
 
@@ -1269,6 +1348,8 @@ election key and consumer.
 - `unread` means the switch has no effect; a queued order identifies a
   future consumer.
 - Core rows describe core's choices, not a rule this instance must adopt.
+  Core elects `continue-unfinished-turn`, for example, and an instance's
+  row stays off until its own `dotln.config.json` holds the line.
 - An order that closes without updating its reader produces a planning
   advisory, not a refusal of another order's gate.
 - Saved `build.loadout` and `build.profile` selections are unread; the
@@ -1315,10 +1396,10 @@ Set a level with one line of the `stops` section:
 ```
 
 Then run `node scripts/harness.mjs emit`, since a hook carries its levels
-from the emit, and `npm run meta` for the features page. The emit names
-each registered target worktree whose guards still hold the earlier levels
-and the command that brings it current
-([What a hook does in this instance](#what-a-hook-does-in-this-instance)).
+from the emit, and `npm run meta` for the features page. The same emit
+refreshes registered target worktrees whose guard levels differ or were
+never recorded. It names each worktree it writes or skips.
+[What a hook does in this instance](#what-a-hook-does-in-this-instance)
 The gate, and a command that holds a stop itself (the bounded probe
 wrapper, a re-dispatch, the review helper's launch, the driver before a
 phase), read the file when they run.
@@ -1397,6 +1478,15 @@ The kit brings two layers, and one of them is yours to keep or remove.
   mechanism needs any of it. It arrives switched on, because nobody has yet
   said which of it another owner wants, and removing it unasked would be as
   much a guess as imposing it.
+
+The author's `blocked-turn` rule tells a dispatched session to take its
+recommended action in the current turn. It waits when you ask it to pause
+or stop, when only you can clear a block, or when its own task is running
+and it has no other step to take. For a block that needs you, it states
+the block and the line that clears it once. You can remove the rule with
+`"unequip": ["blocked-turn"]`. The router has its own instruction for a
+block that needs you.
+[Decision](../UPSTREAM.md#upstream-pointers)
 
 `npm run features -- list` prints every rule under **Rules**: the ten
 feedback units, which are all the author's, and the shared role rules, each
@@ -1489,6 +1579,11 @@ selected by `"build": { "overlay": "build/overlay.json" }` in
 `dotln.config.json` (`"version": 1`).
 
 - With no overlay selected, emit preserves the default build.
+- The default executor equips `communication-intent` and `operator-check-in`.
+  It announces the next queued action, reads the messages already available
+  at a safe tool boundary, checks the queue's current revision, and proceeds
+  in the same turn. A veto or redirection applies before the item starts.
+  [Decision](../UPSTREAM.md#upstream-pointers)
 - The overlay is instance-owned and stays outside `KIT-MANIFEST.json`; its
   path and file SHA-256 appear in `.claude/harness-manifest.json`.
 - Repositories and classes remain in `dotln.config.json`, independently of
@@ -1594,6 +1689,14 @@ file must be a regular file contained in the launchpad.
 
 A planning pass runs here with the same commands as in core, using this
 instance's records.
+
+When filing an order against a registered repository, put its id in the
+leading metadata as `**Repository:** <id>` and end the title at the reader
+outcome. The start selects the base branch's tip. Use
+`**Repository:** <id> @ <full-commit>` when the work calls for a specific
+revision, such as a contract compiled against that commit. An order for
+the launchpad itself uses the version placeholder in its title and omits
+the repository line.
 
 In this section:
 
@@ -1788,7 +1891,11 @@ figure.
 
 The standing is `docs/evidence/WO-NNN/standing.md`, which the executor
 writes whenever it stops with its order unfinished, and replaces at the
-next stop. It holds:
+next stop. When you tell it to stop, pause or wait, it calls no tool and so
+writes no file: its answer says where the work stands, and you can ask it
+for the file
+([the stop and the standing file](../UPSTREAM.md#upstream-pointers)).
+The file holds:
 
 - the steps of the execution plan done;
 - the step in hand and its state;
@@ -1871,9 +1978,20 @@ Decisions:
 
 The follow-up register:
 
-- `npm run plan -- followups` pages the register; `--export <file>` exports
-  it; `--apply <batch.json>` applies dispositions against the revision read.
+- `npm run plan -- followups` pages the register. Use `--export <file>` to
+  export it and `--apply <file>` to record a disposition. The apply file
+  holds one JSON request or a nonempty array of requests against the same
+  register revision.
 - `npm run plan -- followups --sync` reconciles changed public sources.
+
+Each request has seven fields. Copy the listing's `revision` into
+`expectedRevision` and the row's `id` and `sourceRevision` into the fields
+of the same names. Set `status` to `open`, `deferred`, `allocated`,
+`declined`, `duplicate` or `settled` and explain the disposition in
+`reason`. For `open`, set `reopenWhen` to `null`. For every other status,
+give the condition for reopening. An `allocated` row's `targets` array
+names its filed work orders. A `duplicate` row names the one follow-up
+that carries it. Use an empty array for the other statuses.
 
 Local evidence:
 
@@ -1962,6 +2080,7 @@ the projections:
   a line.
 
 Decisions:
+[the fields of a follow-up request](../UPSTREAM.md#upstream-pointers),
 [a sequence may hold no order](evidence/WO-258/decisions.md#wo-258-d015),
 [a criteria list read as shorter than written is refused](evidence/WO-276/decisions.md#wo-276-d175--a-criteria-list-the-parser-reads-as-shorter-than-written-is-refused-by-every-reader-of-it-and-never-returned-shorter),
 [a wrapped line that opens a block](evidence/WO-276/decisions.md#wo-276-d199--the-block-opener-class-where-a-wrapped-line-opens-a-block-the-moved-readers-return-less-than-the-bases-line-readers-read-in-about-thirty-readers-and-in-no-committed-document-and-the-choice-of-repair-is-the-operators).
@@ -2001,13 +2120,15 @@ Which publish commands a session may run:
 - The emitted `.claude/settings.json` allows three publish helpers by their
   node spelling and nothing else: the one above,
   `node scripts/launchpad.mjs update --publish` and
-  `node scripts/worktree.mjs publish` (a target order's publication).
+  `node scripts/worktree.mjs publish` (an order's reviewed branch, and a
+  target order's publication).
 - Claude Code resolves a narrow allow rule before its auto-mode classifier,
   unless `autoMode.classifyAllShell` is set.
 - No rule admits raw `git push` or `gh`, and `npm run` has none.
 
 Decisions:
-[where each screen lists a context-mode match](evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4).
+[where each screen lists a context-mode match](evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4),
+[the reviewed branch's publish in the node spelling](../UPSTREAM.md#upstream-pointers).
 
 ### The seeds a pass reads
 
@@ -2451,11 +2572,13 @@ writes its report and a `.json` record to
 | `--model <name>` | Names a worker or a model of this instance's table (`npm run worker -- list` prints it; [What each worker runs](#what-each-worker-runs) says how to change it). |
 | `--effort <level>` | Names an effort for that one launch. Without `--model` and `--effort` the launch runs the `default` worker for that host. |
 | `--subject planning` | On a `planning/` branch, reviews that branch's planning documents and orders into `planning-<branch>/`: the name after `planning/`, any character but a letter, digit, dot, underscore or hyphen URL-escaped, so no two branches share it. |
-| `--capture <file>` | Gives the planning subject's criteria review the operator's dispatch, which the report answers item by item in an `## Items` table. |
+| `--capture <file>` | Gives the planning subject's criteria review the operator's dispatch, which assigns each item an ID for its typed disposition, location or reason, and note. |
 | `--target <id> --order WO-NNN` | Reviews a registered target's order on the target's base and worktree. |
 | `--since <tree>` | Starts a fresh round 1 over that base in a ladder of its own. |
 | `--part <letter>` | Names the part of an order in parts whose criteria are due. The brief tells the worker to judge the order's design frame and that part's own text, and that the other parts' criteria are not due. |
-| `--dry-run` | Prints the command line and the brief it would run. |
+| `--dry-run` | Previews the command, brief and batch plan. |
+| `--recut` | Assigns the two failed judgments of an order to a fresh criteria planner. Run the criteria worker again with `--recheck <planner-report>` for the refuter. |
+| `--prepare` | Allocates the request, pins its input tree and prints the worker prompt and assigned return slot for each batch. This consumes zero launches. |
 
 - The worker is told a budget of about 30 minutes and 120 tool calls and
   returns what it has as it nears either, well before the hard limits stop
@@ -2463,53 +2586,72 @@ writes its report and a `.json` record to
 - The review helper is the route to a Codex reviewer from a Claude session
   and to a Claude print reviewer from Codex, and needs that CLI installed
   and signed in.
+- A self-review of a built kit carries the matching compiled runtime into
+  its pinned checkout. The helper provisions locked dependencies from npm’s
+  offline cache or from the public npm archives retained by the kit build.
+  Each retained archive must match the digest in the pinned lockfile. If both
+  sources lack a required package, the helper reports the missing test runtime.
+  The pinned checkout carries no harness snapshot, so
+  `node scripts/harness.mjs check` and the authority evidence check report a
+  missing snapshot there. Run those two in the session's own checkout.
+- A round takes one request, bound to the tree it pinned. Until its report
+  is filed, the options that prepared or launched it resume that request on
+  that tree, and other options are refused. To review a newer tree or use
+  other options, start a fresh round 1 by naming its base with `--since`, or
+  give a recheck or a combined round the next `--round`
+  ([a round's second request](../UPSTREAM.md#upstream-pointers)).
 
-#### What a report must hold
+#### What a review result holds
 
-- A consistency report needs its `Traced consumers` table (changed contract,
-  consumer, command, result) with a generated pages row and a fixture
-  manifests row, or it is not recorded.
-- Required tables belong to actual report sections; tables quoted in code,
-  HTML or blockquotes do not satisfy the requirement.
-- When a round is split into batches, the merger reads required columns by
-  meaning, including accepted alternative headings and reordered columns.
-- Finding IDs stay unique across the merged result and leave room for a
-  later recheck's prefix. The helper validates the merged result before
-  filing it, including on the recorded-part route.
+The worker returns one JSON object with `schemaVersion: 2`, its assigned
+`requestId`, `findings`, `rechecks`, `filesRead`, `report`, `items` and
+`tracedConsumers`. All lists are required. Use an empty list for an unassigned
+field. The Markdown in `report` can contain examples. A re-cut assignment
+also requires a `recut` answer for each assigned key.
 
-#### Record an Agent worker's report
+Each assigned item has an ID, disposition (`acted on`, `reviewed`, `missing`
+or `deferred`), location or reason, and a separate note. A consistency review
+gives each traced consumer, changed contract, command and observation,
+including `generated-pages` and `fixture-manifests`. A recheck answers each
+assigned prior finding with `held` or `not-held` and its evidence. The next
+round can pass the filed report to `--recheck`. Previously filed v1 reports
+remain readable.
 
-The command's form:
+#### Record an in-session review
 
-```text
-npm run worker -- record --kind <kind> --round <N> --from <file> [--format prose|json] [--batch N] [--brief-sha256 <digest>]
-```
-
-For example:
-
-<!-- operator-commands aside: a session records the text an Agent worker returned -->
+<!-- operator-commands aside: a session prepares and records its review worker -->
 ```sh
-npm run worker -- record --kind criteria --round 1 --from <file> --format prose
+npm run worker -- review --kind criteria --round 1 --prepare
+npm run worker -- record --request "$request_id" --from "$return_slot"
 ```
 
-This writes an `Agent` worker's returned text to the same lane as the same
-record, with `--host`, `--model` and `--effort` for what ran and `--tree`
-for the tree it reviewed.
+Use the `requestId` and `returnSlot` printed for the batch as the two shell
+variables above. Give the worker its printed `prompt` and `inputDirectory`.
+Save the complete worker JSON to the assigned slot before running `record`.
+Supply the `--host`, `--model`, `--effort`, `--duration-ms` and `--tokens`
+the host reports. The record files what the session attests: a value left
+out is `unknown`, and a worker's name given to `--model` is filed as typed.
+For a split round, submit each batch under its own ID. The report appears
+after every batch has an accepted result.
 
-| Input | What happens |
-| --- | --- |
-| `--format prose` | For a prose report containing JSON examples. It preserves the report and adopts no example findings. |
-| `--format json` | For one structured result, including a fenced result followed by closing prose. Its findings and report field retain their meaning. Multiple possible results are refused, and so is a brace in the surrounding prose that opens no JSON object: put the chosen result alone in the input file. |
-| No `--format` | A whole JSON result (optionally fenced) and plain prose remain supported. Mixed text with a possible result, including one inside a same-line or multiline code span, is refused before anything is recorded, naming the two formats. |
+The launch route reads Claude’s successful structured output or Codex’s
+assigned final file. Repeating an accepted submission with identical bytes
+recovers its report. A conflicting submission leaves the first result in
+place. If rendering is interrupted after acceptance, run
+`npm run worker -- record --request "$request_id" --recover`. This reads the
+accepted batches and uses zero worker launches, including at the worker cap.
+The `record-input` setting controls how the command reports an
+incomplete return. Use `refuse`, `advise` or `off` in the root’s `stops` section.
+At `refuse` the command prints a refusal and exits nonzero. At `advise`, an
+instance's default, it prints an advisory and exits 0, and at `off` it exits 0
+in silence. At every level the review stays incomplete until a valid result
+is accepted, so check for the filed report where the exit status is 0.
 
-Position and schema validity do not decide whether an object is an example.
-The record's `inputFormat` names the caller's selection, or `auto` when
-omitted.
-
-Decisions:
-[a review launch names the part whose criteria are due](evidence/WO-276/decisions.md#wo-276-d023--a-review-launch-names-the-part-whose-criteria-are-due),
-[batch tables and unique finding identities](evidence/WO-257/decisions.md#wo-257-d041--preserve-batch-table-semantics-and-unique-finding-identities),
-[an embedded possible result needs declared intent](evidence/WO-255/decisions.md#wo-255-d042--every-embedded-possible-result-requires-declared-intent).
+A return the recorder refuses is not kept. The command says why, discards a
+launched worker's output and clears the session's slot. Keep the worker's
+reply until its record is accepted, then save the corrected result to the
+same slot and run `record` again, or have the worker restate its result
+([refused returns and unattested values](../UPSTREAM.md#upstream-pointers)).
 
 ### The review ladder
 
@@ -2916,9 +3058,8 @@ gives it ([Stops](#stops)). Until you set one:
   advises here, and its message is not judged. Set `target-classification`
   to `refuse` to have such a commit denied.
 
-A registered target worktree's guards answer at the same levels, which
-their bundle takes from this launchpad at
-`node scripts/harness.mjs emit --target <worktree>`:
+A registered target worktree's guards carry the launchpad's levels from
+the most recent emit that wrote its bundle.
 
 | A target worktree's guard | For |
 | --- | --- |
@@ -2954,17 +3095,28 @@ their bundle takes from this launchpad at
   guard cannot read, which is answered as a line the classifier cannot
   read (above).
 - A guard that cannot reach this launchpad's runtime allows the call and
-  says that nothing there is being judged, and that the emit above, run
-  from the launchpad, installs it again. Set `target-runtime` to `refuse`
-  to have every call denied instead.
-- The guards carry the levels of their own last emit. After you change a
-  line of the `stops` section, `node scripts/harness.mjs emit` and
-  `check`, run in the launchpad, name each registered target worktree
-  whose guards still answer at the earlier levels, with the stops that
-  differ and the emit that brings it current; so does
-  `node scripts/harness.mjs check --target <worktree>`. A worktree
-  installed by an earlier kit recorded no levels and is named by neither
-  until its next emit.
+  reports that it could not judge the call. Its message names
+  `node scripts/harness.mjs emit --target <worktree>`, run from the
+  launchpad, to reinstall the guard. Set `target-runtime` to `refuse`
+  to deny calls while the runtime is unavailable.
+- The emit that finishes a launchpad update also refreshes every registered
+  target whose guards have different or unrecorded levels. It takes that
+  worktree's writer reservation while it installs the bundle. The output
+  names each worktree written and each one skipped because its directory
+  is gone, its bundle could not be written, or a session holds the writer.
+  After the directory or bundle is available or the session releases its
+  writer, run `node scripts/harness.mjs emit` in the launchpad to retry.
+  The launchpad's `check` and `check --target <worktree>` report levels
+  still behind. A worktree whose levels match is not written, so its
+  guards go on running the kit release that last installed them. To
+  install the current guards there, run
+  `node scripts/harness.mjs emit --target <worktree>` from the launchpad
+  while no session is working in that worktree.
+- A target's Read tool follows links to determine where a file is. For
+  a file in the launchpad's main checkout it applies the launchpad's file
+  rules. Credential names and harness state retain their protections.
+  A link into a directory outside both checkouts meets the user-settings
+  stop. [Guard refresh and Read decisions](../UPSTREAM.md#upstream-pointers)
 - `analysis:` and `operator override:` typed in a target worktree's session
   reach its guards: the bundle's one prompt hook records them, and each
   guard reads them before it judges.
@@ -3107,16 +3259,101 @@ signed in to:
 
 #### An operator's question
 
-An unprefixed operator message that ends in a question mark is journaled
-with the class `question`, by its form alone.
+You can message a working session in ordinary language. With the author's
+`question-pathways` rule equipped, the role asks the session to reply in one
+short paragraph of visible chat text before its next tool call.
+[Rules a pass records](#rules-a-pass-records)
 
-- Claude's hook adds a note to that turn: the next message answers it, with
-  the evidence, either why the current course is right or what the question
-  changes and what the session will now do differently, and the session
-  keeps working. An action the message also asks for, a pause included, is
-  done.
-- Under Codex the role text carries the same two answers.
-- A question records no rule ([Rules a pass records](#rules-a-pass-records)).
+When your message arrives alongside a tool result, the role asks for that
+reply alone, in one short sentence under 200 characters. Claude's API can
+return a longer note written between tool calls as a progress update, and
+Claude Code then shows you the API's summary. In the sample from Claude Code
+2.1.332 to 2.1.337, 760 of 761 notes kept as text after a tool result were
+under 200 characters. A stored summary gives no original character count.
+[Replies the host keeps and replaces](../UPSTREAM.md#upstream-pointers)
+[What the length measurement establishes](../UPSTREAM.md#upstream-pointers)
+[Progress updates in Claude's API](https://platform.claude.com/docs/en/build-with-claude/thinking)
+
+If you are simply observing the work, the session acknowledges what you
+reported before checking the worktree. You can ask for a progress report
+when you want detail. Messages delivered together get one answer based on
+what you could see when you sent them. The session then takes the next
+step, or starts nothing more when you ask it to stop or wait.
+`conversation only:` marks a message that changes no work. An unprefixed
+message ending in a question mark is journaled as `question`. That class
+describes its form and decides no answer or rule.
+[Guidance for observations](../UPSTREAM.md#upstream-pointers)
+[Acknowledging an observation before checking the worktree](../UPSTREAM.md#upstream-pointers)
+
+Claude's prompt hook dates its observation when it finds no recorded Stop
+after the preceding prompt. It follows that line with the answer reminder
+when the rule is equipped. The opening prompt keeps its facts block.
+Codex gives the instruction in the role text. Copilot reuses the Claude
+registration and its behavior on these messages remains unobserved.
+[Role and hook checks](../UPSTREAM.md#upstream-pointers)
+
+Claude Code can queue a message typed during a turn until a boundary
+after a tool call or until the turn ends. The hook's observation time and
+the time the model receives it can differ. In Claude Code 2.1.275 and
+later, press **Ctrl+Enter** to send queued input at once. In terminals
+that cannot distinguish Ctrl+Enter
+from Enter, press **Ctrl+X**, then **Ctrl+S**.
+[Claude Code interactive mode](https://code.claude.com/docs/en/interactive-mode#when-claude-code-sends-what-you-queued)
+
+A message sent while the hook of the prompt before it is still running
+waits longest. That hook runs for about a second after a dispatch phrase.
+In eleven recorded sessions on Claude Code 2.1.335 and 2.1.336, the host
+held such a message until the running turn ended and then sent it as a
+prompt of its own. Until it had gone out, the host passed nothing typed
+after it to the running turn, a request to stop included. In three
+sessions that typed the next message after the turn's first model request,
+the host held nothing: each message reached the running turn when the
+running tool call returned.
+[Queue observations](../UPSTREAM.md#upstream-pointers)
+[Sessions with a clear queue](../UPSTREAM.md#upstream-pointers)
+
+Core work orders can explicitly run
+`DOTLN_LIVE_HARNESS=1 node scripts/operator-turn-episode.mjs` to record
+three signed-in Claude Code terminals. Each dispatch gets six attempts to
+obtain its three starts. Re-running the command resumes that dispatch's
+series. An order records its series at a handoff and reports it. A
+verification and a final review start no session, and no count of these
+runs passes or returns an order. The command trusts each disposable starter
+and spends the signed-in account's model tokens. A normal instance gate
+runs no such session.
+[Startup accounting](../UPSTREAM.md#upstream-pointers)
+
+At `xhigh`, a three-terminal exercise used 0 h 3 min (3.06 minutes) and
+680,616 tokens at `claude-fable-5-2`. Measured series at `claude-opus-5-5`
+ranged from 0 h 2 min (1.73 minutes) and 550,330 tokens to 0 h 7 min
+(6.85 minutes) and 1,587,558 tokens. The measured request-to-first-words
+times ranged from 1.549 to 17.728 seconds at `xhigh`.
+[Per-run costs and results](../UPSTREAM.md#upstream-pointers)
+[Earlier series](../UPSTREAM.md#upstream-pointers)
+[First repair sample](../UPSTREAM.md#upstream-pointers)
+[Earlier handoff sample](../UPSTREAM.md#upstream-pointers)
+[Final handoff sample](../UPSTREAM.md#upstream-pointers)
+
+Four three-terminal Opus 5.5 exercises at `max` each took 0 h 7 min or
+0 h 8 min (7.14 to 7.66 minutes) and used 819,922 to 898,593 tokens. Where
+words appeared before the following delivery, the waits ranged from 5.974
+to 81.332 seconds. One Fable 5.2 exercise at `max` took 0 h 13 min
+(13.12 minutes) and 1,045,915 tokens, with waits of 19.214 to 210.779
+seconds. At `max`, sessions answered the early message in their own text
+before their next tool call in one of nine runs while the role named no
+length, and in six of six once it did, three at each model.
+[Max-effort measurements](../UPSTREAM.md#upstream-pointers)
+[Fourth verification's series](../UPSTREAM.md#upstream-pointers)
+[Max-effort series with the length named](../UPSTREAM.md#upstream-pointers)
+[Fable 5.2 series at max](../UPSTREAM.md#upstream-pointers)
+
+In the Fable 5.2 exercise one of the three sessions wrote its standing file
+after the stop message. The role has since told an executor to call no tool
+there. In the one series recorded since, three Opus 5.5 terminals at
+`xhigh`, each session answered the stop and called no tool before its turn
+ended. No session at `max` has run with that sentence.
+[The stop and the standing file](../UPSTREAM.md#upstream-pointers)
+[Series recorded with the stop sentence](../UPSTREAM.md#upstream-pointers)
 
 #### Codex after compaction
 
@@ -3151,10 +3388,13 @@ under `SubagentStop` or `UserPromptSubmit`
 
 #### A blocked turn
 
-When only the operator can clear what blocks a session, every role's text
-says to state the block and the one line that clears it in a single message
-and end the turn, since the host holds a `!` command the operator types
-until the turn ends.
+The author’s rule tells the executor, verifier, reviewer, release closer,
+planner and refuter to take their recommended action in the same turn.
+They wait on an operator pause or stop, a block only the operator can clear,
+or their own task when they have no other step. For an operator-only block
+they state what clears it once. The router keeps its own instruction to
+state the block and its clearing line and end the turn so the host can
+deliver the operator’s `!` command.
 
 ## Attestations
 
@@ -3215,7 +3455,8 @@ files; a re-emit regenerates the bundle from the runtime.
   `UPSTREAM.md`, the license files and `THIRD_PARTY_NOTICES`.
 - These documents: `docs/product/07-execution-guide.md`,
   `docs/product/operator-reference.md`,
-  `docs/product/08-publication-compiler.md`, `docs/PLAYBOOK.md`, this guide
+  `docs/product/08-publication-compiler.md`, `docs/product/14-how-work-runs.md`,
+  `docs/PLAYBOOK.md`, this guide
   (`docs/KIT.md`), the operator commands page generated from it
   (`docs/OPERATOR.md`) and
   `docs/publication/implementation-overlay-template.md`.
@@ -3921,8 +4162,11 @@ opens the pull request without the publish
      `main` to `origin/main` and runs bootstrap; main stays ready for the
      next worktree. Bootstrap prepares local dependencies and harness files
      without generating the tracked lineage index on main.
-   - It refuses a dirty tree, a non-fast-forward or a checkout other than
-     `main`, naming the fact.
+   - A dirty checkout refuses with `update --finish requires a clean tree`
+     and lists each path as Git reports it, including untracked files and
+     both names of a rename. Commit, move or remove the listed changes,
+     then run the same command again. A non-fast-forward or a checkout on
+     another branch also refuses and names the reason.
    - A read or fetch past its bound, ten minutes unless
      `--fetch-timeout <seconds>` says otherwise, is refused with the
      checkout unchanged and prints the by-hand finish:
@@ -3947,6 +4191,7 @@ opens the pull request without the publish
   planning branch.
 
 Decisions:
+[the paths that keep an update from finishing](../UPSTREAM.md#upstream-pointers),
 [passes take no update unasked, and the opt-out](evidence/WO-258/decisions.md#wo-258-d005),
 [a host's surfaces through an update](evidence/WO-258/decisions.md#wo-258-d004),
 [the emit recognizes the instance's recorded Codex bytes](evidence/WO-282/decisions.md#wo-282-d002--codex-ownership-follows-recorded-bytes-through-a-starter-merge),
@@ -4025,7 +4270,8 @@ Declared instance actions are assessed as manual work after the merge
 Decisions:
 [the host report and the preview's floor lines](evidence/WO-276/decisions.md#wo-276-d060--part-h-as-built-the-host-report-a-kit-roots-host-check-sized-to-its-carried-tasks-the-previews-floor-lines-the-compilers-failure-and-the-attributes-seed),
 [how the report marks a fact it cannot read and what it withholds](evidence/WO-276/decisions.md#wo-276-d131--the-repair-of-ver-002-ten-findings-in-code-each-closed-as-the-class-it-names),
-[the preview lists the files both sides changed, and a surface the instance's emit wrote is re-emitted](evidence/WO-276/decisions.md#wo-276-d065--part-i-as-built-an-updates-merge-keeps-the-instances-bytes-the-preview-lists-the-files-both-sides-changed-a-surface-the-instances-emit-wrote-is-re-emitted-and-every-spelling-of-a-worker-launch-counts).
+[the preview lists the files both sides changed, and a surface the instance's emit wrote is re-emitted](evidence/WO-276/decisions.md#wo-276-d065--part-i-as-built-an-updates-merge-keeps-the-instances-bytes-the-preview-lists-the-files-both-sides-changed-a-surface-the-instances-emit-wrote-is-re-emitted-and-every-spelling-of-a-worker-launch-counts),
+[the preview says which side of the harness manifest to keep](evidence/WO-282/decisions.md#wo-282-d003--the-preview-identifies-the-manifest-side-to-keep).
 
 ### What the update's publish checks
 
@@ -4105,7 +4351,8 @@ These histories cannot be judged:
 
 Decisions:
 [an update's merge keeps the instance's bytes](evidence/WO-276/decisions.md#wo-276-d065--part-i-as-built-an-updates-merge-keeps-the-instances-bytes-the-preview-lists-the-files-both-sides-changed-a-surface-the-instances-emit-wrote-is-re-emitted-and-every-spelling-of-a-worker-launch-counts),
-[the publish takes the revision it is told, and the instance's bytes are those of the commits the branch holds](evidence/WO-276/decisions.md#wo-276-d068--the-thirteenth-critic-the-sixth-attack-on-part-i-and-rolling-review-21-judged-the-publish-takes-the-revision-it-is-told-and-the-instances-bytes-are-those-of-the-commits-the-branch-holds).
+[the publish takes the revision it is told, and the instance's bytes are those of the commits the branch holds](evidence/WO-276/decisions.md#wo-276-d068--the-thirteenth-critic-the-sixth-attack-on-part-i-and-rolling-review-21-judged-the-publish-takes-the-revision-it-is-told-and-the-instances-bytes-are-those-of-the-commits-the-branch-holds),
+[a grafts file that hides the merge base is named in the refusal](evidence/WO-282/decisions.md#wo-282-d005--an-unreadable-grafted-history-names-its-actual-cause).
 
 ### Preview a named starter release
 
@@ -4346,12 +4593,8 @@ Review that re-emit with this instance's configuration and overlay.
 
 Decisions:
 [a surface the instance's emit wrote is re-emitted](evidence/WO-276/decisions.md#wo-276-d065--part-i-as-built-an-updates-merge-keeps-the-instances-bytes-the-preview-lists-the-files-both-sides-changed-a-surface-the-instances-emit-wrote-is-re-emitted-and-every-spelling-of-a-worker-launch-counts),
-[the runtime is compared first](evidence/WO-276/decisions.md#wo-276-d174--kit-verification-and-an-updates-plan-compare-every-carried-compiled-runtime-file-before-any-of-the-instances-code-runs).
-
-The current update rules are recorded in
-[the manifest preview decision](evidence/WO-282/decisions.md#wo-282-d003--the-preview-identifies-the-manifest-side-to-keep),
-[the runtime inventory decision](evidence/WO-282/decisions.md#wo-282-d004--the-runtime-guard-covers-all-three-manifest-inventories)
-and [the grafts diagnostic decision](evidence/WO-282/decisions.md#wo-282-d005--an-unreadable-grafted-history-names-its-actual-cause).
+[the runtime is compared first](evidence/WO-276/decisions.md#wo-276-d174--kit-verification-and-an-updates-plan-compare-every-carried-compiled-runtime-file-before-any-of-the-instances-code-runs),
+[the comparison covers the runtime files of the prior, incoming and pending kits](evidence/WO-282/decisions.md#wo-282-d004--the-runtime-guard-covers-all-three-manifest-inventories).
 
 ## Opting in to instance actions
 
@@ -4751,6 +4994,48 @@ npm run resume -- accept-overrun <wallClockMs|completeRuns|subagentCap> --ceilin
 
 Decisions:
 [a cap accepted for one dispatch is read by every counter of that dispatch](evidence/WO-276/decisions.md#wo-276-d016--a-cap-accepted-for-one-dispatch-is-read-by-every-counter-of-that-dispatch-step-a11).
+
+### When an order keeps failing
+
+`npm run resume -- status` shows how many verifications and final reviews
+have failed since the order was activated. The count starts at zero and a
+pass preserves it. In core, the third failure holds the order. Status shows
+`held` and prints the release command with a suggested ceiling. The owner
+can authorize another repair by raising the ceiling above the current
+count. The session records the owner's words and reason with the command
+below. A ceiling of 4 on a count of 3 permits one more failure.
+
+<!-- operator-commands aside: a session records the owner's release of a held order -->
+```sh
+npm run resume -- accept-overrun failedJudgments --ceiling 4 --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>
+```
+
+In an exported instance, the third failure prints an advisory and an
+attended session can continue with `resume: fix`. A drive stops before its
+next repair. Its message gives the owner three ways to proceed. Run the
+repair in the order's worktree, authorize a higher ceiling for this
+activation, or set `"stops": {"judgment-bound": "off"}` in
+`dotln.config.json`. The drive reads that setting on its next attempt.
+Releasing a hold already recorded at `refuse` requires the owner's ceiling
+acceptance. [How the hold and release work](../UPSTREAM.md#upstream-pointers)
+
+### Reconsidering the evidence after two failed judgments
+
+On the second failed judgment, `resume: fix` names the two reports and the
+commands for a fresh planner and refuter. They judge every returned item,
+including a blocker without a criterion number. The planner names a repair
+or writes a replacement criterion that preserves the supported inputs,
+observable, command and objective. The refuter checks the proposal against
+the filed order and reports. A smaller promise requires an exact passage
+the owner put in the filed order.
+
+Apply the admitted text verbatim and run `npm run plan -- amend-order
+WO-NNN --recut <refuter-report>`. The binding records the two worker rounds
+and the evidence the change retires. The owner can withdraw it using the
+row and command shown by `npm run resume -- status`. On `repair-complete`,
+an open item refuses in core, records one advisory at `advise`, and records
+at `off`. A later pair or a current owner waiver of the returned criterion
+can settle it.
 
 ### A criterion nothing can meet, waivers and retractions
 

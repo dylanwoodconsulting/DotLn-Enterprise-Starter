@@ -12,28 +12,38 @@ import {
   rmSync,
   statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
+import { spawnGit } from "./lib/git.mjs";
 import { TOOL_ROOT, docPath } from "./lib/config.mjs";
-import { write } from "./lib/helpers.mjs";
+import { sha256Hex, write } from "./lib/helpers.mjs";
 import {
   checkTargetHarness,
   emitTargetHarness,
   targetLevelDrift,
   targetLevelDriftLines,
 } from "./lib/harness.mjs";
+import {
+  phaseActor,
+  phaseWriterView,
+  releasePhaseWriter,
+} from "../packages/skeleton/dist/src/harness-host.js";
 import { contributorConfiguredProgram } from "../packages/skeleton/dist/src/loadouts/contributor.js";
 import {
   cloneMapPath,
+  launchpadInvocation,
   orderHostRules,
   readTargetStart,
   registeredTargetWorktrees,
   reviewedTargetSubject,
   staleOrderHostRules,
   targetRegistryPath,
+  targetStartPlan,
 } from "./lib/target-worktrees.mjs";
-import { readControl } from "./lib/control-store.mjs";
+import { eventsForOrder, readControl } from "./lib/control-store.mjs";
 import { closeoutScope } from "./lib/closeout-scope.mjs";
 import {
   gateTreeHash,
@@ -56,6 +66,505 @@ import {
 // A failed review names its basis in its findings block (WO-249).
 const failBasis =
   '\n<!-- dotln-findings:start -->\n[{"id": "F1", "route": "blocking", "class": "escape", "summary": "A fixture regression.", "basis": {"regression": "the fixture behavior main had"}, "reproduction": "docs/evidence/WO-999/regression.md"}]\n<!-- dotln-findings:end -->\n';
+
+for (const scenario of [
+  "remote advanced",
+  "fetch failed",
+  "fetch timed out",
+  "no origin",
+  "explicit pin",
+  "clone hooks and upload program",
+  "SHA-256 remote advanced",
+  "partial clone",
+  "origin has two configured URLs",
+  "origin path ends in a space",
+  "literal settings refuse the start",
+]) {
+  test(`target start base and activation when ${scenario}`, () =>
+    withFixture(
+      (f) => {
+        const branch = "delivery";
+        const remote = git(f.clone, "remote", "get-url", "origin");
+        git(f.clone, "checkout", "-qb", branch);
+        git(f.clone, "push", "-qu", "origin", branch);
+        if (scenario === "partial clone") {
+          git(remote, "config", "uploadpack.allowFilter", "true");
+          renameSync(f.clone, join(f.base, "seed-target"));
+          git(
+            f.base,
+            "clone",
+            "-q",
+            "--filter=blob:none",
+            "--branch",
+            branch,
+            `file://${remote}`,
+            f.clone,
+          );
+          git(f.clone, "config", "user.name", "Fixture");
+          git(f.clone, "config", "user.email", "fixture@example.invalid");
+          assert.equal(
+            git(f.clone, "config", "--get", "remote.origin.promisor"),
+            "true",
+          );
+        }
+        const cached = git(
+          f.clone,
+          "rev-parse",
+          `refs/remotes/origin/${branch}`,
+        );
+        git(f.clone, "commit", "--allow-empty", "-qm", "Local branch only");
+        const local = git(f.clone, "rev-parse", "HEAD");
+        const peer = join(f.base, "peer");
+        git(f.base, "clone", "-q", "--branch", branch, remote, peer);
+        for (const subject of ["First remote change", "Second remote change"]) {
+          write(peer, "remote.txt", subject);
+          git(peer, "add", "remote.txt");
+          git(
+            peer,
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "commit",
+            "-qm",
+            subject,
+          );
+        }
+        if (scenario === "origin path ends in a space") {
+          const configured = `${remote} `;
+          renameSync(remote, configured);
+          git(f.base, "clone", "--bare", "-q", configured, remote);
+          git(f.clone, "remote", "set-url", "origin", configured);
+          git(peer, "remote", "set-url", "origin", configured);
+        }
+        git(peer, "push", "-q", "origin", branch);
+        const tip = git(peer, "rev-parse", "HEAD");
+        if (scenario === "SHA-256 remote advanced")
+          assert.equal(tip.length, 64);
+        const hasTip = () =>
+          spawnGit(["-C", f.clone, "cat-file", "-e", tip], {
+            env: { ...f.env, GIT_ALLOW_PROTOCOL: "" },
+            stdio: "ignore",
+          }).status === 0;
+        assert.equal(hasTip(), false);
+        if (scenario === "literal settings refuse the start") {
+          f.config.repositories.target.hostRules = "literal";
+          write(f.main, ".claude/settings.local.json", "{broken");
+        }
+
+        f.config.repositories.target.baseBranch = branch;
+        write(f.main, "dotln.config.json", JSON.stringify(f.config));
+        if (scenario !== "explicit pin")
+          write(
+            f.main,
+            f.order,
+            readFileSync(join(f.main, f.order), "utf8").replace(
+              ` @ ${f.baseCommit}`,
+              "",
+            ),
+          );
+        if (scenario === "origin has two configured URLs") {
+          git(
+            f.clone,
+            "config",
+            "--add",
+            "remote.origin.url",
+            join(f.base, "secondary.git"),
+          );
+          git(f.clone, "config", "remote.origin.pushurl", remote);
+          assert.equal(git(f.clone, "remote", "get-url", "origin"), remote);
+        }
+        if (scenario === "fetch failed")
+          git(
+            f.clone,
+            "remote",
+            "set-url",
+            "origin",
+            join(f.base, "absent.git"),
+          );
+        if (scenario === "fetch timed out")
+          write(
+            f.main,
+            `${f.config.roots.control}/time-limits.json`,
+            JSON.stringify({
+              limits: { "worktree.target-start-fetch": { set: 1 } },
+            }),
+          );
+        if (scenario === "no origin")
+          git(f.clone, "remote", "remove", "origin");
+        const hooks = join(f.base, "fixture-hooks");
+        const uploadMarker = join(f.base, "upload-ran");
+        const hookMarker = join(f.base, "hook-ran");
+        if (scenario === "clone hooks and upload program") {
+          mkdirSync(hooks);
+          const script = (name, marker) =>
+            writeFileSync(join(hooks, name), `#!/bin/sh\ntouch "${marker}"\n`, {
+              mode: 0o700,
+            });
+          script("upload", uploadMarker);
+          script("post-checkout", hookMarker);
+          git(
+            f.clone,
+            "config",
+            "remote.origin.uploadpack",
+            join(hooks, "upload"),
+          );
+          git(f.clone, "config", "core.hooksPath", hooks);
+        }
+        git(f.main, "add", "-A");
+        git(f.main, "commit", "-qm", "File order for the delivery branch");
+        git(f.main, "push", "-q", "origin", "main");
+        f.mapClone();
+        const trace = join(f.base, "start-trace.jsonl");
+        const run = f.call(
+          f.main,
+          f.main,
+          "worktree",
+          ["start", "WO-999", f.order],
+          scenario === "partial clone" ? { GIT_TRACE2_EVENT: trace } : {},
+        );
+        if (scenario === "literal settings refuse the start") {
+          assert.notEqual(run.status, 0);
+          assert.match(run.stderr, /settings.local.json/u);
+          assert.equal(hasTip(), false);
+          assert.equal(existsSync(f.target), false);
+          return;
+        }
+        f.ok(run);
+        if (scenario === "partial clone") {
+          const commands = readFileSync(trace, "utf8")
+            .trim()
+            .split("\n")
+            .map((line) => JSON.parse(line));
+          assert.ok(
+            commands.some(
+              (event) => event.event === "cmd_name" && event.name === "fetch",
+            ),
+          );
+          assert.ok(
+            !commands.some(
+              (event) =>
+                event.event === "cmd_name" &&
+                event.name === "fetch" &&
+                event.hierarchy.includes("/"),
+            ),
+          );
+          assert.equal(
+            readFileSync(join(f.target, "remote.txt"), "utf8"),
+            "Second remote change",
+          );
+        }
+        const fallback = [
+          "fetch failed",
+          "fetch timed out",
+          "no origin",
+        ].includes(scenario);
+        const expected =
+          scenario === "no origin"
+            ? local
+            : fallback
+              ? cached
+              : scenario === "explicit pin"
+                ? f.baseCommit
+                : tip;
+        assert.equal(git(f.target, "rev-parse", "HEAD"), expected);
+        assert.equal(git(f.clone, "rev-parse", `refs/heads/${branch}`), local);
+        if (scenario !== "no origin")
+          assert.equal(
+            git(f.clone, "rev-parse", `refs/remotes/origin/${branch}`),
+            cached,
+          );
+        const advisory = (run.stdout + run.stderr)
+          .split("\n")
+          .filter((line) => /advisory.*fetch/iu.test(line));
+        assert.equal(advisory.length, fallback ? 1 : 0);
+        if (fallback) {
+          assert.ok(advisory[0].includes(expected), advisory[0]);
+          assert.ok(
+            advisory[0].includes(
+              git(f.clone, "show", "-s", "--format=%cI", expected),
+            ),
+            advisory[0],
+          );
+        }
+        const activated = eventsForOrder(
+          readControl(f.orderRoot),
+          "WO-999",
+        ).find((event) => event.type === "WorkOrderActivated");
+        assert.equal(activated.baseCommit, expected);
+        for (const root of [f.main, f.orderRoot])
+          assert.equal(
+            JSON.parse(readFileSync(targetRegistryPath(root), "utf8"))[f.target]
+              .baseCommit,
+            expected,
+          );
+        assert.equal(existsSync(uploadMarker), false);
+        assert.equal(existsSync(hookMarker), false);
+      },
+      {
+        targetObjectFormat:
+          scenario === "SHA-256 remote advanced" ? "sha256" : undefined,
+      },
+    ));
+}
+
+function checkIncompleteCachedCheckout(miss) {
+  return withFixture((f) => {
+    const remote = git(f.clone, "remote", "get-url", "origin");
+    git(f.clone, "checkout", "-qb", "delivery");
+    write(f.clone, "old.txt", "only the parent needs this file\n");
+    git(f.clone, "add", "old.txt");
+    git(f.clone, "commit", "-qm", "Add historical file");
+    git(f.clone, "rm", "-q", "old.txt");
+    write(f.clone, "delivery-only.txt", "cached content\n");
+    git(f.clone, "add", "delivery-only.txt");
+    git(f.clone, "commit", "-qm", "Add delivery file");
+    git(f.clone, "push", "-qu", "origin", "delivery");
+    const cached = git(f.clone, "rev-parse", "HEAD");
+    const blob = git(f.clone, "rev-parse", "HEAD:delivery-only.txt");
+
+    const seed = join(f.base, "seed-target");
+    renameSync(f.clone, seed);
+    git(remote, "config", "uploadpack.allowFilter", "true");
+    git(
+      f.base,
+      "clone",
+      "-q",
+      "--filter=blob:none",
+      `file://${remote}`,
+      f.clone,
+    );
+    assert.equal(
+      git(f.clone, "rev-parse", "refs/remotes/origin/delivery"),
+      cached,
+    );
+    const address =
+      miss === "offline" ? join(f.base, "offline.git") : `file://${remote}`;
+    git(f.clone, "remote", "set-url", "origin", address);
+    if (miss === "timed-out")
+      write(
+        f.main,
+        `${f.config.roots.control}/time-limits.json`,
+        JSON.stringify({
+          limits: { "worktree.target-start-fetch": { set: 1 } },
+        }),
+      );
+    f.config.repositories.target.baseBranch = "delivery";
+    write(f.main, "dotln.config.json", JSON.stringify(f.config));
+    write(
+      f.main,
+      f.order,
+      readFileSync(join(f.main, f.order), "utf8").replace(
+        ` @ ${f.baseCommit}`,
+        "",
+      ),
+    );
+    git(f.main, "add", "-A");
+    git(f.main, "commit", "-qm", "File unpinned delivery order");
+    git(f.main, "push", "-q", "origin", "main");
+    f.mapClone();
+
+    const hooks = join(f.base, "clone-hooks");
+    const marker = join(f.base, "clone-program-ran");
+    const rewritten = join(f.base, "unselected.git");
+    mkdirSync(hooks);
+    for (const name of ["upload", "post-checkout"])
+      writeFileSync(join(hooks, name), `#!/bin/sh\ntouch "${marker}"\n`, {
+        mode: 0o700,
+      });
+    git(f.clone, "config", "core.hooksPath", hooks);
+    git(f.clone, "config", "remote.origin.uploadpack", join(hooks, "upload"));
+    git(f.clone, "config", `url.file://${rewritten}.insteadOf`, address);
+    const refs = git(f.clone, "show-ref");
+    const date = git(seed, "show", "-s", "--format=%cI", cached);
+    const trace = join(f.base, "checkout-trace.jsonl");
+    const run = f.call(
+      f.main,
+      f.main,
+      "worktree",
+      ["start", "WO-999", f.order],
+      { GIT_TRACE2_EVENT: trace },
+    );
+    assert.notEqual(run.status, 0);
+    const advisory = (run.stdout + run.stderr)
+      .split("\n")
+      .filter((line) => /advisory.*fetch/iu.test(line));
+    assert.equal(advisory.length, 1);
+    assert.ok(
+      advisory[0].includes(cached) && advisory[0].includes(date),
+      advisory[0],
+    );
+    assert.ok(
+      run.stderr.includes(
+        `restore the missing objects for ${cached} in the registered clone, including ${blob}`,
+      ),
+      run.stderr,
+    );
+    assert.equal(readTargetStart(f.main, "WO-999").baseCommit, cached);
+    assert.equal(existsSync(f.target), false);
+    assert.equal(existsSync(f.orderRoot), false);
+    assert.deepEqual(registeredTargetWorktrees(f.main), []);
+    assert.equal(eventsForOrder(readControl(f.main), "WO-999").length, 0);
+    assert.equal(git(f.clone, "show-ref"), refs);
+    assert.equal(existsSync(marker), false);
+    const traceText = readFileSync(trace, "utf8");
+    assert.ok(!traceText.includes(rewritten));
+    const events = traceText
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    assert.ok(
+      !events.some(
+        (e) =>
+          e.event === "start" &&
+          e.argv.includes("worktree") &&
+          e.argv.includes("add"),
+      ),
+      "no worktree creation before every checkout object is present",
+    );
+    assert.ok(
+      !events.some(
+        (e) =>
+          e.event === "cmd_name" &&
+          e.name === "fetch" &&
+          e.hierarchy.includes("/"),
+      ),
+      "no lazy Git fetch from the clone",
+    );
+
+    git(
+      seed,
+      "commit",
+      "--allow-empty",
+      "-qm",
+      "Advance the origin before retry",
+    );
+    git(seed, "push", "-q", "origin", "delivery");
+    assert.equal(
+      git(f.clone, "hash-object", "-w", join(seed, "delivery-only.txt")),
+      blob,
+    );
+    f.start();
+    assert.equal(git(f.target, "rev-parse", "HEAD"), cached);
+    assert.equal(
+      eventsForOrder(readControl(f.orderRoot), "WO-999").find(
+        (e) => e.type === "WorkOrderActivated",
+      ).baseCommit,
+      cached,
+    );
+    for (const root of [f.main, f.orderRoot])
+      assert.equal(
+        JSON.parse(readFileSync(targetRegistryPath(root), "utf8"))[f.target]
+          .baseCommit,
+        cached,
+      );
+    assert.equal(existsSync(marker), false);
+    assert.equal(
+      readFileSync(join(f.target, "delivery-only.txt"), "utf8"),
+      "cached content\n",
+    );
+  });
+}
+
+test("an offline partial clone names its missing object and resumes at its cached commit", () =>
+  checkIncompleteCachedCheckout("offline"));
+test("a reachable partial clone names its missing object after a fetch timeout and resumes at its cached commit", () =>
+  checkIncompleteCachedCheckout("timed-out"));
+
+test("activation of an unpinned order needs its started worktree", () =>
+  withFixture((f) => {
+    write(
+      f.main,
+      f.order,
+      readFileSync(join(f.main, f.order), "utf8").replace(
+        ` @ ${f.baseCommit}`,
+        "",
+      ),
+    );
+    f.mapClone();
+    const run = f.call(f.main, f.main, "resume", [
+      "activate",
+      "WO-999",
+      f.order,
+    ]);
+    assert.notEqual(run.status, 0);
+    assert.match(run.stderr, /worktree start/u);
+    assert.equal(readControl(f.main).orders.has("WO-999"), false);
+  }));
+
+test("a target start plan resolves a fetched, cached or local base", () =>
+  withFixture((f) => {
+    f.mapClone();
+    const plan = (fetchCommit) =>
+      targetStartPlan(f.main, { id: "target" }, "WO-999", { fetchCommit });
+    const cached = git(f.clone, "rev-parse", "origin/main");
+    git(f.clone, "commit", "--allow-empty", "-qm", "Local change");
+    const local = git(f.clone, "rev-parse", "HEAD");
+    const readBase = ({ baseCommit, resolvedFrom }) => [
+      baseCommit,
+      resolvedFrom,
+    ];
+    assert.deepEqual(readBase(plan(() => f.baseCommit)), [
+      f.baseCommit,
+      "origin",
+    ]);
+    assert.deepEqual(readBase(plan()), [cached, "refs/remotes/origin/main"]);
+    git(f.clone, "remote", "remove", "origin");
+    assert.deepEqual(readBase(plan()), [local, "refs/heads/main"]);
+  }));
+
+test("retrying an interrupted unpinned start keeps the first resolved commit", () =>
+  withFixture((f) => {
+    write(
+      f.main,
+      f.order,
+      readFileSync(join(f.main, f.order), "utf8").replace(
+        ` @ ${f.baseCommit}`,
+        "",
+      ),
+    );
+    git(f.main, "add", f.order);
+    git(f.main, "commit", "-qm", "File unpinned order");
+    git(f.main, "push", "-q", "origin", "main");
+    f.mapClone();
+    const first = git(f.clone, "rev-parse", "origin/main");
+    const run = f.call(
+      f.main,
+      f.main,
+      "worktree",
+      ["start", "WO-999", f.order],
+      { DOTLN_FIXTURE_BOOTSTRAP_FAIL: "1" },
+    );
+    assert.notEqual(run.status, 0);
+    assert.match(run.stderr, /launchpad preparation failed/u);
+    assert.equal(readTargetStart(f.main, "WO-999").baseCommit, first);
+    git(
+      f.clone,
+      "commit",
+      "--allow-empty",
+      "-qm",
+      "Advance base during recovery",
+    );
+    git(f.clone, "push", "-q", "origin", "main");
+    f.start();
+    assert.equal(git(f.target, "rev-parse", "HEAD"), first);
+    const activations = eventsForOrder(
+      readControl(f.orderRoot),
+      "WO-999",
+    ).filter((e) => e.type === "WorkOrderActivated");
+    assert.deepEqual(
+      activations.map((e) => e.baseCommit),
+      [first],
+    );
+    const foreign = f.call(f.main, f.main, "resume", [
+      "activate",
+      "WO-999",
+      f.order,
+    ]);
+    assert.notEqual(foreign.status, 0);
+    assert.match(foreign.stderr, /worktree start/u);
+    assert.equal(eventsForOrder(readControl(f.main), "WO-999").length, 0);
+  }));
 
 test("target start gives sign-off guidance at the root's publication level", () => {
   for (const [declared, level] of [
@@ -465,11 +974,15 @@ test("target briefings name a missing repository throughout dispatch and print l
     missing(["verify"], "verifying");
     // The routes past the unmet criterion run from the target worktree as
     // printed and answer from the launchpad's own scripts.
-    const verification = launchpadCommands(f, f.ok(f.resume(["briefing"])));
-    assert.deepEqual(names(verification), [
+    const unmetRoutes = [
       "scripts/resume.mjs defect",
       "scripts/resume.mjs waive",
-      "scripts/refute-plan.mjs amend-order",
+      "scripts/refute-plan.mjs amend-order", // owner-directed
+      "scripts/refute-plan.mjs amend-order", // worker-admitted
+    ];
+    const verification = launchpadCommands(f, f.ok(f.resume(["briefing"])));
+    assert.deepEqual(names(verification), [
+      ...unmetRoutes,
       documentGate,
       ...closeoutPrinted,
     ]);
@@ -490,6 +1003,12 @@ test("target briefings name a missing repository throughout dispatch and print l
     const amend = verification[2].run();
     assert.notEqual(amend.status, 0);
     assert.match(amend.stderr, /usage: plan amend-order <WO-NNN>/u);
+    const recut = verification[3].run();
+    assert.notEqual(recut.status, 0);
+    assert.match(
+      recut.stderr,
+      /execution amendment requires a planning receipt/u,
+    );
     const report = `# Fixture\n\n**Actor attestation:** ${JSON.stringify(actor)}\n\n**Process cost:** unknown; cause no-session\n`;
     write(f.orderRoot, "records/verifications/WO-999/VER-001.md", report);
     f.ok(f.resume(["verification-result", "pass", ...actorArgs]));
@@ -508,15 +1027,13 @@ test("target briefings name a missing repository throughout dispatch and print l
     );
     const printed = launchpadCommands(f, briefing);
     assert.deepEqual(names(printed), [
-      "scripts/resume.mjs defect",
-      "scripts/resume.mjs waive",
-      "scripts/refute-plan.mjs amend-order",
+      ...unmetRoutes,
       documentGate,
       "scripts/worktree.mjs integrate",
       ...postReviewCommands,
       ...closeoutPrinted,
     ]);
-    const [, , , gate, , records, ...rest] = printed;
+    const [gate, , records, ...rest] = printed.slice(unmetRoutes.length);
     const publications = rest.slice(0, postReviewCommands.length - 1);
     assert.match(
       briefing,
@@ -924,6 +1441,49 @@ test("WO-210 a failed target final review records no target subject", () =>
       .at(-1);
     assert.equal(Object.hasOwn(event, "targetSubject"), false);
   }));
+
+// What a target order's reviewer is printed for its publishes: the
+// final-review briefing, printed in the target worktree, and the line its
+// passing final review prints. One fixture serves the four cases below. A
+// target session cannot run the launchpad checkout's relative spelling, which
+// would name a script under the target worktree, so both texts carry the
+// launchpad's script under its absolute path.
+let targetReviewTexts;
+const targetReviewPrinted = () =>
+  (targetReviewTexts ??= withFixture((f) => {
+    f.mapClone();
+    f.start();
+    write(f.target, "reviewed.txt", "Reviewed target change.\n");
+    git(f.target, "add", "reviewed.txt");
+    git(
+      f.target,
+      "-c",
+      "maintenance.auto=false",
+      "commit",
+      "-qm",
+      "fix: preserve reviewed source",
+    );
+    prepareFinalReview(f);
+    return {
+      briefing: f.ok(f.resume(["briefing"])),
+      pass: f.ok(f.resume(["final-review-result", "pass", ...actorArgs])),
+      targetPublish: `${launchpadInvocation(f.orderRoot, "worktree")} publish WO-999 --target-worktree`,
+    };
+  }));
+const relativePublish = "node scripts/worktree.mjs publish";
+for (const [rows, label, text] of [
+  [[5, 6], "a target order's final-review briefing", "briefing"],
+  [[7, 8], "the line a target order's passing final review prints", "pass"],
+]) {
+  test(`WO-343 criterion 2 row ${rows[0]}: ${label} gives the target's publish as the launchpad's script under its absolute path`, () => {
+    const printed = targetReviewPrinted();
+    assert.ok(printed[text].includes(printed.targetPublish), printed[text]);
+  });
+  test(`WO-343 criterion 2 row ${rows[1]}: ${label} holds no publish in the launchpad checkout's relative spelling`, () => {
+    const printed = targetReviewPrinted();
+    assert.ok(!printed[text].includes(relativePublish), printed[text]);
+  });
+}
 
 const launchpadSpellings = (f, t) => {
   const alias = join(f.base, "launchpad-alias");
@@ -2693,9 +3253,13 @@ test("WO-276 criterion L4 (the count): only a commit's id is counted from, and a
 const instanceTarget = (run, stops, { program } = {}) =>
   withFixture((f) => {
     write(f.main, "KIT-MANIFEST.json", "{}\n");
+    cpSync(
+      join(f.main, "scripts/kit/CLAUDE.template.md"),
+      join(f.main, "CLAUDE.md"),
+    );
     if (stops) f.config.stops = stops;
     write(f.main, "dotln.config.json", JSON.stringify(f.config));
-    git(f.main, "add", "KIT-MANIFEST.json", "dotln.config.json");
+    git(f.main, "add", "KIT-MANIFEST.json", "dotln.config.json", "CLAUDE.md");
     git(
       f.main,
       "-c",
@@ -3030,7 +3594,7 @@ test("WO-287 criterion A1: a session standing under the worktree's root or outsi
     assert.deepEqual(hook("permissions", read, "root-session"), {});
   }));
 
-test("WO-287 criterion A1: a target worktree's guards keep the levels of their last emit, and its check and its launchpad name the stops that have changed since and the emit that brings them current", () =>
+test("WO-287 criterion A1: check names a target's changed stop levels and the launchpad emit brings its guards current", () =>
   instanceTarget((f, { hook }) => {
     const options = { runtimeRoot: f.main };
     const target = realpathSync(f.target);
@@ -3068,13 +3632,12 @@ test("WO-287 criterion A1: a target worktree's guards keep the levels of their l
       targetLevelDrift(f.main, [f.target, join(f.base, "no-such-worktree")]),
       [{ target, stops: ["ssh", "target-cwd"] }],
     );
-    // The launchpad's own emit and check print one line for each of its
-    // registered worktrees that is behind.
+    // The launchpad check identifies the changed levels.
     assert.deepEqual(registeredTargetWorktrees(f.main), [target]);
     assert.deepEqual(
-      targetLevelDriftLines(f.main, registeredTargetWorktrees(f.main), "emit"),
+      targetLevelDriftLines(f.main, registeredTargetWorktrees(f.main), "check"),
       [
-        `harness emit: target worktree ${target} still answers at the levels of its last emit, which differ here for ssh, target-cwd; run node scripts/harness.mjs emit --target ${JSON.stringify(target)}`,
+        `harness check: target worktree ${target} still answers at the levels of its last emit, which differ here for ssh, target-cwd; run node scripts/harness.mjs emit in the launchpad`,
       ],
     );
     const lines = check();
@@ -3082,12 +3645,12 @@ test("WO-287 criterion A1: a target worktree's guards keep the levels of their l
     assert.match(lines[0], /^harness check: \d+ target surfaces$/u);
     assert.equal(
       lines[1],
-      "harness check: this worktree's guards answer at the levels of their last emit, which have since changed in the launchpad for ssh, target-cwd; node scripts/harness.mjs emit --target <this worktree>, run from the launchpad, brings them current",
+      "harness check: this worktree's guards answer at the levels of their last emit, which have since changed in the launchpad for ssh, target-cwd; node scripts/harness.mjs emit --target <this worktree>, run from the launchpad when the worktree is idle, brings them current",
     );
     // Until then the guards answer as they were written.
     assert.equal(targetDenied(hook("permissions", ssh)), true);
     // The emit brings them current, and nothing is behind again.
-    emitTargetHarness(f.target, options);
+    f.ok(f.call(f.main, f.main, "harness", ["emit"]));
     assert.equal(checkTargetHarness(f.target, options).levelsBehind, undefined);
     assert.deepEqual(targetLevelDrift(f.main, [f.target]), []);
     assert.deepEqual(
@@ -3112,13 +3675,556 @@ test("WO-287 criterion A1: a target worktree's guards keep the levels of their l
       "attribution",
     ]);
     assert.ok(existsSync(join(f.target, ".claude/hooks/no-attribution.mjs")));
-    emitTargetHarness(f.target, options);
+    f.ok(f.call(f.main, f.main, "harness", ["emit"]));
     assert.deepEqual(targetLevelDrift(f.main, [f.target]), []);
     assert.equal(
       existsSync(join(f.target, ".claude/hooks/no-attribution.mjs")),
       false,
     );
   }));
+
+// These cases enter through the launchpad CLI and the installed target hook.
+// A receipt from an earlier kit lacks only the field that records its levels.
+const launchpadEmit = (f, override) =>
+  f.ok(f.call(f.main, f.main, "harness", ["emit"], override));
+const adviseSsh = (f) => {
+  f.config.stops = { ssh: "advise" };
+  write(f.main, "dotln.config.json", JSON.stringify(f.config));
+};
+const installationReceipt = (f) =>
+  docPath(
+    f.main,
+    "control",
+    "local/harness/targets",
+    sha256Hex(f.target),
+    "installation.json",
+  );
+const legacyLevels = (f) => {
+  const path = installationReceipt(f);
+  const receipt = JSON.parse(readFileSync(path, "utf8"));
+  assert.ok(receipt.stops);
+  delete receipt.stops;
+  writeFileSync(path, JSON.stringify(receipt));
+};
+const assertSshAdvised = (hook) => {
+  const response = hook(
+    "permissions",
+    tool("Bash", { command: "ssh example.invalid" }),
+  );
+  assert.equal(targetDenied(response), false, targetReason(response));
+  assert.match(response.systemMessage, /Stop ssh advises in this root/u);
+};
+const assertEmitLine = (output, target, judgment) => {
+  const lines = output.split("\n").filter((line) => line.includes(target));
+  assert.equal(lines.length, 1, output);
+  assert.match(lines[0], judgment);
+};
+const installedGuards = (f) => {
+  const manifest = join(f.target, ".claude/target-worker-manifest.json");
+  return JSON.parse(readFileSync(manifest, "utf8")).installed.map(({ path }) =>
+    join(f.target, path),
+  );
+};
+const guardBytes = (paths) =>
+  paths.map((file) => sha256Hex(readFileSync(file)));
+const writerHook = "concurrent-work-requires-worktrees";
+const writerCall = (f) =>
+  tool("Edit", {
+    file_path: join(f.target, "source.txt"),
+    old_string: "base",
+    new_string: "fixture",
+  });
+const holdTarget = (f, hook) => {
+  assert.deepEqual(hook(writerHook, writerCall(f), "occupant"), {});
+  const holder = phaseWriterView(f.target, f.main);
+  assert.equal(holder.actorId, phaseActor("occupant"));
+  assert.equal(holder.alive, true);
+};
+
+test("WO-292 1.01 legacy guards take the launchpad's stop levels", () =>
+  instanceTarget((f, { hook }) => {
+    legacyLevels(f);
+    adviseSsh(f);
+    launchpadEmit(f);
+    assertSshAdvised(hook);
+  }));
+test("WO-292 1.02 emit names the legacy worktree it wrote", () =>
+  instanceTarget((f) => {
+    legacyLevels(f);
+    assertEmitLine(launchpadEmit(f), f.target, /\bwrote|\bwritten/u);
+  }));
+test("WO-292 1.03 guards with different recorded levels take the launchpad's levels", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    launchpadEmit(f);
+    assertSshAdvised(hook);
+  }));
+test("WO-292 1.04 emit leaves current guards untouched", () =>
+  instanceTarget((f) => {
+    const paths = installedGuards(f);
+    const bytes = guardBytes(paths);
+    // Rewriting an identical bundle is still a write. An old timestamp
+    // distinguishes it even on a file system with coarse timestamps.
+    for (const file of paths) utimesSync(file, 1000, 1000);
+    launchpadEmit(f);
+    assert.deepEqual(guardBytes(paths), bytes);
+    assert.ok(
+      paths.every((file) => statSync(file).mtimeMs === 1_000_000),
+      "a current guard was rewritten",
+    );
+  }));
+test("WO-292 1.05 a gone registration lets the launchpad emit finish", () =>
+  instanceTarget((f) => {
+    renameSync(f.target, join(f.parent, "moved"));
+    launchpadEmit(f);
+  }));
+test("WO-292 1.06 emit names one skip for a gone registration", () =>
+  instanceTarget((f) => {
+    renameSync(f.target, join(f.parent, "moved"));
+    assertEmitLine(launchpadEmit(f), f.target, /\bskipped\b/u);
+  }));
+test("WO-292 1.07 an occupied worktree keeps its guard bytes and writer", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    holdTarget(f, hook);
+    const paths = installedGuards(f);
+    const bytes = guardBytes(paths);
+    launchpadEmit(f);
+    assert.deepEqual(guardBytes(paths), bytes, "occupied guard bytes changed");
+    assert.equal(
+      phaseWriterView(f.target, f.main).actorId,
+      phaseActor("occupant"),
+    );
+  }));
+test("WO-292 1.08 emit names one occupied worktree and check reports its drift", () =>
+  instanceTarget((f, { hook }) => {
+    holdTarget(f, hook);
+    const paths = installedGuards(f);
+    const bytes = guardBytes(paths);
+    assertEmitLine(launchpadEmit(f), f.target, /\boccupied\b/u);
+    assert.deepEqual(guardBytes(paths), bytes);
+    assert.deepEqual(targetLevelDrift(f.main, [f.target]), []);
+    adviseSsh(f);
+    assertEmitLine(launchpadEmit(f), f.target, /\boccupied\b/u);
+    assertEmitLine(
+      f.ok(f.call(f.main, f.main, "harness", ["check"])),
+      f.target,
+      /differ here for ssh/u,
+    );
+  }));
+
+// Deliver a competing session's first guarded edit immediately before or
+// after the emitter publishes its reservation. If a faulty emitter writes
+// without acquiring one, the session enters at its first target write.
+// On a base that never touches the target, it enters before the CLI exits.
+const contendForTarget = (f, winner) => {
+  const preload = join(f.base, "writer-contention.cjs");
+  const result = join(f.base, "contender.json");
+  writeFileSync(
+    preload,
+    `
+const fs = require("node:fs");
+const { spawnSync } = require("node:child_process");
+const target = ${JSON.stringify(f.target)};
+const input = ${JSON.stringify({ ...writerCall(f), session_id: "contender", cwd: f.target, hook_event_name: "PreToolUse" })};
+let entered = false;
+function contend() {
+  if (entered) return;
+  entered = true;
+  const env = { ...process.env, CLAUDE_PID: "${process.pid}" };
+  delete env.NODE_OPTIONS;
+  const child = spawnSync(process.execPath, [target + "/.claude/hooks/${writerHook}.mjs"], {
+    cwd: target, env, input: JSON.stringify(input), encoding: "utf8", timeout: 20000
+  });
+  if (child.status !== 0) throw new Error(child.stderr || "competing hook failed");
+  fs.writeFileSync(${JSON.stringify(result)}, child.stdout);
+}
+const rename = fs.renameSync;
+fs.renameSync = (from, to, ...rest) => {
+  const admission = to === ${JSON.stringify(join(f.main, "docs/control/local/harness/targets", sha256Hex(f.target), "writer"))};
+  if (admission && "${winner}" === "session") contend();
+  const value = rename(from, to, ...rest);
+  if (admission && "${winner}" === "emit") contend();
+  return value;
+};
+const write = fs.writeFileSync;
+fs.writeFileSync = (file, ...args) => {
+  if (String(file).startsWith(target + "/")) contend();
+  return write(file, ...args);
+};
+require("node:module").syncBuiltinESMExports();
+process.once("beforeExit", contend);
+`,
+  );
+  const output = launchpadEmit(f, {
+    NODE_OPTIONS: `${f.env.NODE_OPTIONS ?? ""} --require="${preload}"`.trim(),
+  });
+  return { output, contender: JSON.parse(readFileSync(result, "utf8")) };
+};
+test("WO-292 1.09 the session wins concurrent admission and its guards stay unchanged", () =>
+  instanceTarget((f) => {
+    adviseSsh(f);
+    const paths = installedGuards(f);
+    const bytes = guardBytes(paths);
+    const { contender } = contendForTarget(f, "session");
+    assert.deepEqual(contender, {});
+    assert.equal(
+      phaseWriterView(f.target, f.main).actorId,
+      phaseActor("contender"),
+    );
+    assert.deepEqual(
+      guardBytes(paths),
+      bytes,
+      "the winning session's guard bytes changed",
+    );
+  }));
+test("WO-292 1.10 emit wins concurrent admission and brings the guards current", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    const { contender } = contendForTarget(f, "emit");
+    assertSshAdvised(hook);
+    assert.match(targetReason(contender), /stop writer-reservation/u);
+  }));
+test("WO-292 1.11 the next emit refreshes a worktree its session released", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    holdTarget(f, hook);
+    launchpadEmit(f);
+    releasePhaseWriter(f.target, f.main, "occupant");
+    launchpadEmit(f);
+    assertSshAdvised(hook);
+  }));
+test("WO-292 1.12 emit releases the worktree's writer after a refresh", () =>
+  instanceTarget((f) => {
+    adviseSsh(f);
+    launchpadEmit(f);
+    assert.equal(
+      phaseWriterView(f.target, f.main).reserved,
+      false,
+      "emit retained the writer",
+    );
+  }));
+
+test("a target refresh that cannot finish preserves the bundle for the next emit", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    const paths = installedGuards(f);
+    const before = guardBytes(paths);
+    const preload = join(f.base, "fail-manifest-write.mjs");
+    writeFileSync(
+      preload,
+      `
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+const write = fs.writeFileSync;
+fs.writeFileSync = (file, ...args) => {
+  if (file === ${JSON.stringify(join(f.target, ".claude/target-worker-manifest.json"))})
+    throw new Error("fixture refused the target manifest write");
+  return write(file, ...args);
+};
+syncBuiltinESMExports();
+`,
+    );
+    assertEmitLine(
+      launchpadEmit(f, {
+        NODE_OPTIONS:
+          `${f.env.NODE_OPTIONS ?? ""} --import=${pathToFileURL(preload).href}`.trim(),
+      }),
+      f.target,
+      /skipped.*fixture refused the target manifest write/u,
+    );
+    assert.deepEqual(guardBytes(paths), before);
+    assert.equal(phaseWriterView(f.target, f.main).reserved, false);
+    assert.deepEqual(
+      checkTargetHarness(f.target, { runtimeRoot: f.main }).levelsBehind,
+      ["ssh"],
+    );
+    launchpadEmit(f);
+    assertSshAdvised(hook);
+  }));
+
+test("a target refresh excludes release close through receipt publication", () =>
+  instanceTarget((f, { hook }) => {
+    adviseSsh(f);
+    const receipt = installationReceipt(f);
+    const marker = join(f.base, "observed-writer");
+    const closeProbe = join(f.base, "attempt-close.mjs");
+    writeFileSync(
+      closeProbe,
+      `
+import assert from "node:assert/strict";
+import { closeTargetWorktree } from ${JSON.stringify(pathToFileURL(join(f.main, "scripts/lib/target-worktree-close.mjs")).href)};
+const state = ${JSON.stringify({ workOrderId: "WO-999", repositoryId: "target", baseCommit: f.baseCommit })};
+await assert.rejects(closeTargetWorktree(process.cwd(), state, true, {}), (error) =>
+  error.blockerClass === "writer-held" && error.message.includes("target writer reservation is not proven released")
+);
+`,
+    );
+    const preload = join(f.base, "observe-receipt.mjs");
+    writeFileSync(
+      preload,
+      `
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { syncBuiltinESMExports } from "node:module";
+const rename = fs.renameSync;
+fs.renameSync = (from, to, ...args) => {
+  if (to === ${JSON.stringify(receipt)}) {
+    assert.notEqual(JSON.parse(fs.readFileSync(to)).stops.ssh, "advise");
+    assert.equal(JSON.parse(fs.readFileSync(from)).stops.ssh, "advise");
+    const close = spawnSync(process.execPath, [${JSON.stringify(closeProbe)}], {
+      cwd: ${JSON.stringify(f.main)}, env: { ...process.env, NODE_OPTIONS: ${JSON.stringify(f.env.NODE_OPTIONS ?? "")} }, encoding: "utf8", timeout: 20000
+    });
+    assert.equal(close.status, 0, close.stderr);
+    fs.writeFileSync(${JSON.stringify(marker)}, "observed");
+  }
+  return rename(from, to, ...args);
+};
+syncBuiltinESMExports();
+`,
+    );
+    assertEmitLine(
+      launchpadEmit(f, {
+        NODE_OPTIONS:
+          `${f.env.NODE_OPTIONS ?? ""} --import=${pathToFileURL(preload).href}`.trim(),
+      }),
+      f.target,
+      /written/u,
+    );
+    assert.ok(existsSync(marker));
+    assertSshAdvised(hook);
+  }));
+
+test("an interrupted same-root command can release its writer and then admit teardown", () =>
+  instanceTarget((f) => {
+    const host = JSON.stringify(
+      pathToFileURL(join(f.main, "packages/skeleton/dist/src/harness-host.js"))
+        .href,
+    );
+    const teardown = JSON.stringify(
+      pathToFileURL(
+        join(f.main, "packages/skeleton/dist/src/writer-teardown.mjs"),
+      ).href,
+    );
+    const runChild = (source) =>
+      spawnSync(process.execPath, ["--input-type=module", "-e", source], {
+        cwd: f.orderRoot,
+        env: { ...f.env, TMPDIR: f.base },
+        encoding: "utf8",
+        timeout: 20000,
+      });
+    const interrupted = runChild(`
+import { withHarnessCommandWriter } from ${host};
+await withHarnessCommandWriter(process.cwd(), "fixture-integration", () => process.exit(17));
+`);
+    assert.equal(interrupted.status, 17, interrupted.stderr);
+    const recovered = runChild(`
+import assert from "node:assert/strict";
+import { releaseHarnessWriterByOperator } from ${host};
+import { withWriterReservationLock } from ${teardown};
+assert.equal(releaseHarnessWriterByOperator(process.cwd()).released, true);
+assert.equal(withWriterReservationLock(process.cwd(), () => true), true);
+`);
+    assert.equal(recovered.status, 0, recovered.stderr);
+  }));
+
+test("a target refresh preserves an explicit profile selected just before the installation lock", () =>
+  instanceTarget((f) => {
+    adviseSsh(f);
+    const preload = join(f.base, "select-target-profile.mjs");
+    writeFileSync(
+      preload,
+      `
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { syncBuiltinESMExports } from "node:module";
+const mkdir = fs.mkdirSync;
+let entered = false;
+fs.mkdirSync = (directory, ...args) => {
+  if (!entered && String(directory).startsWith(${JSON.stringify(docPath(f.main, "control", "local/harness/excludes") + "/")}) && String(directory).endsWith(".lock")) {
+    entered = true;
+    const child = spawnSync(process.execPath, ["scripts/harness.mjs", "emit", "--target", ${JSON.stringify(f.target)}, "--profile", "target-worker-codex"], {
+      cwd: ${JSON.stringify(f.main)}, env: { ...process.env, NODE_OPTIONS: ${JSON.stringify(f.env.NODE_OPTIONS ?? "")} }, encoding: "utf8", timeout: 20000
+    });
+    assert.equal(child.status, 0, child.stderr);
+  }
+  return mkdir(directory, ...args);
+};
+syncBuiltinESMExports();
+`,
+    );
+    const output = launchpadEmit(f, {
+      NODE_OPTIONS:
+        `${f.env.NODE_OPTIONS ?? ""} --import=${pathToFileURL(preload).href}`.trim(),
+    });
+    const receipt = JSON.parse(readFileSync(installationReceipt(f), "utf8"));
+    assert.equal(receipt.profileId, "target-worker-codex", output);
+    assert.equal(receipt.stops.ssh, "advise");
+    assert.equal(
+      existsSync(join(f.target, ".claude/hooks/permissions.mjs")),
+      false,
+    );
+    assert.deepEqual(targetLevelDrift(f.main, [f.target]), []);
+  }));
+
+const targetReadCases = [
+  ["2.01 tracked launchpad file", (f) => join(f.main, "dotln.config.json")],
+  [
+    "2.02 launchpad link outside both checkouts",
+    (f) => {
+      const outside = join(f.base, "ordinary.txt");
+      writeFileSync(outside, "fixture\n");
+      const link = join(f.main, "outside-link");
+      symlinkSync(outside, link);
+      return link;
+    },
+    "settings.user",
+  ],
+  [
+    "2.03 launchpad harness state",
+    (f, hook) => {
+      holdTarget(f, hook);
+      const events = join(
+        f.main,
+        "docs/control/local/harness/targets",
+        sha256Hex(f.target),
+        "writer-events.jsonl",
+      );
+      assert.ok(statSync(events).isFile());
+      return events;
+    },
+    "settings.user",
+  ],
+  [
+    "2.04 target credential path",
+    (f) => join(f.target, ".env"),
+    "credentials.access",
+  ],
+  [
+    "2.05 file beside the launchpad",
+    (f) => {
+      writeFileSync(join(f.base, "beside.txt"), "fixture\n");
+      return join(f.base, "beside.txt");
+    },
+    "settings.user",
+  ],
+];
+for (const [name, file, denied] of targetReadCases)
+  test(`WO-292 ${name}`, () =>
+    instanceTarget((f, { hook }) => {
+      const response = hook(
+        "permissions",
+        tool("Read", { file_path: file(f, hook) }),
+      );
+      if (denied) {
+        assert.ok(
+          targetDenied(response) && targetReason(response).includes(denied),
+          `expected ${denied} refusal, got ${JSON.stringify(response)}`,
+        );
+      } else {
+        assert.deepEqual(response, {}, targetReason(response));
+      }
+    }));
+
+test("a target Read keeps protected names, configured harness state and the order of link traversal", () =>
+  instanceTarget((f, { hook }) => {
+    const tracked = join(f.main, "dotln.config.json");
+    const read = (name) =>
+      hook("permissions", tool("Read", { file_path: name }));
+    assert.deepEqual(read(relative(f.target, tracked)), {});
+    const linked = join(f.target, "launchpad-config");
+    symlinkSync(tracked, linked);
+    assert.deepEqual(read(linked), {});
+    const credential = join(f.main, ".env");
+    symlinkSync(tracked, credential);
+    assert.match(targetReason(read(credential)), /credentials\.access/u);
+    assert.match(targetReason(read(installationReceipt(f))), /settings\.user/u);
+    const directory = join(f.base, "outside/child");
+    mkdirSync(directory, { recursive: true });
+    write(f.base, "outside/dotln.config.json", "{}\n");
+    const link = join(f.main, "linked-directory");
+    symlinkSync(directory, link);
+    assert.match(
+      targetReason(read(`${link}/../dotln.config.json`)),
+      /settings\.user/u,
+    );
+    mkdirSync(join(f.main, "examples/topic"), { recursive: true });
+    write(f.main, "examples/sample.txt", "the tracked file\n");
+    symlinkSync("examples/topic", join(f.main, "topic-link"));
+    symlinkSync(
+      join(f.base, "outside/dotln.config.json"),
+      join(f.main, "sample.txt"),
+    );
+    git(f.main, "add", "examples/sample.txt", "topic-link", "sample.txt");
+    const traversed = `${f.main}/topic-link/../sample.txt`;
+    assert.equal(readFileSync(traversed, "utf8"), "the tracked file\n");
+    assert.deepEqual(read(traversed), {});
+    assert.match(
+      targetReason(
+        hook(
+          "permissions",
+          tool("Write", { file_path: tracked, content: "{}" }),
+        ),
+      ),
+      /settings\.user/u,
+    );
+  }));
+
+test("a target Read protects installed state while the launchpad configuration is linked, edited or moved", () =>
+  instanceTarget(
+    (f, { hook }) => {
+      const config = join(f.main, "dotln.config.json");
+      const receipt = installationReceipt(f);
+      renameSync(config, join(f.main, "settings.json"));
+      symlinkSync("settings.json", config);
+      emitTargetHarness(f.target, { runtimeRoot: f.main });
+      const read = (file) =>
+        hook("permissions", tool("Read", { file_path: file }));
+      const tracked = join(f.main, "CLAUDE.md");
+      assert.deepEqual(read(tracked), {});
+      assert.match(targetReason(read(receipt)), /settings\.user/u);
+      const stateLink = join(
+        f.main,
+        f.config.roots.control,
+        "local/harness/target-file",
+      );
+      symlinkSync(join(f.target, "source.txt"), stateLink);
+      assert.match(targetReason(read(stateLink)), /settings\.user/u);
+      const alternate = receipt.replace("/records/state/", "/records/STATE/");
+      if (existsSync(alternate)) {
+        assert.equal(statSync(alternate).ino, statSync(receipt).ino);
+        f.config.roots.control = "records/STATE";
+        writeFileSync(config, JSON.stringify(f.config));
+        emitTargetHarness(f.target, { runtimeRoot: f.main });
+        assert.match(targetReason(read(receipt)), /settings\.user/u);
+        assert.match(
+          targetReason(
+            read(stateLink.replace("/records/state/", "/records/STATE/")),
+          ),
+          /settings\.user/u,
+        );
+      }
+      f.config.roots.control = "records/relocated";
+      writeFileSync(config, JSON.stringify(f.config));
+      const newState = docPath(f.main, "control", "local/harness/targets");
+      assert.match(
+        targetReason(read(join(newState, "installation.json"))),
+        /settings\.user/u,
+      );
+      const ordinary = join(f.main, "examples/local/harness/input.json");
+      assert.deepEqual(read(ordinary), {});
+      writeFileSync(config, "{");
+      assert.deepEqual(read(tracked), {});
+      assert.match(
+        targetReason(read(join(f.main, ".env"))),
+        /credentials\.access/u,
+      );
+      assert.match(targetReason(read(receipt)), /settings\.user/u);
+    },
+    { "target-bundle": "advise" },
+  ));
 
 test("WO-287 criterion A2: desktop control is denied in an instance's target worktree whatever its levels and its election, naming its own stop and no line that lowers it", () =>
   instanceTarget((f, { hook, setStops }) => {

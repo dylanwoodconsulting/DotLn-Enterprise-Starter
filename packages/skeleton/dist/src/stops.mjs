@@ -66,6 +66,9 @@ const HOOK = "the launchpad's hook";
 const TARGET = "a target worktree's hook";
 const BOTH = "the launchpad's hook and a target worktree's";
 const GATE = "the gate";
+// Verification and final review read the same grounds as a dispatched verifier.
+export const JUDGMENT_GROUNDS = "Return the order only on a ground of docs/product/14-how-work-runs.md §3: a listed scenario or required suite failing at this tree; a kept reproduction of an earlier blocking finding still failing; on supported input, in what the change adds or alters, a counterexample, a wrong result accepted or a record lost or misfiled; a regression against `main` on supported input; or a clean-room, authority or credential breach. Anything else is a follow-up, and a check that could not run neither passes nor returns.";
+export const AFTER_REPAIR = "after a repair, follow product 07's re-verification paragraph and name what you could not read";
 /** @type {readonly StopRow[]} */
 export const STOPS = Object.freeze([
     // ---- the owner's work and private material: refused in every root
@@ -101,6 +104,7 @@ export const STOPS = Object.freeze([
     row("hook-input", "host", "the hook protocol: an input the hook cannot decode", HOOK, ["S19"]),
     row("target-runtime", "host", "a target worktree's guard: the launchpad's runtime it cannot reach judges nothing", TARGET, ["S28"]),
     // ---- a budget
+    row("judgment-bound", "bound", "the two-worker re-cut at the second failed judgment and the failed-judgment ceiling in one activation", "npm run resume, at a failed verification or final review and the repair handoff after two failures, and the drive", []),
     row("dispatch-bound", "bound", "a dispatch's wall clock and its number of complete runs", `${HOOK}, the bounded probe wrapper, a re-dispatch and ${GATE}'s host row`, ["S16", "S90", "S102"]),
     row("worker-cap", "bound", "the worker uses one spawning session may make", `${HOOK} and the review helper's own launch`, ["S17"]),
     row("driven-budget", "bound", "the worker uses a whole drive may make", `${BOTH}, the review helper's own launch, and the driver before a phase and as it reads the helpers a Codex worker reports`, ["S18", "S37"]),
@@ -137,6 +141,7 @@ export const STOPS = Object.freeze([
     row("gate-meta", "record", "the decisions index, the follow-up register and the features page kept current", `${GATE}'s meta row`, ["S131"]),
     row("gate-plan", "record", "the planning record: a pass with its receipt, bound to the current subject", `${GATE}'s plan row`, ["S132", "S133"]),
     row("gate-reader-profiles", "record", "reader profiles whose choices, anchors and hashes agree", `${GATE}'s reader-profiles row`, ["S134"]),
+    row("record-input", "record", "a completed change review bound to its prepared request", "the review launcher and the in-session recorder", []),
     row("gate-entropy", "record", "entropy receipts that are valid", `${GATE}'s entropy row`, ["S135"]),
     // ---- the author's rule on the operator's own words, which the document
     // check holds a branch to. It reads every file under the ignored intake
@@ -366,10 +371,11 @@ export function stopRefusal(id, reason, { hook = false, covered } = {}) {
 }
 /** What a stop says when it advises and the work goes on: what it found,
  * its id, what it protects and the line that makes it refuse or be quiet.
- * @param {string} id @param {string} reason */
-export function stopAdvisory(id, reason) {
+ * Callers supply the observation before attaching a refusal's remedy.
+ * @param {string} id @param {string} observation */
+export function stopAdvisory(id, observation) {
     const entry = byId.get(id);
-    const found = withoutCode(reason)
+    const found = withoutCode(observation)
         .trimEnd()
         .replace(/[.;]+$/u, "");
     if (!entry)

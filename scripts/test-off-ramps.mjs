@@ -172,6 +172,7 @@ const legalIn = {
     "override-record",
     "retract",
   ],
+  held: ["accept-overrun", "waive", "withdraw", "correct", "override-record"],
   repairing: [
     "accept-overrun",
     "waive",
@@ -290,7 +291,7 @@ for (const key of ["waivedCriteria", "corrections", "overrideRecords"])
   assert.deepEqual(state[key], []);
 assert.equal(state.withdrawal, null);
 refuse(
-  /waive is not legal in phase active; it is legal in verifying, needs-fix, repairing, verified, final-review\. Legal off-ramps here: accept-overrun, withdraw, correct, override-record; run: npm run resume -- next/,
+  /waive is not legal in phase active; it is legal in verifying, needs-fix, held, repairing, verified, final-review\. Legal off-ramps here: accept-overrun, withdraw, correct, override-record; run: npm run resume -- next/,
   ["waive", "2", "--reason", "accepted", ...waiverCapture, ...operator],
 );
 assert.match(
@@ -624,9 +625,23 @@ const repairSentence =
 const ledgerSentence = (id, before) =>
   ` Before ${before}, judge each acceptance criterion on one line of docs/evidence/${id}/handoff.md: \`**Criterion <id>:** met\` with its evidence or \`unmet\` with why; a met criterion naming npm test or npm run test:docs stands on that gate's passing row.`;
 // The three routes and the words rule (WO-249): a defect record is the
-// judging role's own, and a waiver or an amendment needs the operator's words.
-const routes = (id, criterion = "2") =>
-  `\nThe executor recorded criterion ${criterion} unmet in docs/evidence/${id}/handoff.md. Three routes spare the cycle. A criterion no candidate can meet as written (bookkeeping, later-phase, absent-input, host-behavior, contradiction) is recorded defective with its evidence (npm run resume -- defect ${criterion} --class <class> --evidence <text> <actor flags> --work-order ${id}) and judged \`unmet, defective (<class>) by <ordinal>\`. A waiver is recorded only from the operator's words asking for that criterion's waiver (npm run resume -- waive ${criterion} --reason <text> --capture <path> --capture-hash sha256:<digest> <actor flags> --work-order ${id}), and an amendment needs the operator's words changing the criterion (npm run plan -- amend-order); words that call a criterion wrong or authorize a commit or a pull request ask for neither. Without a route the criterion is judged as it stands.`;
+// judging role's own. Waivers and owner-directed amendments need the owner's words.
+function assertUnmetRoutes(briefing, id, ids) {
+  const criterion = ids.length === 1 ? ids[0] : "<criterion>";
+  for (const part of [
+    `${ids.join(", ")} unmet in docs/evidence/${id}/handoff.md`,
+    "bookkeeping, later-phase, absent-input, host-behavior, contradiction",
+    `npm run resume -- defect ${criterion} --class <class> --evidence <text> <actor flags> --work-order ${id}`,
+    "unmet, defective (<class>) by <ordinal>",
+    "only from the operator's words asking for that criterion's waiver",
+    `npm run resume -- waive ${criterion} --reason <text> --capture <path> --capture-hash sha256:<digest> <actor flags> --work-order ${id}`,
+    "owner-directed amendment needs the operator's words",
+    "After the second failed judgment, the planner and refuter",
+    `npm run plan -- amend-order ${id} --recut <refuter-report>`,
+    "Without a route the criterion is judged as it stands.",
+  ])
+    assert.ok(briefing.includes(part), part);
+}
 const bytes = (value) => Buffer.byteLength(value);
 for (const [name, growth] of Object.entries({
   next: bytes(ledgerSentence("WO-099", "that command")),
@@ -641,11 +656,10 @@ for (const [name, growth] of Object.entries({
   assert.ok(growth <= 400, `the ${name} briefing grows ${growth} bytes`);
 const verifyBriefing = pass(["verify"]);
 assert.ok(
-  verifyBriefing.includes(
-    `refuse a bare unknown.\n${verifySentence}${routes("WO-099")}\n`,
-  ),
+  verifyBriefing.includes(`refuse a bare unknown.\n${verifySentence}\n`),
   verifyBriefing,
 );
+assertUnmetRoutes(verifyBriefing, "WO-099", ["2"]);
 assert.equal(matrix(), "verifying");
 const first = "docs/verifications/WO-099/VER-001.md";
 report(first, [
@@ -1310,6 +1324,26 @@ const abandon = (id) => [
 ];
 refuse(/unknown work order WO-152/, abandon("WO-152"));
 assert.deepEqual(events("WO-152"), []);
+for (const [id, pin] of [
+  ["WO-181", "c".repeat(40)],
+  ["WO-182", undefined],
+]) {
+  const path = `docs/work-orders/${id}-before-start.md`;
+  const repository = pin ? `service @ ${pin}` : "service";
+  writeFileSync(
+    join(root, path),
+    unactivatedText
+      .replace("WO-151", id)
+      .replace("**Effort:**", `**Repository:** ${repository}\n**Effort:**`),
+  );
+  pass(abandon(id));
+  const rows = events(id);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].type, "WorkOrderWithdrawn");
+  assert.equal(rows[0].repositoryId, "service");
+  assert.equal(Object.hasOwn(rows[0], "baseCommit"), Boolean(pin));
+  assert.equal(rows[0].baseCommit, pin);
+}
 pass(abandon("WO-151"));
 {
   const [first, ...rest] = events("WO-151");
@@ -1515,10 +1549,8 @@ assert.deepEqual(status("WO-101").unmetCriteria, [
   { criterionId: "2", ordinal: unmetOrdinal },
 ]);
 const verifyBriefing101 = on101(["verify"]);
-assert.ok(
-  verifyBriefing101.includes(`${verifySentence}${routes("WO-101")}\n`),
-  verifyBriefing101,
-);
+assert.ok(verifyBriefing101.includes(`${verifySentence}\n`), verifyBriefing101);
+assertUnmetRoutes(verifyBriefing101, "WO-101", ["2"]);
 assert.equal(status("WO-101").phase, "verifying");
 on101(
   [
@@ -2058,12 +2090,8 @@ recordGateChecks(root, [
 recordGateChecks(root, [documentRow("host-gate:docs-103")]);
 on("WO-103")(["verification-result", "pass", ...agentFlags]);
 const finalBriefing103 = on("WO-103")(["final-review"]);
-assert.ok(
-  finalBriefing103.includes(
-    `${finalReviewSentences}\nThe executor recorded criteria 1, 2, 3 unmet in docs/evidence/WO-103/handoff.md. Three routes spare the cycle. A criterion no candidate can meet as written (bookkeeping, later-phase, absent-input, host-behavior, contradiction) is recorded defective with its evidence (npm run resume -- defect <criterion> --class <class> --evidence <text> <actor flags> --work-order WO-103) and judged \`unmet, defective (<class>) by <ordinal>\`. A waiver is recorded only from the operator's words asking for that criterion's waiver (npm run resume -- waive <criterion> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor flags> --work-order WO-103), and an amendment needs the operator's words changing the criterion (npm run plan -- amend-order); words that call a criterion wrong or authorize a commit or a pull request ask for neither. Without a route the criterion is judged as it stands.\n`,
-  ),
-  finalBriefing103,
-);
+assert.ok(finalBriefing103.includes(finalReviewSentences));
+assertUnmetRoutes(finalBriefing103, "WO-103", ["1", "2", "3"]);
 rmSync(stubRunner);
 writeFileSync(join(root, ".gitignore"), ignoreBytes102);
 assert.equal(gateCodeIdentity(root), runnerAbsentIdentity);
@@ -2160,6 +2188,11 @@ ledger(
   ],
   "WO-102",
 );
+// This case isolates the gate index's advisory after a second failed judgment.
+writeFileSync(
+  join(root, "dotln.config.json"),
+  JSON.stringify({ version: 1, stops: { "judgment-bound": "off" } }),
+);
 const unreadable = call([
   "repair-complete",
   ...agentFlags,
@@ -2177,6 +2210,7 @@ assert.equal(
 );
 assert.deepEqual(events("WO-102").at(-1).unmetCriteria, ["1", "3"]);
 assert.equal(events("WO-102").at(-1).evidence.productGate, undefined);
+rmSync(join(root, "dotln.config.json"));
 rmSync(archive);
 // Gate storage a completion cannot read or write never refuses the handoff.
 // The diff check's row is not recorded, a met claim is recorded as stated,
@@ -3805,7 +3839,7 @@ const withAdvisory = (id, args, env) => {
 
   // The unmet briefing prints the three routes and the words rule.
   const verifyBriefing = act(["verify"]);
-  assert.ok(verifyBriefing.includes(routes(id, "3")), verifyBriefing);
+  assertUnmetRoutes(verifyBriefing, id, ["3"]);
   refuseOn(id, /reopen-handoff is not legal in phase verifying/, reopen);
 
   // Criterion 1: the executor is refused, and so are a class outside the five

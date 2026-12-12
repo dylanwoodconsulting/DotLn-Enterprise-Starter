@@ -506,6 +506,27 @@ test(
   },
 );
 
+test("WO-319 ships the judgment grounds at the path its installed roles cite", () => {
+  const standard = "docs/product/14-how-work-runs.md";
+  assert.match(
+    readFileSync(join(kit, standard), "utf8"),
+    /^## 3\. What ends an order$/mu,
+  );
+  assert.ok(
+    readFileSync(
+      join(kit, "docs/product/07-execution-guide.md"),
+      "utf8",
+    ).includes("14-how-work-runs.md#3-what-ends-an-order"),
+  );
+  for (const role of ["verifier", "reviewer"])
+    assert.ok(
+      readFileSync(
+        join(kit, ".claude/skills/dotln-" + role + "/SKILL.md"),
+        "utf8",
+      ).includes(standard + " §3"),
+    );
+});
+
 test("WO-238: a carried document's link to a moved record keeps its bytes and points upstream to where the record lives at the commit", () => {
   const guide = readFileSync(
     join(kit, "docs/product/07-execution-guide.md"),
@@ -552,6 +573,8 @@ test("WO-074 criterion 1: the scripts are byte-identical to UPSTREAM.md's commit
   for (const [order, anchors] of [
     ["WO-298", /^## WO-298-D002\n\n## WO-298-D003$/mu],
     ["WO-294", /^## WO-294-D003\n\n## WO-294-D016$/mu],
+    ["WO-292", /^## WO-292-D002$/mu],
+    ["WO-316", /^## WO-316-D002 — .+\n\n## WO-316-D003 — .+$/mu],
   ]) {
     const decision = `docs/evidence/${order}/decisions.md`;
     assert.ok(!existsSync(join(kit, decision)));
@@ -575,6 +598,9 @@ test("WO-074 criterion 1: the scripts are byte-identical to UPSTREAM.md's commit
         "Publication evidence",
         "Publication sign-off decision",
         "Checkout selection",
+        "Guard refresh and Read decisions",
+        "the fields of a follow-up request",
+        "the paths that keep an update from finishing",
       ],
     ],
     [
@@ -603,7 +629,7 @@ test("WO-074 criterion 1: the scripts are byte-identical to UPSTREAM.md's commit
     assert.ok(
       !links.some(
         (node) =>
-          /evidence\/WO-(?:294|298)\/decisions\.md/u.test(node.url) &&
+          /evidence\/WO-(?:292|294|298|316)\/decisions\.md/u.test(node.url) &&
           labels.includes(node.children[0]?.value),
       ),
     );
@@ -722,6 +748,7 @@ test("WO-074 criterion 1: the scripts are byte-identical to UPSTREAM.md's commit
     "docs/product/07-execution-guide.md",
     "docs/product/operator-reference.md",
     "docs/product/08-publication-compiler.md",
+    "docs/product/14-how-work-runs.md",
     "docs/PLAYBOOK.md",
     "docs/KIT.md",
     "docs/OPERATOR.md",

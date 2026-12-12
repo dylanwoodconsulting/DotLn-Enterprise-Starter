@@ -24,6 +24,15 @@ const ruleText = (id) => {
 };
 /** How many lines of a root, or of a procedure, are exactly this text. */
 const holds = (lines, text) => lines.filter((line) => line === text).length;
+function assertSharedRule(lines, rule, equipped, label) {
+    const count = equipped ? 1 : 0;
+    assert.equal(holds(lines, rule.text), count, label);
+    if (rule.guidance) {
+        assert.equal(holds(lines, rule.guidance), count, label);
+        if (equipped)
+            assert.equal(lines[lines.indexOf(rule.text) + 1], rule.guidance, label);
+    }
+}
 test("the generated roles are seven, and the router's root holds no subject read, completion flags or publication check", () => {
     const program = contributorProgram();
     for (const profile of contributorProfiles) {
@@ -87,7 +96,7 @@ test("WO-276 criteria F1 and F2: with the economy support on and off and in both
                     skillRoots.add(root.path.split("/dotln-")[0]);
                     const lines = root.contents.split("\n");
                     for (const rule of sharedRules)
-                        assert.equal(holds(lines, rule.text), rule.roles.includes(role) ? 1 : 0, `${profile.profileId} ${root.path} economy=${economy}: ${rule.id}`);
+                        assertSharedRule(lines, rule, rule.roles.includes(role), `${profile.profileId} ${root.path} economy=${economy}: ${rule.id}`);
                 }
             }
         }
@@ -103,18 +112,17 @@ test("WO-276 criteria F1 and F2: with the economy support on and off and in both
         "browser-verification",
         "session-commands",
         "question-pathways",
-        "blocked-turn",
         "operator-words",
         "worker-no-print",
     ];
     const router = contributorProgram().roles.find((role) => role.name === "router");
     for (const rule of sharedRules)
-        assert.equal(holds(router.procedure, rule.text), routerHolds.includes(rule.id) ? 1 : 0, `router: ${rule.id}`);
+        assertSharedRule(router.procedure, rule, routerHolds.includes(rule.id), `router: ${rule.id}`);
     // The program's own roles, which the emission takes: the same holds
     // before a root is written.
     for (const role of contributorProgram().roles.filter((row) => row.name !== "router"))
         for (const rule of sharedRules)
-            assert.equal(holds(role.procedure, rule.text), rule.roles.includes(role.name) ? 1 : 0, `${role.name}: ${rule.id}`);
+            assertSharedRule(role.procedure, rule, rule.roles.includes(role.name), `${role.name}: ${rule.id}`);
 });
 // The re-task rule's record states what a re-task may continue and what it
 // may not, and the planner is among its roles; the case above holds each
@@ -167,6 +175,21 @@ const emittedSkillRoots = (planFirst) => {
         });
     }
 };
+test("the executor announces the next item and goes on in the same turn", async (t) => {
+    const roots = emittedSkillRoots(false);
+    const checkIn = "Operator Check-In: Before starting the next queued item, reach a safe tool boundary, process available operator messages, and reread the queue. Record the observation as actor-attested; never invent an inbox readback. Do not cancel an in-flight command to poll or wait indefinitely for approval. A changed queue invalidates the previous check-in.";
+    const intent = "Then go on in the same turn within existing authority unless the operator vetoes or redirects; this is not a routine permission request.";
+    for (const host of [".claude", ".agents"]) {
+        const file = roots.find((root) => root.path === `${host}/skills/dotln-executor/SKILL.md`);
+        assert.ok(file, host);
+        const lines = file.contents.split("\n");
+        await t.test(`${host} check-in reads the available messages`, () => assert.equal(holds(lines, checkIn), 1));
+        await t.test(`${host} intent ends with same-turn action`, () => assert.ok(lines
+            .find((line) => line.startsWith("Intent to Act:"))
+            ?.endsWith(intent)));
+        await t.test(`${host} offers no turn boundary or steering opportunity`, () => assert.equal(/steering opportunity|turn boundary/u.test(file.contents), false));
+    }
+});
 test("WO-276 criterion N7: the reviewer's emitted root states the records step as the registration's, and the executor's root carries the plan-first sentence, naming the registration's value, only where plan-first is elected", () => {
     const roots = emittedSkillRoots;
     const records = "Where the registration files records into the target (repositories.<id>.records is target, the value when the key is absent), run npm run resume -- target-records with the actor flags, which files them naming that commit, and commit the moved records' removal; where it keeps them in the instance (records is instance) no records step is owed and the briefing says so.";
@@ -201,6 +224,66 @@ test("WO-276 criterion O3: the planner's emitted root, and no other role's, says
         if (!planners.includes(root))
             assert.ok(!root.contents.includes("Layout section"), root.path);
 });
+for (const [row, directory, namesHold] of [
+    [1, ".claude", true],
+    [2, ".claude", false],
+    [3, ".agents", false],
+]) {
+    test(`WO-293 criterion 7 row ${row}: the emitted ${directory} router ${namesHold ? "names both stops" : "drops the separate verification bound"}`, () => {
+        const path = `${directory}/skills/dotln-router/SKILL.md`;
+        const roots = emittedSkillRoots(false).filter((file) => file.path === path);
+        assert.ok(roots.length, path);
+        for (const root of roots) {
+            if (namesHold)
+                assert.ok(root.contents.includes("held, judgment-bound"), path);
+            else
+                assert.ok(!root.contents.includes("three verification failures"), path);
+        }
+    });
+}
+test("WO-319 criterion 6: emitted verifier and reviewer instructions", async (t) => {
+    const roots = emittedSkillRoots(false);
+    const grounds = "Return the order only on a ground of docs/product/14-how-work-runs.md §3";
+    const rows = [
+        [".claude", "verifier", grounds, true],
+        [".claude", "reviewer", grounds, true],
+        [
+            ".claude",
+            "verifier",
+            "after a repair, follow product 07's re-verification paragraph",
+            true,
+        ],
+        [".agents", "verifier", "review the whole implementation", false],
+        [".claude", "reviewer", "what the last verification named as unread", true],
+        [
+            ".claude",
+            "reviewer",
+            "a fix in review is at most one bounded edit",
+            true,
+        ],
+        [
+            ".agents",
+            "reviewer",
+            "Review the full subject diff and complete numbered verification sequence",
+            false,
+        ],
+        [".claude", "reviewer", "Otherwise finish substantive fixes", false],
+        [
+            ".claude",
+            "reviewer",
+            "If it fails, fix, format and start a fresh complete run",
+            false,
+        ],
+    ];
+    for (const [host, role, sentence, present] of rows) {
+        const path = `${host}/skills/dotln-${role}/SKILL.md`;
+        await t.test(`${path} ${present ? "includes" : "omits"} ${sentence}`, () => {
+            const root = roots.find((file) => file.path === path);
+            assert.ok(root, path);
+            assert.equal(root.contents.includes(sentence), present);
+        });
+    }
+});
 test("WO-276 criterion P4: the executor's emitted root, and no other role's, carries the stopping rule, which ends no turn at a day's figure, and the standing file's four parts", () => {
     // The rule speaks of a day's figure without ending a turn for it, and a
     // stop with the order unfinished still writes the standing file. These
@@ -232,6 +315,26 @@ test("WO-276 criterion P4: the executor's emitted root, and no other role's, car
             assert.ok(!root.contents.includes("standing.md"), root.path);
         // No role's root reads a reached figure as a reason to stop.
         assert.ok(!root.contents.includes("figure is reached"), root.path);
+    }
+});
+// Every role tells a session that the operator tells to stop, pause or wait
+// to start nothing more. The stopping rule above tells an executor to write
+// a file before it ends the turn, and a recorded executor session did that
+// after such a message. The rule now says that the file waits there too, so
+// a rewrite that drops the sentence brings the two instructions back into
+// conflict.
+test("the executor's stopping rule calls no tool, the standing file's included, when the operator says stop", () => {
+    const duty = "write `docs/evidence/WO-NNN/standing.md` and end the turn";
+    const yields = "When the operator tells you to stop, pause or wait, call no tool, not even to write this file";
+    const executors = emittedSkillRoots(false).filter((file) => file.path.endsWith("dotln-executor/SKILL.md"));
+    assert.ok(executors.length >= 2, "both skill directories hold the root");
+    for (const root of executors) {
+        const rule = root.contents.split("\n").find((line) => line.includes(duty));
+        assert.ok(rule, root.path);
+        // The exception stands in the rule it limits, after the duty, and says
+        // where the standing goes when no file is written.
+        assert.ok(rule.indexOf(yields) > rule.indexOf(duty), root.path);
+        assert.ok(rule.includes("say where the work stands in your answer"), root.path);
     }
 });
 // The records equal the committed rule-by-role table. The table's own script

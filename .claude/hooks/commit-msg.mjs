@@ -1,19 +1,19 @@
-// Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:f294438e4b870c21"}
-const { runCommitMessageHook } = await import("../../.runtime/harness/930404f30d301686/packages/skeleton/dist/src/harness-host.js");
-const { feedbackBoundary } = await import("../../.runtime/harness/930404f30d301686/packages/skeleton/dist/src/feedback-boundary.js");
+// Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:fdd350480c3d6b33"}
+const { runCommitMessageHook } = await import("../../.runtime/harness/74d086514d3aaf48/packages/skeleton/dist/src/harness-host.js");
+const { feedbackBoundary } = await import("../../.runtime/harness/74d086514d3aaf48/packages/skeleton/dist/src/feedback-boundary.js");
 await runCommitMessageHook({
-  "compilerPackageVersion": "0.45.0",
+  "compilerPackageVersion": "0.46.0",
   "runtime": {
     "skeletonVersion": "0.46.0",
     "boundaryContract": "feedback-v1",
     "files": [
       {
         "path": "packages/compiler/dist/src/artifact-identity.js",
-        "hash": "fnv1a64:b0713956b7d4c476"
+        "hash": "fnv1a64:4f126cc619861b45"
       },
       {
         "path": "packages/compiler/dist/src/harness.js",
-        "hash": "fnv1a64:a8f678aed7c5e4c8"
+        "hash": "fnv1a64:f79f66deaf1e0457"
       },
       {
         "path": "packages/compiler/dist/src/codex-continuation.mjs",
@@ -37,15 +37,15 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/harness-host.js",
-        "hash": "fnv1a64:ce028f30b3fb7374"
+        "hash": "fnv1a64:2100f0b7eed49e90"
       },
       {
         "path": "packages/skeleton/dist/src/subagent-budget.js",
-        "hash": "fnv1a64:c123834299c9d406"
+        "hash": "fnv1a64:e1c2df8cfbe0191f"
       },
       {
         "path": "packages/skeleton/dist/src/observed-facts.js",
-        "hash": "fnv1a64:031c54004cffc0e2"
+        "hash": "fnv1a64:aa3b4f37d5c3a2e5"
       },
       {
         "path": "packages/skeleton/dist/src/correction-observation.mjs",
@@ -73,7 +73,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/gate-evidence.mjs",
-        "hash": "fnv1a64:f5a16136a946f49e"
+        "hash": "fnv1a64:90530c5e18e407fe"
       },
       {
         "path": "packages/skeleton/dist/src/gate-deadlines.mjs",
@@ -89,7 +89,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/writer-teardown.mjs",
-        "hash": "fnv1a64:ff18cf7c15947e5b"
+        "hash": "fnv1a64:160bcd00dc663ba5"
       },
       {
         "path": "packages/skeleton/dist/src/reactor.js",
@@ -117,11 +117,11 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/worker-store.js",
-        "hash": "fnv1a64:b61e6b191747907a"
+        "hash": "fnv1a64:f559e2f6164b8028"
       },
       {
         "path": "packages/skeleton/dist/src/verification-protocol.js",
-        "hash": "fnv1a64:608f1084e6d778ed"
+        "hash": "fnv1a64:42e11d14cd063d0a"
       },
       {
         "path": "packages/skeleton/dist/src/plan-refutation-protocol.js",
@@ -176,7 +176,7 @@ await runCommitMessageHook({
         "hash": "fnv1a64:648734592818b19e"
       }
     ],
-    "snapshot": ".runtime/harness/930404f30d301686"
+    "snapshot": ".runtime/harness/74d086514d3aaf48"
   },
   "stops": {
     "contribution-signoff": "advise",
@@ -218,8 +218,10 @@ await runCommitMessageHook({
     "host-file-events": "advise",
     "host-memory": "advise",
     "host-toolchain": "advise",
+    "judgment-bound": "advise",
     "live-gate": "advise",
     "planning-branch": "advise",
+    "record-input": "advise",
     "router": "advise",
     "target-classification": "advise",
     "target-cwd": "advise",
@@ -234,7 +236,7 @@ await runCommitMessageHook({
   },
   "policy": {
     "contractVersion": "feedback-v1",
-    "compilerPackageVersion": "0.45.0",
+    "compilerPackageVersion": "0.46.0",
     "units": [
       {
         "unitId": "no-attribution",
@@ -287,6 +289,6 @@ await runCommitMessageHook({
         "enforcement": "hard"
       }
     ],
-    "policyHash": "fnv1a64:701063fc7ef77e76"
+    "policyHash": "fnv1a64:3967ffae13916187"
   }
 }, feedbackBoundary);
