@@ -31,6 +31,12 @@ D7): the pin moved from core's v0.122.1 to its v1.0.0, and every fact the
 Observed gap, the Design and the criteria state about core was read again
 there; the reading rule and criterion 4's named capacities are unchanged.
 The [v1.4.0 planning pass](../planning/passes/standard-pass-v1-4-0-2026-11-19.md#the-machinery-view) records the current input inventory and capacity checks.
+Amended by the 2026-12-13 pass
+([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)):
+the design rounds take the record-based criterion (WO-024-D027), the draft
+at verified is a named step of the verification (WO-024-D031), and a
+carry-in dates the order's facts about the starter and core to starter
+v1.4.0 and stops an executor until a pass re-pins them.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the
 Machinery menu group; DotLn-Angular #6, in the base). WO-035
 (reference-only, sequenced ahead: it lands the registration that puts mined
@@ -159,10 +165,15 @@ only `layer:shared-data-access`, events, models, core and util.
   table, nothing animated at rest. First pair, one variable, the primary
   organization: A by role, B by mechanism; rendered at about 2080 by 1460
   and 360, read at 3840 by 1620; A then B with the round named; the
-  operator's preference makes the next pair until they end it; rounds and
-  the rejected implementation's record under `docs/evidence/WO-046/design/`.
-  If the operator delays the rounds, the pair is recorded unpicked and A
-  ships.
+  operator's preference makes the next pair until they end it, and the
+  rejected implementation leaves the code when its round is decided; rounds
+  and the rejected implementation's record under
+  `docs/evidence/WO-046/design/`. If the operator delays the rounds,
+  declines a round, ends them without a pick or leaves a pair unanswered by
+  handoff, the order ships the last candidate picked, or A where none was,
+  removes the other implementation with its screenshots and record kept,
+  and carries the rounds as this order's own follow-up (WS-001 rule 25;
+  WO-024-D027).
 - **Documents:** `docs/dev-reference/architecture/machinery.md` and
   `docs/ai-reference/machinery-rules.md`, linked from both READMEs; the
   WO-026-D012 places: `README.md`'s menu table, the developer README's first
@@ -206,7 +217,8 @@ visual changes, documents, `docs/evidence/WO-046/`.
 8. The page, messages, stories; the arriving page removed. Check: `npx nx
    test machinery`, `npm run lint:components`, `npm run i18n:check`, `npm
    run check:templates`.
-9. The first pair and rounds, or the deferral. Check: criterion 9's file.
+9. The first pair and the rounds, and how they stood at handoff. Check:
+   criterion 9's records.
 10. e2e: `machinery.spec.ts`; `sub-apps.spec.ts`'s `machinery` deep-link test
     removed, its axe and viewport tests moved, its keyboard test reading the
     new heading; `sub-apps.visual.spec.ts` and baselines; `storybook.spec.ts`'s
@@ -290,12 +302,18 @@ target gate plain and review once each.
    integrated base's.
 8. Both documents exist and are linked from both READMEs; `grep -n -i
    placeholder` over the five WO-026-D012 files prints nothing.
-9. `docs/evidence/WO-046/design/comparisons.md` records the first pair (A by
-   role, B by mechanism) at about 2080 by 1460 and 360, and either every
-   round with its pick and the operator's word that ended them, the removed
-   candidate's files named in the decisions file and `ls` on each printing
-   nothing, or the operator's deferral with the pair
-   unpicked and A shipped (rule 25).
+9. **The design rounds, whatever the operator did (WS-001 rule 25;
+   WO-024-D027).** `docs/evidence/WO-046/design/comparisons.md` records the
+   first pair (A by role, B by mechanism) at about 2080 by 1460 and 360 and
+   every later pair, and the decisions file keeps every pick the operator
+   made, round one's included, and how the rounds stood at handoff, which is
+   one of these: the operator's word that ended them; the operator's word
+   that delayed them; the round the operator declined, or the word that
+   ended them without a pick, with that round's pair; or, where a pair went
+   unanswered by handoff, the first or a later one, that pair and the times
+   it was presented. In each case the decisions name the candidate that
+   shipped, the last one picked or A where none was, and the removed
+   implementation's files, and `ls` on each prints nothing.
 10. `node scripts/target-gate.mjs WO-046 --review` records a passing row for
     every declared command with no tracked-byte mutation, and
     `npm run test:docs` passes in the launchpad order worktree; the
@@ -318,10 +336,30 @@ render as data and the executor boards the registration with its
 location (rule 21). The snapshot is
 core at one commit; a later core needs a new run. A support the miner cannot
 pair through core's loadout source shows no statement. WO-026-D012's
-carry-in is step 13. This order activates only on a launchpad whose starter
-carries core WO-221's `--draft` form; the draft pull request is a
-final-review obligation read from `docs/evidence/WO-046/preview-pr.json`,
-never a criterion. The target release headers follow WO-012's policy.
+carry-in is step 13. The order's facts about the starter and core's records
+(the pin and tag, the manifest digest, the miner inputs' bytes, the counts
+of surfaces, residue items, roles and agent definitions, the host versions
+and events, the stop levels and forms criterion 2 names, and the
+capacities criteria 1 and 4 name) are as of starter v1.4.0; this launchpad
+now carries starter v1.13.2 (`UPSTREAM.md`). The planning pass that brings
+this order within two orders of the head of the sequence re-reads those
+places against the starter then installed and re-pins them, and an
+executor that starts this order before that pass, while its Observed gap
+still names tag `v1.4.0` and `UPSTREAM.md` a later tag, stops at step 1
+for a planning pass. This order activates only on a launchpad whose
+starter carries core WO-221's `--draft` form. Verification's named step
+(WO-024-D031): once `verification-result pass` is recorded, the verifier's
+session writes the draft's body from the Objective, with no launchpad
+identifier in it, which the publish helper refuses in a target's pull
+request, to `docs/evidence/WO-046/draft-body.md`, opens the draft from the
+launchpad root with `node scripts/worktree.mjs publish WO-046 --target-worktree
+--draft --branch feat/machinery-core-view --title ":sparkles: Show what
+DotLn core has in the machinery view" --body-file
+docs/evidence/WO-046/draft-body.md` and files
+`docs/evidence/WO-046/preview-pr.json` before it ends; the kit admits the
+draft form only in that phase. The draft and its workflow runs are a
+final-review obligation and never a criterion. The target release headers
+follow WO-012's policy.
 
 **Non-goals:** a replay of an order; agents in slots; ideas or changes
 dropped on anything; simulation; an idea sink; a live connection to core;
@@ -329,5 +367,7 @@ core's feature elections or documents; editing core. The replay is WO-016's;
 the rest is nobody's.
 
 **Operator-review assumptions:** the operator accepts a committed snapshot of
-core at a named commit as the page's source, judges the first pair or defers
-the rounds, and reads the one draft pull request before final review.
+core at a named commit as the page's source, judges the first pair and
+ends, delays or declines the rounds in their own words, or says nothing and
+finds A shipped with the rounds carried, and reads the one draft pull
+request before final review.

@@ -43,7 +43,7 @@ register rows `FUP-862baf0e83c307d0` and `FUP-85de3e8d18bab62a`, fired by
 that direction and allocated to WO-028 to WO-032. Planner-synthesized by the
 2026-11-04 planning pass
 ([planning document](../planning/passes/standard-pass-v0-115-0-research-track-2026-11-04.md)
-§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the counts of studies and families at the target's `main`, the membership assertion's rewrite named, and the draft at verified written as a named step of the verification (WO-024-D031).
+§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the counts of studies and families at the target's `main`, the membership assertion's rewrite named, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier.
 **Depends on:** WO-021 merged (hard: the `marbles` family, the marble
 contract and spec helper, the executable rule and the RxJS study directory
 this batch reuses; WO-020's record, check, composite, route and fan-out
@@ -241,8 +241,8 @@ its screenshots.
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
     publish, review and records steps as WO-007 steps 15 to 17, with the
-    branch `feat/rxjs-concept-studies-2`, the title `feat: add the second
-    batch of RxJS concept studies`, `docs/evidence/WO-029/` and
+    branch `feat/rxjs-concept-studies-2`, the title `:sparkles: Add the
+    second batch of RxJS concept studies`, `docs/evidence/WO-029/` and
     `docs/final-reviews/WO-029/`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
@@ -334,7 +334,9 @@ each.
   never a criterion). Opening it is a named step of the verification
   (WO-024-D031): once `verification-result pass` is recorded, the verifier's
   session runs the profile's draft command from the launchpad root with the
-  branch and title step 10 names and a body written under
+  branch and title step 10 names and a body, with no launchpad identifier
+  in it, which the publish helper refuses in a target's pull request,
+  written under
   `docs/evidence/WO-029/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored

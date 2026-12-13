@@ -13,7 +13,7 @@
 nineteen toys in full) and the `toys` message scope
 `apps/dotln/public/i18n/toys/en.json`, the loader's toys chunk, the toys
 store and its two event groups, `ChildPaths.Toys` and `ChildPaths.Toy`, the
-shelf and the toy page with their facade, composites and stories, the Toys
+toy shelf and the toy page with their facade, composites and stories, the Toys
 link in the menu's Tools group and on the Tools home,
 `tools/scripts/catalog/check-toys.mjs` with `npm run toys:check` inside
 `check:fixtures` and `tools/toys.test.mjs`, the e2e cases, the visual
@@ -91,12 +91,22 @@ says what it shows for one that does not resolve; the run's files gain a
 fallback; the first pair renders at about 2080 by 1460 and 360 with the
 deferral route admitted, the walkthrough reads at the operator's sizes, and
 the new script gains its `scripts.md` row. Opaque identifier, not a
-priority.
+priority. Amended by the 2026-12-13 pass
+([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)):
+WO-044 and WO-035 now run before this order, so the toy page names a
+resolved tool through WO-035's registration, which the order now depends
+on and holds with a case of its own, the scene's demos are named
+as scenes with no toy-shelf entry, the three shelves are named apart, the
+design rounds take the record-based criterion (WO-024-D027), the title is
+in the operator's form, and the draft at verified is a named step of the
+verification (WO-024-D031).
 **Depends on:** WO-014 merged (hard: the `Tool` schema and the catalog the
 toys' tools resolve against); WO-019 merged (hard: the reading a toy's tools
 link into, the Tools home and the catalog check as it leaves them; the
-reading's address `/tools/catalog/<id>` landed with WO-020, merged as well).
-Nothing here waits for a later order.
+reading's address `/tools/catalog/<id>` landed with WO-020, merged as well);
+WO-035 (hard, sequenced ahead: the registration of the mined rows' text
+with the translator and the title resolver through which the toy page
+names a resolved tool).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -110,6 +120,11 @@ Nothing here waits for a later order.
     "workOrderId": "WO-019",
     "relation": "hard",
     "reason": "the reading the toys' tools link into, the Tools home and the catalog check as it leaves them"
+  },
+  {
+    "workOrderId": "WO-035",
+    "relation": "hard",
+    "reason": "sequenced ahead: the registration of the mined rows' text with the translator and the title resolver through which the toy page names a resolved tool"
   }
 ]
 <!-- dotln-dependencies:end -->
@@ -130,7 +145,7 @@ and state, §Reading and studying, §The record),
 **Objective:** (the operator's session, WS-001 rule 24) the operator opens
 the menu's Tools group and sees Toys beside Catalog; the Tools home says
 how many toys are designed and how many built. They open Toys and see the
-nineteen toys of their research run on a shelf, grouped by the five
+nineteen toys of their research run on the toy shelf, grouped by the five
 purposes the run gave them (agents in concert, the toolbox and the toy
 scene, the operator-model testbed, the planning and riff surface, flow and
 the constraint) or in the run's own rank order, as the comparison rounds
@@ -144,7 +159,7 @@ and a tool the run named that the catalog lacks reads as the run wrote it,
 marked as not in the catalog; its status says built and links to the
 scene. They open The patience lane and read the same; its status says
 designed, with no link. They filter the
-shelf to one source and then to designed toys, and decide which to build
+toy shelf to one source and then to designed toys, and decide which to build
 next; the toy page says how to say so (a GitHub issue on the platform's
 repository, the graduation route). What the operator learns is what every
 toy in the run would show them; what they decide is the next one to build.
@@ -167,11 +182,12 @@ through Transloco's lazy scopes, which `MessageCatalog`
 `studyAifg/` to `studyRxjs/` scopes do, and `check-study-messages.mjs`
 holds the studies' records and scopes to each other; the catalog's mined
 rows are the one surface still outside the message system, and rule 9's
-exemption covers only them. The run's `toys.jsonl` carries the nineteen
-toys in full with their question, evidence, graduation path, tools and
-sources; whether its tool references equal catalog ids, name a map file
-and line, or name a concept by title is unknown until run, and so is how
-many of them the catalog has.
+exemption covers only them until WO-035, which runs before this order,
+registers their text with the translator. The run's `toys.jsonl` carries
+the nineteen toys in full with their question, evidence, graduation path,
+tools and sources; whether its tool references equal catalog ids, name a
+map file and line, or name a concept by title is unknown until run, and so
+is how many of them the catalog has.
 
 **Design:**
 
@@ -206,14 +222,16 @@ many of them the catalog has.
   `dependencies` the page names, whose English text is the run's value for
   it; the English text sits in the lazy scope
   `apps/dotln/public/i18n/toys/en.json`, loaded through `MessageCatalog`
-  with the shelf. Identifiers stay data beside the keys: `id`, `rank`,
+  with the toy shelf. Identifiers stay data beside the keys: `id`, `rank`,
   `designAnchor`, the run's values of those three lists, `toolIds` and
   `route`. `toys:check` refuses a key a record names that the scope lacks
   and a key the scope carries that no record names, as
   `check-study-messages.mjs` does for the studies, and its parity mode
   compares the run's text with these English messages. A
-  resolved tool's catalog title is a row of the mined catalog and sits
-  under rule 9's exemption until WO-035 lands.
+  resolved tool's catalog title is a row of the mined catalog, whose text
+  WO-035 registers with the translator before this order runs; the toy
+  page names it through WO-035's registration and title resolver as the
+  integrated base has them, and no raw row title reaches the page.
 - **The run's tools in the catalog.** The import resolves each entry of a
   toy's `tools` against the catalog at the integrated base by one rule,
   tried in order: the entry equals a catalog id; it names a map file and
@@ -235,25 +253,41 @@ many of them the catalog has.
 - **Status and routes.** The Twenty is `built` with `route` `BasePaths.Scene`.
   Every other run toy, The patience lane among them, is `designed` with a
   null route, and a designed toy's page shows no route link.
+- **The scene's demos, and three shelves.** At `0f03947`, `/scene` with no
+  `?scene=` opens The Twenty, and the scene's demo shelf (WO-047's
+  `demo-shelf`, titled Scenes) lists The Twenty, Numbers and Gauntlet, the
+  last two at `?scene=numbers` and `?scene=gauntlet`; WO-048 adds Camp at
+  `?scene=camp` before this order runs. Numbers, Gauntlet and Camp are
+  scenes the soldier scene's own demo shelf opens. They are not toys and get
+  no entry on the toy shelf, and The Twenty stays the scene's one built toy
+  entry. A toy's `route` takes a `BasePaths` value only, a bare path segment
+  (`libs/shared/core/src/lib/paths/routes.ts` lines 4 to 9), while the scene
+  reads `?scene=` from the query (`scene.facade.ts` line 482), so a demo's
+  address is no toy route. Three things in the app are called a shelf: the
+  toy shelf this order builds at `/tools/toys`, the scene's demo shelf, and
+  the catalog's works shelf (`work-shelf`, titled The works). In this order
+  "the shelf" alone means the toy shelf.
 - **Loading and state** (rules 8, 10, 16). `CatalogLoader` gains `toys()`,
   one lazy chunk (`../toys/toys.json`) cached as the summary is.
   `ToysStore`, in `libs/shared/catalog/src/lib/toys-store.ts` and provided
   with the catalog by `provideCatalog()`, loads it through a `toyEvents`
   data-access trinity with call state; `toysPageEvents` (ui) carries the
-  shelf's and the toy page's intents (opened, retry, filters changed); each
-  ships its test kit. The Tools home reads the counts by status from the
-  same chunk and still loads no work's chunk; the toy page names each
-  resolved tool by its title from the chunks of the works its tools come
-  from, through the loader's `load(work)`.
-- **The shelf and the toy page** (`ChildPaths.Toys = 'toys'` and
+  toy shelf's and the toy page's intents (opened, retry, filters changed);
+  each ships its test kit. The Tools home reads the counts by status from
+  the same chunk and loads no work's chunk for them (WO-035's Tools home
+  loads the last reading's work to name it, and this order leaves that as
+  it is); the toy page names each resolved tool by its title message,
+  loading the works its tools come from through the loader's `load(work)`
+  and registering them as WO-035 does.
+- **The toy shelf and the toy page** (`ChildPaths.Toys = 'toys'` and
   `ChildPaths.Toy = 'toys/:toyId'` in core; containers `toys-page` and
   `toy-page` over a `ToysFacade` in `libs/features/tools/src/lib/facades/`;
-  composites for the shelf's rows and the toy's reading). The shelf lists
-  rows (title, sources, the one-line question, status) in the form the
+  composites for the toy shelf's rows and the toy's reading). The toy shelf
+  lists rows (title, sources, the one-line question, status) in the form the
   rounds choose, with source and status facets through the house filter
   menu as the catalog's facets use it; in either form a toy of origin
   `this-app` sits after the run's toys in a group of its own, under its
-  source, so WO-043's six need no change to the shelf. The toy page reads
+  source, so WO-043's six need no change to the toy shelf. The toy page reads
   as prose in the catalog's reading measure and type scale: purpose, what
   you would see,
   the question, the evidence, what it graduates into, the records it
@@ -264,8 +298,8 @@ many of them the catalog has.
   unknown reading does. The menu's Tools group lists Toys after Catalog,
   and the Tools home lists Toys beside Catalog with the counts of designed
   and built toys.
-- **Design brief** (WS-001 rule 25 under §Design direction): the shelf and
-  the toy page use the catalog's type scale, measure and work colours (a
+- **Design brief** (WS-001 rule 25 under §Design direction): the toy shelf
+  and the toy page use the catalog's type scale, measure and work colours (a
   source's colour where its work has a `--dotln-work-<slug>` token, the
   accent otherwise); the shelf is a list of rows with the question legible
   at a glance, never a card grid; the toy page is prose with the tools as
@@ -280,9 +314,13 @@ many of them the catalog has.
   preferred candidate alone is not acceptance; the rejected implementation
   leaves the code when its round is decided, its screenshots and an
   implementation record under `docs/evidence/WO-018/design/` the history;
-  nothing is relitigated for this order. The operator may delay the rounds: the order then records the first pair
-  without a pick, ships A, keeps B's implementation record and screenshots
-  under `design/`, and carries the rounds as a follow-up, this order's own criterion run later as exactly that (rule 25). A comparison session
+  nothing is relitigated for this order. If the operator delays the rounds,
+  declines a round, ends them without a pick or leaves a pair unanswered by
+  handoff, the order ships the last candidate picked, or A where none was,
+  removes the other implementation with its screenshots and implementation
+  record kept under `design/`, and carries the rounds as this order's own
+  follow-up, its own criterion run later as exactly that (WS-001 rule 25;
+  WO-024-D027). A comparison session
   runs under the kit's dispatch bound, with rule 25's route when the
   operator says the session runs as long as it needs.
 - **The run's files and their fallback** (rule 23). `toys.jsonl` is read at
@@ -309,7 +347,7 @@ many of them the catalog has.
   `scripts.md` gains its row and the `check:fixtures` row names it.
 - **Documents:** `docs/dev-reference/architecture/catalog.md` gains §Toys
   (the record and its two origins, the message scope, the resolution rule,
-  the shelf, the status ladder, the graduation route) and its §Loading and
+  the toy shelf, the status ladder, the graduation route) and its §Loading and
   state names the toys chunk; `docs/ai-reference/catalog-rules.md` gains the
   rules (a toy enters with its full design; its text is messages; the run's
   values are never rewritten and the resolution sits beside them);
@@ -323,11 +361,12 @@ taught to admit it (axis: a toy is not a tool checkpoint, and the check's
 refusal of a stray file protects the catalog's inventory); rewriting the
 run's tool references to catalog ids (axis: parity with the run; the
 resolution sits beside the run's values); toy text kept as data outside the
-message system (axis: rule 9, whose exemption is the mined catalog rows'
-alone); marking The patience lane built by the twin's route (axis: the
-twin's order as rewritten on 2026-11-09 builds no toy of the run); The Art
-of War, the six new toys and both fan-outs in this order (axis: one outcome
-per order; WO-043 carries them on this shelf).
+message system (axis: rule 9, whose one exemption, the mined catalog
+rows', WO-035 closes before this order runs); marking The patience lane
+built by the twin's route (axis: the twin's order as rewritten on
+2026-11-09 builds no toy of the run); The Art of War, the six new toys and
+both fan-outs in this order (axis: one outcome per order; WO-043 carries
+them on this toy shelf).
 
 Live-run surfaces at the base: WO-006's served production build and
 Storybook; the menu, the Tools home, the catalog's reading at
@@ -335,7 +374,7 @@ Storybook; the menu, the Tools home, the catalog's reading at
 at `eb9d227`); the twin's route is absent at `eb9d227`.
 
 **Deliverables:** the toy type, schema, records and message scope; the
-loader chunk, the store and its events; the routes, the shelf, the toy page
+loader chunk, the store and its events; the routes, the toy shelf, the toy page
 and the menu and home links; the check, its npm script and its tooling
 test; the e2e cases and the refreshed baselines; the four documents;
 `docs/evidence/WO-018/` with the README, `tool-resolution.json`, the design
@@ -399,14 +438,16 @@ record, `walkthrough.md` and its screenshots.
    `npx nx run-many -t test -p catalog events` exits 0; `npm run check:kits`
    and `npm run lint:hygiene` exit 0.
 8. `ChildPaths.Toys` and `ChildPaths.Toy`; the two routes in
-   `libs/features/tools/src/lib/tools.routes.ts`; `ToysFacade`; `toys-page`
-   and `toy-page`; the shelf and toy-reading composites (candidate A
+   `libs/features/tools/src/lib/tools.routes.ts`; `ToysFacade`, which names
+   a resolved tool through WO-035's registration and title resolver
+   (Design); `toys-page` and `toy-page`; the toy-shelf and toy-reading
+   composites (candidate A
    first); the facets; the menu link in `apps/dotln/src/app/app.ts`; the
    Tools home's Toys line and counts in `tools-home.ts`; `tools.toys.*` keys
    in `apps/dotln/public/i18n/en.json` and the corresponding Tools block
    of `libs/features/tools/testing/src/lib/tools-en.json`. Run
    `node --test tools/i18n-copies.test.mjs`. Stories `Shelf`, `ToyBuilt`,
-   `ToyDesigned`, `ToyUnresolvedTool` and one per shelf candidate while its
+   `ToyDesigned`, `ToyUnresolvedTool` and one per toy-shelf candidate while its
    round is open; component specs that render, from fixtures, a resolved
    tool as a link and an unresolved one with `tools.toys.notInCatalog` and
    no link, and a `this-app` toy after the run's toys in its own group
@@ -414,18 +455,20 @@ record, `walkthrough.md` and its screenshots.
    `npm run i18n:check` and
    `npm run lint:components` exit 0.
 9. The first pair (A grouped by purpose, B in rank order) rendered at about
-   2080 by 1460 and 360 and read at 3840 by 1620; the rounds, or the
-   operator's word delaying them; the rejected implementation removed with
-   its record. Check: `docs/evidence/WO-018/design/comparisons.md` records
-   the pair.
+   2080 by 1460 and 360 and read at 3840 by 1620; the rounds, and how they
+   stood at handoff; the rejected implementation removed with its record.
+   Check: `docs/evidence/WO-018/design/comparisons.md` records the pair.
 10. e2e `apps/dotln-e2e/src/toys.spec.ts`: the menu and the Tools home show
     Toys; `/tools/toys` lists the nineteen toys; a source filter narrows
-    the shelf and the status filter narrows it to designed toys; The
+    the toy shelf and the status filter narrows it to designed toys; The
     Twenty's page shows its question and what you would see, links a
     resolved tool into `/tools/catalog/<id>` and its status into `/scene`;
     an intercepted `toys` scope whose every value carries a visible prefix
     shows the prefix on every field the record supplies on The Twenty's
-    page and on the shelf's titles and questions; an unknown toy id says so;
+    page and on the toy shelf's titles and questions; a case in the toy
+    page's spec, under the test language WO-035's prefix specs use, shows
+    that language's prefix on a resolved tool's title; an unknown toy id
+    says so;
     axe; no horizontal overflow at 360, 768, 1440, about 2080 by 1460 and
     3840 by 1620. Then the visual baselines the menu link changes,
     refreshed on macOS with the command `storybook.md` documents
@@ -451,10 +494,10 @@ record, `walkthrough.md` and its screenshots.
     Check: passing rows, no tracked-byte mutation.
 14. Launchpad write-back: `docs/repositories/dotln-angular.md` §Find the
     implementation, §Catalog and concept studies, gains the toy record, the
-    `toys` scope, the store and the shelf; WS-001's delivery states updated
+    `toys` scope, the store and the toy shelf; WS-001's delivery states updated
     by the final review. Check: `npm run test:docs`. Then the publish,
     review and records steps as WO-007 steps 15 to 17, with the branch
-    `feat/toy-shelf`, the title `feat: add the toy shelf with the run's
+    `feat/toy-shelf`, the title `:sparkles: Add the toy shelf with the run's
     nineteen toys`, `docs/evidence/WO-018/` and
     `docs/final-reviews/WO-018/`.
 
@@ -471,10 +514,11 @@ once each.
 1. **Use (WS-001 rules 24 and 29).** The verifier performs the Objective's
    session in the served production build: open Toys from the menu; open
    The Twenty and follow a tool into the catalog's reading and its status
-   into the scene; open The patience lane; filter the shelf to one source
-   and to designed toys. Open a third distinct toy. When the resolution
-   ledger lists an unresolved tool, choose a toy that names it and read
-   the label. Otherwise choose another designed toy from the shelf. The
+   into the scene; open The patience lane; filter the toy shelf to one
+   source and to designed toys. Open a third distinct toy. When the
+   resolution ledger lists an unresolved tool, choose a toy that names it
+   and read the label. Otherwise choose another designed toy from the toy
+   shelf. The
    VER report carries a `## Walkthrough` section with the dated steps and
    names the screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by
    1620 under `docs/evidence/WO-018/walkthrough/`, and states in the
@@ -527,22 +571,27 @@ once each.
 6. **Every toy string through the message system (rule 9).**
    `npm run i18n:check` exits 0, and step 10's case with the intercepted
    `toys` scope shows its prefix on every field the record supplies on The
-   Twenty's page and on the shelf's titles and questions.
+   Twenty's page and on the toy shelf's titles and questions; the toy
+   page's spec shows the test language's prefix on a resolved tool's title
+   (`npx nx test tools`), so no row title reaches the page as data.
 7. **The pages.** `npx nx e2e dotln-e2e` exits 0 with step 10's cases, axe at
    the board spec's threshold and no horizontal overflow at 360, 768,
    1440, about 2080 by 1460 and 3840 by 1620; `npx nx e2e-visual dotln-e2e`
    exits 0 against the refreshed baselines; `grep -rlE
    "<dl|dotln-key-value-list" libs/features/tools/src` prints nothing.
-8. **The look (rule 25).** `docs/evidence/WO-018/design/comparisons.md`
-   records the first pair (A grouped by the run's five purposes, B one list
-   in the run's rank order), each rendered at about 2080 by 1460 and at
-   360, and then either every later round with its pair and pick, the
-   decisions file recording the operator's word that ended the rounds and
-   naming the removed candidate's files, `ls` on each printing nothing; or
-   the operator's word delaying the rounds,
-   with the first pair recorded without a pick, candidate A shipped, B's
-   implementation record and screenshots under `design/`, and the rounds
-   recorded in the decisions as a follow-up.
+8. **The design rounds, whatever the operator did (WS-001 rule 25;
+   WO-024-D027).** `docs/evidence/WO-018/design/comparisons.md` records the
+   first pair (A grouped by the run's five purposes, B one list in the run's
+   rank order) at about 2080 by 1460 and at 360 and every later pair, and
+   the decisions file keeps every pick the operator made, round one's
+   included, and how the rounds stood at handoff, which is one of these:
+   the operator's word that ended them; the operator's word that delayed
+   them; the round the operator declined, or the word that ended them
+   without a pick, with that round's pair; or, where a pair went unanswered
+   by handoff, the first or a later one, that pair and the times it was
+   presented. In each case the decisions name the candidate that shipped,
+   the last one picked or A where none was, and the removed
+   implementation's files, and `ls` on each prints nothing.
 9. **Build.** `npx nx build dotln --configuration=production` exits 0 within
    the declared budgets with the toy pages and the toys chunk lazy under
    Tools, `npm run check:bundle` passes, and `package.json`'s
@@ -565,43 +614,60 @@ once each.
 screenshots, and `docs/evidence/WO-018/host-qualification.md`.
 
 **Known issues and carry-ins:** The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); step 1 fast-forwards the target worktree to
-`main` as it finds it. From the 2026-11-01 pass's criteria adversary (its R1
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024 and WO-047 have merged
+since (DotLn-Angular #19 to #22), and in the sequence after the 2026-12-13
+pass the head pair, WO-048 beside WO-040, then WO-008, WO-045, WO-044,
+WO-035, WO-046, WO-017 and WO-016 run before this order, and WO-043 after
+it; step 1 fast-forwards the target worktree to `main` as it finds it.
+From the 2026-11-01 pass's criteria adversary (its R1
 and R9), carried into this text by the 2026-11-01 second pass: step 1's
 base guard is an ancestor check and the fast-forward, and the nineteen
 imported toys are checked for parity with the run's `toys.jsonl` (step 4,
 criterion 3), because an origin count and non-empty fields admit invented
 replacements. Every run toy step 6 does not mark built stays designed;
-building one is a later member the operator picks from the shelf
+building one is a later member the operator picks from the toy shelf
 (candidate C5). The Art of War's map, the six new toys for the sources the
 run has no toy for, their tools, both worker fan-outs and the carry-ins of
 receipts 008 to 011 about them are WO-043's, which adds its six records to
-this shelf with no change to `toy-v0`. From receipt 011, kept here: the
+this toy shelf with no change to `toy-v0`. From receipt 011, kept here: the
 operator's ruling on the run's designs is recorded at activation (step 1);
 the production build within the declared budgets is criterion 9's; "store"
 has three meanings here, the committed data the app ships (this order's
 records), the mining store that stays candidate C1 of 2026-10-24, and the
-Tools feature's SignalStores (this order's `ToysStore`); the shelf's form is
-chosen through the rounds of rule 25. The side orders WO-035 and WO-044
-change the Tools feature too (the catalog loader and the Tools home); the
-later of two to publish integrates the target's `main`. Starter v0.96.1's
-plan gate no longer advises on this order's own launchpad record paths;
-they stay as the kit names them and the publish command's body file must
-not name them. This order activates only on a launchpad whose starter
-carries core WO-221's `--draft` form; the draft pull request and its
-workflow runs are a final-review obligation read from
-`docs/evidence/WO-018/preview-pr.json`, never a criterion. `Target release
+Tools feature's SignalStores (this order's `ToysStore`); the toy shelf's
+form is chosen through the rounds of rule 25. WO-044 and WO-035 run before
+this order and change the Tools feature too (the Tools home and its
+facade, the contents, the reading, and the registration of the mined text
+with the translator); step 1's fast-forward brings both in, and this order
+builds on them. Starter v0.96.1's plan gate no longer advises on this
+order's own launchpad record paths; they stay as the kit names them and
+the publish command's body file must not name them. This order activates
+only on a launchpad whose starter carries core WO-221's `--draft` form.
+Verification's named step (WO-024-D031): once `verification-result pass`
+is recorded, the verifier's session writes the draft's body from the
+Objective, with no launchpad identifier in it, which the publish helper
+refuses in a target's pull request, to
+`docs/evidence/WO-018/draft-body.md`, opens the draft from the launchpad
+root with `node scripts/worktree.mjs publish WO-018 --target-worktree
+--draft --branch feat/toy-shelf --title ":sparkles: Add the toy shelf with
+the run's nineteen toys" --body-file
+docs/evidence/WO-018/draft-body.md` and files
+`docs/evidence/WO-018/preview-pr.json` before it ends; the kit admits the
+draft form only in that phase. The draft and its workflow runs are a
+final-review obligation and never a criterion. `Target release
 classification: minor` and `Target release notes: reviewed` were set by
 the 2026-10-24 pass under WO-012's declared policy.
 
 **Non-goals:** building any of the toys; The Art of War, the six new toys
-and their tools (WO-043); the commander scene; a live agent; the graduation
+and their tools (WO-043); the scene's demos (Numbers, Gauntlet and, once
+WO-048 lands, Camp) as toys or toy-shelf entries, since the scene's demo
+shelf opens them; the commander scene; a live agent; the graduation
 route's issue export (candidate C4); the catalog's search controls
 (WO-019-D017); the mining store and the app's API (candidate C1).
 
 **Operator-review assumptions:** the operator accepts the run's toy rows as
-the shelf's records, carried in full with their text as messages, and a
+the toy shelf's records, carried in full with their text as messages, and a
 tool the catalog lacks shown as the run wrote it; judges the first pair and
-ends the rounds in their own words or delays them;
-and reads the one draft pull request before final review, which the final
-publish reuses.
+ends, delays or declines the rounds in their own words, or says nothing and
+finds A shipped with the rounds carried; and reads the one draft pull
+request before final review, which the final publish reuses.

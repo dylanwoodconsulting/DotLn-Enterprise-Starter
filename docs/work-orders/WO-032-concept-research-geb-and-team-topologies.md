@@ -49,7 +49,7 @@ the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122
 D5): the base set to WO-039's merge, and the dependency and the known
 issues say that this batch, which lands as data through `relationsModel`,
 owes no standards pass over WO-024's batch before it runs (D3), and the
-record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the base set to WO-024's merge and the waits on that merge removed, the residue reading of WO-024's hand-written code recorded, the browser spec's pin and the membership assertion's rewrite named, WO-024-D029 carried in, and the draft at verified written as a named step of the verification (WO-024-D031).
+record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the base set to WO-024's merge and the waits on that merge removed, the residue reading of WO-024's hand-written code recorded, the browser spec's pin and the membership assertion's rewrite named, WO-024-D029 carried in, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier.
 **Depends on:** WO-024 merged (hard: the `relations` family and its
 `relationsModel` builder, which WO-024 builds builder-first so that each
 study is data the builder draws and no study has a presentation module of
@@ -271,8 +271,8 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
     publish, review and records steps as WO-007 steps 15 to 17, with the
-    branch `feat/geb-tt-concept-studies-2`, the title `feat: add the second
-    batch of levels, loops and teams concept studies`,
+    branch `feat/geb-tt-concept-studies-2`, the title `:sparkles: Add the
+    second batch of levels, loops and teams concept studies`,
     `docs/evidence/WO-032/` and `docs/final-reviews/WO-032/`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
@@ -395,7 +395,9 @@ each.
   never a criterion). Opening it is a named step of the verification
   (WO-024-D031): once `verification-result pass` is recorded, the verifier's
   session runs the profile's draft command from the launchpad root with the
-  branch and title step 10 names and a body written under
+  branch and title step 10 names and a body, with no launchpad identifier
+  in it, which the publish helper refuses in a target's pull request,
+  written under
   `docs/evidence/WO-032/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored

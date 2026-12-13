@@ -18,18 +18,21 @@ guards, the permission directive and the header's account link; the
 `routePermissions`, four `BasePaths` members and the `RouteId` map in
 `NavigationStore` (WO-007-D019 item (a)); about 60 source files, an
 estimate (WO-007, the order this extends, changed 175 files outside `docs/`
-at its merge `2ab4f28`, 106 of them TypeScript); adds one OpenID Connect
-client library to `dependencies` and `jose` (development signing in the
-mock) to `devDependencies`.
+at its merge `2ab4f28`, 106 of them TypeScript); gives the production
+`configured` build its `auth` setting through
+`tools/scripts/prime-environment.mjs`, `public-config.ts` and
+`environment.prod.ts`, with a case in `tools/foundation-checks.test.mjs`;
+adds one OpenID Connect client library to `dependencies` and `jose`
+(development signing in the mock) to `devDependencies`.
 Removes nothing. Wall-clock: about 8 to 12 hours of executor work plus the
 design rounds and the fixed cycle, an estimate; unknown until run. Context
-bytes: the cited launchpad documents measure about 210 KB at this pass
-(WS-001 76 KB, the repository profile 49 KB, the operator record 30 KB,
-this order 54 KB) and the target's `state-rules.md`, `component-rules.md`
+bytes: the cited launchpad documents measure about 233 KB at this pass
+(WS-001 84 KB, the repository profile 56 KB, the operator record 35 KB,
+this order 58 KB) and the target's `state-rules.md`, `component-rules.md`
 and `events-and-state.md` 19 KB, plus the client library's documentation,
 unknown until run. Commands added in the target: none. Tokens: unknown
 until run. Steps: 19. Re-mints: none. Refutations paid: every planning
-receipt from 001 to 025 names this order (`grep -l WO-008
+receipt from 001 to 031 names this order (`grep -l WO-008
 docs/planning/refutations/*.md`), and this pass's receipt judges this
 amendment.
 **Nomination provenance:** the 2026-10-18 angular-workstream planning pass
@@ -49,9 +52,8 @@ packages. Amended by the 2026-10-18 main-rules planning pass
 the repairs of receipt 001's known issues.
 **Depends on:** WO-007 merged (hard: the event tiers, interceptors, stores and
 MSW this order extends; merged on 2026-10-24 as DotLn-Angular #5, `2ab4f28`,
-released as `DotLn Angular v0.2.0`). WO-008 follows WO-037 and can run alongside WO-040. The two orders share
-the integrated workspace for their checks. WO-040 works on study presentation
-and messages while WO-008 owns the authentication feature. Amended by the 2026-10-21
+released as `DotLn Angular v0.2.0`). WO-008 follows the head pair of the
+sequence, WO-048 beside WO-040, and runs alone; WO-045 follows it. Amended by the 2026-10-21
 UI planning pass ([planning document](../planning/passes/ui-planning-2026-10-21.md)
 §6 D1 and D4): the release header, the node-spelled draft publish and the
 board's path enum. Amended by the 2026-10-23 standard pass
@@ -69,7 +71,7 @@ issued tokens, the signing key never committed, the provider swap not
 exercised). Amended by the 2026-10-25 pass ([planning document](../planning/passes/standard-pass-v0-99-0-2026-10-25.md)
 §6 D4): receipt 009's known issues (the storage grep's scope, the public
 sub-app routes and the gated `/account` page, a production build without a
-provider, `jose` as a development dependency, the refutations paid) and the multi-project check form of WO-013-D005. Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 8) and the walkthrough, and receipt 010's items: the at-rest probe covers IndexedDB, Cache Storage and cookies as well as web storage (its item (b)), and the matrix gains a page reload during a session (c). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D6 and D14): receipt 011's items (the walkthrough and the e2e run on the served `mocked` configuration build while criterion 5's production grep stands, its item (a); criterion 5 greps the mock's one marker string and the key identifier rather than endpoint paths, (b)), the `/account` page as prose rather than a key-value list (WS-001 rule 24 and G6), and a one-line design brief under rule 25. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D4): the base set to `eb9d227` with WO-007 the only dependency and the order first of the road orders; the observed gap re-read at that base; the client verifies the ID token's signature through the library chosen at step 2 and the API owns the access token's, everywhere in the text; the references the target does not bear out corrected (a nested `BoardPaths`, a `home` project, `navigate` with a `BasePaths` member under a one-member `RouteId`, now a step that takes WO-007-D019 item (a), the handlers' place, pages `type:auth` may not hold, and the app as it would be after WO-013 to WO-016); the reload row, criteria 1, 3, 4 and 8 and the walkthrough written for a mock that runs in the page; criterion 1's file list read with `git status`; the Objective as the operator's session (rule 24), the first pair for the three pages with the deferral route in a new criterion 7, the gate criterion now 9 (rule 25), and the walkthrough at the operator's sizes (rule 29).
+provider, `jose` as a development dependency, the refutations paid) and the multi-project check form of WO-013-D005. Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 8) and the walkthrough, and receipt 010's items: the at-rest probe covers IndexedDB, Cache Storage and cookies as well as web storage (its item (b)), and the matrix gains a page reload during a session (c). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D6 and D14): receipt 011's items (the walkthrough and the e2e run on the served `mocked` configuration build while criterion 5's production grep stands, its item (a); criterion 5 greps the mock's one marker string and the key identifier rather than endpoint paths, (b)), the `/account` page as prose rather than a key-value list (WS-001 rule 24 and G6), and a one-line design brief under rule 25. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D4): the base set to `eb9d227` with WO-007 the only dependency and the order first of the road orders; the observed gap re-read at that base; the client verifies the ID token's signature through the library chosen at step 2 and the API owns the access token's, everywhere in the text; the references the target does not bear out corrected (a nested `BoardPaths`, a `home` project, `navigate` with a `BasePaths` member under a one-member `RouteId`, now a step that takes WO-007-D019 item (a), the handlers' place, pages `type:auth` may not hold, and the app as it would be after WO-013 to WO-016); the reload row, criteria 1, 3, 4 and 8 and the walkthrough written for a mock that runs in the page; criterion 1's file list read with `git status`; the Objective as the operator's session (rule 24), the first pair for the three pages with the deferral route in a new criterion 7, the gate criterion now 9 (rule 25), and the walkthrough at the operator's sizes (rule 29). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the order's place after the head pair, the Cost line's receipts and bytes, the gap re-read at `0f03947`, the provider swap made true of the production `configured` build, which had no `auth` setting, by step 10 and criterion 5, cross-tab sign-out's test environment given a fallback, the tooling tests added to the Preflight, step 19's ready publish naming the target body, the title in the operator's form, criterion 4's comparison made against the started base, criterion 7 written as the record of whatever the operator did in the rounds, and the draft at verified written as a named step of the verification (WO-024-D031).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -117,10 +119,14 @@ PKCE against a mocked provider, tokens held only in memory, one single-flight
 refresh when a request meets an expired token, sign-out when refresh fails or
 an ID token fails verification, routes and features shown only as the
 declared permission model grants, a passing test for every failure case in
-the matrix below, and a provider swap that changes configuration and nothing
-in the Angular code.
+the matrix below, and a provider chosen by configuration alone:
+`EnvironmentConfig.auth`, which `npm run env:prime` writes from `DOTLN_AUTH`
+for the development `local` build and, from this order, for the production
+`configured` build, so a provider swap changes configuration and nothing in
+the Angular code.
 
-**Observed gap (dated 2026-11-09 at `eb9d227`):** the app has no identity,
+**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-12 at
+`0f03947`, `DotLn Angular v0.15.0`):** the app has no identity,
 no tokens, no guards and no permission model; no `libs/shared/auth` exists,
 and `package.json` lists no OpenID Connect client and no `jose`. `BasePaths`
 has four members, `Board`, `Scene`, `Machinery` and `Tools`, and
@@ -135,7 +141,12 @@ is typed `unknown` (`libs/shared/core/src/lib/environment/environment-config.ts`
 WO-005); every committed environment (`environment.ts`,
 `environment.mocked.ts`, `environment.prod.ts`) sets it to `null`, and
 `npm run env:prime` writes it from `DOTLN_AUTH` (JSON, default `null`) into
-the ignored `environment.local.ts` (`tools/scripts/prime-environment.mjs`).
+the ignored `environment.local.ts` (`tools/scripts/prime-environment.mjs`),
+which only the development `local` configuration reads; the production
+`configured` profile replaces the environment with `environment.prod.ts`,
+whose `auth` is `null`, and `public-config.ts` with the generated
+`public-config.local.ts`, which carries `apiBaseUrl` and `featureFlags`
+only, so no production build has an `auth` slot (`apps/dotln/project.json`).
 MSW 3.0.3 runs in the page: `apps/dotln/src/main.ts` awaits
 `startMocks(() => import('./mocks/browser'))` before bootstrap when the build
 constant `DOTLN_MOCKS_ENABLED` (true in the build's options and so in the
@@ -147,9 +158,10 @@ the page's JavaScript, so every page load starts them afresh.
 `@dotln-angular/board-data-access/testing/handlers`
 (`libs/features/board-data-access/testing/src/lib/board-handlers.ts`, which
 answers `GET */api/uifa-board-v1` and reads the `x-dotln-test-scenario`
-header the e2e sets with `setExtraHTTPHeaders`); each library's
-`src/test-setup.ts` starts an MSW server through `setupServer` from
-`msw/node`.
+header the e2e sets with `setExtraHTTPHeaders`); the test setups
+(`src/test-setup.ts`) of the app and of ten libraries start an MSW server
+through `setupServer` from `msw/node`, and those of `machinery`, `scene`,
+`scene-data-access`, `tools` and `catalog` start none.
 `provideDotlnHttp()` chains `baseUrlInterceptor`, `errorInterceptor` and
 `timeoutInterceptor` in a list `withInterceptors` fixes
 (`libs/shared/data-access/src/lib/provide-dotln-http.ts`).
@@ -162,11 +174,16 @@ route. `errorEvents` declares `httpFailed` and `unhandled` only. The
 `type:auth` constraint of the root `eslint.config.mjs` admits `data-access`,
 `events`, `models`, `core` and `util` and neither `ui` nor `i18n`, so a page
 with translated text cannot live in `auth`. The e2e specs at the base
-(`board`, `catalog`, `movement-labels`, `scene`, `storybook`,
-`study-messages`, `sub-apps` and the `*.visual.spec.ts` files) run without a
-session. No identity provider exists for this project; the operator wants
-none set up yet and the operator's later choice (a hosted provider) must drop
-in through configuration. `routePermissions` therefore covers every
+(`board`, `catalog`, `movement-labels`, `scene`, `scene-demos`,
+`storybook`, `study-messages`, `sub-apps` and the `*.visual.spec.ts` files,
+with the helper `scene-range.ts`) run without a session. No identity
+provider exists for this project; the operator wants none set up yet and
+the operator's later choice (a hosted provider) must drop in through
+configuration: this order makes that configuration
+`EnvironmentConfig.auth`, which a development build under `local` already
+takes from `DOTLN_AUTH`, and gives the production `configured` build the
+same setting, which it lacks at the base.
+`routePermissions` therefore covers every
 `BasePaths` member present at the base and each one this order adds; the
 sub-app members (`Board`, `Scene`, `Machinery`, `Tools`) stay public with an
 empty permission list so their e2e specs need no session, the first gated
@@ -189,9 +206,15 @@ first gated sub-app when it lands.
   alternatives, the license and how the library verifies the signature.
   `provideDotlnAuth(config)` reads `EnvironmentConfig.auth` (`issuer`,
   `clientId`, `scopes`, `redirectPath`, `postLogoutPath`), now typed
-  `AuthConfig | null`; `null` means no provider is configured, the state of
-  a production build until the operator supplies one; the development and
-  `mocked` environments name the mock.
+  `AuthConfig | null`; `null` means no provider is configured, the
+  committed state of a production build until the operator supplies one;
+  the development and `mocked` environments name the mock. `npm run
+  env:prime` writes `DOTLN_AUTH` into both files it generates:
+  `environment.local.ts`, as at the base, and `public-config.local.ts`,
+  from which `environment.prod.ts` comes to take `auth`, the committed
+  `public-config.ts` carrying `auth: null`; so the `local` and the
+  `configured` builds both take the provider from configuration.
+  `DOTLN_AUTH` holds a public client's settings and never a secret.
 - Token handling (house rule 17; the browser-based-apps best practice):
   access and refresh tokens in memory only (the store's state), never in
   `localStorage`, `sessionStorage`, IndexedDB, Cache Storage or a cookie; the
@@ -329,10 +352,12 @@ first gated sub-app when it lands.
   each round's pair and pick, the rejected implementation leaves the code
   when its round is decided (its screenshots and an implementation record
   under `docs/evidence/WO-008/design/` are the history), and a decided
-  choice is not relitigated for this order. The operator may instead delay
-  the rounds (rule 25): the order then
-  records the first pair without a pick, ships candidate A and carries the
-  rounds as a follow-up its decisions name.
+  choice is not relitigated for this order. If the operator delays the
+  rounds, declines a round, ends them without a pick or leaves a pair
+  unanswered by handoff, the order ships the last candidate picked, or A
+  where none was, removes the other implementation with its screenshots
+  and record kept, and carries the rounds as a follow-up its decisions name
+  (rule 25; WO-024-D027).
 - Failure matrix, each a unit spec and, where the UI changes, an e2e test:
   network timeout on token exchange; `exchangeFailure` with `invalid_grant`;
   expired access token on request (refresh once, replay); refresh failure
@@ -352,7 +377,9 @@ first gated sub-app when it lands.
   in text, storage rules and why, the signature rule (the client verifies
   the ID token's signature through the library; the API verifies the access
   token's), the matrix, why a reload ends the session while the mock runs in
-  the page, how to swap the provider, and
+  the page, how to swap the provider (`DOTLN_AUTH` through
+  `npm run env:prime`, for the development `local` build and the production
+  `configured` build), and
   the statement that the server enforces authorization while client checks
   shape presentation only) and `docs/ai-reference/auth-rules.md` (imperative
   rules: tokens in memory only, attach bearer only to API URLs, never log
@@ -391,8 +418,9 @@ pages and the header link; the matrix tests; the two documents;
    `git fetch origin`, `git merge-base --is-ancestor <the Repository pin>
    origin/main` exits 0 (a `main` that does not contain the pin stops for a
    planning pass); the target worktree then fast-forwards to the target's
-   `main`, and that integrated commit is the baseline of every later
-   comparison; then the route guard and activation as WO-005 step 1.
+   `main`, and that integrated commit, the started base, is the baseline of
+   every later comparison until a later integration of the target's `main`
+   replaces it; then the route guard and activation as WO-005 step 1.
 2. Choose and install the client library (`dependencies`) under the
    Design's constraints (the installed Angular's peer ranges, MIT or
    Apache-2.0, the code flow with PKCE, refresh with rotation, ID-token
@@ -461,9 +489,15 @@ pages and the header link; the matrix tests; the two documents;
     their guards before the wildcard in `apps/dotln/src/app/app.routes.ts`;
     `provideDotlnAuth(environment.auth)` and the interceptors in
     `apps/dotln/src/app/app.config.ts`; `environment.ts` and
-    `environment.mocked.ts` set `auth` to the mock's configuration and
-    `environment.prod.ts` keeps `null`. Check:
-    `npx nx run-many -t test -p dotln-shell dotln` exits 0, and
+    `environment.mocked.ts` set `auth` to the mock's configuration;
+    `environment.prod.ts` takes `auth` from `publicConfig`, whose committed
+    `public-config.ts` gains `auth: null`, and
+    `tools/scripts/prime-environment.mjs` writes `auth` into
+    `public-config.local.ts` as it does into `environment.local.ts`, with a
+    case in `tools/foundation-checks.test.mjs` in which `DOTLN_AUTH` reaches
+    both generated files and its absence leaves `null` in both. Check:
+    `npx nx run-many -t test -p dotln-shell dotln` exits 0,
+    `node --test tools/foundation-checks.test.mjs` exits 0, and
     `npm run i18n:check` and `npm run lint:components` exit 0.
 11. The mock's pages: generate `libs/dotln/mock-idp` (`--name=mock-idp`,
     `--tags=scope:dotln,type:feature`) with the logged command; its
@@ -483,8 +517,9 @@ pages and the header link; the matrix tests; the two documents;
 13. The first pair (A, the text in the reading measure at the content's
     start; B, centred in the window) built and rendered for `/login`,
     `/denied` and `/account` at about 2080 by 1460 and 360 and presented as
-    A then B with the round named; the rounds, or the operator's direction
-    delaying them; the rejected implementation removed with its record.
+    A then B with the round named; the rounds, or the record of what the
+    operator did instead, as the Design states; the other implementation
+    removed with its record.
     Check: `docs/evidence/WO-008/design/comparisons.md` records the pair and
     `ls` lists each render it names.
 14. The e2e matrix in `apps/dotln-e2e/src/auth.spec.ts` using the knobs;
@@ -515,13 +550,18 @@ pages and the header link; the matrix tests; the two documents;
 18. Commit with messages that carry no launchpad identifier (`WO-008`,
     `FUP-…`, `VER-…`), because starter v0.91.0 refuses them in a target's
     branch, commits, title and body; `implementation-ready`; handoff per
-    §Discipline. After the session that records `verification-result pass`
-    has done so, that session runs, from the launchpad root, as a plain
-    command with no pipe, redirect, directory change or variable prefix,
-    `node scripts/worktree.mjs publish WO-008 --target-worktree --draft --branch feat/authentication-and-permissions --title "feat: add authentication and permissions" --body-file <reviewed path>`
+    §Discipline. Verification's named step (WO-024-D031): once
+    `verification-result pass` is recorded, the verifier's session writes
+    the draft's body from the Objective, with no launchpad identifier in
+    it, to `docs/evidence/WO-008/draft-body.md` and opens the draft from the
+    launchpad root, as a plain command with no pipe, redirect, directory
+    change or variable prefix, with
+    `node scripts/worktree.mjs publish WO-008 --target-worktree --draft --branch feat/authentication-and-permissions --title ":sparkles: Add authentication and permissions" --body-file docs/evidence/WO-008/draft-body.md`
     (the node spelling is the only form the kit admits for a registered
     target since starter v0.87.0), which commits from the tree without
-    moving `HEAD`, pushes the branch and opens the draft pull request. A
+    moving `HEAD`, pushes the branch and opens the draft pull request; it
+    files `docs/evidence/WO-008/preview-pr.json` before it ends, since the
+    kit admits the draft form only in that phase. A
     `vocabulary.review` refusal prints the composed body's digest: the
     session reads the flagged lines and re-runs the same command with
     `--confirm-terms sha256:<digest>`; a `refuse:` private term or a
@@ -530,28 +570,29 @@ pages and the header link; the matrix tests; the two documents;
     `docs/evidence/WO-008/host-qualification.md`; if the host's classifier
     denies the admitted call, the operator's `!`-prefixed run of the same
     command is the recorded fallback.
-19. At final review: read the draft's threads and workflow runs into
-    `docs/evidence/WO-008/preview-pr.json` and route each item, write
+19. At final review: read the draft's threads and workflow runs and route
+    each item, write
     `docs/final-reviews/WO-008/RELEASE-NOTES.md` (the five sections the
-    kit renders on the target Release), `target-records`, then the same
-    publish command without `--draft`, which
-    force-pushes with lease against the recorded draft head and reuses the
-    branch and the pull request. No work-in-progress commit, no force-push
+    kit renders on the target Release), `target-records`, then step 18's
+    publish command without `--draft` and with the body
+    `docs/final-reviews/WO-008/TARGET-PR.md` (the profile's publish route),
+    which force-pushes with lease against the recorded draft head and
+    reuses the branch and the pull request. No work-in-progress commit, no force-push
     by hand, no manual close.
 
 **Preflight:** in the target worktree `npx nx format:check`,
 `npx nx run-many -t lint test build`, `npm run typecheck:e2e`,
 `npm run lint:fixtures`, `npm run lint:components`, `npm run lint:hygiene`,
-`npm run i18n:check`, `npm run check:bundle`, `npx nx e2e dotln-e2e`; in the
-launchpad order worktree `npm run test:docs`; then the target gate plain and
-review once each.
+`npm run i18n:check`, `npm run test:tooling`, `npm run check:bundle`,
+`npx nx e2e dotln-e2e`; in the launchpad order worktree `npm run test:docs`;
+then the target gate plain and review once each.
 
 **Acceptance criteria (all required)**
 
 1. `grep -rlE "localStorage|sessionStorage" libs/shared/auth/src --include='*.ts' | grep -v spec`
    prints nothing, and
    `grep -rlE "localStorage|sessionStorage" apps/dotln/src libs/dotln --include='*.ts' | grep -v spec`
-   prints nothing (it prints nothing at `eb9d227`, so a file it names is
+   prints nothing (it prints nothing at `0f03947`, so a file it names is
    this order's, whether or not the candidate is committed); `grep -rc "console.log" libs/shared/auth/src --include='*.ts' | grep -v ":0"`
    prints nothing; and an e2e step after the sign-in, and again after a
    reload, reads every key of `localStorage` and `sessionStorage`, every
@@ -588,7 +629,7 @@ review once each.
    `account:read`), guards use it, `NavigationStore` navigates each
    `RouteId` to its own path (WO-007-D019 item (a)), the e2e specs present
    at the base run unchanged without a session
-   (`git diff --name-status <step 1's integrated commit> -- apps/dotln-e2e/src`
+   (`git diff --name-status <started base> -- apps/dotln-e2e/src`
    prints only lines whose status is `A`, whether or not the candidate is
    committed, and
    `git status --porcelain --untracked-files=all -- apps/dotln-e2e/src`
@@ -613,26 +654,36 @@ review once each.
    `Authorization` header); `jose` is listed under `devDependencies` and not
    under `dependencies` (the step 2 check prints nothing); and with `auth` at
    `null` the four sub-app routes' guards admit an anonymous visitor and the
-   login page renders the unavailable state (two specs assert it).
+   login page renders the unavailable state (two specs assert it); and the
+   provider reaches a production build by configuration: step 10's case in
+   `tools/foundation-checks.test.mjs` shows `npm run env:prime` writing
+   `DOTLN_AUTH` into `public-config.local.ts`, from which
+   `environment.prod.ts` takes `auth`, and writing `null` without it
+   (`node --test tools/foundation-checks.test.mjs` exits 0).
 6. `docs/dev-reference/security/authentication.md` states the storage rule,
    the refresh rule, the signature rule (the client verifies the ID token's
    signature through the library; the API verifies the access token's), the
    matrix, why a reload ends the session while the mock runs in the page,
-   the provider swap and that the server
+   how the provider is swapped (`DOTLN_AUTH` through `npm run env:prime`,
+   for the `local` and the `configured` builds) and that the server
    enforces authorization while client checks shape presentation only
    (`grep -c "server enforces authorization" docs/dev-reference/security/authentication.md`
    is at least 1), and `docs/ai-reference/auth-rules.md` exists.
-7. **Design (WS-001 rule 25).** `docs/evidence/WO-008/design/comparisons.md`
-   records the first pair (A, the text of `/login`, `/denied` and `/account`
-   in the reading measure at the start of the content area; B, centred in
-   the window) with its renders of the three pages at about 2080 by 1460 and
-   at 360 under `docs/evidence/WO-008/design/` (`ls` lists each file it
-   names), and either every later round with its pick, the decisions file
-   recording the operator's word that ended the rounds and naming the
-   removed candidate's files, `ls` on each printing nothing; or the
-   decisions file recording the operator's direction that delays the rounds, the pair standing without a pick, the
-   shipped pages being candidate A, and the decisions file naming the
-   follow-up that carries the rounds.
+7. **The design rounds, whatever the operator did (WS-001 rule 25;
+   WO-024-D027).** `docs/evidence/WO-008/design/comparisons.md` records the
+   first pair (A, the text of `/login`, `/denied` and `/account` in the
+   reading measure at the start of the content area; B, centred in the
+   window) with its renders of the three pages at about 2080 by 1460 and at
+   360 under `docs/evidence/WO-008/design/` (`ls` lists each file it names)
+   and every later pair, and the decisions file keeps every pick the
+   operator made, round one's included, and how the rounds stood at
+   handoff, which is one of these: the operator's word that ended them; the
+   operator's word that delayed them; the round the operator declined, or
+   the word that ended them without a pick, with that round's pair; or,
+   where a pair went unanswered by handoff, the first or a later one, that
+   pair and the times it was presented. In each case the decisions name the
+   candidate that shipped, the last one picked or A where none was, and the
+   removed implementation's files, and `ls` on each prints nothing.
 8. **Use (WS-001 rule 24).** The verifier performs the Objective's session
    in the served `mocked` configuration build (`npx nx serve-static dotln`;
    criterion 5 keeps the mock out of the production build, so the
@@ -668,7 +719,7 @@ review once each.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-008/README.md` (naming the `kid` and the marker), `design/` with `comparisons.md` and the first pair's renders, `docs/evidence/WO-008/walkthrough.md` with its screenshots, and `docs/evidence/WO-008/host-qualification.md`.
 
-**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16). Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. After either WO-008 or WO-040 merges, the remaining branch integrates again and repeats the affected checks before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
+**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16), and the 2026-12-13 pass keeps it next after the head pair, WO-048 beside WO-040. Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. Where another order merges into the target's `main` while this one runs, the branch integrates again, that integration replaces the started base, and the affected checks are repeated before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
 core's fix for the plan gate's moved-record reader, so criterion 9's
 `npm run test:docs` clause is judged as written and no waiver is carried.
 Starter v0.96.1's plan gate no longer advises on this order's own launchpad record paths (core's answer of 2026-10-24, item 1); they stay as the kit names them and the publish command's body file must not name them. From receipt 008 (the 2026-10-24 pass's refutation), carried
@@ -677,8 +728,13 @@ now covers opaque tokens through the mock's record of what it issued; the
 development signing key pair is generated at the mock's start and never
 committed; and the objective's provider swap is documented (criterion 6) but
 not exercised by a second provider configuration, which a later member with a
-real provider pays for. From receipt 009 (the second 2026-10-24 pass's
-refutation), carried into this text by the 2026-10-25 pass: criterion 1's
+real provider pays for. The swap runs through `DOTLN_AUTH` and
+`npm run env:prime`, which from this order reaches the production
+`configured` build as well as the development `local` one (step 10): at
+the base `environment.prod.ts` sets `null` and `public-config.local.ts`
+carries `apiBaseUrl` and `featureFlags` only. From receipt 009 (the
+second 2026-10-24 pass's refutation), carried into this text by the
+2026-10-25 pass: criterion 1's
 app-side grep runs over the files this order changes, so a storage helper
 an earlier member placed in the app is not this order's failure; the
 sub-app routes stay public and `/account` is the gated surface, so no
@@ -715,7 +771,10 @@ and the cross-tab step signs in the second tab on its own. Whether
 `crypto.subtle` reaches `jose` and the library under the auth library's
 jsdom test environment is unknown until run; if it does not, its test setup
 binds Node's `webcrypto` as `vitest-network-setup.mjs` binds the web
-streams. The client library's weight against the `initial` budgets in
+streams. Whether that environment gives the specs a `BroadcastChannel` that
+carries a message between two channel objects is unknown until run as
+well; if it does not, the same setup binds Node's own, and the e2e's
+cross-tab step, which runs in Chromium, is unaffected. The client library's weight against the `initial` budgets in
 `apps/dotln/project.json` (warning 500 kB, error 1 MB) is unknown until run;
 `npm run check:bundle` reports it. The mock's few on-screen strings sit in
 the root catalog `apps/dotln/public/i18n/en.json`, which the production
@@ -725,14 +784,17 @@ key identifier, so criterion 5's greps stand. WO-007-D019 item (a) is taken
 here (step 4); its items (b) to (f) stay with the surfaces they name, which
 this order does not change. This order
 activates only on a launchpad whose starter carries core WO-221's `--draft`
-form (WO-005 step 1's route guard); the draft pull request and its workflow
-runs are a final-review obligation read from
-`docs/evidence/WO-008/preview-pr.json`, never a criterion (main-rules
-planning document §6 D5 and D7). The `Target release classification`
-header was added by the UI planning pass of 2026-10-21 under WO-012's
-declared policy (`DotLn Angular` releases; minor, a feature release); the
-2026-11-09 pass, which set the base, confirms it. `Target release notes: reviewed` was
-added by the 2026-10-23 pass under starter v0.91.0.
+form (WO-005 step 1's route guard). Opening the draft is verification's
+named step (step 18; WO-024-D031): the verifier's session writes its body
+to `docs/evidence/WO-008/draft-body.md` and files
+`docs/evidence/WO-008/preview-pr.json` before it ends. The draft pull
+request and its workflow runs are a final-review obligation, never a
+criterion (main-rules planning document §6 D5 and D7). The
+`Target release classification` header was added by the UI planning pass
+of 2026-10-21 under WO-012's declared policy (`DotLn Angular` releases;
+minor, a feature release); the 2026-11-09 pass, which set the base,
+confirms it. `Target release notes: reviewed` was added by the 2026-10-23
+pass under starter v0.91.0.
 
 **Non-goals:** a real identity provider or API; a backend-for-frontend;
 multi-factor flows; user management screens; social login; a session that
@@ -744,6 +806,10 @@ baselines stay as they are.
 **Operator-review assumptions:** the operator accepts an established OpenID
 Connect client library behind the port rather than hand-rolled flows,
 accepts the account page as prose, judges the first pair across the three
-pages and ends the rounds in their own words or delays them (rule 25), accepts that a reload ends the session while the
-provider is the in-page mock, and reads the one draft pull request before
-final review, which the final publish reuses.
+pages and ends, delays or declines the rounds in their own words, or leaves
+a pair unanswered and finds the last candidate picked, or A where none was,
+shipped with the rounds carried (rule 25), accepts that a reload ends the
+session while the provider is the in-page mock, accepts `DOTLN_AUTH` as the one setting
+that names a provider, a public client's settings that `env:prime` writes
+for the `local` and the `configured` builds, and reads the one draft pull
+request before final review, which the final publish reuses.

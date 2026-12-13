@@ -35,7 +35,7 @@ fixture's name, the `routePermissions` entry and the signed-in e2e path, the
 registry check's failure on an absent base, the base clause and receipt 008's
 known issues. Amended by the 2026-10-25 pass ([planning document](../planning/passes/standard-pass-v0-99-0-2026-10-25.md)
 §6 D4): receipt 009's known issues (readiness defined, the registry check's
-message on an absent base and the variants as lazy chunks, one tick contract on the replay library). Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 10) and the walkthrough, the design brief of rule 25, and receipt 010's items: the result fold is the canonical computation of WO-221's figures and the derivation is its check (its item (a)); `BasePaths.Twin` requires `twin:read`, granted to the mocked provider's default user and withheld from its `denied` user, and the Cost line names both (b); a reload after sign-in rests on WO-008's reload row (c); the no-interpreter rule is asserted by a spec that every variant module exports `describe` as a function and by a grep for `new Function` and `eval(` (d); a stored value that fails to parse or names an unknown variant yields the first registry entry (f). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D4 and D6): the design comparison reads as the operator corrected it in WO-019 (the two layouts are the first pair of an ongoing process the operator ends), and receipt 011's items are written in: the walkthrough runs on the served `mocked` configuration build (its item (a)) and criterion 8's grep names the two phrases that matter (c); `twin:check`'s absent-base message (b) was already in the text. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D14): rewritten to the operator's restatement, interventions within one stage matched by place, every figure about waits, close time or the time between stages removed; the input a stage exported from the launchpad's session journals into a Git-ignored directory, a synthetic stage for everything committed; three first variants as hypotheses; the edge on WO-016 dropped; the base `eb9d227` and the gap re-dated; the registry checked by a digest manifest; rules 9, 25 and 29 in the criteria.
+message on an absent base and the variants as lazy chunks, one tick contract on the replay library). Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 10) and the walkthrough, the design brief of rule 25, and receipt 010's items: the result fold is the canonical computation of WO-221's figures and the derivation is its check (its item (a)); `BasePaths.Twin` requires `twin:read`, granted to the mocked provider's default user and withheld from its `denied` user, and the Cost line names both (b); a reload after sign-in rests on WO-008's reload row (c); the no-interpreter rule is asserted by a spec that every variant module exports `describe` as a function and by a grep for `new Function` and `eval(` (d); a stored value that fails to parse or names an unknown variant yields the first registry entry (f). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D4 and D6): the design comparison reads as the operator corrected it in WO-019 (the two layouts are the first pair of an ongoing process the operator ends), and receipt 011's items are written in: the walkthrough runs on the served `mocked` configuration build (its item (a)) and criterion 8's grep names the two phrases that matter (c); `twin:check`'s absent-base message (b) was already in the text. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D14): rewritten to the operator's restatement, interventions within one stage matched by place, every figure about waits, close time or the time between stages removed; the input a stage exported from the launchpad's session journals into a Git-ignored directory, a synthetic stage for everything committed; three first variants as hypotheses; the edge on WO-016 dropped; the base `eb9d227` and the gap re-dated; the registry checked by a digest manifest; rules 9, 25 and 29 in the criteria. Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the rounds criterion records whatever the operator did, the draft at verified is a named step with the publish step's title and body file, criterion 2 names the primed environment its `local` and `configured` builds read, step 9 tests the projects it changes, and the stage exporter is told apart from WO-016's idea sink.
 **Depends on:** WO-008 merged (hard: `routePermissions`, the `canMatch`
 guard, the mocked default and `denied` users and `/denied`, which gate
 `/twin`). The base precedes WO-008's merge; step 1 fast-forwards to `main`,
@@ -183,8 +183,12 @@ leaves no result or failure row; gate results sit apart without an order.
   a match drawn as a joined pair. Rendered at about 2080 by 1460 and 360,
   read at 3840 by 1620; A then B with the round named; rounds until the
   operator ends them, each recorded, the rejected implementation removed
-  with its record under `docs/evidence/WO-017/design/`. The operator may
-  delay the rounds: the first pair is recorded without a pick and A ships.
+  with its record under `docs/evidence/WO-017/design/`. If the operator
+  delays the rounds, declines a round, ends them without a pick or leaves a
+  pair unanswered by handoff, the order ships the last candidate picked, or
+  A where none was, removes the other implementation with its screenshots
+  and record kept, and carries the rounds as this order's own follow-up
+  (rule 25).
 - **Documents:** `docs/dev-reference/architecture/twin.md` (the stage, the
   journal fields, the exporter, the rule, the variants) and
   `docs/ai-reference/twin-rules.md` (a variant is never deleted; a manifest
@@ -229,10 +233,12 @@ menu item; the bundle case; two documents; `docs/evidence/WO-017/`.
    stories. Check: `npx nx test twin`, `npm run lint:components`, `npm run
    check:templates`, `npm run i18n:check`.
 8. The export of a kept flip. Check: its spec.
-9. Route, permission, claim, menu item. Check: `npx nx test core`; the
+9. Route, permission, claim, menu item. Check: `npx nx run-many -t test -p
+   core auth dotln` exits 0 (the multi-project form, WO-013-D005); the
    production build.
 10. `check-bundle.mjs` and its case. Check: `npm run check:bundle`.
-11. The first pair and the rounds, or their delay. Check: `comparisons.md`.
+11. The first pair and the rounds, and how they stood at handoff. Check:
+    criterion 9's comparisons and decisions.
 12. e2e `apps/dotln-e2e/src/twin.spec.ts`; the executor's walkthrough on the
     synthetic stage at the five sizes; an exported stage is opened where one
     exists and nothing of it is recorded. Check: `npx nx
@@ -241,8 +247,11 @@ menu item; the bundle case; two documents; `docs/evidence/WO-017/`.
     and review. Check: passing rows, no tracked-byte mutation.
 14. Launchpad write-back to `docs/repositories/dotln-angular.md` §Find the
     implementation and WS-001's delivery states. Check: `npm run test:docs`.
-    Then publish, review and records as WO-007 steps 15 to 17, branch
-    `feat/twin-first-lane`.
+    Then publish, review and records as WO-007 steps 15 to 17, with the
+    branch `feat/twin-first-lane`, the title `:sparkles: Show whether the
+    digital twin would have stepped in where the operator did`, the draft's
+    body file `docs/evidence/WO-017/draft-body.md`,
+    `docs/evidence/WO-017/` and `docs/final-reviews/WO-017/`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
 `npx nx run-many -t lint test build`, `npm run typecheck:e2e`,
@@ -270,8 +279,14 @@ then the target gate plain and review once each.
 2. Import a synthetic export through the authorized file picker in the
    mocked app. It displays its events without issuing an HTTP request for
    the file. The development, mocked, local, production and configured
-   builds contain only the bundled example. Inspect a private synthetic
-   marker in build outputs and static responses to confirm it is absent.
+   builds contain only the bundled example; the `local` and `configured`
+   builds run after `npm run env:prime` has written the ignored
+   `apps/dotln/src/environments/environment.local.ts` and
+   `public-config.local.ts` they read, from a `.env` copied from
+   `.env.example`, and `.env` and the two files are removed after the
+   builds, as the profile directs (§What close deletes, retains or
+   refuses). Inspect a private synthetic marker in build outputs and static
+   responses to confirm it is absent.
 3. `npx nx test twin-model` exits 0 with specs on the synthetic stage
    asserting every gap, match, miss and extra the Design's rule gives; a
    twin intervention emitted with an agent event falling after it; a stage
@@ -322,13 +337,18 @@ then the target gate plain and review once each.
    and the rule; `package.json`'s `dependencies` keys equal step 1's commit's;
    `npm run check:bundle` exits 0 and the bundle case fails a variant's
    source in the initial closure while its control passes.
-9. `docs/evidence/WO-017/design/comparisons.md` records the first pair (A two
-   lanes, B one), each rendered at about 2080 by 1460 and 360, then either
-   every round with its pick, the operator's word that ended them and the
-   rejected candidate's files, which `ls` does not find; or the operator's
-   delay of the rounds with its capture digest, the pair unpicked and A
-   shipped. With neither by handoff, the
-   executor records the open round and does not hand off.
+9. **The design rounds, whatever the operator did (WS-001 rule 25;
+   WO-024-D027).** `docs/evidence/WO-017/design/comparisons.md` records the
+   first pair (A two lanes, B one), each rendered at about 2080 by 1460 and
+   360, and every later pair, and the decisions file keeps every pick the
+   operator made, round one's included, and how the rounds stood at
+   handoff, which is one of these: the operator's word that ended them; the
+   operator's word that delayed them; the round the operator declined, or
+   the word that ended them without a pick, with that round's pair; or,
+   where a pair went unanswered by handoff, the first or a later one, that
+   pair and the times it was presented. In each case the decisions name the
+   candidate that shipped, the last one picked or A where none was, and the
+   removed implementation's files, and `ls` on each prints nothing.
 10. **Use (WS-001 rules 24 and 29).** The verifier performs the Objective's
     session in the served `mocked` build on the synthetic stage: sign in, open Twin, pick the stage, read its events and
     marks, pick each variant, flip a parameter, export the flip, reload, sign
@@ -368,9 +388,25 @@ so closing an order worktree cannot discard it. Production has no identity
 provider (WO-008), so the walkthrough runs on the `mocked` build. Receipts
 008 to 012 judged the patience lane; their items on the gated route, the
 signed-in e2e, the `mocked` build and an unparseable stored value carry
-here. The draft pull request is a final-review obligation read from
-`docs/evidence/WO-017/preview-pr.json`, never a criterion; the release
-headers follow WO-012's declared policy.
+here. In the sequence after the 2026-12-13 pass this order runs by itself,
+after WO-046 and before WO-016, which adds a Replay item directly after the
+Machinery link in the same menu group. WO-016's idea sink, an HTTP process
+on `127.0.0.1:4310` that appends a dropped idea to the ignored intake of
+the checkout it runs from and refuses a tracked destination, is a
+different flow from this order's exporter, local stage-file picker and
+export of a kept flip, and neither order's executor merges them. Opening
+the draft is a named step of the verification (WO-024-D031): once
+`verification-result pass` is recorded, the verifier's session writes the
+draft's body from the Objective, with no launchpad identifier in it, which
+the publish helper refuses in a target's pull request, to
+`docs/evidence/WO-017/draft-body.md`, opens the draft from the launchpad root with `node scripts/worktree.mjs
+publish WO-017 --target-worktree --draft --branch feat/twin-first-lane
+--title ":sparkles: Show whether the digital twin would have stepped in
+where the operator did" --body-file docs/evidence/WO-017/draft-body.md`
+and files `docs/evidence/WO-017/preview-pr.json` before it ends; the kit
+admits the draft form only in that phase. The draft and its workflow runs
+are a final-review obligation and never a criterion. The release headers
+follow WO-012's declared policy.
 
 **Non-goals:** any figure about when a stage ran or what waited between
 stages; a score across stages; the operator's words or the agent's text;
@@ -381,5 +417,8 @@ outside browser storage and the exporter’s operator-selected private directory
 **Operator-review assumptions:** the operator exports the stages they want
 with `npm run twin:export` on their machine, takes the three first variants
 as hypotheses to flip and replace, accepts matching by place within a gap
-with the class shown and not required, and reads the one draft pull request
-before final review, which the final publish reuses.
+with the class shown and not required, judges the first pair and ends,
+delays or declines the rounds in their own words, or says nothing and finds
+the last candidate picked, or A where none was, shipped with the rounds
+carried, and reads the one draft pull request before final review, which
+the final publish reuses.

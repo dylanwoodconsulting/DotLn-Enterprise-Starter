@@ -106,7 +106,7 @@ and that the run after a failed run is the same command.
 ## 2026-11-14 — planning pass standard-pass-v1-0-0 — the review helper refuses a criteria report whose Items table follows one sentence, as a report with no Items table
 
 ```json
-{ "kit": "v1.0.0", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.0.0", "stopsNextOrder": false, "answered": "v1.11.0" }
 ```
 
 A criteria recheck of the planning subject, launched through `npm run
@@ -241,7 +241,7 @@ corrected in the order's decisions, the report bytes left as filed.
 ## 2026-11-19 — WO-037 — the final reviewer's briefing says a defect in the order's surfaces is repaired in the order, where the execution guide says a reviewer never writes a behavioral fix it certifies
 
 ```json
-{ "kit": "v1.4.0", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.4.0", "stopsNextOrder": false, "answered": "v1.12.0" }
 ```
 
 At `resume: final review` the briefing told the reviewer that a repairable
@@ -263,7 +263,7 @@ follow-up with the repair's approach recorded on its decision.
 ## 2026-12-01 — WO-047 — the follow-up procedure a reviewer is told to read before recording a disposition is not carried, and the command prints no request shape
 
 ```json
-{ "kit": "v1.5.1", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.5.1", "stopsNextOrder": false, "answered": "v1.9.1" }
 ```
 
 The final review repaired a boarded defect and had to settle its register
@@ -282,3 +282,46 @@ export carries the procedure page. Route used: the reviewer read the shape
 in `scripts/lib/planning-followups.mjs`, wrote the request under the
 ignored control directory and applied it, and the row settled on the first
 try.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the host scratchpad grant builds a path the host no longer prints
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The planner's role text grants writes to the scratchpad Claude Code prints
+for the session. Under Claude Code 2.1.346 the session printed a scratchpad
+of the form `/private/tmp/claude-<uid>/s/<number>/scratchpad`, and a shell
+redirect into it was refused: `DOTLN_HARNESS_REFUSED: outside-project write
+to <the printed scratchpad> lacks an equipped outside-write grant for role
+planner (WO-144)`. The kit builds the granted path from the transcript's
+location as `/tmp/claude-<uid>/<project key>/<session id>/scratchpad`
+(`claudeHostScratchpad` in the skeleton's `harness-host.js`), which is the
+form an earlier host printed. Expected: the grant admits the scratchpad
+this host prints, or the role text names the DotLn session scratch alone.
+Route used: the DotLn scratch path the role dispatch prints, which the
+grant admits; nothing was lost.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — how work runs says every open order has a line in the marked list and a standing, and the index and the sequence give an instance no way to say either for a second workstream
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+`docs/product/14-how-work-runs.md` §4 says the queue is the marked list in
+the sequence, that every open order has one line in it and one standing,
+and that where another document says otherwise that page stands. This
+instance has a second workstream whose four open orders run apart from the
+road on the owner's recorded direction. The generated index's own rule,
+printed on `docs/work-orders/README.md` by `scripts/work-orders.mjs`, reads
+"Separate workstream members have their place in the grouping; other open
+orders need a sequence entry", and `npm run work-orders -- index --check`
+passes with those four outside the marked list. The sequence's format has
+lane pairs and a serial tail and no field for a standing, and no order
+header carries one. The page also names thirty-six of core's own orders by
+number, one of them with a pointer, in a repository whose own orders are
+numbered from one. Expected: the page says which of its rules an instance's passes apply
+and how a second workstream's members are placed, or the sequence carries a
+standing a program reads. Route used: the pass document states each open
+order's standing in prose, keeps the four in their workstream's grouping,
+and cites the owner's direction as the word section 4 leaves to the owner.

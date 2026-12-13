@@ -22,15 +22,15 @@ Each rule as it stands, with the record that set it. WS-001's house rules bind e
 
 ### What exists
 
-The scene is one page at `/scene` over a pure engine. WO-047's change over the target's `main` at `b6e47f1` is verified and final-reviewed, and DotLn-Angular #22 carries it to the operator's merge. The list below reads the scene as that change leaves it. [Scene map](../repositories/dotln-angular.md#the-soldier-scene).
+The scene is one page at `/scene` over a pure engine. The list below reads it as `DotLn Angular v0.15.0` leaves it, the target's `main` at `0f03947`, which is WO-047's merge. [Scene map](../repositories/dotln-angular.md#the-soldier-scene).
 
 - **Tools.** Thirty-three rail tools, all AI for Games rows, in six groups: move, ways, group, avoid, form and fight. Three have no parameter and seven have one. Four of the five cost tools change no route, because the layers they weigh are uniform. Moving targets behaves as The firing solution does. Eight more rows are typed with kinds the engine refuses (`ground.influence`, `ground.frag`), and five event rows typed `channel.policy` name the soldier scene and are refused too.
-- **Actors.** Units carry health, a seeded launcher, a hit count and a down flag. Damage can retire a unit at zero. The existing hit-count setting also retires a unit. One objective still serves the field.
+- **Actors.** Units carry health, a seeded launcher, a hit count and a down flag. Damage can retire a unit at zero. The existing hit-count setting also retires a unit. One objective serves the field, and it is the only place a unit heads for: a unit has nothing it wants.
 - **Visualizations.** The canvas draws routes, search, formation slots, avoidance rays, trails, streaks and sparks. Numbers and health bars have independent persistent switches. Each damaging contact is readable in the unit list. Critical labels stand apart in Mixed placement. Push and Overlap are also available.
-- **Interactions.** Select, marquee, objective by click, send by right-click, a fire target by click, walls and obstacles by drag, and a text layer that mirrors each. Play, pause, a one-frame step and restart. No dragging of units, no command on a unit, no speed or step back.
+- **Interactions.** Select, marquee, objective by click, send by right-click, a fire target by click, walls and obstacles by drag, and a text layer that mirrors each. Play, pause, a one-frame step and restart. A branch forked and compared with the run before it over ten seconds from one seed. No dragging of units, no command on a unit, no speed or step back.
 - **Scenes.** The shelf opens The Twenty under its original twenty-unit schema, Numbers with eight pieces and Gauntlet with twenty. Each demo has a bundled composition and a replay pin. Each scene lists its own saved compositions.
 
-The catalog holds 768 AI for Games rows, 108 of them in Decision Making, 65 in Tactical and Strategic AI and 25 in World Interfacing, none of which the scene runs.
+The catalog holds 768 AI for Games rows, 108 of them in Decision Making, 65 in Tactical and Strategic AI and 25 in World Interfacing, none of which the scene runs. Seven rows of Decision Making's section on goal-oriented behaviour name the soldier scene and are untyped.
 
 ### What the initiative asks
 
@@ -40,9 +40,11 @@ The operator plays with the scene and finds the base good and what stands on it 
 
 | Phase | Planned item | Depends on | Side by side with |
 | ----- | ------------ | ---------- | ----------------- |
-| 1 | Damage you can read: an event feed in the frame, health, damage and critical hits, floating numbers, health bars, layers that switch, scenes beside The Twenty and a shelf with two demos | nothing | the studies' orders and the research track |
-| 1 | Lives of their own: a unit's own errand, props, needs and the catalog's five goal-oriented rows, a unit card, a command on a unit, scent as a heat layer, a Camp demo | the first item released | nothing |
-| 1 | Talk: voices, conversations, ties, shouts cast by reach through the five event rows, the chatter in the text layer, a Night watch demo | lives of their own released | nothing |
+| 1 | Damage you can read (WO-047, released): an event feed in the frame, health, damage and critical hits, floating numbers, health bars, layers that switch, scenes beside The Twenty and a shelf with two demos | nothing | the studies' orders and the research track |
+| 1 | Lives of their own (WO-048, filed): four needs a piece looks after by itself, its own errand to a prop, props placed as field steps, three of the catalog's goal-oriented rules on the rail, need marks and errand lines that switch, discontentment as a compared series, a Camp demo | the first item released | the studies' orders and the research track |
+| 1 | Orders: a command on a piece or a prop, given from a menu at the pointer and from the text layer; an errand to a point or to another piece; a unit card that says what a piece is doing and why | lives of their own released | nothing |
+| 1 | Scent: the catalog's scent row, a signal each prop gives off that spreads through the tile graph and that a piece follows to what it needs, and a heat layer that shows it | lives of their own released | nothing |
+| 1 | Talk and care: voices, conversations, ties, shouts cast by reach through the five event rows, the chatter in the text layer, care for a hurt piece at an aid post, a Night watch demo | lives of their own released | nothing |
 | 2 | Targets and threats: Pursue, Evade and Flee with a chosen unit; an objective for each squad; patrol queues | phase 1's errand | sides and sight |
 | 2 | Sides and sight: teams, line of sight, sight cones, targets chosen by the unit, alert levels | phase 1's health | targets and threats |
 | 2 | Ground that matters: the eight typed influence and frag rows interpreted, the four cost tools given real layers, heat layers | sides and sight | minds |
@@ -52,27 +54,30 @@ The operator plays with the scene and finds the base good and what stands on it 
 | 3 | Formations that route, more patterns, emergent formations | targets and threats | cover and tactics |
 | 4 | A game: goals, a score, a way to win and lose, a level | the operator's pick from what phases 1 to 3 landed | nothing |
 
-The first item is filed as WO-047. The second and third are designed, with the findings of three reviews folded in ([the 2026-11-30 pass](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md#design-kept-for-the-next-two-orders)), and a pass files each as one design when the item before it is released, so that each is written against the scene as built. Phase 2's items become orders after phase 1, in the order the operator's play suggests. The planner's estimate for phase 1 is 30 to 46 hours of executor work, of which the first item is 10 to 16, from the durations of WO-015, WO-036 and WO-037 (9 h 24 min, 18 h 22 min and 3 h 8 min of implementation); phases 2 to 4 are not estimated.
+The first item was WO-047, released in `DotLn Angular v0.15.0`. The second is filed as WO-048, cut against the scene as released: read against the code, the item the 2026-11-30 pass kept held four designs, and an order is one design (rule 9), so the command, the unit card and scent became items of their own and care moved to the item whose demo has wounds ([the 2026-12-13 pass](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md#orders-filed-and-amended)). The three items after WO-048 are designed against its errand, its props and its layers ([design kept](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md#design-kept-for-the-planned-items)), and all three change the scene's files, so they run one at a time: a pass files the next as one design when WO-048 is released, the one the operator's play picks. Phase 2's items become orders after phase 1, in the order the operator's play suggests. WO-047 took 3 h 9 min of implementation against a first estimate of 10 to 16 hours. The planner's estimate for WO-048, and for each of the three items after it, is 3 to 6 hours of executor work, from WO-037 and WO-047 (3 h 8 min and 3 h 9 min of implementation) and no measure; phases 2 to 4 are not estimated.
 
 ### What is unknown
 
-- **Whether the frame budget holds** as heat layers or more units are added. WO-047 records timings with Numbers open and with twenty Gauntlet units firing. [Production frame samples](../evidence/WO-047/perf.md).
-- **Which demo the operator wants next.** Their play after WO-047 lands decides the order of what follows.
+- **Whether the frame budget holds** as heat layers or more units are added. WO-047 recorded timings with Numbers open and with twenty Gauntlet units firing, and WO-048 adds one with Camp's twelve pieces and every layer on. [Production frame samples](../evidence/WO-047/perf.md).
+- **Whether needs make the pieces worth watching, and which rule reads best.** WO-048's session answers it, and the operator's play with Camp decides which of orders, scent and talk comes next.
+- **Whether a menu can open at the pointer.** The house menu opens only from its own trigger, and a right-click on the field is the send, which two specs hold. The pass that files the orders item reads both and settles how a command is given before it writes a criterion.
+- **Where the shelf and the layer switches sit.** WO-047 shipped its first-named candidate with its rounds delayed, and the field loses height when both disclosures are open. Both are WO-047's own follow-ups and wait for the operator's judgment of the page.
 - **Whether sides are two or many, and whether friendly fire exists.** The operator decides the sides design before that item is filed. WO-047 implements the prior-hit count from WO-037-D012.
 - **Whether Face and Align need a turning model** the engine lacks: a unit's heading follows its velocity today. A reading of `steering.ts` and the two studies before the targets item is filed settles it.
-- **How the floating numbers should feel.** WO-047 ships three placements as options; the default is the operator's to change after playing.
+- **How the floating numbers should feel.** WO-047 shipped three placements as options; the default is the operator's to change after playing.
 
 ## Member orders
 
 | Order  | Repository    | Base                                       | Role in the outcome |
 | ------ | ------------- | ------------------------------------------ | ------------------- |
-| WO-047 | dotln-angular | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` (WO-024's merge, the target's `main` at filing; step 1 integrates the target's `main`) | phase 1's first item: damage you can read, opened from a shelf of demo scenes |
+| WO-047 | dotln-angular | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` (WO-024's merge, the target's `main` at filing; step 1 integrated the target's `main`) | phase 1's first item: damage you can read, opened from a shelf of demo scenes |
+| WO-048 | dotln-angular | the tip of the target's `main` at its start; written against `0f03947b3b13466f3b5a12e8113eb0bc810e411a` (WO-047's merge), which its first step requires the start to contain | phase 1's second item: pieces that look after their own needs, opened as Camp |
 
 ## Dependency and compatibility plan
 
-WO-047 depends on WO-036 and WO-037, both merged: the field geometry, the fire tools and the text layer it extends. No member of WS-001 or WS-002 waits for it.
+WO-047 depended on WO-036 and WO-037 and is released. WO-048 depends on WO-047 and WO-036, both merged: the layers, the shelf, the scene schema's second version and the demo pins it extends, and the field steps, walls and routes an errand uses. No member of WS-001 or WS-002 waits for a member of this workstream.
 
-Three filed orders of WS-001 edit files it changes, and each runs after it in [the sequence](../planning/sequence.md): WO-045 adds the inspector's study link and two engine exports, WO-035 routes the scene's rail, inspector and log text through the translator, and WO-018 lists The Twenty as a built toy. Each integrates the target's `main` by its own first step, and the pass that follows WO-047's merge reads their scene statements against the scene as it then stands. WO-040 and the research batches of WS-002 touch the studies and their catalogs and nothing in the scene, so they run beside WO-047.
+Three filed orders of WS-001 edit files WO-048 changes, and each runs after it in [the sequence](../planning/sequence.md): WO-045 adds the inspector's study link, two engine exports and the search's trace, WO-035 routes the scene's rail, inspector and log text through the translator, and WO-018 lists The Twenty as a built toy. Each integrates the target's `main` by its own first step, and each was read against the scene as WO-047 left it by the 2026-12-13 pass. WO-040 and the research batches of WS-002 touch the studies and their catalogs and nothing in the scene, so they run beside WO-048.
 
 The edges in the block below run from the member to the orders it depends on.
 
@@ -80,8 +85,9 @@ The edges in the block below run from the member to the orders it depends on.
 
 | Member | State | Evidence |
 | ------ | ----- | -------- |
-| WO-047 | final-reviewed; DotLn-Angular #22 awaits the operator's merge | [evidence](../evidence/WO-047/README.md) |
+| WO-047 | released in `DotLn Angular v0.15.0` (DotLn-Angular #22, merged 2026-12-01) | [evidence](../evidence/WO-047/README.md) |
+| WO-048 | filed | [order](../work-orders/WO-048-scene-lives-of-their-own.md) |
 
 <!-- dotln-workstream:start -->
-{ "id": "WS-003", "members": [{ "workOrderId": "WO-047", "repositoryId": "dotln-angular" }], "edges": [{ "from": "WO-047", "to": "WO-036", "relation": "hard" }, { "from": "WO-047", "to": "WO-037", "relation": "hard" }] }
+{ "id": "WS-003", "members": [{ "workOrderId": "WO-047", "repositoryId": "dotln-angular" }, { "workOrderId": "WO-048", "repositoryId": "dotln-angular" }], "edges": [{ "from": "WO-047", "to": "WO-036", "relation": "hard" }, { "from": "WO-047", "to": "WO-037", "relation": "hard" }, { "from": "WO-048", "to": "WO-047", "relation": "hard" }, { "from": "WO-048", "to": "WO-036", "relation": "hard" }] }
 <!-- dotln-workstream:end -->
