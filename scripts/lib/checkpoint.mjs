@@ -5,6 +5,7 @@ import {
 import { lstatSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { sha256Hex } from "./helpers.mjs";
 import { runGit, runGitPathList } from "./git.mjs";
 
 /** Whether the working tree still holds a path Git tracks, as a test of one
@@ -59,7 +60,7 @@ function heldIn(root, staged) {
  * is written through a temporary index, so the real index is untouched; only
  * the objects land in the repository's store.
  * @param {string} root */
-export function workingTree(root, gitOptions = []) {
+export function workingTree(root, gitOptions = [], referenceOnly = []) {
   const temporary = createScratchRoot(join(tmpdir(), "dotln-checkpoint-"));
   try {
     const env = { ...process.env, GIT_INDEX_FILE: join(temporary, "index") };
@@ -109,6 +110,22 @@ export function workingTree(root, gitOptions = []) {
         ],
         { env },
       );
+    // A retained input can carry an uninitialized submodule as its recorded
+    // commit. The caller has verified that its checkout is still empty.
+    for (const { path, commit } of referenceOnly)
+      runGit(
+        root,
+        [
+          ...gitOptions,
+          "update-index",
+          "--add",
+          "--cacheinfo",
+          "160000",
+          commit,
+          path,
+        ],
+        { env },
+      );
     return runGit(root, [...gitOptions, "write-tree"], { env });
   } finally {
     rmSync(temporary, { recursive: true, force: true });
@@ -144,4 +161,38 @@ export function createCheckpoint(
   ]);
   runGit(root, ["update-ref", checkpointRef, checkpointSha, ""]);
   return { checkpointSha, checkpointRef };
+}
+
+// Activation can proceed when a recovery commit cannot be created. Prefer
+// the retained HEAD if it holds exactly the validated bytes. An unborn
+// branch or an uncommitted reactivation can instead retain a tree with no
+// commit or branch update. If Git is unwritable the event still records the
+// digest, so a later retained checkpoint can prove the same bytes.
+export function captureFiledRevision(root, order, path, digest) {
+  const head = runGit(
+    root,
+    ["--no-replace-objects", "rev-parse", "--verify", "HEAD^{commit}"],
+    { onFailure: () => null },
+  );
+  const matches = (revision) => {
+    const blob = runGit(
+      root,
+      ["--no-replace-objects", "show", revision + ":" + path],
+      { raw: true, maxBuffer: 16 * 1024 * 1024 },
+    );
+    return blob.status === 0 && sha256Hex(blob.stdout) === digest;
+  };
+  if (head && matches(head)) return head;
+  try {
+    const tree = workingTree(root);
+    if (!matches(tree)) return null;
+    runGit(root, [
+      "update-ref",
+      "refs/dotln/filed/" + order + "/" + tree,
+      tree,
+    ]);
+    return tree;
+  } catch {
+    return null;
+  }
 }

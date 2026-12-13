@@ -46,6 +46,8 @@ export type StopRow = {
  */
 export declare const STOP_CLASSES: readonly ["work", "record", "host", "bound"];
 export declare const STOP_LEVELS: readonly ["refuse", "advise", "off"];
+export declare const JUDGMENT_GROUNDS = "Return the order only on a ground of docs/product/14-how-work-runs.md \u00A73: a listed scenario or required suite failing at this tree; a kept reproduction of an earlier blocking finding still failing; on supported input, in what the change adds or alters, a counterexample, a wrong result accepted or a record lost or misfiled; a regression against `main` on supported input; or a clean-room, authority or credential breach. Anything else is a follow-up, and a check that could not run neither passes nor returns.";
+export declare const AFTER_REPAIR = "after a repair, follow product 07's re-verification paragraph and name what you could not read";
 /** @type {readonly StopRow[]} */
 export declare const STOPS: readonly StopRow[];
 /** The stop each gate task is, for the tasks that hold one check: a task
@@ -148,5 +150,6 @@ export declare function stopRefusal(id: string, reason: string, { hook, covered 
 }): string;
 /** What a stop says when it advises and the work goes on: what it found,
  * its id, what it protects and the line that makes it refuse or be quiet.
- * @param {string} id @param {string} reason */
-export declare function stopAdvisory(id: string, reason: string): string;
+ * Callers supply the observation before attaching a refusal's remedy.
+ * @param {string} id @param {string} observation */
+export declare function stopAdvisory(id: string, observation: string): string;

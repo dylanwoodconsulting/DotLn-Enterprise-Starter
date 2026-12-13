@@ -74,6 +74,12 @@ const TARGET = "a target worktree's hook";
 const BOTH = "the launchpad's hook and a target worktree's";
 const GATE = "the gate";
 
+// Verification and final review read the same grounds as a dispatched verifier.
+export const JUDGMENT_GROUNDS =
+  "Return the order only on a ground of docs/product/14-how-work-runs.md §3: a listed scenario or required suite failing at this tree; a kept reproduction of an earlier blocking finding still failing; on supported input, in what the change adds or alters, a counterexample, a wrong result accepted or a record lost or misfiled; a regression against `main` on supported input; or a clean-room, authority or credential breach. Anything else is a follow-up, and a check that could not run neither passes nor returns.";
+export const AFTER_REPAIR =
+  "after a repair, follow product 07's re-verification paragraph and name what you could not read";
+
 /** @type {readonly StopRow[]} */
 export const STOPS = Object.freeze([
   // ---- the owner's work and private material: refused in every root
@@ -291,6 +297,13 @@ export const STOPS = Object.freeze([
     ["S28"],
   ),
   // ---- a budget
+  row(
+    "judgment-bound",
+    "bound",
+    "the two-worker re-cut at the second failed judgment and the failed-judgment ceiling in one activation",
+    "npm run resume, at a failed verification or final review and the repair handoff after two failures, and the drive",
+    [],
+  ),
   row(
     "dispatch-bound",
     "bound",
@@ -536,6 +549,13 @@ export const STOPS = Object.freeze([
     "reader profiles whose choices, anchors and hashes agree",
     `${GATE}'s reader-profiles row`,
     ["S134"],
+  ),
+  row(
+    "record-input",
+    "record",
+    "a completed change review bound to its prepared request",
+    "the review launcher and the in-session recorder",
+    [],
   ),
   row(
     "gate-entropy",
@@ -1014,10 +1034,11 @@ export function stopRefusal(id, reason, { hook = false, covered } = {}) {
 
 /** What a stop says when it advises and the work goes on: what it found,
  * its id, what it protects and the line that makes it refuse or be quiet.
- * @param {string} id @param {string} reason */
-export function stopAdvisory(id, reason) {
+ * Callers supply the observation before attaching a refusal's remedy.
+ * @param {string} id @param {string} observation */
+export function stopAdvisory(id, observation) {
   const entry = byId.get(id);
-  const found = withoutCode(reason)
+  const found = withoutCode(observation)
     .trimEnd()
     .replace(/[.;]+$/u, "");
   if (!entry) return found;

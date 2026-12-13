@@ -4,6 +4,7 @@ import {
   removeTemporaryPath as rmSync,
 } from "./lib/temporary-roots.mjs";
 import { posix } from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { execGit } from "./lib/git.mjs";
 import test from "node:test";
@@ -126,6 +127,58 @@ const git = (root, ...args) =>
     { stdio: "pipe" },
   );
 
+function installPreparationCommand(f, orderFields = {}) {
+  const scripts = dirname(fileURLToPath(import.meta.url));
+  symlinkSync(scripts, join(f.root, "scripts"));
+  for (const id of ["WO-099", "WO-100", "WO-101"])
+    writeFileSync(
+      join(f.root, `docs/control/orders/${id}.jsonl`),
+      JSON.stringify({
+        schemaVersion: 1,
+        type: "WorkOrderActivated",
+        workOrderId: id,
+        workOrderPath: `docs/work-orders/${id}-fixture.md`,
+        ...(id === f.state.workOrderId ? orderFields : {}),
+      }) + "\n",
+    );
+  writeFileSync(
+    join(f.root, "package.json"),
+    JSON.stringify({ scripts: { release: "node scripts/release.mjs" } }),
+  );
+  return () =>
+    execFileSync("npm", ["run", "release", "--", "prepare", "--local"], {
+      cwd: f.root,
+      encoding: "utf8",
+      env: { ...process.env, DOTLN_LAUNCHPAD: f.root },
+    });
+}
+
+test("target release preparation keeps its filed heading and reports that outcome", (t) => {
+  const f = fixture({ target: null });
+  t.after(f.dispose);
+  const pin = "c".repeat(40);
+  const prepare = installPreparationCommand(f, {
+    repositoryId: "service",
+    baseCommit: pin,
+  });
+  writeFileSync(
+    join(f.root, f.state.workOrderPath),
+    f.sources[f.state.workOrderPath].replace(
+      "**Release classification:**",
+      `**Repository:** service @ ${pin}\n**Release classification:**`,
+    ),
+  );
+  git(f.root, "add", "-A");
+  git(f.root, "commit", "-qm", "Filed target order with legacy heading");
+  const output = prepare();
+  assert.equal(git(f.root, "status", "--porcelain").toString(), "");
+  assert.ok(
+    output.includes("target order records no release; no files changed"),
+    output,
+  );
+  assert.ok(output.includes("the order's heading stays as filed"), output);
+});
+
 test("release preparation carries configured names through normalization, renaming and collision retiming", (t) => {
   const f = fixture();
   t.after(f.dispose);
@@ -207,6 +260,51 @@ test("release preparation records a collision once, as the order's decision, and
     f.dispose();
   }
 });
+
+for (const [kind, target] of [
+  ["assignment", null],
+  ["collision", "v0.13.2"],
+]) {
+  test(`local preparation writes a titled ${kind} decision with instance-local reasons`, async (t) => {
+    const f = fixture({ target, claim: "v0.13.2" });
+    t.after(f.dispose);
+    const prepare = installPreparationCommand(f);
+    git(f.root, "add", "-A");
+    git(f.root, "commit", "-qm", "Fixture release baseline");
+    git(f.root, "tag", "-a", "v0.13.2", "-m", "Fixture release");
+    prepare();
+    const file = join(f.root, decisionsPath);
+    const bytes = readFileSync(file);
+    const text = bytes.toString("utf8");
+    const [decision] = decisionsIn(text);
+    await t.test("the heading names the target", () => {
+      const heading = text.split("\n").find((line) => line.startsWith("## "));
+      assert.match(heading, /^## WO-099-D001 — \S/u);
+      assert.ok(heading.includes("v0.13.3"), heading);
+      if (target) assert.ok(heading.includes(target), heading);
+    });
+    await t.test("the reasons cite only the prepared order", () => {
+      for (const { reason } of decision.rejected)
+        assert.deepEqual(
+          (reason.match(/WO-\d+/gu) ?? []).filter(
+            (id) => id !== f.state.workOrderId,
+          ),
+          [],
+          reason,
+        );
+    });
+    await t.test(
+      "a current target keeps the decisions file byte-for-byte",
+      () => {
+        prepare();
+        assert.ok(
+          readFileSync(file).equals(bytes),
+          "preparing the current target changed the decisions file",
+        );
+      },
+    );
+  });
+}
 
 test("release preparation appends the next decision id after existing entries", () => {
   const f = fixture();

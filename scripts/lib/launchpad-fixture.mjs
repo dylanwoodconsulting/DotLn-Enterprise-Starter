@@ -464,6 +464,7 @@ for (const path of [
   "docs/product/07-execution-guide.md",
   "docs/product/operator-reference.md",
   "docs/product/08-publication-compiler.md",
+  "docs/product/14-how-work-runs.md",
   "docs/PLAYBOOK.md",
   "docs/KIT.md",
   "docs/OPERATOR.md",
@@ -485,6 +486,14 @@ write(
 write(
   "docs/evidence/WO-294/decisions.md",
   "# Fixture checkout decisions\n\n## WO-294-D003\n\n## WO-294-D016\n",
+);
+write(
+  "docs/evidence/WO-292/decisions.md",
+  "# Fixture target guard decisions\n\n## WO-292-D002\n",
+);
+write(
+  "docs/evidence/WO-316/decisions.md",
+  "# Fixture operator messages\n\n## WO-316-D002 — Show Git's status lines in the update refusal\n\n## WO-316-D003 — Show the request form in follow-up usage\n",
 );
 // Every workspace the root project graph references, so the build compiles
 // inside the copy; the list comes from tsconfig.json rather than a directory

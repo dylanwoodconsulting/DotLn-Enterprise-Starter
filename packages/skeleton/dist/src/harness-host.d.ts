@@ -1,8 +1,10 @@
+import { readJournalRows } from "./dispatch-journal.mjs";
 import type { DecodeResult } from "@dotln/kernel";
 import { type AuthorityEnvelope, type CompiledFeedback, type CorrectionState, type HarnessEvent, type RoleOutsideWriteGrants, type AuthorityGrant } from "@dotln/compiler";
 import { gateTreeHash } from "./gate-evidence.mjs";
 import { type FeedbackBoundaryRequest, type feedbackBoundary } from "./feedback-boundary.js";
 import { type KitHost, type UseAdmission } from "./subagent-budget.js";
+import { transcriptMessages } from "./observed-facts.js";
 export { HARNESS_HOST_VERSION } from "./version.js";
 type HostHookEvent = HarnessEvent | "SessionStart" | "PermissionDenied" | "PostToolUseFailure" | "SubagentStop";
 export interface HarnessInput {
@@ -18,6 +20,7 @@ export interface HarnessInput {
     readonly tool_response?: Record<string, unknown>;
     readonly prompt?: string;
     readonly reason?: string;
+    readonly source?: unknown;
     readonly effort?: {
         readonly level?: string;
     };
@@ -62,7 +65,7 @@ export interface HarnessCheck {
 export declare function reviewWorkerGate(input: HarnessInput, tools?: HookConfig["tools"]): string | null;
 /** The worker a kit command launches, by its literal words: the change
  * review helper (`npm run worker -- review`, `node scripts/worker.mjs
- * review`, `node --run worker -- review`) launches one, on the host `--host` names; a `--dry-run` launches
+ * review`, `node --run worker -- review`) launches one, on the host `--host` names; a preview or preparation launches
  * none. npm's own flags are read past wherever npm takes them (before the
  * verb, before the script's name, between it and the separator), the first
  * separator ends them wherever it stands, and its aliases of `run` are read
@@ -78,8 +81,12 @@ export declare function kitWorkerLaunch(command: string): {
  * advisory read it from here, so they agree on what counts. */
 export declare function workerUse(input: HarnessInput, tools?: HookConfig["tools"]): UseAdmission;
 /** A dispatch gets its own budget anchor while session observations retain
- * their original lifetime. Repeating an unfinished phase cannot reset it. */
-export declare function bindDispatchBound(root: string, session: HarnessSession, role: string, intent: string, workOrder: string | null, now?: string): void;
+ * their original lifetime. Repeating an unfinished phase cannot reset it.
+ * Returns the dispatch's start where this binding took it now, and nothing
+ * where it kept an earlier one: the first row the binding's hook writes
+ * records that start, so that a journal the hook began shows it holds the
+ * whole dispatch (WO-290 D019). */
+export declare function bindDispatchBound(root: string, session: HarnessSession, role: string, intent: string, workOrder: string | null, now?: string): string | undefined;
 export interface HarnessSession {
     executedOrders?: string[];
     boundDispatch?: {
@@ -89,6 +96,11 @@ export interface HarnessSession {
         startedAt: string;
         phaseBoundary: string;
         unavailable?: string;
+    };
+    dispatchObservation?: {
+        phaseBoundary: string;
+        eventCount: number;
+        startedAt: string;
     };
     role?: string;
     routerLaunchRefused?: boolean;
@@ -159,6 +171,7 @@ interface HookConfig {
         readonly boundaryContract: "feedback-v1";
         readonly snapshot?: string;
         readonly targetId?: string;
+        readonly installationState?: string;
         readonly files?: readonly {
             readonly path: string;
             readonly hash: string;
@@ -256,7 +269,21 @@ export declare function harnessControl(root: string, workOrder?: string): Contro
  * boundary on the tool path either, so the dispatch takes none.
  */
 export declare function dispatchAdmissionPolicy(root: string): CompiledFeedback | null;
-export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string): void;
+declare function promptRoute(input: HarnessInput, transcript?: ReturnType<typeof transcriptMessages>, journal?: () => ReturnType<typeof readJournalRows> | undefined): {
+    route: string;
+    routeSource: string;
+    attribution: string;
+};
+type PromptCursor = {
+    dev: number;
+    ino: number;
+    position: number;
+};
+type PromptReceipt = {
+    route?: ReturnType<typeof promptRoute>;
+    cursor?: PromptCursor;
+};
+export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[], receipt?: PromptReceipt, opensDispatch?: string): void;
 /** Codex exposes dispatches here, not a prompt hook or mid-turn inbox. */
 export declare function recordCodexDispatch(root: string, sessionId: string, action: string, workOrder?: string): void;
 interface ProcessRow {
@@ -309,10 +336,11 @@ export declare function releaseStoppedDispatch(root: string, sessionId: string, 
     readonly held: boolean;
     readonly released: boolean;
 };
-/** A command aimed at a sibling worktree uses that worktree's writer lock.
- * An existing reservation of this session survives the command; a temporary
- * command reservation is released even when integration needs continuation. */
-export declare function withHarnessCommandWriter<T>(root: string, sessionId: string, operation: () => Promise<T>): Promise<T>;
+export declare class HarnessWriterOccupied extends Error {
+}
+/** Hold the writer in the same state lane as the worktree's sessions. An
+ * existing reservation of this session survives the command. */
+export declare function withHarnessCommandWriter<T>(root: string, sessionId: string, operation: () => T | Promise<T>, launchpad?: string): Promise<T>;
 export declare const harnessSubject: typeof gateTreeHash;
 /** The span within which a file's times cannot tell two writes apart: the
  * coarsest timestamp of a file system the kit runs on (two seconds), which
@@ -1079,7 +1107,7 @@ export declare function grantedSessionRoot(path: string, prefix: string): {
  * root gives it; the lines of those that advised are collected in `advised`
  * and joined to the response the call goes on with. A caller that passes
  * its own list also holds those lines when the judgment throws. */
-export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops): Promise<Record<string, unknown>>;
+export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops, promptReceipt?: PromptReceipt): Promise<Record<string, unknown>>;
 /** The presence heartbeat of a target worktree, whose bundle holds no
  * observer hook: its permission hook records it, after its decision is
  * written, so that a heartbeat that fails or is slow changes nothing the hook
@@ -1101,6 +1129,7 @@ export declare function releaseHarnessWriter(root: string, input: HarnessInput):
 export declare function pruneCompletedHarnessSession(root: string, sessionId: string, { dispatchEnded }?: {
     dispatchEnded?: boolean;
 }): string;
+export declare function targetWriterDirectory(root: string, launchpad: string): string;
 /** The writer identity a phase session holds, for a driver comparing holders. */
 export declare const phaseActor: (sessionId: string) => string;
 export declare function phaseWriterView(root: string, launchpad: string): HarnessWriterView;

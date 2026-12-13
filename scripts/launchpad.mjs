@@ -327,6 +327,7 @@ export const KIT_FILES = Object.freeze({
     // The execution guide's cold-start section names the operator reference.
     ["product", "operator-reference.md"],
     ["product", "08-publication-compiler.md"],
+    ["product", "14-how-work-runs.md"],
     ["publication", "implementation-overlay-template.md"],
     ["releases", "tag-manifest.template.json"],
   ]),
@@ -373,7 +374,7 @@ const SEEDED_ROOTS = Object.freeze({
   publication:
     "The implementation overlay template the kit carries, and this instance's audience outlines and status index once it compiles any publication.",
   product:
-    "The kit carries the execution guide (07-execution-guide.md), the operator reference it names (operator-reference.md) and the publication compiler (08-publication-compiler.md, which the reviewer skill cites) whole. This instance's product overlay lives here as an instance file; core's other product documents are upstream pointers in UPSTREAM.md.",
+    "The kit carries the execution guide (07-execution-guide.md), the operator reference it names (operator-reference.md), the publication compiler (08-publication-compiler.md) and the judgment grounds in 14-how-work-runs.md. This instance's product overlay lives here as an instance file; core's other product documents are upstream pointers in UPSTREAM.md.",
   discovery:
     "Machine-audit outputs of this instance. Until environment.json records the harness versions and effort selectors observed here (the first order's deliverable), every lifecycle attestation prints the discovery advisory.",
   decisions:
@@ -3472,7 +3473,8 @@ export function finishUpdate(
   { fetchTimeoutMs, operatorRequest = null } = {},
 ) {
   root = realpathSync(root);
-  const read = (args) => runGit(root, ["--no-optional-locks", ...args]);
+  const read = (args, options) =>
+    runGit(root, ["--no-optional-locks", ...args], options);
   const ready = () => {
     if (realpathSync(read(["rev-parse", "--show-toplevel"])) !== root)
       throw new Error("update --finish requires the physical Git root");
@@ -3481,9 +3483,12 @@ export function finishUpdate(
       throw new Error(
         `update --finish requires main; current checkout is ${branch}`,
       );
-    if (read(["status", "--porcelain", "--untracked-files=all"]))
+    const dirty = read(["status", "--porcelain", "--untracked-files=all"], {
+      trim: false,
+    });
+    if (dirty)
       throw new Error(
-        "update --finish requires a clean tree; checkout is dirty",
+        `update --finish requires a clean tree; checkout is dirty\n${dirty}Commit, move or remove the listed paths, then run the same command again.`,
       );
   };
   ready();

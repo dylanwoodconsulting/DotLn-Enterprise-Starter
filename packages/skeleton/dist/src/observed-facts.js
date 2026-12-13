@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, } from "node:fs";
 import { join } from "node:path";
 import { readJournalRows } from "./dispatch-journal.mjs";
-import { readGateChecks } from "./gate-evidence.mjs";
+import { readGateChecks, readGateChecksSince } from "./gate-evidence.mjs";
 import { sessionTranscript, usageSessionKey } from "./usage-observation.mjs";
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const directory = (root) => join(root, "docs/control/local/harness");
@@ -48,6 +48,30 @@ const taskInScope = (row, scope) => row.workOrder === scope.workOrder &&
 export const backgroundTaskKey = (id) => digest(id);
 /** Whether a state the host or the journal gives a task is a finished one. */
 export const terminalTaskState = (state) => terminalStates.has(state);
+/** The task a host's notification names ahead of its summary, and its
+ * status. The key is the one its tool-use id's dispatch was journaled under,
+ * where `invoked` holds it, and its task id's own otherwise. The transcript's
+ * fold and the prompt hook's attribution both read a notice here. */
+export function taskNotice(notice, invoked) {
+    const metadata = notice.split("<summary>", 1)[0];
+    const named = (tag) => new RegExp(`<${tag}>([^<>]+)</${tag}>`).exec(metadata)?.[1];
+    const id = named("task-id");
+    const invocation = named("tool-use-id");
+    return {
+        key: (invocation ? invoked(digest(invocation)) : undefined) ??
+            (id ? backgroundTaskKey(id) : undefined),
+        status: named("status"),
+    };
+}
+/** Whether a journal's rows hold the dispatch of the task under `key` and no
+ * end of it observed before `before`, a time in milliseconds. An end whose
+ * time cannot be read counts as an earlier one. */
+export function taskOpenBefore(rows, key, before) {
+    const task = rows.flatMap((row) => row.backgroundTask?.key === key ? [row.backgroundTask] : []);
+    return (task.some((observation) => observation.dispatchedAt) &&
+        !task.some((observation) => terminalTaskState(observation.state) &&
+            !(Date.parse(observation.observedAt) >= before)));
+}
 // Positive tool metadata projection: no prompts, results or native task IDs.
 // `agentId` is the worker whose call started the task, kept as a digest so a
 // stopping worker's own tasks can be told from the session's.
@@ -133,8 +157,11 @@ export function observedFacts(root, scope, now = new Date().toISOString()) {
         row.workOrder === scope.workOrder &&
         (!scope.startedAt || row.startedAt === scope.startedAt))
         .at(-1);
-    const gates = readGateChecks(root).filter((row) => row.workOrder === scope.workOrder &&
-        (!scope.startedAt || row.recordedAt >= scope.startedAt));
+    const gateRows = scope.gatesSince
+        ? readGateChecksSince(root, scope.gatesSince)
+        : readGateChecks(root);
+    const since = scope.gatesSince ?? scope.startedAt;
+    const gates = gateRows.filter((row) => row.workOrder === scope.workOrder && (!since || row.recordedAt >= since));
     const labelled = [...tasks.values()].map((task, index) => ({
         ...task,
         label: `task ${index + 1}`,
@@ -374,21 +401,64 @@ export function scanHedges(text, facts) {
         });
     });
 }
-// Stream bounded records so early task launches survive a long session. Oversize
-// rows are skipped rather than loading arbitrary tool output into memory.
-export function transcriptMessages(path) {
-    if (!lstatSync(path).isFile() || lstatSync(path).isSymbolicLink())
+// Ordinary consumers retain only bounded message rows. A prompt judging an
+// interval inspects larger records in that interval one at a time. Their
+// payloads never enter the retained message array.
+export function transcriptMessages(path, inspection) {
+    if (!lstatSync(path).isFile())
         throw new Error("Transcript is not a regular file");
     const fd = openSync(path, "r");
     try {
-        const size = fstatSync(fd).size;
+        const file = fstatSync(fd);
+        const largeFrom = inspection?.from(file) ?? Infinity;
+        const size = file.size;
         const buffer = Buffer.alloc(65536);
         const result = [];
         let position = 0, lineStart = 0, pending = Buffer.alloc(0), oversized = false;
+        const finishLine = (end, terminated) => {
+            if (oversized && lineStart < largeFrom)
+                return;
+            let bytes = pending;
+            if (oversized) {
+                // Read the exact extent once. Repeatedly growing a buffer for a large
+                // tool result would copy its earlier chunks at every read.
+                bytes = Buffer.allocUnsafe(end - lineStart);
+                let at = 0;
+                while (at < bytes.length) {
+                    const read = readSync(fd, bytes, at, bytes.length - at, lineStart + at);
+                    if (!read) {
+                        inspection?.unreadable(lineStart);
+                        return;
+                    }
+                    at += read;
+                }
+            }
+            let row;
+            try {
+                row = JSON.parse(bytes.toString("utf8"));
+            }
+            catch {
+                inspection?.unreadable(lineStart);
+                return;
+            }
+            if (row === null || typeof row !== "object")
+                return;
+            inspection?.row(row, lineStart);
+            if (terminated &&
+                !oversized &&
+                (row.type === "response_item" ||
+                    row.message ||
+                    (row.type === "queue-operation" && row.operation === "enqueue") ||
+                    (row.type === "attachment" &&
+                        row.attachment?.type === "queued_command")))
+                result.push({ ...row, position: lineStart });
+        };
         while (position < size) {
             const length = readSync(fd, buffer, 0, Math.min(buffer.length, size - position), position);
-            if (!length)
+            if (!length) {
+                inspection?.unreadable(lineStart);
                 break;
+            }
             let from = 0;
             while (from < length) {
                 const newline = buffer.indexOf(10, from);
@@ -401,21 +471,7 @@ export function transcriptMessages(path) {
                     }
                 }
                 if (end < length) {
-                    if (!oversized) {
-                        try {
-                            const row = JSON.parse(pending.toString("utf8"));
-                            if (row?.type === "response_item" ||
-                                row?.message ||
-                                (row?.type === "queue-operation" &&
-                                    row.operation === "enqueue") ||
-                                (row?.type === "attachment" &&
-                                    row.attachment?.type === "queued_command"))
-                                result.push({ ...row, position: lineStart });
-                        }
-                        catch {
-                            /* Partial or malformed records establish no observation. */
-                        }
-                    }
+                    finishLine(position + end, true);
                     pending = Buffer.alloc(0);
                     oversized = false;
                     lineStart = position + end + 1;
@@ -424,6 +480,8 @@ export function transcriptMessages(path) {
             }
             position += length;
         }
+        if (inspection && position === size && lineStart < size)
+            finishLine(size, false);
         return result;
     }
     finally {
@@ -469,12 +527,7 @@ function transcriptTasks(root, scope, transcript, prompt, now) {
         if (!notice.startsWith("<task-notification>") ||
             !notice.endsWith("</task-notification>"))
             return;
-        const metadata = notice.split("<summary>", 1)[0];
-        const id = /<task-id>([^<>]+)<\/task-id>/.exec(metadata)?.[1];
-        const invocation = /<tool-use-id>([^<>]+)<\/tool-use-id>/.exec(metadata)?.[1];
-        const status = /<status>([^<>]+)<\/status>/.exec(metadata)?.[1];
-        const known = invocation ? invocations.get(digest(invocation)) : undefined;
-        const key = known?.key ?? (id ? digest(id) : undefined);
+        const { key, status } = taskNotice(notice, (invocation) => invocations.get(invocation)?.key);
         if (!key || !status || !terminalStates.has(status))
             return;
         const eventId = `task-notice:${digest(`${key}:${status}`)}`;
@@ -645,7 +698,10 @@ export function observeTypedCorrection(root, scope, prompt, eventId) {
             units: namedJudgmentUnits(prompt),
         });
 }
-/** All failures are informational. Stop never returns a blocking decision. */
+/** All failures are informational: this returns the text of a hook's message
+ * and decides nothing. Where a Stop asks the host to continue an unfinished
+ * turn, the Stop path decides it from recorded state, and no failure here
+ * asks for one. */
 export function observationBoundary(root, scope, options = {}) {
     try {
         const now = options.now ?? new Date().toISOString();
@@ -657,7 +713,7 @@ export function observationBoundary(root, scope, options = {}) {
                     ? { transcriptPath: options.transcriptPath }
                     : {}),
             });
-            transcript = transcriptMessages(path);
+            transcript = options.transcript ?? transcriptMessages(path);
         }
         catch {
             /* Missing optional transcript leaves journal facts intact. */
@@ -667,6 +723,11 @@ export function observationBoundary(root, scope, options = {}) {
         }
         catch {
             /* Optional reconstruction must not hide already journaled facts. */
+        }
+        if (options.openPrompt) {
+            return [options.daily, deliverHedgeAdvisories(root, scope)]
+                .filter(Boolean)
+                .join("\n");
         }
         // Capture facts before acknowledging delivery; a broken optional source must
         // not consume pending corrections without displaying them.
@@ -737,6 +798,8 @@ export function observationBoundary(root, scope, options = {}) {
             .join("\n");
     }
     catch {
+        if (options.openPrompt)
+            return options.daily ?? "";
         return "Observed facts: unknown (session-observation-unavailable); advisory only, no turn held.";
     }
 }

@@ -35,12 +35,17 @@ after your merge, and never merges.
 A drive stops for publication, the operator merge, an operator finding, an operator's
 recorded direction (a waiver, retraction, reopened handoff, override record or
 withdrawal; a defect record or a bound acceptance does not stop it) or typed
-correction, analysis or override, refused dispatch, three verification failures,
-two final-review failures, two ended incomplete attempts in one phase, or an
+correction, analysis or override, refused dispatch, a recorded judgment hold,
+a pending repair at the judgment ceiling, two ended incomplete attempts in one phase, or an
 exhausted budget. A stop's facts describe the log the drive last saw, so a
 transition recorded since, by hand or otherwise, clears a stale refusal or incomplete
 count; a repair bound limits only the repairs still to come. Type the same phrase to
 re-enter. A phase that can proceed receives its same briefing in a fresh session.
+
+The failed-judgment ceiling starts at three per activation and counts both
+verification and final review. A held order's status prints the owner's release
+command. An advisory stop also names an attended repair and the stop setting.
+[When an order keeps failing](../KIT.md#when-an-order-keeps-failing).
 
 At `awaiting-publish`, run the publish command named for each reviewed branch.
 Enter the same drive phrase after publication.
@@ -77,7 +82,7 @@ lifecycle event ([WO-043](../evidence/WO-043/decisions.md)):
 | Operator says                   | Meaning                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `scope expand: <addition>`      | Authorize the stated addition to the current task. Preserve existing work and obligations, record the bounded scope expansion and its evidence/review duties, and continue under the existing effect boundaries. The prefix alone does not authorize publication, destructive effects or unrelated work.                  |
-| `conversation only: <question>` | Answer a side question briefly while continuing the active work order. The question changes no scope, phase or obligation, opens no ideation capture, and requires no repeat `resume:` instruction. Tools and changes already authorized by the work order continue. Only an explicit pause or stop interrupts that work. |
+| `conversation only: <message>` | Mark a message that changes no work. The session answers it and continues the active order. An ordinary message also gets an answer. Existing scope, checks and approvals stand, and only an explicit pause or stop interrupts the work. |
 | `quality pass: <target>`        | Improve the named documents, list, folder, described set or passage in the current session under §Discipline's usefulness and passage rules, then continue the active task. It authorizes only those document edits and changes no phase, gate or record protection.                                                      |
 
 ## Recovery controls
