@@ -34,7 +34,9 @@ layer switches, the text layer's need and errand readings, a compared
 series, a second demo-outcome form in `scene-v1.schema.json`, one scene
 definition with its bundled composition and known outcome, and a story;
 changes `tools/scripts/check-scene-fixtures.mjs` and its test; adds messages
-to `apps/dotln/public/i18n/en.json` and the testing copy `scene-en.json`;
+to `apps/dotln/public/i18n/en.json` and the testing copies `scene-en.json`
+and `tools-en.json`, and two entries to the Tools reading mapper's table of
+kinds;
 e2e cases, regenerated scene baselines and one new one; the documents
 `scene.md` and `scene-rules.md`; about 70 source files, an estimate. Adds no
 runtime dependency, no tool script and no instrument on the strip. Removes
@@ -163,31 +165,45 @@ next demo's order; this is that order.
   opened as Camp. Everything here serves it and nothing is a part with
   criteria of its own. The steps run in the order a build needs: props,
   minds, errands, the compared series, the rail, the page's readings, Camp.
-- **New state is inert until a step asks for it.** Every field this order
-  adds to a unit, the state or the frame has a default under which the
-  engine does what it does at the base, so a composition saved before this
-  order replays to the same frames and pauses on the same tick, and the five
-  known outcomes keep their `hashes`. A unit has no mind until a mind step
-  names it. `hashFrame` folds in a unit's needs only where the unit has a
-  mind, as it folds in health only where a unit has lost some. The per-unit
-  seed a mind draws from is made in `createSimulation` as `wanderSeed` and
-  `critSeed` are, and is drawn from only when a unit is first given a mind.
-  `createSimulation` sets every new field, so no study file changes.
-- **Props.** A prop is a thing on the field with a kind, a place and a
-  shape number. The step `field.prop` joins `fieldKinds`: its `x` and `y`
-  place a prop, `prop` names its kind by its index in the list below,
-  `places` and `use-seconds` may replace the kind's own, and `shape` numbers
-  it. A `field.prop` that names a prop's shape replaces that prop.
-  `field.clear` takes a prop off by its shape and, with no shape, takes off
-  every wall, obstacle and prop. Props are held in `SimulationState.props`
-  and `SceneFrame.props`, beside the geometry and not in it: the geometry
-  is what the tile graph, the rays and a bullet read, and a prop is none of
-  those. A prop stops no unit and no bullet, a route planned across one is
-  the route planned without it, and a prop step plans no route again. Shape
-  numbers are shared with walls and obstacles: `nextShapeNumber` counts
+- **New state is inert until a step asks for it.** Every field this order adds
+  to a unit, the state or the frame has a default under which the engine does
+  what it does at the base, so a composition saved before this order replays
+  to the same frames and pauses on the same tick, and the five known outcomes
+  keep their `hashes`. A unit has no mind until a mind step names it.
+
+  `hashFrame` folds in what this order adds only where it is present, as it
+  folds in health only where a unit has lost some: a unit's needs and, on an
+  errand, the prop it chose and its stage, where the unit has a mind, and the
+  props, where the field has any. So a frame with no mind and no prop hashes
+  as it does at the base, two branches that differ in a choice part on the
+  tick of the choice, and two that differ in a prop part on the tick it was
+  placed. Walls stay out of the hash, as at the base, whose pins were made
+  without them.
+
+  The per-unit seed a mind draws from is made in `createSimulation` as
+  `wanderSeed` and `critSeed` are, and is drawn from only when a unit is first
+  given a mind. `createSimulation` sets every new field, so no study file
+  changes.
+- **Props.** A prop is a thing on the field with a kind, a place and a shape
+  number. The step `field.prop` joins `fieldKinds`: its `x` and `y` place a
+  prop, `prop` names its kind by its index in the list below, `places` and
+  `use-seconds` may replace the kind's own, and `shape` numbers it. A
+  `field.prop` that names a prop's shape replaces that prop. `field.clear`
+  takes a prop off by its shape and, with no shape, takes off every wall,
+  obstacle and prop.
+
+  Props are held in `SimulationState.props` and `SceneFrame.props`, beside the
+  geometry and not in it: the geometry is what the tile graph, the rays and a
+  bullet read, and a prop is none of those. A prop stops no unit and no
+  bullet, and a route planned across one is the route planned without it. A
+  prop step rebuilds no tile graph, so the state's geometry is the object it
+  was, and it plans no route for a unit whose errand it leaves as it was; a
+  unit whose errand it ends or changes plans for where it heads next.
+
+  Shape numbers are shared with walls and obstacles: `nextShapeNumber` counts
   props. The kinds are data in the new `props.ts`, each with the need it
-  relieves and any it raises for each second of use, how long a use takes,
-  how many places it has and how near a unit must come:
+  relieves and any it raises for each second of use, how long a use takes, how
+  many places it has and how near a unit must come:
 
   | Index | Kind | Relieves, per second | Raises, per second | Use | Places | Reach |
   | ----- | ---- | -------------------- | ------------------ | --- | ------ | ----- |
@@ -219,104 +235,166 @@ next demo's order; this is that order.
     its levels each raised to that power, with everything the use relieves
     and raises counted;
   - `time-weight` as well (`aifg-a:351`, Timing): the same, with each
-    need's rise over the walk and the use added in, weighted by
+    need's rise over the walk, the wait and the use added in, weighted by
     `time-weight`; the walk is the planned route's length at the unit's top
-    speed, or the straight line on a field with no shapes.
+    speed, or the straight line on a field with no shapes, and the wait is
+    the turns the unit would wait at that prop times the prop's use time.
 
-  A prop no route reaches is passed over. Of two props equal under the
-  rule, the nearer is chosen, and of two equally near the lower shape
-  number. A choice takes no draw: chance enters a mind only through its
-  starting levels, so the engine's look-ahead copies, which run
-  `advanceMovement` on throwaway states, stay exact. Both kinds join
-  `interpretedKinds`, `TransformKind`, the schema's enum and both
-  `sceneTransformKinds` in the step that writes their handlers, and this
+  A prop no route reaches is passed over. A chooser reads the line at each
+  prop. The units ahead of it are, at the prop it already waits at, those
+  using it and those that arrived before it, and at any other prop every other
+  unit going to it, waiting at it or using it. The turns it would wait are
+  that count divided by the prop's places, rounded down. Of two props equal
+  under the rule, the one with fewer turns to wait is chosen, then the nearer,
+  then the lower shape number. Units that choose on one tick choose one at a
+  time in the roster's order, each counting the choices made before it on that
+  tick; a choice is the one thing a unit reads from the tick it is in, where
+  movement reads the frame before.
+
+  A choice takes no draw: chance enters a mind only through its starting
+  levels, so the engine's look-ahead copies, which run `advanceMovement` on
+  throwaway states, stay exact.
+
+  Both kinds join `interpretedKinds`, `TransformKind`, the schema's enum and
+  both `sceneTransformKinds` in the step that writes their handlers, and this
   order's decision records the enum's growth (the target's catalog rule).
-- **The errand.** `UnitState.errand` is a unit's own destination: the prop
-  it chose by its shape number, the need, the rule that chose it, its
-  stage (going, waiting or using) and the tick it began. A unit chooses
-  when it is free and a need presses. A unit is free when it is up, holds
-  no place in a formation, leads none, and is not on its way to an
-  objective its group has not reached; a wanderer is free. A unit on an
-  errand heads for its prop where it would have headed for the objective:
-  one function answers where a unit is heading, and every place that reads
-  the objective to steer a unit asks it, which at the base are `termOutput`
-  (through `towardObjective`), `seekGroupOutput`, the cruise test in
-  `ownSteering`, `goalOf` and `planUnit`. Whatever a unit carries, an
-  errand moves it: Arrive at its prop stands in for the unit's seek and
-  arrive while the errand lasts, a weight set to nothing included, and
-  under priority steering it is what the seek group reads and what steers
-  the unit when no group claims it. The rest of what the unit carries
-  (Separation, an avoidance, Wander, a priority order) acts on the way as
-  it does on the way to the objective. The unit follows a route planned
-  with its own path settings, or with `defaultPathSettings` where it has
-  none and the field has shapes; `planUnit`, `passWaypoints`,
-  `towardObjective` and `replanAll` read those settings from one function,
-  so a wall drawn across an errand's way sends the unit round it. Whether a
-  unit steers for the objective is read from what it carries and never from
-  its errand: `isDriven` and `objectiveDrivers` keep their meaning, so an
-  errand neither makes a unit an objective driver nor holds up a group's
-  arrival.
-- **Arriving, waiting and using.** A unit has arrived when it is within its
-  prop's reach, widened for a crowd as `crowdReach` widens an objective's,
-  or has stopped as near as the crowd lets it come, as a group stopped
-  round its objective has arrived; so units that Separation holds apart
-  still arrive. It then takes a place if one is free and waits if none is;
-  waiting units take places in the order they arrived, the roster's order
-  deciding a tie. From its arrival to the end of its use a unit stands:
-  nothing steers it, decided in `steeringOf`, where a blocked unit's
-  stillness is decided. A use lasts the prop's use time, and each tick of
-  it applies what the kind relieves and raises. A place is nothing but a
-  unit using a prop, so there is no second record to free.
-- **An errand ends in one place.** One function in `mind.ts` ends an
-  errand and nothing else clears one. It ends when the use is complete,
-  when the unit goes down, when its prop is cleared or replaced, when a
-  wall leaves no route to its prop, and whenever the unit stops being free,
-  as when it is placed in a formation or a run to the objective starts for
-  a unit that steers for it. The unit then plans for where it heads next,
-  or has no route. So an order to go comes before a mind: a piece that is
-  sent goes; once its group has arrived it is free again, and after each
-  errand it comes back to the point, because that is where it heads when it
-  has no errand. A formed piece holds its slot while its needs rise.
+- **The errand.** `UnitState.errand` is a unit's own destination: the prop it
+  chose by its shape number, the need, the rule that chose it, and four ticks:
+  the one it set out on, the one it arrived on, the one its use began on and
+  the one its use ended on, each of the last three empty until it happens. Its
+  stage is read from them: going, waiting, using and, for a unit that steers
+  for the objective, coming back.
+
+  A unit chooses when it is free and a need presses. A unit is free when it is
+  up, on no errand, holds no place in a formation, leads none, and is not
+  called to the objective: an objective calls a unit that drives for it, as
+  `objectiveDrivers` reads a loose unit, until that unit's group has arrived.
+  A unit nothing drives to an objective is free whatever else it carries: one
+  with Separation alone, a wanderer, a unit whose route to the objective is
+  blocked. A mind with no need pressing moves nothing: the unit does what it
+  carries.
+
+  A unit on an errand heads for its prop, and on its way back for the point,
+  where it would have headed for the objective: one function answers where a
+  unit is heading, and every place that reads the objective to steer a unit
+  asks it, which at the base are `termOutput` (through `towardObjective`),
+  `seekGroupOutput`, the cruise test in `ownSteering`, `goalOf` and
+  `planUnit`. Whatever a unit carries, an errand moves it: Arrive at where the
+  errand heads stands in for the unit's seek and arrive while the errand
+  lasts, a weight set to nothing included, and under priority steering it is
+  what the seek group reads and what steers the unit when no group claims it.
+  The rest of what the unit carries (Separation, an avoidance, Wander, a
+  priority order) acts on the way as it does on the way to the objective.
+  `goalOf` and `goalReached` answer for an errand too, so a unit on one reads
+  as moving until it is there and the engine's stall count runs while it is
+  held up short; at the base `goalReached` answers for every loose unit by its
+  group's arrival alone.
+
+  A unit with a mind finds its way: wherever it heads, a prop or the
+  objective, it follows a route planned with its own path settings, or with
+  `defaultPathSettings` where it carries no path tool and the field has
+  shapes. `planUnit`, `passWaypoints`, `towardObjective` and `replanAll` read
+  those settings from one function, so a wall drawn across its way sends the
+  unit round it; for a unit with no mind that function answers what the unit
+  carries, so such a unit is planned for as at the base. The settings give a
+  route and never a reason to go: whether a unit steers for the objective is
+  read from what it carries and never from its mind or its errand.
+  `weightsOf`, `isDriven` and `objectiveDrivers` keep their meaning, so a mind
+  makes no unit an objective driver and an errand holds up no group's arrival.
+- **Arriving, waiting, using and coming back.** A unit has arrived when
+  nothing stands between it and its prop, the straight move from where it
+  stands to the prop's place being clear for a point as `clearMove` reads the
+  geometry, and it is within the prop's reach, widened for a crowd as
+  `crowdReach` widens an objective's, or has been held up short of the prop
+  for the half second the engine's stall count takes, which is as near as the
+  crowd lets it come, as a group stopped round its objective has arrived. So
+  units that Separation holds apart still arrive, and a unit within reach of a
+  prop across a wall has not.
+
+  It then takes a place if one is free and waits if none is; waiting units
+  take places in the order of their arrival ticks, the roster's order deciding
+  a tie, and a waiting unit's place in line is read from the same ticks. From
+  its arrival to the end of its use a unit stands: nothing steers it, decided
+  in `steeringOf`, where a blocked unit's stillness is decided. A use lasts
+  the prop's use time from the tick it began, and each tick of it applies what
+  the kind relieves and raises. A place is nothing but a unit using a prop, so
+  there is no second record to free.
+
+  A unit that steers for the objective then comes back: it heads for the
+  point, and it is back when it is within the reach `isThere` gives a loose
+  unit there or has been held up short of the point for that half second.
+- **An errand ends in one place.** One function in `mind.ts` ends an errand
+  and nothing else clears one. It ends when the use is complete, for a unit
+  nothing drives to the objective, and when the unit is back at the point, for
+  one that steers for it; when the unit goes down; when its prop is cleared or
+  replaced before its use is complete; when a wall leaves no route to where
+  the errand heads; when the unit is placed in a formation or comes to lead
+  one; and when the objective calls the unit, as an objective step calls a
+  unit that steers for the objective and as a step does that gives such
+  steering to a unit whose group is still on its way. The unit then plans for
+  where it heads next, or has no route.
+
+  So an order to go comes before a mind: a piece that is sent drops its errand
+  and goes; once its group has arrived it is free again; and each errand of
+  its own ends back at the point, so a second need that presses meanwhile
+  waits until the piece is back. A formed piece holds its slot while its needs
+  rise.
+- **A prop step is a reason to choose again.** After a step that places,
+  replaces or clears a prop, every unit that is going to a prop or waiting
+  at one chooses again on the next tick, by its rule and the lines as they
+  then stand. A unit whose choice is the prop it has keeps its errand and
+  its ticks, and so its place in line; one whose choice changed begins a
+  new errand from where it stands. A unit that is using goes on unless its
+  own prop was the one replaced or cleared, and a unit coming back comes
+  back. So a second cookfire placed beside a queue takes units from it,
+  which the Objective's session asks to see.
 - **The run keeps going while a mind has work.** `isAtRest` is false while
   a unit is on an errand, now or on the tick it already looks ahead to, or
   a free unit has a need that is still rising. A camp therefore plays until
   the operator pauses it; a run with no mind rests exactly as it does at
   the base; and a run whose needs have all reached 100 with nothing on the
   field to relieve them rests. A unit with nothing to choose asks again a
-  second later, and on the next tick after any step, so a prop placed
-  before a camp at rest sets it going. `SceneFacade`'s pause is unchanged:
-  it asks `isAtRest`.
+  second later, and on the next tick after any step. The page resumes play
+  after a step it applies, as it does at the base, and `isAtRest` looks a
+  tick ahead, so a prop placed before a camp paused at rest sets it going
+  without Play pressed. `SceneFacade`'s pause is unchanged: it asks
+  `isAtRest`.
 - **Discontentment is a compared series.** `SceneMetrics.discontentment` is
   the mean, over the focus units that have a mind, of the sum of the
   squares of their levels as shares of 100, and null where no focus unit
   has one. It is measured on one scale whatever power a unit's rule uses,
-  so two branches compare. It joins `metricNames`, so a trial carries its
+  so two branches compare: a unit at 50, 20, 0 and 80 measures 0.93 under
+  every rule and power. It joins `metricNames`, so a trial carries its
   series: the three trial outcomes are regenerated and gain a series of
   nulls, their `hashes` unchanged, and a trial kept before this order reads
   nulls as `stored-scene.ts` already fills a later metric. The compare
   takes a list of series of its own, the strip's instruments and this one,
   and lists this one first when either branch has a value. The strip gains
   no instrument while WO-036-D011's crowding stands.
-- **What a mind does can be read (G1).** The frame carries each unit's
-  needs and errand and the props. In the text layer a unit with a mind
-  reads its four needs and, on an errand, a sentence saying what it is
-  doing, at which prop, for which need and why: one reason for each rule,
-  and for a waiting unit its place in line. Each word is a message, the
-  words for a need, a prop and a rule coming from `scene-labels.ts` with
-  their keys written out. The geometry list lists each prop with its
-  numbers, says how many of its places are taken and how many units wait,
-  and offers Add for each kind; a prop's numbers are edited and a prop is
-  removed there as a wall's are. On the canvas the props are painted
-  always, as walls are: each kind a small mark drawn from the field skin's
-  tokens inside a faint ring at its reach. They are not native emoji: the
-  baselines are pixels compared on a system this order does not choose,
-  and a system's emoji are not this repository's. Two layers join
-  `SceneLayerId`: `needs`, the marks over the pieces that have a mind, and
-  `errands`, a line from a piece to the prop it is going to, waiting at or
-  using. Each has a switch, by pointer and by keyboard, and a layer that is
-  off is not painted. The layers' stored record becomes version 2 with the
-  two switches added, and a version-1 record is read with its two switches
-  and its label options kept and the new layers on (WS-003 rule 6).
+- **What a mind does can be read (G1).** The frame carries each unit's needs
+  and errand and the props. In the text layer a unit with a mind reads its
+  four needs and, on an errand, a sentence saying what it is doing, at which
+  prop, for which need and why: one reason for each rule, for a waiting unit
+  its place in line, and for a unit coming back that it is going back to the
+  point. Each word is a message, the words for a need, a prop and a rule
+  coming from `scene-labels.ts` with their keys written out.
+
+  The geometry list lists each prop with its numbers, says how many of its
+  places are taken and how many units wait, and offers Add for each kind; a
+  prop's numbers are edited and a prop is removed there as a wall's are.
+
+  On the canvas the props are painted always, as walls are: each kind a small
+  mark drawn from the field skin's tokens inside a faint ring at its reach.
+  They are not native emoji: the baselines are pixels compared on a system
+  this order does not choose, and a system's emoji are not this repository's.
+
+  Two layers join `SceneLayerId`: `needs`, the marks over the pieces that have
+  a mind, and `errands`, a line from a piece to the prop it is going to,
+  waiting at or using, or to the point it is coming back to. Each has a
+  switch, by pointer and by keyboard, and a layer that is off is not painted.
+  The layers' stored record becomes version 2 with the two switches added, and
+  a version-1 record is read with its two switches and its label options kept
+  and the new layers on (WS-003 rule 6).
 - **Props on the page.** The field tools offer a prop of each kind. With
   one chosen, a press on the field places that prop; the geometry list's
   Add places one at the field's centre for the keyboard; each is a step at
@@ -342,27 +420,30 @@ next demo's order; this is that order.
   `aifg-a:354` stay untyped: they plan over sequences of actions, and one
   use of one prop has no sequence. `aifg-a:356` stays untyped for the
   planned item that carries scent.
-- **Camp and its pin.** `scene-camp.json` is a `scene-v1` definition of
-  twelve units with role labels, as every scene's are.
-  `scene-camp.composition.json` carries the windbreak as a wall, the five
-  props, a blend with Separation, `mind.goals` and a rule. The shelf lists
-  it with what to watch and what to try, and `?scene=camp` opens it.
+- **Camp and its pin.** `scene-camp.json` is a `scene-v1` definition of twelve
+  units with role labels, as every scene's are. `scene-camp.composition.json`
+  carries the windbreak as a wall, the five props, a blend with Separation,
+  `mind.goals` and a rule. The shelf lists it with what to watch and what to
+  try, and `?scene=camp` opens it.
+
   `camp-known-outcome.json` takes a second outcome form,
-  `scene-demo-outcome-v2`, added to `scene-v1.schema.json` beside the
-  first: the frame hashes, the digest of the steps, and the errands begun,
-  the waits at a full prop and the first route planned round the windbreak,
-  each with its tick. The first form and the two shipped outcomes stay byte
-  for byte. `check-scene-fixtures.mjs` comes to choose a file's validator
-  by the `schema` the file declares and refuses a schema it does not know,
-  which settles WO-047-D009. The engine's `known-outcome.spec.ts` writes
-  and replays each demo from a table that names its frames and the facts
-  it must hold, in place of the two ids written into it. Camp's shipped
-  steps are built so that two rules part inside the ten seconds the page's
-  compare runs, and the pin's spec holds that, so the shelf's line on what
-  to try is true.
-- **New meets old (WS-003 rule 4).** An errand works with walls and routes
-  and with Separation (criterion 3); with the objective, formations, a
-  knockout and the field steps (criteria 5 and 6); with the compare
+  `scene-demo-outcome-v2`, added to `scene-v1.schema.json` beside the first:
+  the frame hashes, the digest of the steps, and the errands begun, the waits
+  at a full prop and the first route planned round the windbreak, each with
+  its tick. The first form and the two shipped outcomes stay byte for byte.
+  `check-scene-fixtures.mjs` comes to choose a file's validator by the
+  `schema` the file declares and refuses a schema it does not know, which
+  settles WO-047-D009. The engine's `known-outcome.spec.ts` writes and replays
+  each demo from a table that names its frames and the facts it must hold, in
+  place of the two ids written into it.
+
+  Camp's shipped steps are built so that two rules part inside the ten seconds
+  the page's compare runs, and the pin's spec holds that, so the shelf's line
+  on what to try is true.
+- **New meets old (WS-003 rule 4).** An errand works with walls and routes,
+  with Separation and with a point a piece was sent to (criterion 3); with
+  the objective, formations, a knockout and the field steps (criteria 5
+  and 6); with the compare
   (criterion 4); with saved compositions and the stored layers (criteria 2
   and 6); with the layer switches and the text layer (criterion 8); and
   with the shelf and `?scene=` (criterion 9).
@@ -373,25 +454,35 @@ next demo's order; this is that order.
   lines at the base. A function this order writes takes at most four
   positional parameters, and an options object beyond that.
 - **Design brief and the first pair** (WS-001 rule 25, at the operator's
-  sizes, rule 29): the field stays the subject and a piece's needs must
-  read at a glance among twelve to twenty pieces that may also carry health
-  bars and numbers. A: four thin bars above a piece, one a need, in a fixed
-  order. B: one mark above a piece for the need that presses most, drawn
-  only while a need presses. One variable, what is drawn over a piece for
-  its needs; both rendered at about 2080 by 1460 and at 360, read at 3840
-  by 1620; A then B with the round named. The rounds continue until the
-  operator says the process is done, and the rejected implementation
-  leaves the code when its round is decided. If the operator delays the
-  rounds, declines a round, ends them without a pick or leaves a pair
-  unanswered by handoff, the order ships the last candidate picked, or A
-  where none was, removes the other implementation with its screenshots
-  and record kept, and carries the rounds as this order's own follow-up
-  (rule 25; WS-003 rule 8). The rule of cool (rule 28) applies in both
-  directions.
-- **Controls.** Each criterion from 2 to 10 names a planted fault. The
-  executor runs it when the behaviour is built, the clean arm first, and
-  records both exit codes in `docs/evidence/WO-048/controls.json` with the
-  one-line change that planted it.
+  sizes, rule 29): the field stays the subject and a piece's needs must read
+  at a glance among twelve to twenty pieces that may also carry health bars
+  and numbers. A: four thin bars above a piece, one a need, in a fixed order.
+  B: one mark above a piece for the need that presses most, drawn only while a
+  need presses. One variable, what is drawn over a piece for its needs; both
+  rendered at about 2080 by 1460 and at 360, read at 3840 by 1620; A then B
+  with the round named.
+
+  Each candidate is drawn by a function of its own, named for it, in a file of
+  its own or beside the other in `needs-painter.ts`, so the one removed can be
+  named. The rounds continue until the operator says the process is done, and
+  the rejected implementation leaves the code when its round is decided.
+
+  If the operator delays the rounds, declines a round, ends them without a
+  pick or leaves a pair unanswered by handoff, the order ships the last
+  candidate picked, or A where none was, removes the other implementation with
+  its screenshots and record kept, and carries the rounds as this order's own
+  follow-up (rule 25; WS-003 rule 8). The rule of cool (rule 28) applies in
+  both directions.
+- **Controls.** Every criterion names its control. Each from 2 to 10
+  names a planted fault: the executor runs it when the behaviour is built,
+  the clean arm first, and records both exit codes in
+  `docs/evidence/WO-048/controls.json` with the one-line change that
+  planted it. The three criteria the house fixes take the control their
+  form allows. The use session's is the base, where step 1 records that
+  the session cannot begin. The rounds' is the removed candidate's own
+  files and function, listed before the removal. The gates' is each
+  planted fault of criteria 2 to 10, which fails a command the gate
+  declares, and a line planted inside `dependencies`.
 - **One addition.** Before the walkthrough the executor asks the question
   the operator set in WO-037-D004, whether this is the coolest the outcome
   can be and whether it can go further, and may make one addition inside
@@ -438,25 +529,30 @@ and known outcome and its story; the regenerated and new baselines;
 
 **Execution plan:**
 
-1. Base guard and base controls, for WO-048: the order is written against
-   the target's `main` at `0f03947b3b13466f3b5a12e8113eb0bc810e411a`; in the
-   target worktree `git merge-base --is-ancestor
-   0f03947b3b13466f3b5a12e8113eb0bc810e411a HEAD` exits 0 (a start that
-   does not contain it stops for a planning pass), and the started commit
-   is the order's base, written `<base>` below: the baseline of every
-   later comparison, until an integration of the target's `main` replaces
-   it with the integrated commit; then the route guard and activation as
-   WO-005 step 1. Before any source changes, run what can run at the base:
+1. Base guard and base controls, for WO-048: the order is written against the
+   target's `main` at `0f03947b3b13466f3b5a12e8113eb0bc810e411a`; in the
+   target worktree
+   `git merge-base --is-ancestor 0f03947b3b13466f3b5a12e8113eb0bc810e411a HEAD`
+   exits 0 (a start that does not contain it stops for a planning pass), and
+   the started commit is the order's base, written `<base>` below: the
+   baseline of every later comparison, until an integration of the target's
+   `main` replaces it with the integrated commit; then the route guard and
+   activation as WO-005 step 1.
+
+   Before any source changes, run what can run at the base:
    `npx nx test scene-engine`, `npx nx test scene`,
-   `npx nx test scene-data-access` and `npm run check:fixtures` pass; the
-   four rows of the Design's table read `untyped` in
-   `libs/shared/catalog/src/data/tools-aifg-a.json`; `interpretedKinds`
-   holds neither `mind.goals` nor `mind.select` and `fieldKinds` no
-   `field.prop`; `railGroupOrder` holds six groups. A base
-   that already does what a criterion promises, or a base command that
-   fails, is recorded with its output and stops the order for a planning
-   pass (product 14 §2). State once the bound the order needs, in working
-   time and in worker uses, and record the operator's acceptance with
+   `npx nx test scene-data-access` and `npm run check:fixtures` pass; the four
+   rows of the Design's table read `untyped` in
+   `libs/shared/catalog/src/data/tools-aifg-a.json`; `interpretedKinds` holds
+   neither `mind.goals` nor `mind.select` and `fieldKinds` no `field.prop`;
+   `railGroupOrder` holds six groups; `SceneDemo.shelf` in `scene-tokens.ts`
+   names no `camp`, so the use session cannot begin at the base (criterion 1's
+   control). A base that already does what a criterion promises, or a base
+   command that fails, is recorded with its output and stops the order for a
+   planning pass (product 14 §2).
+
+   State once the bound the order needs, in working time and in worker uses,
+   and record the operator's acceptance with
    `npm run resume -- accept-overrun` where they give one. Check: the
    decisions carry the started commit, each base result, the bound and the
    acceptance or its absence.
@@ -464,11 +560,14 @@ and known outcome and its story; the regenerated and new baselines;
    `SimulationState` and `SceneFrame`), the new `props.ts` (the kinds as
    data and how a prop step is read) and its spec, `interpreter.ts`
    (`field.prop` in `fieldKinds`; placing, replacing and clearing a prop
-   with no route planned again; `nextShapeNumber` counting props;
+   with the geometry left the object it was; `nextShapeNumber` counting
+   props;
    `leastValues` and `isSafeStep` for `places`, `use-seconds` and `prop`)
-   and `simulation.ts` (`createSimulation`, `frameOf`). Check: in
-   `props.spec.ts` the case in which a prop step leaves every unit's
-   `replans` as it was, run alone.
+   and `simulation.ts` (`createSimulation`, `frameOf`), and `hash.ts` (the
+   props folded in where the field has any). Check: in
+   `props.spec.ts` the case in which a prop step leaves the state's
+   geometry the object it was and, no unit having a mind yet, every unit's
+   route as it was, run alone.
 3. `types.ts` (the needs, the mind, `mind` and its seed on `UnitState`,
    `needs` on `UnitFrame`), the new `mind.ts` (defaults, starting levels,
    the rise, discontentment) and its spec, `interpreter.ts` (`mind.goals`
@@ -483,12 +582,15 @@ and known outcome and its story; the regenerated and new baselines;
    the decision that records the enum's growth. Check: in `mind.spec.ts`
    the case in which two runs from one seed start every unit at the same
    levels, run alone.
-4. `types.ts` (`errand` on `UnitState` and `UnitFrame`), `mind.ts` (the
-   three rules, the stages, the queue and the one function that ends an
-   errand), `simulation.ts` (the one function that answers where a unit
-   heads and its readers; `goalOf` and `goalReached` for an errand;
-   `isAtRest`) and `path-following.ts` (`planUnit`, `passWaypoints` and
-   `replanAll` reading the route settings an errand implies). Check: in
+4. `types.ts` (`errand` with its four ticks on `UnitState`, and on
+   `UnitFrame`), `mind.ts` (the three rules, the line at a prop and the
+   turns to wait, the stages, the queue, choosing again after a prop step
+   and the one function that ends an errand), `simulation.ts` (the one
+   function that answers where a unit heads and its readers; `goalOf` and
+   `goalReached` for an errand; `isAtRest`), `hash.ts` (an errand's prop
+   and stage folded in) and `path-following.ts` (`planUnit`,
+   `passWaypoints` and `replanAll` reading the route settings a mind
+   implies). Check: in
    `mind.spec.ts` the case in which a unit whose food presses walks to the
    cookfire, uses it and comes away relieved, run alone.
 5. `metrics.ts` (`discontentment`, `metricNames`) and `types.ts`
@@ -510,9 +612,19 @@ and known outcome and its story; the regenerated and new baselines;
    (`RailGroupId`), `mappers/tool-mapper.ts` (`railGroupOrder`,
    `railGroupOf`), `facades/scene-labels.ts` (the group's word, the two
    kinds' words) and the messages in `apps/dotln/public/i18n/en.json` and
-   `libs/features/scene/testing/src/lib/scene-en.json`. Check: `npm run
-   catalog:check` exits 0, and in `scene.facade.spec.ts` the
-   every-offered-tool-at-its-defaults case, run alone.
+   `libs/features/scene/testing/src/lib/scene-en.json`. The catalog reads
+   the four rows too:
+   `libs/features/tools/src/lib/mappers/reading-mapper/reading-mapper.ts`
+   holds a word for every `TransformKind` in its `#transforms` table and
+   gains one for each new kind, with the `tools.transforms` messages in
+   `en.json`, their copy in
+   `libs/features/tools/testing/src/lib/tools-en.json`, and a case in
+   `catalog-page.spec.ts` that opens the reading of `aifg-a:346` and of
+   `aifg-a:350` and reads each kind's words, as WO-037 step 8 did for the
+   fire kinds. Check: `npm run catalog:check` and
+   `node --test tools/i18n-copies.test.mjs` exit 0, that case passes, and
+   in `scene.facade.spec.ts` the every-offered-tool-at-its-defaults case,
+   run alone.
 8. `models/scene-view-model.ts` (`FieldToolId`, the coach's step),
    `composites/field-tools/`, `wrappers/scene-canvas/scene-canvas.ts` (a
    press with a prop tool chosen emits a placement),
@@ -550,10 +662,15 @@ and known outcome and its story; the regenerated and new baselines;
 12. `libs/features/scene/src/testing/fixtures/scene-v1.schema.json` (the
     second outcome form), `tools/scripts/check-scene-fixtures.mjs` (a
     file's validator chosen by the schema it declares, an unknown schema
-    refused, The Twenty's roster rule kept for that id) and
+    refused, The Twenty's roster rule kept for that id, and the identity
+    rule the checker has for the two demos kept for all three: a demo's
+    file declares the form its name calls for and the id of the demo it
+    is named for, or the check stops with `bundled scene id or schema
+    differs from the definition`) and
     `tools/scene-fixtures.test.mjs`. Check: `npm run check:fixtures` exits
-    0 and the test's case for a file that declares an unknown schema
-    refuses it.
+    0, the test's case for a file that declares an unknown schema refuses
+    it, and so does its case for one demo's valid outcome standing at
+    another demo's path.
 13. Under `libs/features/scene/src/testing/fixtures/`: `scene-camp.json`
     and `scene-camp.composition.json`, their names in `fixtureNames`;
     `models/scene-tokens.ts` (`SceneDemo.shelf`),
@@ -573,7 +690,9 @@ and known outcome and its story; the regenerated and new baselines;
 15. The first rendered pair (A four bars, B one mark) at about 2080 by 1460
     and 360, read at 3840 by 1620, presented as A then B with the round
     named; the rounds, or the record of what the operator did instead, as
-    the Design states; the other implementation removed with its record.
+    the Design states; the other implementation removed with its record,
+    the `ls` and the `grep` of criterion 11 run before the removal and
+    after it, and both outputs kept in `controls.json`.
     Check: `docs/evidence/WO-048/design/comparisons.md` exists and names
     the pair.
 16. `apps/dotln-e2e/src/scene-demos.spec.ts` and
@@ -609,15 +728,19 @@ and known outcome and its story; the regenerated and new baselines;
     renderer seam brought up to the shelf, the layer switches and the
     painters as built) and `docs/ai-reference/scene-rules.md` (a prop is a
     field step and stops nothing; a mind draws only when it is given; a
-    choice takes no draw; one function ends an errand; a run is not at
+    choice takes no draw; units that choose on one tick choose in the
+    roster's order; one function ends an errand; a run is not at
     rest while a mind has work; a fixture is judged by the schema it
     declares). Check: `grep -ci "errand" docs/ai-reference/scene-rules.md`
     is at least 1.
-21. Dependency check as WO-015 step 15; `npm run check:bundle`; the
-    Preflight line; gate plain and review.
+21. The dependency check as the profile states it (§Run the app and its
+    checks), run once with a line planted inside `dependencies` and once
+    clean, both outputs kept in `controls.json` (criterion 12's control);
+    `npm run check:bundle`; the Preflight line; gate plain and review.
 22. The launchpad write-back (the profile's §The soldier scene map;
     WS-003's delivery state and §What exists; WS-001's table row) and the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
+    publish, review and records steps as the profile's route states them
+    (§Publish a change), with the
     branch `feat/scene-lives-of-their-own`, the title `:sparkles: Give the
     soldier scene's pieces needs, errands and props, with a Camp demo`,
     `docs/evidence/WO-048/` and `docs/final-reviews/WO-048/`; the final
@@ -639,10 +762,12 @@ once each.
 1. **Use (WS-001 rule 24).** The verifier performs the Objective's session
    in the served production build: Camp from the shelf, one piece followed
    from a pressing need to its relief, the queue at a cookfire given one
-   place, a second cookfire placed, a bunk cleared under a piece walking to
-   it, the three rules given from the rail and two of them compared, six
-   pieces sent to a point and seen tending their needs again once there,
-   the two layers switched, and in The Twenty a cookfire placed and eight
+   place, a second cookfire placed and the queue seen to split, a bunk
+   cleared under a piece walking to it, the three rules given from the
+   rail and two of them compared, six pieces sent to a point and one of
+   them seen, once there, to go off to tend a need and come back to the
+   point before it goes off again, the two layers switched, and in The
+   Twenty a cookfire placed and eight
    pieces given Goal-oriented behavior. The VER report carries a
    `## Walkthrough` section with the dated steps and screenshots at 360,
    768, 1440, about 2080 by 1460 and 3840 by 1620 under
@@ -653,6 +778,9 @@ once each.
    applies: a sloppy or uncool scene fails here, and the verifier says so
    in their words; a UI issue at about 2080 by 1460 or 3840 by 1620 fails
    here (rule 29).
+
+   Control: the base, where the session cannot begin: step 1 records that
+   the shelf names no Camp and the rail no Minds group.
 2. **What was saved before this order opens as it did.** Shown by
    `npx nx test scene-engine`, `npx nx test scene`,
    `npx nx test scene-data-access`, `npx nx test tools` and the `git diff`
@@ -689,25 +817,40 @@ once each.
    Control: with a unit that has no mind given starting levels and those
    folded into `hashFrame`, the known-outcome case fails.
 3. **A piece with a pressing need looks after it.** Shown by
-   `npx nx test scene-engine`.
+   `npx nx test scene-engine` and, for its last row, `npx nx test scene`.
    - Each need of a unit given `mind.goals` rises by its rate each second
      and stops at 100, and a unit given no mind step has no needs.
    - Two runs from one seed start every unit at the same levels, none
      above the press level.
-   - With no need at the press level, a unit stays where it is.
+   - With no need at the press level a unit begins no errand and does
+     what it carries: on a field with no shapes an idle unit, a wanderer
+     and a unit sent to a point each stand, tick for tick, where the same
+     run without the mind step puts them.
    - A unit whose need presses heads for a prop that relieves it, reaches
      it, stays for the use time, and leaves with that need lower by what
      the kind relieves and any need the kind raises higher.
    - A prop step that carries `use-seconds` sets how long a use of that
      prop takes.
    - With a wall between the unit and the prop, a unit that carries no
-     path tool follows a planned route round it.
+     path tool follows a planned route round it, and a unit within the
+     prop's reach across the wall has not arrived until it has walked
+     round.
    - Twelve units carrying Separation, each with food pressing and one
      cookfire of one place on the field, all arrive and are served one at
      a time in the order they arrived, the roster's order deciding a tie.
+   - A unit sent to a point, its group arrived, goes to a prop when a need
+     presses and afterwards walks back to the point, round a wall and
+     with no path tool, before it chooses again, though a second need
+     presses all the while; once back it chooses.
    - A run in which a need is still rising, or a unit is on an errand, is
      not at rest, and a run whose needs have all reached 100 with no prop
      on the field is.
+   - A prop step given to that run at rest sets it going: on the next
+     tick a unit has an errand and the run is not at rest.
+   - Through the page, a run of pieces with minds and no prop that the
+     facade has paused at rest plays on when the geometry list's Add
+     places a prop, and its next tick starts an errand with Play not
+     pressed, motion not being reduced.
 
    Control: with the function that answers where a unit heads answering
    the objective for a unit on an errand, the fourth row's case fails.
@@ -722,26 +865,48 @@ once each.
    - Where the prop Overall utility chooses is far and a nearer one is
      nearly as good, Timing chooses the nearer, and with `time-weight` 0 it
      chooses as Overall utility does.
-   - Of two props equal under the rule the nearer is chosen, and of two
-     equally near the lower shape number.
+   - Of two props equal under the rule the one with fewer turns to wait
+     is chosen though it is the farther, with equal turns the nearer, and
+     of two equally near the lower shape number.
+   - Timing counts the wait: where the prop Overall utility chooses has a
+     line and another that relieves a little less has none, Timing chooses
+     the other.
+   - Three units that choose on one tick, with two cookfires of one place
+     of which one is nearer to all three: the first in the roster takes
+     the nearer, the second the other and the third the nearer.
    - A prop no route reaches is passed over, and a unit with nothing to
      choose stays where it is.
    - Two runs from one seed make the same choices on the same ticks.
+   - A unit at levels 50, 20, 0 and 80 measures discontentment 0.93
+     whether its rule's `utility-power` is 2 or 4, and 1.04 with its first
+     level at 60; two branches given different powers report equal series
+     until a level differs.
+   - Two frames equal but for the prop a unit's errand names, or but for
+     its stage, or but for a prop's place, have different hashes, and two
+     branches from one seed whose rules choose different props part on the
+     tick of the choice.
    - A comparison of two rules from one seed gives each branch a
      discontentment series, marks the frame at which they part, and lists
      that series first.
 
    Control: with Overall utility scoring only the need that presses most,
    the first row's case fails.
-5. **An errand ends for each cause.** Shown by `npx nx test scene-engine`,
-   one case for each row.
-   - A use that is complete leaves the unit with no errand, and the unit
-     that waited longest takes the place.
+5. **An errand ends, or is chosen again, for each cause.** Shown by
+   `npx nx test scene-engine`, one case for each row.
+   - A use that is complete leaves a unit nothing drives to the objective
+     with no errand, and the unit that waited longest takes the place.
    - A unit that goes down while using a prop frees its place.
    - A prop cleared by its shape, or with the whole field, ends every
      errand to it, and a unit whose need still presses chooses again.
    - A `field.prop` step that names a prop's shape ends every errand to
-     the prop it replaces.
+     the prop it replaces, and a unit that was walking a planned route to
+     it follows that route no further: on the next tick its route leads to
+     the prop it then chooses, or it has none.
+   - A step that places a second cookfire beside a cookfire of one place
+     with one unit using it and four waiting makes the four choose again
+     on the next tick: the unit using goes on, units leave the line for
+     the new cookfire by the turns each would wait, and a unit that stays
+     keeps its arrival tick and so its place in line.
    - A wall that leaves no route to a unit's prop ends its errand.
    - An objective step ends the errand of a unit that steers for the
      objective; the unit goes, and once its group has arrived and a need
@@ -758,7 +923,10 @@ once each.
      `x` and `y`.
    - A unit walks across a prop's place, a bullet passes it, and a route
      planned across it is the route planned without it.
-   - A prop step leaves every unit's `replans` as it was.
+   - A prop step leaves the state's geometry the object it was, and
+     leaves the route and the `replans` of every unit whose errand it does
+     not change as they were: a unit with no mind, a unit on no errand, a
+     unit using a prop and a unit that chooses the prop it had.
    - A shape drawn in the page is numbered past every wall, obstacle and
      prop on the field and every shape a step of the composition names.
    - With a prop tool chosen, a press on the field places that kind there
@@ -834,6 +1002,9 @@ once each.
      two shipped demo outcomes under `scene-demo-outcome-v1`, Camp's under
      `scene-demo-outcome-v2`, and a file that declares a schema the checker
      does not know is refused.
+   - `check:fixtures` still holds each demo's files to that demo: one
+     demo's valid outcome standing at another demo's path is refused, for
+     each of the three.
    - Camp validates under `scene-v1`, and its bundled composition passes
      the reader the page imports with.
 
@@ -864,13 +1035,23 @@ once each.
     round's pair; or, where a pair went unanswered by handoff, the first
     or a later one, that pair and the times it was presented. In each case
     the decisions name the candidate that shipped, the last one picked or
-    A where none was, and the removed implementation's files, and `ls` on
-    each prints nothing.
+    A where none was, and what was removed: each file only the removed
+    candidate used, where it had one, on which `ls` prints nothing, and
+    the removed candidate's drawing function by its name, for which
+    `grep -rn "<name>" libs/features/scene/src` prints nothing.
+
+    Control: run before the removal, the same `ls` and `grep` print the
+    candidate's files and its function; the executor keeps that output in
+    `controls.json` beside the empty output after it.
 12. **The gates.** `node scripts/target-gate.mjs WO-048 --review` records a
     passing row for every declared command with no tracked-byte mutation,
     `package.json`'s `dependencies` keys equal the base's, and
     `npm run test:docs` passes in the launchpad order worktree; the
     Preflight line ran before the first full gate.
+
+    Control: each planted fault of criteria 2 to 10 fails a command the
+    gate declares, as `controls.json` records, and with a line planted
+    inside `dependencies` the profile's dependency check shows it.
 
 **Evidence gate:** the gate rows, `docs/evidence/WO-048/README.md`,
 `controls.json`, `design/`, `perf.md`, `walkthrough.md` and its screenshots,
@@ -947,12 +1128,19 @@ link to one (WO-045); the catalog's mined text through the translator
 (WO-035); Babylon.js; any runtime dependency; any change to The Twenty's
 roster or schema.
 
-**Operator-review assumptions:** the operator accepts four needs, food,
-rest, company and fun, at default rates of 4, 2, 3 and 2.5 points a second
-and a press level of 50; that an order to go comes before a mind, so a
-piece that is sent drops its errand and a formed piece holds its slot;
-that a camp plays until they pause it; props drawn as marks from the field
-skin and not as emoji; Camp's twelve pieces named by their roles; judges
-the first pair and ends, delays or declines the rounds in their own words,
-or says nothing and finds A shipped with the rounds carried; and reads the
-one draft pull request before final review, which the final publish reuses.
+**Operator-review assumptions:** the operator
+
+- accepts four needs, food, rest, company and fun, at default rates of 4,
+  2, 3 and 2.5 points a second and a press level of 50;
+- accepts that an order to go comes before a mind: a piece that is sent
+  drops its errand, a formed piece holds its slot, and each errand of a
+  sent piece ends back at its point;
+- accepts that a piece with a mind finds its way round walls wherever it
+  heads, that a piece reads the line at a prop when it chooses, and that a
+  camp plays until they pause it;
+- accepts props drawn as marks from the field skin and not as emoji, and
+  Camp's twelve pieces named by their roles;
+- judges the first pair and ends, delays or declines the rounds in their
+  own words, or says nothing and finds A shipped with the rounds carried;
+- reads the one draft pull request before final review, which the final
+  publish reuses.

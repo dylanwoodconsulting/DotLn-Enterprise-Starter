@@ -91,7 +91,11 @@ named, the menu criterion and the walkthrough's reload made checkable, the
 rounds criterion recording whatever the operator did, the draft at verified
 named as a step of the verification, the idea sink told apart from
 WO-017's exporter, and the keeping of an unreadable stored value given to
-the shared feature and to step 8.
+the shared feature and to step 8. The pass's reviews then added: what the
+shared feature does when the copy is refused or an earlier copy stands,
+with criterion 6's cases; criterion 3's reading of the role skills where no
+core clone is reachable; the rounds criterion naming what was removed; and
+the publish steps and the dependency check cited from the profile.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the Machinery
 menu group; DotLn-Angular #6, in the base). WO-046 (hard, sequenced ahead:
 the page at `/machinery` it leaves in place, `libs/features/machinery-data-access`
@@ -431,11 +435,11 @@ slots, select-then-apply, no generated cards, ideas saved to ignored intake.
   member; under WO-008's `routePermissions`, where a child takes its base
   path's list, it stays public.
 - **Feature** (`libs/features/machinery` and
-  `libs/features/machinery-data-access`, both extended beside WO-046's
-  view): `replay-page` (container) over `ReplayFacade` (`vm = computed(() =>
-  applyIdeas(fold(copy), orderMachinery(snapshot), applied))`); composites
-  `beat-strip` (beats as buttons with pressed state; gaps as inline SVG
-  widths with a floor so a one-minute gap stays visible; a text equivalent
+  `libs/features/machinery-data-access`, both extended beside WO-046's view):
+  `replay-page` (container) over `ReplayFacade`
+  (`vm = computed(() => applyIdeas(fold(copy), orderMachinery(snapshot), applied))`);
+  composites `beat-strip` (beats as buttons with pressed state; gaps as inline
+  SVG widths with a floor so a one-minute gap stays visible; a text equivalent
   per gap), `slot-row` (four slots and the operator figure; ghosts as
   reduced-opacity figures with an earlier-occupant line), `agent-card`
   (harness, model and effort badge; declared obligation, the role's
@@ -443,55 +447,70 @@ slots, select-then-apply, no generated cards, ideas saved to ignored intake.
   names, the role's gems and supports by id, each with core's statement, the
   other ids it carries under the kind the snapshot gives, and its prose
   sections by key, under a line naming core's commit; waiting on),
-  `idea-shelf` (the operator's cards; the new-idea form with a title, a
-  change kind from a menu, its parameters and the target roles; no
-  generated cards), `use-case-caption` (what the applied change shows in the
-  use case: `addWait` moves the beats after its target by its minutes; every
-  other change redraws the agent's card and the caption says the beats are
-  unchanged), `sandbox-band`; mappers `declared-line`,
-  `phase-glyph` (native emoji with a text equivalent), `gap-scale`; a layout.
-  Match a loaded record copy and snapshot by selected order before making
-  any beats or mechanism cards visible. Keep the loading or error state
-  until both belong to that order. Test a switch with late and failed
-  loads, followed by a retry. Persist an application with its idea id,
-  order, beat and agent occurrence so a ghost and its replacement keep
-  distinct changes after reload or a switch between recorded orders.
+  `idea-shelf` (the operator's cards; the new-idea form with a title, a change
+  kind from a menu, its parameters and the target roles; no generated cards),
+  `use-case-caption` (what the applied change shows in the use case: `addWait`
+  moves the beats after its target by its minutes; every other change redraws
+  the agent's card and the caption says the beats are unchanged),
+  `sandbox-band`; mappers `declared-line`, `phase-glyph` (native emoji with a
+  text equivalent), `gap-scale`; a layout.
+
+  Match a loaded record copy and snapshot by selected order before making any
+  beats or mechanism cards visible. Keep the loading or error state until both
+  belong to that order. Test a switch with late and failed loads, followed by
+  a retry. Persist an application with its idea id, order, beat and agent
+  occurrence so a ghost and its replacement keep distinct changes after reload
+  or a switch between recorded orders.
+
   `ReplayStore` (SignalStore) loads the selected order's core snapshot with
-  WO-007's call state and holds the applied ideas and the shelf with
-  WO-007's `withPersistedState({ key: 'machinery.replay', select, restore })`
-  under `dotln-angular.machinery.replay`, a stored value that does not
-  parse moved to `dotln-angular.machinery.replay.unreadable` before
-  anything is written, so a later save cannot overwrite the operator's
-  ideas, and the shelf saying so. At `0f03947` `withPersistedState` calls
-  its `unreadable` option with nothing and keeps no copy of the stored
-  string, so the feature gains an optional setting under which it copies
-  the string it could not parse or restore to its key with `.unreadable`
-  added, where it reads the value and before it merges anything; the four
-  stores that use the feature today pass no such setting and behave as
-  they do. `ReplayStore` imports no `records`, which a
-  `type:data-access` library may not, and the facade composes it with
-  `RecordsStore`; the strip itself derives from the copy and never
-  persists. WO-046's `MachineryFacade`, `CoreSnapshotStore` and
-  `dotln-angular.machinery.core` are not touched. Event groups in
-  `@dotln-angular/events` by tier (rules 8 and 16): the snapshot's load
-  trinity and the sink post's in the data-access tier, the page's events in
-  one `ui` group. Order switch WO-221 and WO-226. Select-then-apply with the
-  keyboard: pick a card, then a slot or an agent; no drag. Every string on
-  screen is a message (rule 9): beat types, slot and role names, captions,
-  the band, refusal reasons and the gap and total figures are keys under
-  `machinery.replay.*` in `apps/dotln/public/i18n/en.json`, the menu item's
-  label is `shell.menu.replay`, and none is hard-coded in TypeScript;
-  harness, model and effort labels, mechanism ids and section keys are
-  machine identifiers shown inside message frames (G3); the operator's own
-  text (a title, a cause, replaced words, a typed id) is their input, shown
-  as typed inside a message frame; core's statements are mined text,
-  registered with the translator from the loaded snapshot as WO-046
-  registers its own, under a scope per order, so a statement core changed
-  between commits never replaces another; `tools/i18n-copies.test.mjs`
-  gains a case asserting that the feature's testing translations,
-  `libs/features/machinery/testing/src/lib/machinery-en.json`, equal the
-  app catalog's `machinery` block, as its Tools and Scene cases assert
-  theirs.
+  WO-007's call state and holds the applied ideas and the shelf with WO-007's
+  `withPersistedState({ key: 'machinery.replay', select, restore })` under
+  `dotln-angular.machinery.replay`, a stored value that does not parse moved
+  to `dotln-angular.machinery.replay.unreadable` before anything is written,
+  so a later save cannot overwrite the operator's ideas, and the shelf saying
+  so. At `0f03947` `withPersistedState` calls its `unreadable` option with
+  nothing and keeps no copy of the stored string, so the feature gains an
+  optional setting under which it copies the string it could not parse or
+  restore to its key with `.unreadable` added, where it reads the value and
+  before it merges anything.
+
+  The copy comes first and decides what follows. A key that already holds that
+  same string is the copy; one that holds another string is left as it is, and
+  the copy goes to the next free of `.unreadable.2`, `.unreadable.3` and on,
+  so an earlier copy is never written over. Where the copy is written, saves
+  go on as they do. Where the browser refuses it, as a full or a private
+  storage does, the stored value is the only copy of the operator's ideas: the
+  feature writes nothing under the key for the rest of that session and merges
+  what the store's `unwritable` option returns, as a refused save does at the
+  base, and the shelf says that the saved state could not be read and that
+  nothing is being saved. The four stores that use the feature today pass no
+  such setting and behave as they do.
+
+  `ReplayStore` imports no `records`, which a `type:data-access` library may
+  not, and the facade composes it with `RecordsStore`; the strip itself
+  derives from the copy and never persists. WO-046's `MachineryFacade`,
+  `CoreSnapshotStore` and `dotln-angular.machinery.core` are not touched.
+
+  Event groups in `@dotln-angular/events` by tier (rules 8 and 16): the
+  snapshot's load trinity and the sink post's in the data-access tier, the
+  page's events in one `ui` group. Order switch WO-221 and WO-226.
+  Select-then-apply with the keyboard: pick a card, then a slot or an agent;
+  no drag.
+
+  Every string on screen is a message (rule 9): beat types, slot and role
+  names, captions, the band, refusal reasons and the gap and total figures are
+  keys under `machinery.replay.*` in `apps/dotln/public/i18n/en.json`, the
+  menu item's label is `shell.menu.replay`, and none is hard-coded in
+  TypeScript; harness, model and effort labels, mechanism ids and section keys
+  are machine identifiers shown inside message frames (G3); the operator's own
+  text (a title, a cause, replaced words, a typed id) is their input, shown as
+  typed inside a message frame; core's statements are mined text, registered
+  with the translator from the loaded snapshot as WO-046 registers its own,
+  under a scope per order, so a statement core changed between commits never
+  replaces another; `tools/i18n-copies.test.mjs` gains a case asserting that
+  the feature's testing translations,
+  `libs/features/machinery/testing/src/lib/machinery-en.json`, equal the app
+  catalog's `machinery` block, as its Tools and Scene cases assert theirs.
 - **The idea sink** (`tools/idea-sink/idea-sink.mjs`, `npm run idea-sink`):
   a local Node process on `127.0.0.1` whose settings are command-line flags
   and nothing else: `--port` (4310 for the development app, with other ports
@@ -659,7 +678,11 @@ disposable entry; `docs/evidence/WO-016/`.
    tools/scripts/core-snapshot.mjs --core <core> --commit <that commit> --out
    libs/features/machinery-data-access/src/data/core-snapshot-order-<n>.json`;
    the absent-directory case and `--check` over both as the Design states;
-   record the commands, the commits and the printed digests. Check: the
+   record the commands, the commits and the printed digests, and for each
+   role at each pin the ids its skill's Origin stamp lists (`git -C <core>
+   show <commit>:.claude/skills/dotln-<role>/SKILL.md`) beside the
+   snapshot's entry, which is the role-origin comparison criterion 3 reads
+   where no clone is reachable at verification. Check: the
    commits and each `.claude/harness-manifest.json` digest equal the
    Observed gap's; both runs print PASS; `npm run test:tooling` and `npm run
    check:fixtures` exit 0.
@@ -671,8 +694,10 @@ disposable entry; `docs/evidence/WO-016/`.
    spec reproduces the WO-221 rows at their frames. Check: `npx nx test
    replay` exits 0.
 8. In `libs/shared/data-access`: `with-persisted-state.ts` and `types.ts`
-   gain the Design's optional setting, with its case in
-   `data-access.spec.ts`. In `libs/features/machinery-data-access`:
+   gain the Design's optional setting, with its cases in
+   `data-access.spec.ts`: the copy written, an earlier and different copy
+   kept with the next key taken, and the copy refused, after which nothing
+   is written under the key. In `libs/features/machinery-data-access`:
    `order-machinery.ts` and `ReplayStore` with `withPersistedState` under
    `dotln-angular.machinery.replay` and that setting, the snapshot loads,
    its event groups and its testing kit (rule 5). Check: `npx nx test
@@ -739,7 +764,8 @@ disposable entry; `docs/evidence/WO-016/`.
     `machinery-rules.md`, `sub-apps.md`, pointers, `conventions.md` and the
     library READMEs. Check: `grep -c "generated from records"
     docs/ai-reference/machinery-rules.md` prints at least 1.
-18. Dependency check as WO-015 step 15. Check: prints nothing.
+18. The dependency check as the profile states it (§Run the app and its
+    checks). Check: no line inside `dependencies` is added or removed.
 19. Gate plain and review. Check: passing rows, no tracked-byte mutation.
 20. Launchpad write-back: `docs/repositories/dotln-angular.md` §Find the
     implementation gains the replay (the records fold, the replay clock, the
@@ -748,7 +774,7 @@ disposable entry; `docs/evidence/WO-016/`.
     `dotln.config.json` adds `docs/intake` to
     `classes.angular-nx-monorepo.disposable`; WS-001's delivery states
     updated by the final review. Check: `npm run test:docs`. Then the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
+    publish, review and records steps as the profile's route states them (§Publish a change), with the
     branch `feat/order-replay`, the title `:sparkles: Replay a recorded order
     in the machinery view`, `docs/evidence/WO-016/` and
     `docs/final-reviews/WO-016/`.
@@ -827,10 +853,13 @@ target gate plain and review once each.
    are applied with the before as the ghost, `narrowKnowledge` and `setRung`
    naming an id the role does not carry are refused, and `replaceProse` is
    refused for a key the snapshot does not hold for that role and applied
-   for `description`; and the verifier reads each role skill's Origin stamp
-   at both commits with `git -C <core> show
-   <commit>:.claude/skills/dotln-<role>/SKILL.md` and records in the VER
-   report, beside the spec's, that each role's ids equal the snapshot's.
+   for `description`; and, where a core clone is reachable, the verifier
+   reads each role skill's Origin stamp at both commits with `git -C <core>
+   show <commit>:.claude/skills/dotln-<role>/SKILL.md` and records in the
+   VER report, beside the spec's, that each role's ids equal the
+   snapshot's. Where neither clone is reachable, the verifier records that
+   read untested with the reason, as it does the reproduction above, and
+   judges it from the role-origin comparison step 5 recorded at each pin.
 4. A spec with empty storage asserts the shelf renders no card at first
    render and that every card the form creates carries `by: 'operator'` and
    `claims: 'presentation-only'`, so no card is generated from records; `npm
@@ -868,7 +897,13 @@ target gate plain and review once each.
    the shelf renders empty with a line saying a saved state could not be
    read, the strip renders, the unreadable value is kept under
    `dotln-angular.machinery.replay.unreadable` and a later save leaves it
-   there; and
+   there; a spec with that key already holding another string asserts it
+   is left as it was and the copy is under
+   `dotln-angular.machinery.replay.unreadable.2`; a spec whose fake storage
+   refuses the write of the copy asserts that, after an idea is applied,
+   the stored value under `dotln-angular.machinery.replay` is the one
+   seeded, no write under that key was made, and the shelf says nothing is
+   being saved; and
    `grep -rlE "from 'node:|from \"node:|require\(" libs/shared/records/src libs/shared/replay/src libs/features/machinery/src libs/features/machinery-data-access/src --include='*.ts' | grep -v spec`
    prints nothing.
 7. `npx nx e2e dotln-e2e` exits 0 and includes, in
@@ -933,8 +968,11 @@ target gate plain and review once each.
     without a pick, with that round's pair; or, where a pair went unanswered
     by handoff, the first or a later one, that pair and the times it was
     presented. In each case the decisions name the candidate that shipped,
-    the last one picked or A where none was, and the removed
-    implementation's files, and `ls` on each prints nothing.
+    the last one picked or A where none was, and what was removed: each file
+    only the removed implementation used, where it had one, on which `ls`
+    prints nothing, and the removed implementation's own component, function
+    or class by its name, for which `grep -rn "<name>" libs apps` prints
+    nothing.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-016/README.md`, `design/`, `docs/evidence/WO-016/walkthrough.md` and its screenshots, and `docs/evidence/WO-016/host-qualification.md`.
 

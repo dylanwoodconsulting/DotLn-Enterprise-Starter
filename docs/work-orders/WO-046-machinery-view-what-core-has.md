@@ -36,12 +36,16 @@ Amended by the 2026-12-13 pass
 the design rounds take the record-based criterion (WO-024-D027), the draft
 at verified is a named step of the verification (WO-024-D031), and a
 carry-in dates the order's facts about the starter and core to starter
-v1.4.0 and stops an executor until a pass re-pins them.
+v1.4.0 and stops an executor until a pass re-pins them. The pass's reviews
+then added: WO-035 as a typed dependency, with a statement shown as data
+no longer an alternative and a case that reads one through the translator;
+the rounds criterion naming what was removed; and the publish steps and the
+dependency check cited from the profile.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the
-Machinery menu group; DotLn-Angular #6, in the base). WO-035
-(reference-only, sequenced ahead: it lands the registration that puts mined
-text through the message system, which this order uses for core's
-statements).
+Machinery menu group; DotLn-Angular #6, in the base). WO-035 (hard: it
+lands the registration that puts mined text through the message system,
+and core's statements reach this order's page through it and no other
+way).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -53,8 +57,8 @@ statements).
   },
   {
     "workOrderId": "WO-035",
-    "relation": "reference-only",
-    "reason": "sequenced ahead: it lands the registration that puts mined text through the message system, which this order uses for core's statements"
+    "relation": "hard",
+    "reason": "the registration that puts mined text through the message system: core's statements reach this order's page through it and no other way (WS-001 rule 9)"
   }
 ]
 <!-- dotln-dependencies:end -->
@@ -62,7 +66,7 @@ statements).
 **Cites (read these sections):** `docs/workstreams/WS-001-dotln-angular.md`
 (rules 9, 15, 18, 19, 22 to 26, 29; §The app and its sub-apps; G3, G6;
 §Design direction; I1; the component taxonomy); `docs/repositories/dotln-angular.md`
-(§Run the app and its checks); the target's
+(§Run the app and its checks, §Publish a change); the target's
 `libs/shared/catalog/src/lib/catalog-loader.ts`, `eslint.config.mjs`,
 `docs/dotln/evidence/WO-026/decisions.md` (D012); core
 (`DylanBWood/DotLn`) at `bc761ad9ce1008c72c647e9b0de63b09117ba822`, the
@@ -214,9 +218,13 @@ visual changes, documents, `docs/evidence/WO-046/`.
    run check:fixtures`, `npm run check:scripts`.
 7. `core-reading.ts`, the store, its events and kit. Check: `npx nx test
    machinery-data-access`, `npm run lint:hygiene`, `npm run check:kits`.
-8. The page, messages, stories; the arriving page removed. Check: `npx nx
-   test machinery`, `npm run lint:components`, `npm run i18n:check`, `npm
-   run check:templates`.
+8. The page, messages, stories; the arriving page removed; core's
+   statements registered with the translator from the loaded snapshot by
+   WO-035's registration, with a spec in which one statement's message in
+   the registered scope carries a distinct value and the role's page shows
+   that value and not the snapshot's string. Check: `npx nx test
+   machinery`, `npm run lint:components`, `npm run i18n:check`, `npm run
+   check:templates`.
 9. The first pair and the rounds, and how they stood at handoff. Check:
    criterion 9's records.
 10. e2e: `machinery.spec.ts`; `sub-apps.spec.ts`'s `machinery` deep-link test
@@ -228,11 +236,13 @@ visual changes, documents, `docs/evidence/WO-046/`.
 12. Walkthrough in the served production build at the five sizes under
     `docs/evidence/WO-046/walkthrough/`. Check: files and `walkthrough.md`.
 13. Documents, D012 places, library READMEs (rule 19). Check: criterion 8.
-14. Dependency check as WO-015 step 15. Check: prints nothing.
+14. The dependency check as the profile states it (§Run the app and its
+    checks). Check: no line inside `dependencies` is added or removed.
 15. Gate plain and review. Check: passing rows, no tracked-byte mutation.
 16. Launchpad write-back: the profile's §Find the implementation; WS-001's
     delivery states by the final review. Check: `npm run test:docs`. Then
-    WO-007 steps 15 to 17, branch `feat/machinery-core-view`, title
+    the publish, review and records steps as the profile's route states
+    them (§Publish a change), branch `feat/machinery-core-view`, title
     `:sparkles: Show what DotLn core has in the machinery view`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
@@ -287,7 +297,11 @@ target gate plain and review once each.
    its skill’s origin ids after the role ids are removed. An invalid
    stored selection opens the first level.
 5. `grep -rnE "dotln-key-value-list|<dl" libs/features/machinery/src` prints
-   nothing; `npm run i18n:check` and `npm run check:templates` exit 0;
+   nothing; `npm run i18n:check` and `npm run check:templates` exit 0; a
+   spec asserts that a role's page renders a statement of core's through
+   the translator from the scope registered for the snapshot, showing the
+   distinct value that scope gives it and not the snapshot's string
+   (`npx nx test machinery`);
    `grep -rlE "from 'node:|from \"node:|require\(" libs/features/machinery/src
    libs/features/machinery-data-access/src --include='*.ts' | grep -v spec`
    prints nothing.
@@ -312,8 +326,11 @@ target gate plain and review once each.
    ended them without a pick, with that round's pair; or, where a pair went
    unanswered by handoff, the first or a later one, that pair and the times
    it was presented. In each case the decisions name the candidate that
-   shipped, the last one picked or A where none was, and the removed
-   implementation's files, and `ls` on each prints nothing.
+   shipped, the last one picked or A where none was, and what was removed:
+   each file only the removed implementation used, where it had one, on
+   which `ls` prints nothing, and the removed implementation's own
+   component, function or class by its name, for which
+   `grep -rn "<name>" libs apps` prints nothing.
 10. `node scripts/target-gate.mjs WO-046 --review` records a passing row for
     every declared command with no tracked-byte mutation, and
     `npm run test:docs` passes in the launchpad order worktree; the
@@ -331,9 +348,9 @@ the commits of the recorded orders, which is why the miner takes any commit
 and an optional tag. This order's storage key, `machinery.core`, stays
 clear of WO-016's `machinery.replay`. Under rule 9 this order makes every string it adds a message
 and puts core's mined statements through the message system by WO-035's
-registration; if WO-035 has not landed at activation, the statements
-render as data and the executor boards the registration with its
-location (rule 21). The snapshot is
+registration, which is why WO-035 is a typed dependency: an activation
+before WO-035 has merged is refused, and a statement shown as data is no
+alternative. The snapshot is
 core at one commit; a later core needs a new run. A support the miner cannot
 pair through core's loadout source shows no statement. WO-026-D012's
 carry-in is step 13. The order's facts about the starter and core's records

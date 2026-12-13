@@ -291,11 +291,11 @@ try.
 
 The planner's role text grants writes to the scratchpad Claude Code prints
 for the session. Under Claude Code 2.1.346 the session printed a scratchpad
-of the form `/private/tmp/claude-<uid>/s/<number>/scratchpad`, and a shell
+of the form `<tmp>/claude-<uid>/s/<number>/scratchpad`, and a shell
 redirect into it was refused: `DOTLN_HARNESS_REFUSED: outside-project write
 to <the printed scratchpad> lacks an equipped outside-write grant for role
 planner (WO-144)`. The kit builds the granted path from the transcript's
-location as `/tmp/claude-<uid>/<project key>/<session id>/scratchpad`
+location as `<tmp>/claude-<uid>/<project key>/<session id>/scratchpad`
 (`claudeHostScratchpad` in the skeleton's `harness-host.js`), which is the
 form an earlier host printed. Expected: the grant admits the scratchpad
 this host prints, or the role text names the DotLn session scratch alone.

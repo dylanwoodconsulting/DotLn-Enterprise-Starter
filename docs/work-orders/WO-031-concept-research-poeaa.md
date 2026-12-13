@@ -46,7 +46,7 @@ register rows `FUP-862baf0e83c307d0` and `FUP-85de3e8d18bab62a`, fired by
 that direction and allocated to WO-028 to WO-032. Planner-synthesized by the
 2026-11-04 planning pass
 ([planning document](../planning/passes/standard-pass-v0-115-0-research-track-2026-11-04.md)
-§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the membership assertion's rewrite named, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier.
+§Orders filed and amended). Opaque identifier, not a priority. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the membership assertion's rewrite named, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier. The pass's reviews then added: the publish steps and the dependency check cited from the profile.
 **Depends on:** WO-023 merged (hard: the `states` family, the executable-model
 rule, the embodiment rule, the PoEAA study and model directories and the
 settled look this batch reuses; WO-020's record, check, composite, route
@@ -71,7 +71,7 @@ and fan-out procedure come with it; merged as DotLn-Angular #17 on 2026-11-08, r
 **Cites (read these sections):** `docs/workstreams/WS-002-concept-research.md`
 (the track's rules); `docs/workstreams/WS-001-dotln-angular.md` (house rules
 7, 8, 15, 17, 23, 24, 26, 27, 29); `docs/repositories/dotln-angular.md` (§Run content
-workers, §Catalog and concept studies); `docs/product/concept-study.md`;
+workers, §Catalog and concept studies, §Run the app and its checks, §Publish a change); `docs/product/concept-study.md`;
 `docs/control/budgets.json` (`subagentCap`); the target's `catalog.md`
 §Studies, `catalog-rules.md` (the embodiment rule WO-023 adds),
 `docs/dev-reference/architecture/events-and-state.md` and `foundation.md`
@@ -264,12 +264,13 @@ link check), `walkthrough.md` and its screenshots.
    docs/dev-reference/architecture/catalog.md` prints the row reading forty,
    and `grep -c "Repository" docs/dev-reference/architecture/events-and-state.md`
    is at least 1.
-8. Dependency check as WO-015 step 15; `npm run check:bundle`. Check: prints
-   nothing; the chunk sizes recorded.
+8. The dependency check as the profile states it (§Run the app and its
+   checks); `npm run check:bundle`. Check: no line inside `dependencies` is
+   added or removed; the chunk sizes recorded.
 9. Gate plain and review. Check: passing rows, no tracked-byte mutation.
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
+    publish, review and records steps as the profile's route states them (§Publish a change), with the
     branch `feat/poeaa-concept-studies-2`, the title `:sparkles: Add the
     second batch of enterprise application pattern studies`,
     `docs/evidence/WO-031/` and `docs/final-reviews/WO-031/`.

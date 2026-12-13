@@ -71,7 +71,7 @@ issued tokens, the signing key never committed, the provider swap not
 exercised). Amended by the 2026-10-25 pass ([planning document](../planning/passes/standard-pass-v0-99-0-2026-10-25.md)
 §6 D4): receipt 009's known issues (the storage grep's scope, the public
 sub-app routes and the gated `/account` page, a production build without a
-provider, `jose` as a development dependency, the refutations paid) and the multi-project check form of WO-013-D005. Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 8) and the walkthrough, and receipt 010's items: the at-rest probe covers IndexedDB, Cache Storage and cookies as well as web storage (its item (b)), and the matrix gains a page reload during a session (c). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D6 and D14): receipt 011's items (the walkthrough and the e2e run on the served `mocked` configuration build while criterion 5's production grep stands, its item (a); criterion 5 greps the mock's one marker string and the key identifier rather than endpoint paths, (b)), the `/account` page as prose rather than a key-value list (WS-001 rule 24 and G6), and a one-line design brief under rule 25. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D4): the base set to `eb9d227` with WO-007 the only dependency and the order first of the road orders; the observed gap re-read at that base; the client verifies the ID token's signature through the library chosen at step 2 and the API owns the access token's, everywhere in the text; the references the target does not bear out corrected (a nested `BoardPaths`, a `home` project, `navigate` with a `BasePaths` member under a one-member `RouteId`, now a step that takes WO-007-D019 item (a), the handlers' place, pages `type:auth` may not hold, and the app as it would be after WO-013 to WO-016); the reload row, criteria 1, 3, 4 and 8 and the walkthrough written for a mock that runs in the page; criterion 1's file list read with `git status`; the Objective as the operator's session (rule 24), the first pair for the three pages with the deferral route in a new criterion 7, the gate criterion now 9 (rule 25), and the walkthrough at the operator's sizes (rule 29). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the order's place after the head pair, the Cost line's receipts and bytes, the gap re-read at `0f03947`, the provider swap made true of the production `configured` build, which had no `auth` setting, by step 10 and criterion 5, cross-tab sign-out's test environment given a fallback, the tooling tests added to the Preflight, step 19's ready publish naming the target body, the title in the operator's form, criterion 4's comparison made against the started base, criterion 7 written as the record of whatever the operator did in the rounds, and the draft at verified written as a named step of the verification (WO-024-D031).
+provider, `jose` as a development dependency, the refutations paid) and the multi-project check form of WO-013-D005. Amended by the 2026-10-26 pass ([planning document](../planning/passes/acceptance-by-use-2026-10-26.md) §6 D9): rule 24's acceptance-by-use criterion (criterion 8) and the walkthrough, and receipt 010's items: the at-rest probe covers IndexedDB, Cache Storage and cookies as well as web storage (its item (b)), and the matrix gains a page reload during a session (c). Amended by the 2026-10-28 pass ([planning document](../planning/passes/standard-pass-v0-100-0-2026-10-28.md) §6 D6 and D14): receipt 011's items (the walkthrough and the e2e run on the served `mocked` configuration build while criterion 5's production grep stands, its item (a); criterion 5 greps the mock's one marker string and the key identifier rather than endpoint paths, (b)), the `/account` page as prose rather than a key-value list (WS-001 rule 24 and G6), and a one-line design brief under rule 25. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D4): the base set to `eb9d227` with WO-007 the only dependency and the order first of the road orders; the observed gap re-read at that base; the client verifies the ID token's signature through the library chosen at step 2 and the API owns the access token's, everywhere in the text; the references the target does not bear out corrected (a nested `BoardPaths`, a `home` project, `navigate` with a `BasePaths` member under a one-member `RouteId`, now a step that takes WO-007-D019 item (a), the handlers' place, pages `type:auth` may not hold, and the app as it would be after WO-013 to WO-016); the reload row, criteria 1, 3, 4 and 8 and the walkthrough written for a mock that runs in the page; criterion 1's file list read with `git status`; the Objective as the operator's session (rule 24), the first pair for the three pages with the deferral route in a new criterion 7, the gate criterion now 9 (rule 25), and the walkthrough at the operator's sizes (rule 29). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the order's place after the head pair, the Cost line's receipts and bytes, the gap re-read at `0f03947`, the provider swap made true of the production `configured` build, which had no `auth` setting, by step 10 and criterion 5, cross-tab sign-out's test environment given a fallback, the tooling tests added to the Preflight, step 19's ready publish naming the target body, the title in the operator's form, criterion 4's comparison made against the started base, criterion 7 written as the record of whatever the operator did in the rounds, and the draft at verified written as a named step of the verification (WO-024-D031). The pass's reviews then added: the priming script checks the provider setting's shape before it writes, criterion 5 builds the `configured` profile with a synthetic provider and with none, step 2's check is a command the target's guard admits, and the rounds criterion names what was removed.
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -214,7 +214,12 @@ first gated sub-app when it lands.
   from which `environment.prod.ts` comes to take `auth`, the committed
   `public-config.ts` carrying `auth: null`; so the `local` and the
   `configured` builds both take the provider from configuration.
-  `DOTLN_AUTH` holds a public client's settings and never a secret.
+  `DOTLN_AUTH` holds a public client's settings and never a secret. The
+  priming script checks the value before it writes either file: `null`,
+  or an object of exactly the five fields `provideDotlnAuth` reads, each
+  of the type `AuthConfig` gives it. Anything else stops the priming with
+  the name of the field at fault and never its value, as the script
+  reports its other settings; at the base it passes any JSON through.
 - Token handling (house rule 17; the browser-based-apps best practice):
   access and refresh tokens in memory only (the store's state), never in
   `localStorage`, `sessionStorage`, IndexedDB, Cache Storage or a cookie; the
@@ -428,9 +433,11 @@ pages and the header link; the matrix tests; the two documents;
    under a configurable skew and nonce, an in-memory token store beside the
    library's own transient sign-in state) and `jose` (`devDependencies`);
    record the decision with the alternatives, the license and how the
-   library verifies the signature. Check: `npm ls` exits 0 and
-   `node -e "const p=require('./package.json');if(p.dependencies.jose)throw new Error('jose')"`
-   prints nothing.
+   library verifies the signature. Check: `npm ls` exits 0, and
+   `git diff <started base> -- package.json` shows `jose` added inside
+   `devDependencies` and not inside `dependencies`. A program written
+   inline is no check here: the target worktree's guard refuses one (the
+   profile, §Run the app and its checks).
 3. Generate `auth` (`scope:shared,type:auth`) with its `testing` entry, the
    commands appended to `docs/dev-reference/workspace/generator-log.md`;
    `events` gains `sessionEvents`
@@ -493,9 +500,12 @@ pages and the header link; the matrix tests; the two documents;
     `environment.prod.ts` takes `auth` from `publicConfig`, whose committed
     `public-config.ts` gains `auth: null`, and
     `tools/scripts/prime-environment.mjs` writes `auth` into
-    `public-config.local.ts` as it does into `environment.local.ts`, with a
-    case in `tools/foundation-checks.test.mjs` in which `DOTLN_AUTH` reaches
-    both generated files and its absence leaves `null` in both. Check:
+    `public-config.local.ts` as it does into `environment.local.ts`, after
+    it has checked the value's shape as the Design states, with cases in
+    `tools/foundation-checks.test.mjs` in which `DOTLN_AUTH` reaches both
+    generated files, its absence leaves `null` in both, and a value with a
+    field outside the five, or with one of the wrong type, stops the
+    priming naming the field and printing no value. Check:
     `npx nx run-many -t test -p dotln-shell dotln` exits 0,
     `node --test tools/foundation-checks.test.mjs` exits 0, and
     `npm run i18n:check` and `npm run lint:components` exit 0.
@@ -645,21 +655,35 @@ then the target gate plain and review once each.
 5. The production build contains no mock provider code:
    `npx nx build dotln --configuration=production` exits 0, and for the
    development signing key's identifier (the `kid` constant) and for the
-   mock's marker string `dotln-mock-idp` (both listed in the evidence
-   README), `grep -rl "<value>" dist/apps/dotln/browser` prints nothing (the
-   mock's endpoint paths are not grepped, because a client library
-   legitimately contains such paths; every mock module carries the marker
-   instead); the bearer token is attached only to requests under
-   `apiBaseUrl` (a spec asserts a request to another origin carries no
-   `Authorization` header); `jose` is listed under `devDependencies` and not
-   under `dependencies` (the step 2 check prints nothing); and with `auth` at
-   `null` the four sub-app routes' guards admit an anonymous visitor and the
-   login page renders the unavailable state (two specs assert it); and the
-   provider reaches a production build by configuration: step 10's case in
-   `tools/foundation-checks.test.mjs` shows `npm run env:prime` writing
-   `DOTLN_AUTH` into `public-config.local.ts`, from which
-   `environment.prod.ts` takes `auth`, and writing `null` without it
-   (`node --test tools/foundation-checks.test.mjs` exits 0).
+   mock's marker string `dotln-mock-idp` (both listed in the evidence README),
+   `grep -rl "<value>" dist/apps/dotln/browser` prints nothing (the mock's
+   endpoint paths are not grepped, because a client library legitimately
+   contains such paths; every mock module carries the marker instead); the
+   bearer token is attached only to requests under `apiBaseUrl` (a spec
+   asserts a request to another origin carries no `Authorization` header);
+   `jose` is listed under `devDependencies` and not under `dependencies` (the
+   step 2 check shows it); and with `auth` at `null` the four sub-app routes'
+   guards admit an anonymous visitor and the login page renders the
+   unavailable state (two specs assert it).
+
+   The provider reaches a production build by configuration, shown on the
+   build itself. With `.env` copied from `.env.example` and its `DOTLN_AUTH`
+   set to a synthetic public provider whose issuer occurs nowhere else in the
+   repository, `npm run env:prime` and `npm run build:configured` exit 0 and
+   `grep -rl "<that issuer>" dist/apps/dotln/browser` prints a file. With
+   `DOTLN_AUTH` absent the same two commands exit 0 and that `grep` prints
+   nothing; a `configured` build that ignores the generated setting prints
+   nothing in the first arm too, and fails there. The mock's two markers are
+   absent from the `configured` artifact as from the `production` one. Step
+   10's cases in `tools/foundation-checks.test.mjs` show the writer's part:
+   the value in both generated files, `null` without it, and a value with a
+   field outside the five or of the wrong type refused by the field's name
+   with no value printed (`node --test tools/foundation-checks.test.mjs` exits
+   0).
+
+   The check sets an existing `.env` and the two generated files aside first
+   and puts them back, and removes only what it wrote (the profile, §What
+   close deletes, retains or refuses).
 6. `docs/dev-reference/security/authentication.md` states the storage rule,
    the refresh rule, the signature rule (the client verifies the ID token's
    signature through the library; the API verifies the access token's), the
@@ -682,8 +706,11 @@ then the target gate plain and review once each.
    the word that ended them without a pick, with that round's pair; or,
    where a pair went unanswered by handoff, the first or a later one, that
    pair and the times it was presented. In each case the decisions name the
-   candidate that shipped, the last one picked or A where none was, and the
-   removed implementation's files, and `ls` on each prints nothing.
+   candidate that shipped, the last one picked or A where none was, and what
+   was removed: each file only the removed implementation used, where it had
+   one, on which `ls` prints nothing, and the removed implementation's own
+   component, function or class by its name, for which
+   `grep -rn "<name>" libs apps` prints nothing.
 8. **Use (WS-001 rule 24).** The verifier performs the Objective's session
    in the served `mocked` configuration build (`npx nx serve-static dotln`;
    criterion 5 keeps the mock out of the production build, so the

@@ -74,7 +74,12 @@ missing message is a visible failure (WS-001 rule 9), the testing copies,
 WO-024's merge and the order's place after WO-044 are named, step 9's
 check covers every scene fixture, criterion 8's memory observation has a
 fallback, the title is in the operator's form, and the draft at verified
-is a named step of the verification (WO-024-D031).
+is a named step of the verification (WO-024-D031). The pass's reviews then
+added: a missing row message fails its own work and no other, a title the
+Tools home cannot read is a visible failure with its retry, the prefix
+criterion opens the scene's two request notices, the check for a `titles`
+map is a tooling case the target's guard admits, and the publish steps and
+the dependency check are cited from the profile.
 **Depends on:** WO-028 merged (hard: the `MessageCatalog` route, the
 `StudyTranslate` boundary and the work-level study catalogs this order
 extends to the mined rows). WO-023 merged (reference-only: it removed the
@@ -117,7 +122,7 @@ nearby links).
 (house rules 9, 15, 21, 23, 24, 25, 26, 29 and 30; §The app and its
 sub-apps, G3); `docs/operator/README.md` (§What the operator wants: every
 string on screen in the message system); `docs/repositories/dotln-angular.md`
-(§Run the app and its checks, §Registered gate); the target's
+(§Run the app and its checks, §Registered gate, §Publish a change); the target's
 `docs/dev-reference/architecture/catalog.md` (§Data and provenance, §Loading
 and state, §Reading and studying, §The record),
 `docs/ai-reference/catalog-rules.md`,
@@ -264,8 +269,11 @@ while the mined rows still are one.
 - **The Tools home** names the last reading through the translator: it
   loads that reading's work through the loader, which caches it, registers
   it and reads its title; the untitled link shows while it loads and when
-  the load fails. The persisted `lastTitle` is no longer what the home
-  shows.
+  the load fails. Where the work loads and its scope lacks the title, the
+  home says beside the untitled link that the reading's name could not be
+  read, with Try again, which reads the scope again and names the reading
+  once the title is there; it shows neither a key nor the row's English.
+  The persisted `lastTitle` is no longer what the home shows.
 - **The scene's saved list** names a composition from its steps' titles
   through the translator; the `title` stored in the composition stays in
   the record as written.
@@ -273,14 +281,20 @@ while the mined rows still are one.
   (`tools.facade.ts` line 99, the only reader of a `study<Work>.titles.<id>`
   key at the base) read the row's `title` message in its catalog scope; the
   `titles` maps leave the study catalogs, and `check-study-messages.mjs`
-  stops requiring them.
+  stops requiring them and refuses one that remains.
 - **Fail closed** (D054). `MessageCatalog`'s translator raises on a key that
   its language's loaded messages lack, under the production configuration
   as under development, apart from the global missing handler; the
   facades' failure paths catch it. A study message missing reaches the
-  study's failure state with Try again (`tools.study.failed`); a row message
-  missing reaches the catalog page's failure alert with Try again; in the
-  scene, the rail's failed state with its retry. The reader never sees a
+  study's failure state with Try again (`tools.study.failed`). A row
+  message missing fails the work whose scope lacks it and no other: the
+  catalog page keeps its shelf and shows that work's failure alert with
+  Try again where its contents and reading would be, the lists that span
+  works (the search results, the history and the studied list) leave that
+  work's rows out and say so, Try again reads that scope again, and
+  another work and the scene render from their own scopes. In the scene a
+  missing message reaches the rail's failed state with its retry. The
+  reader never sees a
   key, nor a row's English in place of its message: a missing message is a
   visible failure (WS-001 rule 9). D054's two cases, an empty study
   catalog and one without the opened study, each answered 200, become e2e
@@ -378,8 +392,9 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    Try again); builds the shelf, contents, reading, search
    results, history, studied list and facets from translated strings; the
    study's nearby and next titles read the row's title message; a missing
-   message reaches the catalog page's failure alert or the study's failure
-   state with Try again. Check: `npx nx test tools` exits 0.
+   row message fails its own work and no other, as the Design states, and a
+   missing study message reaches the study's failure state with Try again.
+   Check: `npx nx test tools` exits 0.
 6. The reading mapper and the composites (`reading-mapper.ts`,
    `concept-reading.html`, `contents-list.html`, `work-shelf.ts`,
    `catalog-search.ts`, `reading-history.ts`, `catalog-page.html`) render the
@@ -395,20 +410,23 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    tools/i18n-copies.test.mjs` exits 0.
 7. `libs/features/tools/src/lib/facades/tools-home.facade.ts`,
    `ToolsHomeFacade`: names the last reading through the translator after
-   loading its work, with the untitled link meanwhile and on a failure;
-   `tools-home.facade.spec.ts` covers the three. Check: `npx nx test tools`
-   exits 0.
+   loading its work, with the untitled link meanwhile and on a failed
+   load, and with the Design's failure line and Try again where the loaded
+   scope lacks the title; `tools-home.facade.spec.ts` covers the four.
+   Check: `npx nx test tools` exits 0.
 8. The study catalogs under `apps/dotln/public/i18n/study*/en.json` lose
    their `titles` maps; `tools/scripts/catalog/check-study-messages.mjs`,
-   `checkStudyMessages`, stops requiring them; the tools test kit's copy of
+   `checkStudyMessages`, stops requiring them and refuses a study catalog
+   that still carries a top-level `titles` map, with a case in
+   `tools/study-messages.test.mjs` that shows the refusal on a planted
+   catalog and the six shipped catalogs passing; the tools test kit's copy of
    the study catalogs, `libs/features/tools/testing/src/lib/study-en.json`,
    which `tools/i18n-copies.test.mjs` holds equal to them, and its fixtures
    follow. Check: `node --test tools/i18n-copies.test.mjs` exits 0,
-   `npm run i18n:check` exits 0 and `node -e "const
-   fs = require('fs'); const d = 'apps/dotln/public/i18n'; for (const s of
-   fs.readdirSync(d).filter((n) => n.startsWith('study'))) if
-   (JSON.parse(fs.readFileSync(d + '/' + s + '/en.json', 'utf8')).titles)
-   process.exit(1)"` exits 0.
+   `npm run i18n:check` exits 0 and `npm run test:tooling` exits 0 with
+   that case. A program written inline is no check here: the target
+   worktree's guard refuses one (the profile, §Run the app and its
+   checks).
 9. The scene: `provide-scene-feature.ts` provides `MessageCatalog`;
    `scene.facade.ts`, `SceneFacade`, registers the works it loads and names
    log steps, request notices and saved compositions through the
@@ -427,7 +445,9 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
     the derived catalog messages. Give each translated field a value distinct
     from the surrounding message and the other fields. Check the rendered
     substitutions in criterion 2 as well as the row message and fallback
-    cases in criteria 4 and 5. Check: `npx nx test tools` and `npx nx test scene` exit
+    cases in criteria 4 and 5. The scene page's case opens both request
+    notices, at `?tool=geb1:13`, a typed row the rail does not offer, and
+    at `?tool=tt1:240`, an untyped row. Check: `npx nx test tools` and `npx nx test scene` exit
     0, and the same cases run at the integrated base fail, both arms' exit
     codes written to `controls.json`.
 11. `apps/dotln-e2e/src/study-messages.spec.ts` gains D054's two cases.
@@ -449,12 +469,13 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
 14. The walkthrough as WO-020 step 11, under
     `docs/evidence/WO-035/walkthrough/`, with screenshots at 360, 768, 1440,
     about 2080 by 1460 and 3840 by 1620. Check: the files exist.
-15. Dependency check as WO-015 step 15; gate plain and review. Check:
+15. The dependency check as the profile states it (§Run the app and its
+    checks); gate plain and review. Check:
     passing rows, no tracked-byte mutation.
 16. Launchpad write-back (WS-001 rule 9's last sentence retired; the
     profile's §Catalog and concept studies gains the derivation and the
-    registration), then the publish, review and records steps as WO-007
-    steps 15 to 17, with the branch `feat/catalog-messages`, the title
+    registration), then the publish, review and records steps as the profile's route states them
+    (§Publish a change), with the branch `feat/catalog-messages`, the title
     `:sparkles: Serve the catalog's mined text through the message system`,
     `docs/evidence/WO-035/` and `docs/final-reviews/WO-035/`; the final
     reviewer commits the order's records on the order branch before
@@ -492,7 +513,10 @@ once each.
    nearby and next links, the search results, the history, the studied
    list, the facets, and the scene's rail (including a Ways tool), inspector, log and saved list
    carries the prefix, apart from numerals, punctuation and text the
-   operator typed; the surfaces between them show every field of the
+   operator typed, and so does each of the scene's two request notices,
+   opened at `/scene?tool=geb1:13`, a typed row the rail does not offer,
+   and at `/scene?tool=tt1:240`, an untyped row, with the row's distinct
+   translated title inside the notice; the surfaces between them show every field of the
    Design's list (title, definition, the four place parts, provenance note,
    hook clause, untyped reason, unlinked relation title, a typed row's
    observables, metrics, parameter names and units, and the work titles,
@@ -511,7 +535,11 @@ once each.
    language with the opened row's definition removed from its catalog
    scope, the reading reaches the catalog page's failure alert with Try
    again, and neither a raw key nor the row's English definition is visible
-   (`npx nx test tools`); `MessageCatalog`'s
+   (`npx nx test tools`); under the test language with the last reading's
+   title removed from its catalog scope, the Tools home shows the untitled
+   link with its failure line and Try again and neither a raw key nor the
+   row's English title, and once the scope has the title Try again names
+   the reading (`npx nx test tools`); `MessageCatalog`'s
    spec shows the translator raising on a missing key under the production
    configuration. In the same session, navigate from the failed work to a
    healthy work and then to the Scene. Their texts render from their own
@@ -524,8 +552,10 @@ once each.
    text (the comparison of step 12 exits 0), and `npx nx e2e-visual
    dotln-e2e` passes with every baseline unchanged from the integrated
    base.
-7. The step 8 `node -e` check exits 0, so no study catalog carries a
-   top-level `titles` map, and `npm run i18n:check` exits 0.
+7. No study catalog carries a top-level `titles` map: `npm run i18n:check`
+   exits 0 with `checkStudyMessages` refusing one, and step 8's case in
+   `tools/study-messages.test.mjs` shows that refusal on a planted catalog
+   and the six shipped catalogs passing (`npm run test:tooling` exits 0).
 8. `ls apps/dotln/public/i18n` lists no `catalog` entry;
    `npm run check:bundle` passes, so no catalog source has entered the
    initial bundle; `package.json`'s `dependencies` keys equal the integrated base's;

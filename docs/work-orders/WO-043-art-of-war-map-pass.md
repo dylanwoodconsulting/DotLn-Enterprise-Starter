@@ -80,7 +80,8 @@ step 10 name the WO-035 check that exists when this order runs, a carry-in
 says plainly that the copyright guard is self-attested, the reading's
 maxim and the work colours are stated as accepted without a pair (rule
 25), the title is in the operator's form, and the draft at verified is a
-named step of the verification (WO-024-D031).
+named step of the verification (WO-024-D031). The pass's reviews then
+added: the publish steps and the dependency check cited from the profile.
 **Depends on:** WO-018 (hard: the toy shelf, the `toy-v0` record with its
 `this-app` branch, the `toys` message scope and `toys:check`, to which this
 order adds six records); WO-035 (hard: the mined text's path to the screen,
@@ -107,7 +108,7 @@ is WO-014's and the join WO-019's, both merged and reached through WO-018.
 (house rules 3, 9, 15, 23, 24, 26, 27, 29 and 30; §The app and its
 sub-apps, G3 and §Design direction); `docs/repositories/dotln-angular.md`
 (§Run the app and its checks, §Run content workers, §Catalog and concept
-studies); `docs/operator/README.md`; `docs/control/budgets.json`
+studies, §Publish a change); `docs/operator/README.md`; `docs/control/budgets.json`
 (`subagentCap`); the launchpad's `docs/evidence/WO-014/fan-out.md`
 §Classifier brief and §Sampling protocol; the target's
 `docs/dev-reference/architecture/catalog.md` (§Data and provenance,
@@ -508,7 +509,8 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     Mining a new work" docs/dev-reference/architecture/catalog.md` prints
     the heading and `grep -c "maxim" docs/ai-reference/catalog-rules.md` is
     at least 1.
-15. Dependency check as WO-015 step 15; `npx nx build dotln
+15. The dependency check as the profile states it (§Run the app and its
+    checks); `npx nx build dotln
     --configuration=production` and `npm run check:bundle`, each new chunk's
     size recorded in the evidence README beside WO-019's figures; gate plain
     and review. Check: passing rows, no tracked-byte mutation.
@@ -517,7 +519,7 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     the maps directory, `tool-v2`, the `--batch` join) and §Run content
     workers, read against what the two fan-outs used; WS-001's delivery
     states updated by the final review. Check: `npm run test:docs`. Then
-    the publish, review and records steps as WO-007 steps 15 to 17, with
+    the publish, review and records steps as the profile's route states them (§Publish a change), with
     the branch `feat/art-of-war-and-new-toys`, the title `:sparkles: Map The
     Art of War and design six new toys`, `docs/evidence/WO-043/` and
     `docs/final-reviews/WO-043/`.

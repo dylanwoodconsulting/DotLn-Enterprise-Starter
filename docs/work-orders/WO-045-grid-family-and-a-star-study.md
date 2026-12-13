@@ -38,7 +38,7 @@ chart, spec and messages, two existing helpers re-exported from the engine
 barrel and the Corner trap study's description of the public helper; the scene inspector's study line
 (`inspector-mapper.ts`, `unit-inspector.html`, a `scene.inspector` message
 and its copy `scene-en.json`); e2e cases and the regenerated
-`scene-flocking-*.png` baselines; the documents (`catalog.md` §The record
+`scene-flocking-*.png` and `catalog-*.png` baselines; the documents (`catalog.md` §The record
 and §The families, `catalog-rules.md`, `scene.md` §The list of tools). About
 35 source files; adds no runtime dependency and no tool script. Removes the
 wall study's own ray cast (`castWallRay`) and avoidance step. Wall-clock:
@@ -81,7 +81,12 @@ corpus test named, a refused critic's record, criterion 6's end of a search
 with no path, the order's place after WO-048 and WO-008, criterion 10
 written as the record of whatever the operator did in the rounds, the title
 in the operator's form, and the draft at verified written as a named step
-of the verification (WO-024-D031).
+of the verification (WO-024-D031). The pass's reviews then added: the
+start cell's place in the trace, the added numbers written only where a
+search asks for them, criterion 3's numbers written out and its cell pushed
+twice, the catalog page's three baselines, the rounds criterion naming what
+was removed, and the publish steps and the dependency check cited from the
+profile.
 **Depends on:** WO-036 merged (hard: `pathfinding.ts` and `graph.ts`, which
 the builder runs, the wall avoidance and head-on policy the two avoidance
 studies demonstrate, and the inspector this order extends). WO-040 merged
@@ -111,7 +116,7 @@ sub-apps, the paragraph on a concept as a place to study an idea, G1, G2,
 G3, §Design direction); `docs/workstreams/WS-002-concept-research.md`
 (rules 3, 6 and 7); `docs/product/concept-study.md`;
 `docs/repositories/dotln-angular.md` (§Run the app and its checks, §Run
-content workers, §Catalog and concept studies); the target's
+content workers, §Catalog and concept studies, §Publish a change); the target's
 `docs/dev-reference/architecture/catalog.md` §Studies (§The record, §The
 models, §The families, §The composite, §The check and the coverage),
 `docs/ai-reference/catalog-rules.md`, `docs/dev-reference/architecture/scene.md`
@@ -184,40 +189,52 @@ its height. The two avoidance studies' presentation modules and model specs,
 
 **Design:**
 
-- **Builder first.** A `grid` study is data passed to one family builder,
-  as a stream study is passed to `marbleModel` and a messaging study to
+- **Builder first.** A `grid` study is data passed to one family builder, as a
+  stream study is passed to `marbleModel` and a messaging study to
   `flowModel`. `studies/grid.ts` exports `gridModel(example, parameters, t)`:
   the example names the grid's size, its blocked cells and cell costs, the
-  start and the goal, the heuristic the reader's input selects, the moments
-  by expansion and the message keys for its labels; the builder builds the
-  graph with WO-036's `graph.ts` from those cells, runs WO-036's A* in
+  start and the goal, the heuristic the reader's input selects, the moments by
+  expansion and the message keys for its labels; the builder builds the graph
+  with WO-036's `graph.ts` from those cells, runs WO-036's A* in
   `pathfinding.ts` with its per-expansion trace, and returns the family's
-  frames (each cell's state, the open and closed sets and the frontier at
-  that expansion, the path once found), each frame's text equivalent, note
-  and worked step. The engine's trace records, for each expansion, the
-  expanded cell and the cells it put on the frontier, first reached or
-  reached more cheaply (`SearchStep` in `types.ts`, `expanded` and
-  `opened`); the cost so far, the estimate and the priority are locals of
-  `findPath`, the estimate comes from `guess`, which the engine's barrel
-  does not export, and the cost so far carries the engine's tie-break
-  terms. Extend each expansion with the engine’s actual cost so far,
-  remaining estimate and priority at that cell, and with the cost so far
-  and the estimate each cell was put on the frontier with, in fields added
-  to `SearchStep` beside `expanded` and `opened`, which keep their meaning
-  (the engine's `searchAt` reads them). The study reads those
-  numbers from the trace: the worked step the expanded cell's, and
-  candidate A's frontier cells the ones they were pushed with, which a
-  cheaper push replaces. Where A is the implementation removed, the
-  drawing's and the builder's parts that only it read leave with it, and
-  the trace keeps its fields, the engine's record of the search whichever
-  drawing reads it. Its labels are translated at the boundary through `StudyTranslate`. The search is the
-  engine's, never the study's (catalog rule: call the scene engine's
-  function where it has the behaviour). The A* module holds its example and
-  a `model` that returns `gridModel`'s result, and declares no frame, text
-  equivalent or drawing of its own. So the shape a grid study takes lives in
-  one place, a later grid study is a data file, and the standards passes
-  read the builder rather than a presentation per study (WS-001 rule 31;
-  WS-002 rule 6).
+  frames (each cell's state, the open and closed sets and the frontier at that
+  expansion, the path once found), each frame's text equivalent, note and
+  worked step.
+
+  The engine's trace records, for each expansion, the expanded cell and the
+  cells it put on the frontier, first reached or reached more cheaply
+  (`SearchStep` in `types.ts`, `expanded` and `opened`); the cost so far, the
+  estimate and the priority are locals of `findPath`, the estimate comes from
+  `guess`, which the engine's barrel does not export, and the cost so far
+  carries the engine's tie-break terms. Extend each expansion with the
+  engine’s actual cost so far, remaining estimate and priority at that cell,
+  and with the cost so far and the estimate each cell was put on the frontier
+  with, in fields added to `SearchStep` beside `expanded` and `opened`, which
+  keep their meaning (the engine's `searchAt` reads them).
+
+  The start is the one cell no step records a push for: `findPath` puts it on
+  the frontier at cost 0 before the first expansion, so its expansion carries
+  cost 0 and the heuristic's estimate from the start, and the rule that an
+  expanded cell's cost is its last push's holds for every other cell. The
+  added numbers are written only where a search's options ask for them, as the
+  study's builder asks; a scene search asks for none, so a unit's stored route
+  holds the trace it holds at the base.
+
+  The study reads those numbers from the trace: the worked step the expanded
+  cell's, and candidate A's frontier cells the ones they were pushed with,
+  which a cheaper push replaces. Where A is the implementation removed, the
+  drawing's and the builder's parts that only it read leave with it, and the
+  trace keeps its fields, the engine's record of the search whichever drawing
+  reads it. Its labels are translated at the boundary through
+  `StudyTranslate`.
+
+  The search is the engine's, never the study's (catalog rule: call the scene
+  engine's function where it has the behaviour). The A* module holds its
+  example and a `model` that returns `gridModel`'s result, and declares no
+  frame, text equivalent or drawing of its own. So the shape a grid study
+  takes lives in one place, a later grid study is a data file, and the
+  standards passes read the builder rather than a presentation per study
+  (WS-001 rule 31; WS-002 rule 6).
 - **The `grid` family.** `composites/study-visuals/grid/` is one composite
   that takes the builder's model and a step index and draws an SVG: cells
   with their costs and the blocked cells, the open and closed sets and the
@@ -327,7 +344,8 @@ studies as WO-040 leaves them.
 in the engine's `types.ts` and `pathfinding.ts`; the `grid` family with its
 drawing, specs and stories; the v2 schema and its readers; the A* study's
 record, module, spec, messages and summary row; the two avoidance studies'
-changes; the inspector's study line; the regenerated scene baselines;
+changes; the inspector's study line; the regenerated scene and catalog
+baselines;
 `docs/evidence/WO-045/` with the design record, `review.md`, the link check,
 `walkthrough.md` and its screenshots; the documents.
 
@@ -361,11 +379,17 @@ changes; the inspector's study line; the regenerated scene baselines;
    scene engine’s search trace as the Design states, for the worked step
    and for candidate A's frontier cells (`SearchStep` in
    `libs/shared/scene-engine/src/lib/types.ts`, filled in `pathfinding.ts`),
-   with a case in `pathfinding.spec.ts` on a grid with unequal costs: each
-   expansion's priority is its cost so far plus its estimate, and a cell's
+   with cases in `pathfinding.spec.ts` on a grid with unequal costs: each
+   expansion's priority is its cost so far plus its estimate; a cell's
    cost so far at its expansion is the one recorded with the last push that
-   opened it. In `grid.spec.ts`, compare the displayed entries with the
-   engine’s costs on a small fixed grid, including a nonuniform weight.
+   opened it, the start excepted, whose expansion is the first and carries
+   cost 0 and the heuristic's estimate; one expansion's cost so far,
+   estimate and priority equal values the spec writes out, worked from the
+   grid's costs and the engine's tie-break terms on a grid where those
+   terms change the numbers; and a search that asks for no numbers returns
+   the trace the base returns. In `grid.spec.ts`, compare the displayed
+   entries with the engine’s costs on a small fixed grid with a nonuniform
+   weight, on which one cell is pushed twice at different costs.
    Keep the existing search result. Check: `npx nx test scene-engine` and
    `npx nx test tools` exit 0.
 4. `libs/features/tools/src/lib/composites/study-visuals/grid/` (candidate
@@ -429,10 +453,13 @@ changes; the inspector's study line; the regenerated scene baselines;
     with the text equivalent naming the expanded cell, the heuristic set to
     zero and stepped again; in `apps/dotln-e2e/src/storybook.spec.ts`, the
     `StudyGrid` story beside the other families'; axe; no overflow at 360,
-    768, 1440 and the operator's sizes; then the scene's baselines
-    regenerated on macOS with
-    `npx nx e2e-visual dotln-e2e -- --update-snapshots=all`, each image read
-    at reading size before it is accepted. Check: `npx nx e2e dotln-e2e`
+    768, 1440 and the operator's sizes; then the baselines the order
+    changes regenerated on macOS with
+    `npx nx e2e-visual dotln-e2e -- --update-snapshots=all`: the scene's,
+    where the inspector gains its study line, and the catalog page's
+    `catalog-360.png`, `catalog-768.png` and `catalog-1440.png`, where the
+    shelf's count of studies for AI for Games goes from 40 to 41; each
+    image read at reading size before it is accepted. Check: `npx nx e2e dotln-e2e`
     and `npx nx e2e-visual dotln-e2e` exit 0.
 12. The walkthrough as WO-020 step 11, under `docs/evidence/WO-045/`, with
     screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620.
@@ -443,13 +470,14 @@ changes; the inspector's study line; the regenerated scene baselines;
     `gridModel`), `scene.md` §The list of tools (the inspector's study line).
     Check: `grep -c "gridModel" docs/dev-reference/architecture/catalog.md`
     is at least 1.
-14. Dependency check as WO-015 step 15; `npm run check:bundle`; gate plain
+14. The dependency check as the profile states it (§Run the app and its
+    checks); `npm run check:bundle`; gate plain
     and review. Check: passing rows, no tracked-byte mutation.
 15. Launchpad write-back (the profile's §Catalog and concept studies and §The
     soldier scene implementation maps; WS-001 §Delivery states; WS-002 rule
     6, that the `grid` family has landed and the pathfinding chapter's rows
     are drawable, and rule 7, that a record is v1 or v2), then the publish,
-    review and records steps as WO-007 steps 15 to 17, with the draft
+    review and records steps as the profile's route states them (§Publish a change), with the draft
     opened by verification's named step (Known issues), its body
     `docs/evidence/WO-045/draft-body.md` and its `preview-pr.json` filed by
     the verifier's session, the branch `feat/grid-family-a-star`, the title
@@ -498,10 +526,15 @@ once each.
    the numbers that expansion's trace records, which are the engine's own
    as `findPath` computes them, tie-break terms included, that where the
    shipped drawing prints numbers in frontier cells each equals the numbers
-   the trace records for the latest push that opened that cell, and that
+   the trace records for the latest push that opened that cell, the number
+   shown in the fixed grid's twice-pushed cell changing at its second
+   push, and that
    each frame’s text equivalent names the expanded cell and the frontier’s
-   size; `pathfinding.spec.ts` passes with step 3's case
-   (`npx nx test scene-engine`);
+   size; `pathfinding.spec.ts` passes with step 3's cases
+   (`npx nx test scene-engine`): the two identities, the start's expansion
+   at cost 0 with no push before it, one expansion's cost so far, estimate
+   and priority equal to the values the spec writes out, and the base's
+   trace from a search that asks for no numbers;
    `a-star.spec.ts` asserts the example's path and its
    expansions under the octile and the zero heuristic.
 4. `npm run studies:check` exits 0 over every record at the candidate, the
@@ -554,7 +587,7 @@ once each.
    spec's threshold and no horizontal overflow at 360, 768, 1440, about
    2080 by 1460 and 3840 by 1620; `npx nx e2e-visual dotln-e2e` exits 0, and
    the evidence README lists each regenerated baseline with what changed in
-   it.
+   it, the catalog page's three among them for the shelf's count.
 10. **The design rounds, whatever the operator did (WS-001 rule 25;
     WO-024-D027).** `docs/evidence/WO-045/design/comparisons.md` records the
     first pair (A numbers in cells, B tone alone) at about 2080 by 1460 and
@@ -566,7 +599,10 @@ once each.
     where a pair went unanswered by handoff, the first or a later one, that
     pair and the times it was presented. In each case the decisions name
     the candidate that shipped, the last one picked or A where none was, and
-    the removed implementation's files, and `ls` on each prints nothing.
+    what was removed: each file only the removed implementation used, where
+    it had one, on which `ls` prints nothing, and the removed
+    implementation's own component, function or class by its name, for
+    which `grep -rn "<name>" libs apps` prints nothing.
 11. `npx nx build dotln --configuration=production` exits 0 within the
     declared budgets, `npm run check:bundle` passes with the `grid` family
     and the A* study in lazy chunks, and `package.json`'s `dependencies`

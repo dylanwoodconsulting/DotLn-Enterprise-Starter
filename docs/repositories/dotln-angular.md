@@ -81,6 +81,20 @@ public local settings for whoever wants them. Production excludes the mock worke
 and the fixtures and reports HTTP unavailability when its configured API is
 absent.
 
+An order's check in the target worktree is a command the worktree's guard admits.
+Under Claude the guard refuses a program written inline (`node -e`, or
+`node --input-type=module -e`): the kit's own test of the target guard expects
+that refusal (`scripts/test-target-harness.mjs`). A check that needs a program is
+therefore a case in the tooling suite (`npm run test:tooling`), or a `git`, `npm`
+or `npx nx` command whose output is read.
+
+The dependency check, which an order that adds no runtime package cites: in the
+target worktree `git diff <base> -- package.json` shows no line added or removed
+inside `dependencies`, where `<base>` is the commit the order's comparisons name.
+An order that adds no package at all may show it with
+`git diff --stat <base> -- package.json package-lock.json`, which then prints
+nothing.
+
 ### Registered gate
 
 Run `node scripts/target-gate.mjs WO-NNN` from the launchpad root for the plain
@@ -466,7 +480,10 @@ The route, draft at verified, is:
    helper's lint refuses one in a target's pull request, so a body written from
    an order's Objective says such things in words.
 2. Final review collects the pull request's threads into the order's
-   `preview-pr.json` and gives each a route.
+   `preview-pr.json` and gives each a route. Where the order declares
+   `Target release notes: reviewed`, the reviewer writes
+   `docs/final-reviews/WO-NNN/RELEASE-NOTES.md`, the five sections the kit renders
+   on the target's Release, before the records are filed.
 3. After `final-review-result pass`, the reviewer records the pass, commits the
    order's records (the decisions, the evidence directory and the two reports) on
    the order branch, then runs `npm run resume -- target-records`, which moves the
@@ -487,7 +504,15 @@ The route, draft at verified, is:
    (WO-023-D020).
 4. The publish helper of step 1, without `--draft`, then reuses the branch and the
    pull request and marks it ready. The launchpad's own records go up in their own
-   pull request.
+   pull request. An order branch that changes no launchpad code, as a target
+   order's changes none, needs no launchpad gate row for that publish: the helper
+   states the launchpad's identity itself (`reviewedLaunchpadIdentity` in
+   `scripts/lib/release-records.mjs`), and no control record is corrected to bind
+   one.
+
+These four steps are the whole of an order's publish, review and records steps.
+An order names its branch, its title, its evidence directory and its
+final-review directory and cites this route for the rest.
 
 The kit admits only that `node` spelling for a registered target, run plainly from
 the launchpad root at the phases that make the draft and closed forms legal. Raw

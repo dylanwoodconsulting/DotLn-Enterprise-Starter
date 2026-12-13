@@ -99,7 +99,10 @@ on and holds with a case of its own, the scene's demos are named
 as scenes with no toy-shelf entry, the three shelves are named apart, the
 design rounds take the record-based criterion (WO-024-D027), the title is
 in the operator's form, and the draft at verified is a named step of the
-verification (WO-024-D031).
+verification (WO-024-D031). The pass's reviews then added: criterion 1
+opens three toys and reads an unresolved tool's label on whichever toy
+names it, the rounds criterion names what was removed, and the publish
+steps and the dependency check are cited from the profile.
 **Depends on:** WO-014 merged (hard: the `Tool` schema and the catalog the
 toys' tools resolve against); WO-019 merged (hard: the reading a toy's tools
 link into, the Tools home and the catalog check as it leaves them; the
@@ -132,7 +135,7 @@ names a resolved tool).
 **Cites (read these sections):** `docs/workstreams/WS-001-dotln-angular.md`
 (house rules 3, 5, 8, 9, 10, 15, 16, 22 to 26 and 29; §The app and its
 sub-apps, G3, G6 and §Design direction); `docs/repositories/dotln-angular.md`
-(§Run the app and its checks, §Catalog and concept studies);
+(§Run the app and its checks, §Catalog and concept studies, §Publish a change);
 `docs/operator/README.md`; the target's
 `docs/dev-reference/architecture/catalog.md` (§Data and provenance, §Loading
 and state, §Reading and studying, §The record),
@@ -488,7 +491,8 @@ record, `walkthrough.md` and its screenshots.
     docs/dev-reference/architecture/catalog.md` prints the heading and
     `grep -c "full design" docs/ai-reference/catalog-rules.md` is at least
     1.
-13. Dependency check as WO-015 step 15; `npx nx build dotln
+13. The dependency check as the profile states it (§Run the app and its
+    checks); `npx nx build dotln
     --configuration=production` and `npm run check:bundle`, the toys
     chunk's size recorded in the evidence README; gate plain and review.
     Check: passing rows, no tracked-byte mutation.
@@ -496,7 +500,7 @@ record, `walkthrough.md` and its screenshots.
     implementation, §Catalog and concept studies, gains the toy record, the
     `toys` scope, the store and the toy shelf; WS-001's delivery states updated
     by the final review. Check: `npm run test:docs`. Then the publish,
-    review and records steps as WO-007 steps 15 to 17, with the branch
+    review and records steps as the profile's route states them (§Publish a change), with the branch
     `feat/toy-shelf`, the title `:sparkles: Add the toy shelf with the run's
     nineteen toys`, `docs/evidence/WO-018/` and
     `docs/final-reviews/WO-018/`.
@@ -515,10 +519,10 @@ once each.
    session in the served production build: open Toys from the menu; open
    The Twenty and follow a tool into the catalog's reading and its status
    into the scene; open The patience lane; filter the toy shelf to one
-   source and to designed toys. Open a third distinct toy. When the
-   resolution ledger lists an unresolved tool, choose a toy that names it
-   and read the label. Otherwise choose another designed toy from the toy
-   shelf. The
+   source and to designed toys. Open a third distinct toy, a designed one
+   from the toy shelf. When the resolution ledger lists an unresolved
+   tool, read its label on a toy that names it, whether that toy is one of
+   the three or a fourth. The
    VER report carries a `## Walkthrough` section with the dated steps and
    names the screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by
    1620 under `docs/evidence/WO-018/walkthrough/`, and states in the
@@ -590,8 +594,11 @@ once each.
    without a pick, with that round's pair; or, where a pair went unanswered
    by handoff, the first or a later one, that pair and the times it was
    presented. In each case the decisions name the candidate that shipped,
-   the last one picked or A where none was, and the removed
-   implementation's files, and `ls` on each prints nothing.
+   the last one picked or A where none was, and what was removed: each file
+   only the removed implementation used, where it had one, on which `ls`
+   prints nothing, and the removed implementation's own component, function
+   or class by its name, for which `grep -rn "<name>" libs apps` prints
+   nothing.
 9. **Build.** `npx nx build dotln --configuration=production` exits 0 within
    the declared budgets with the toy pages and the toys chunk lazy under
    Tools, `npm run check:bundle` passes, and `package.json`'s

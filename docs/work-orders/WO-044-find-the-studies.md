@@ -53,7 +53,11 @@ and the gap's lines re-read at `0f03947`, criterion 3's fixture work named
 as one the kit gives no study, the orders before and after it named,
 candidate A's columns given a rule for a seventh work, criterion 9 written
 as the record of whatever the operator did in the rounds, and the draft at
-verified written as a named step of the verification (WO-024-D031).
+verified written as a named step of the verification (WO-024-D031). The
+pass's reviews then added: criterion 4 holds each work's link to its own
+work and follows a second work's, the rounds criterion names what was
+removed, and the publish steps and the dependency check are cited from the
+profile.
 **Depends on:** WO-019 merged (hard: the catalog as something to read, the
 shelf, the contents and the addressable reading this order makes findable;
 merged as DotLn-Angular #8, released as `DotLn Angular v0.5.0`). WO-024
@@ -86,7 +90,7 @@ taxonomy; §The app and its sub-apps: §Design direction, G1, G3, G6);
 of the catalog; pages they would use); `docs/product/concept-study.md`
 (§Several ways into the same idea: nearby concepts extend the reading);
 `docs/repositories/dotln-angular.md` (§Run the app and its checks;
-§Catalog and concept studies); the target's
+§Catalog and concept studies; §Publish a change); the target's
 `docs/dev-reference/architecture/catalog.md` §Loading and state and
 §Reading and studying, `docs/dev-reference/architecture/component-taxonomy.md`
 and `docs/ai-reference/catalog-rules.md`; the register row
@@ -370,14 +374,15 @@ screenshots; the documents.
     `grep -c "/tools/studied" docs/dev-reference/architecture/catalog.md`
     and `grep -c "studiedWorks" docs/ai-reference/catalog-rules.md` are
     each at least 1.
-23. Dependency check as WO-015 step 15; `npm run check:bundle`; gate plain
+23. The dependency check as the profile states it (§Run the app and its
+    checks); `npm run check:bundle`; gate plain
     and review. Check: passing rows, no tracked-byte mutation.
 24. Launchpad write-back (`docs/repositories/dotln-angular.md` §Catalog and
     concept studies, the sentence that reads "`/tools` shows the works and
     the last reading" and the row "Page, facades and the addressable
     reading"; WS-001 §The app and its sub-apps, What has landed and what
     lies ahead, and §Delivery states by the final review), then the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
+    publish, review and records steps as the profile's route states them (§Publish a change), with the
     draft opened by verification's named step (Known issues), its body
     `docs/evidence/WO-044/draft-body.md` and its `preview-pr.json` filed by
     the verifier's session, the branch `feat/find-the-studies`, the title
@@ -432,10 +437,13 @@ screenshots; the documents.
    summary alone, so a batch that has landed, as WO-024's studies have, or
    one that lands before verification is asserted by the same case.
 4. **Each work links into it.** The e2e asserts that every work on `/tools`
-   is a link; that following AI for Games' link opens the catalog page at
+   is a link whose `work` parameter is that work's slug in the catalog
+   summary; that following AI for Games' link opens the catalog page at
    `/tools/catalog` with AI for Games chosen on the shelf (`aria-current`),
    its contents shown and its studied concepts listed in the reading area;
-   that the browser's Back then returns to `/tools`; that
+   that the browser's Back then returns to `/tools`; that a second work's
+   link, followed with AI for Games the stored choice, opens the catalog
+   page with that second work chosen and its contents shown; that
    `/tools/catalog?work=` with a slug the catalog does not have changes
    nothing: opened with empty storage it shows no work chosen, and opened
    after AI for Games was chosen it keeps that choice; and that `/tools` still requests no work's
@@ -484,8 +492,11 @@ screenshots; the documents.
    that ended them without a pick, with that round's pair; or, where a pair
    went unanswered by handoff, the first or a later one, that pair and the
    times it was presented. In each case the decisions name the candidate
-   that shipped, the last one picked or A where none was, and the removed
-   implementation's files, and `ls` on each prints nothing.
+   that shipped, the last one picked or A where none was, and what was
+   removed: each file only the removed implementation used, where it had
+   one, on which `ls` prints nothing, and the removed implementation's own
+   component, function or class by its name, for which
+   `grep -rn "<name>" libs apps` prints nothing.
 10. **Baselines.** `npx nx e2e-visual dotln-e2e` exits 0 with baselines of
     `/tools/studied` at 360, 768 and 1440, and every baseline under
     `apps/dotln-e2e/src/visual-baselines/` that differs from the integrated

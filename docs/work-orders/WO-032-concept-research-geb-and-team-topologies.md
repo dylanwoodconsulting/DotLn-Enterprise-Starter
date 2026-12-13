@@ -49,7 +49,7 @@ the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122
 D5): the base set to WO-039's merge, and the dependency and the known
 issues say that this batch, which lands as data through `relationsModel`,
 owes no standards pass over WO-024's batch before it runs (D3), and the
-record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the base set to WO-024's merge and the waits on that merge removed, the residue reading of WO-024's hand-written code recorded, the browser spec's pin and the membership assertion's rewrite named, WO-024-D029 carried in, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier.
+record-shape issue drops the per-study presentation. Amended by the 2026-11-09 pass ([planning document](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md) D18): the verifier's read of the research for quality (rule 27), the operator's two display sizes in the walkthrough and the end-to-end checks (rule 29), and the search controls' pointer, which named an order that no longer carries them. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the workers are named from the instance's worker table, which starter v1.0.0 brought, in place of a model id, and the fan-out no longer states the cap's earlier figure. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): the base set to WO-024's merge and the waits on that merge removed, the residue reading of WO-024's hand-written code recorded, the browser spec's pin and the membership assertion's rewrite named, WO-024-D029 carried in, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): the pull request's title in the operator's form, a gitmoji and a subject (WS-001 rule 20), and the draft's body said to carry no launchpad identifier. The pass's reviews then added: criterion 3 lets one of the seven studies with a mechanism keep no drawing, with its reason, and the publish steps and the dependency check are cited from the profile.
 **Depends on:** WO-024 merged (hard: the `relations` family and its
 `relationsModel` builder, which WO-024 builds builder-first so that each
 study is data the builder draws and no study has a presentation module of
@@ -80,7 +80,7 @@ integrates the target's current `main` in any case.
 (the track's rules); `docs/workstreams/WS-001-dotln-angular.md` (house rules
 7, 8, 15, 17, 23, 24, 26, 27, 29; §Design: the Tipping Point taxonomy);
 `docs/repositories/dotln-angular.md` (§Run content workers, §Catalog and
-concept studies); `docs/product/concept-study.md`; `docs/control/budgets.json`
+concept studies, §Run the app and its checks, §Publish a change); `docs/product/concept-study.md`; `docs/control/budgets.json`
 (`subagentCap`); the target's `catalog.md` §Studies and `catalog-rules.md`
 (the analogy rule and the absent-material rule) as the target's `main`
 leaves them after WO-024 merges; WO-024's `fan-out.md` and
@@ -265,12 +265,13 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
 7. Documents: the two coverage rows. Check: `grep -n "Gödel, Escher, Bach\|Team
    Topologies" docs/dev-reference/architecture/catalog.md` prints the two
    rows reading twenty.
-8. Dependency check as WO-015 step 15; `npm run check:bundle`. Check: prints
-   nothing; the chunk sizes recorded.
+8. The dependency check as the profile states it (§Run the app and its
+   checks); `npm run check:bundle`. Check: no line inside `dependencies` is
+   added or removed; the chunk sizes recorded.
 9. Gate plain and review. Check: passing rows, no tracked-byte mutation.
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
+    publish, review and records steps as the profile's route states them (§Publish a change), with the
     branch `feat/geb-tt-concept-studies-2`, the title `:sparkles: Add the
     second batch of levels, loops and teams concept studies`,
     `docs/evidence/WO-032/` and `docs/final-reviews/WO-032/`.
@@ -312,10 +313,11 @@ each.
    `libs/features/tools/src/lib/studies/geb/` or `studies/tt/` with a spec
    beside it that imports that module and drives its model through the
    study's example; a recorded substitution is held to the same test and
-   the decisions file names it; every record with `executable: null` or
-   `visual: null` carries its reason in the decisions file (the file names
-   each, and names none of the seven); and `npx nx test tools` exits 0 with
-   those specs.
+   the decisions file names it; every record with `executable: null`
+   carries its reason in the decisions file, which names each and names
+   none of the seven; every record with `visual: null`, one of the seven
+   included, carries its reason there too; and `npx nx test tools` exits 0
+   with those specs.
 4. The candidate studies cite supported, reachable references and state
    every analogy as one. Run `cat docs/evidence/WO-032/review.md
    docs/evidence/WO-032/README.md`: every critic finding has a disposition,

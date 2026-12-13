@@ -79,7 +79,7 @@ the forty RxJS and messaging modules dropped with its criterion clause and
 named as a rejected alternative; a shared `motion` builder named as a
 rejected alternative; a step that rewords `catalog-rules.md`'s
 standards-pass sentence to WS-001 rule 31 as it now reads; and the pair
-WO-036 in place of WO-024. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): WO-047 as the order it runs beside in place of WO-008, the count of studies and the rule sentence's lines at the target's `main`, the crawl widened to the drawings' coordinates with a control of its own, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): WO-048 as the order it runs beside in place of the merged WO-047, with the two orders' files compared, and the draft step's title in the operator's form with its body file named.
+WO-036 in place of WO-024. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): WO-047 as the order it runs beside in place of WO-008, the count of studies and the rule sentence's lines at the target's `main`, the crawl widened to the drawings' coordinates with a control of its own, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): WO-048 as the order it runs beside in place of the merged WO-047, with the two orders' files compared, and the draft step's title in the operator's form with its body file named. The pass's reviews then added: the publish steps and the dependency check cited from the profile.
 **Depends on:** WO-034 merged (hard: the reshape rule, the shared
 formatter, the description-object shape, the tightened corpus test and the
 crawl this order is held to; merged as DotLn-Angular #16, released as
@@ -340,11 +340,12 @@ and sizes; the nineteen reworded labels with their specs;
     docs/ai-reference/catalog-rules.md` prints 0 (1 at `eb9d227`), and
     `grep -c "measured residue" docs/ai-reference/catalog-rules.md` prints
     at least 1 (0 at `eb9d227`).
-11. `catalog.md` §The models; dependency check as WO-015 step 15;
+11. `catalog.md` §The models; the dependency check as the profile states it
+    (§Run the app and its checks);
     `npm run check:bundle`; gate plain and review. Check: passing rows, no
     tracked-byte mutation.
 12. Launchpad write-back (WS-001's delivery states), then the publish,
-    review and records steps as WO-007 steps 15 to 17, with the branch
+    review and records steps as the profile's route states them (§Publish a change), with the branch
     `refactor/movement-second-batch-presentations`, the title `:recycle:
     Reshape the second movement batch's presentations and clear the first
     batch's residue`, `docs/evidence/WO-040/` and

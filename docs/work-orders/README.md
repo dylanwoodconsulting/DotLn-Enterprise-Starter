@@ -195,8 +195,8 @@ None.
 - State: draft.
 - Repository: dotln-angular @ 6eef542987ab2183817baba329a64373cb61b157.
 - Application target: unassigned.
-- Dependencies: typed; dependency-ready.
-- References: WO-013: hard (met) — the machinery route and menu group whose arriving page this order replaces; merged, and the base contains it; WO-035: reference-only (non-blocking) — sequenced ahead: it lands the registration that puts mined text through the message system, which this order uses for core's statements.
+- Dependencies: typed; blocked on WO-035.
+- References: WO-013: hard (met) — the machinery route and menu group whose arriving page this order replaces; merged, and the base contains it; WO-035: hard (unmet) — the registration that puts mined text through the message system: core's statements reach this order's page through it and no other way (WS-001 rule 9).
 - Verification: none recorded.
 - Final review: none recorded.
 - Release: none recorded.
