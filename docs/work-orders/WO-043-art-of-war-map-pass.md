@@ -85,7 +85,10 @@ added: the publish steps and the dependency check cited from the profile. A
 second round then added: a work whose chunk does not load fails by itself on
 the catalog page, which criterion 4 reads through the page and not the loader
 alone, and the data spec validates each checkpoint under the version it
-declares.
+declares. The third round then added: criterion 4 searches while a work is
+down and holds Try again to that work's chunk, step 6 moves the loading case
+to a new work's chunk, and the criterion's later paragraphs are rows of its
+first block, the text the lifecycle binds.
 **Depends on:** WO-018 (hard: the toy shelf, the `toy-v0` record with its
 `this-app` branch, the `toys` message scope and `toys:check`, to which this
 order adds six records); WO-035 (hard: the mined text's path to the screen,
@@ -446,7 +449,7 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    `npm run check:scripts` exit 0, `npm run catalog:check` exits 0 over
    the unchanged eight, and `npx nx test catalog` and `npx nx test tools`
    exit 0 with criterion 4's loading case, an existing work's chunk made
-   to reject.
+   to reject until step 6 lands a new work's.
 5. The mapper brief in `fan-out.md` (the row schema, the maxim rule, the
    chapter split, the house rules). The two mappers produce the rows, merged
    into `libs/shared/catalog/src/maps/art-of-war.jsonl`; the `artofwar`
@@ -464,9 +467,10 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    and the shelf's `@each`, and the pinned
    totals in `check-catalog.mjs` and `catalog-data.spec.ts` moved for it;
    `npm run catalog:join -- --batch artofwar`; `npx prettier --write
-   libs/shared/catalog/src/data`. Check: `npm run catalog:check` exits 0,
-   `npx nx test catalog` exits 0, and `npm run catalog:report` lists
-   `artofwar` with its typed rows by kind.
+   libs/shared/catalog/src/data`; criterion 4's loading case now rejects
+   this work's chunk. Check: `npm run catalog:check` exits 0,
+   `npx nx test catalog` and `npx nx test tools` exit 0, and
+   `npm run catalog:report` lists `artofwar` with its typed rows by kind.
    Once the typed checkpoint is joined, the map critic reads the same sample
    across source, map and typed output. Repair affected rows, repeat the
    join and record the critic’s dispositions before proceeding.
@@ -610,18 +614,19 @@ target gate plain and review once each.
    row with a `maxim`, a public-work checkpoint holding a map row, a map batch
    with no maps and a repository map that differs from its checkpoint are each
    refused, and `--batch artofwar` reads no research run directory.
-
-   With one work's chunk rejecting, a new work's at the candidate, the catalog
-   page's facade over the real store and loader (`npx nx test tools`) shows a
-   healthy `tool-v1` work's contents and reading, shows the failed work's
-   alert with Try again in its place on the shelf, and after Try again with
-   the chunk resolving shows that work's contents; at the integrated base,
-   with one work's chunk rejecting, the same page shows its failure alone, and
-   both arms are recorded.
-
-   `catalog-data.spec.ts` (`npx nx test catalog`) holds the eight earlier
-   checkpoints to `tool-v1` and validates each checkpoint's rows under the
-   schema of the version it declares, each new one `tool-v2`.
+   - With one work's chunk rejecting, a new work's at the candidate, the
+     catalog page's facade over the real store and loader
+     (`npx nx test tools`) shows a healthy `tool-v1` work's contents and
+     reading, shows the failed work's alert with Try again in its place on the
+     shelf, answers a search for a word both works hold with the healthy
+     work's rows and the line that says the failed work's are left out, and on
+     Try again, the chunk then resolving, asks the loader for that work alone
+     and shows its contents and its rows in that search; at the integrated
+     base, with one work's chunk rejecting, the same page shows its failure
+     alone, and both arms are recorded.
+   - `catalog-data.spec.ts` (`npx nx test catalog`) holds the eight earlier
+     checkpoints to `tool-v1` and validates each checkpoint's rows under the
+     schema of the version it declares, each new one `tool-v2`.
 5. **The six toys and their tools.** `npm run toys:check` exits 0 over the
    shelf's records, six of origin `this-app`, one for each of `meadows`,
    `pirsig`, `poincare`, `gladwell`, `taleb` and `fives`, each with a scene

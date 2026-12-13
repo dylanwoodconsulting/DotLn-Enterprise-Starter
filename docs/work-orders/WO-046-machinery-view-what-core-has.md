@@ -42,7 +42,9 @@ no longer an alternative and a case that reads one through the translator;
 the rounds criterion naming what was removed; and the publish steps and the
 dependency check cited from the profile. A second round then added: the rounds
 criterion admits a removed setting or declaration where the candidates shared
-a symbol.
+a symbol. The third round then added: what a round removed from a shared
+symbol is shown from the working tree before and after the removal, in a row
+of the criterion's first block, the text the lifecycle binds.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the
 Machinery menu group; DotLn-Angular #6, in the base). WO-035 (hard: it
 lands the registration that puts mined text through the message system,
@@ -227,8 +229,9 @@ visual changes, documents, `docs/evidence/WO-046/`.
    that value and not the snapshot's string. Check: `npx nx test
    machinery`, `npm run lint:components`, `npm run i18n:check`, `npm run
    check:templates`.
-9. The first pair and the rounds, and how they stood at handoff. Check:
-   criterion 9's records.
+9. The first pair and the rounds, and how they stood at handoff; criterion
+   9's `grep` is run before the removal where the two shared a symbol.
+   Check: criterion 9's records.
 10. e2e: `machinery.spec.ts`; `sub-apps.spec.ts`'s `machinery` deep-link test
     removed, its axe and viewport tests moved, its keyboard test reading the
     new heading; `sub-apps.visual.spec.ts` and baselines; `storybook.spec.ts`'s
@@ -328,17 +331,19 @@ target gate plain and review once each.
    without a pick, with that round's pair; or, where a pair went unanswered by
    handoff, the first or a later one, that pair and the times it was
    presented.
-
-   In each case the decisions name the candidate that shipped, the last one
-   picked or A where none was, and what was removed: each file only the
-   removed implementation used, where it had one, on which `ls` prints
-   nothing; the removed implementation's own component, function or class by
-   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
-   nothing; and, where the two candidates shared a symbol and differed in a
-   setting, a branch, markup or style declarations, what was removed of those
-   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
-   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
-   prints at least 1.
+   - In each case the decisions name the candidate that shipped, the last one
+     picked or A where none was, and what was removed: each file only the
+     removed implementation used, where it had one, on which `ls` prints
+     nothing; and the removed implementation's own component, function or
+     class by its name, where it had one, for which
+     `grep -rn "<name>" libs apps` prints nothing.
+   - Where the two candidates shared a symbol and differed in a setting, a
+     branch, markup or style declarations, the decisions name what was removed
+     of those by its text and its file, for which `grep -cF "<text>" <file>`
+     prints 0 after the removal and printed at least 1 before it: no commit
+     holds the rejected text, so the executor runs that command in the working
+     tree before it removes anything and keeps both outputs in `removal.txt`
+     beside `comparisons.md`.
 10. `node scripts/target-gate.mjs WO-046 --review` records a passing row for
     every declared command with no tracked-byte mutation, and
     `npm run test:docs` passes in the launchpad order worktree; the

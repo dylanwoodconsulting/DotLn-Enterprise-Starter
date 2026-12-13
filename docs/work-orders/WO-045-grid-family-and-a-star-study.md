@@ -89,7 +89,10 @@ was removed, and the publish steps and the dependency check cited from the
 profile. A second round then added: the record check reads a version 2
 record's messages before it compares steps with blocks, with a case that shows
 it, and the rounds criterion admits a removed setting or declaration where the
-candidates shared a symbol.
+candidates shared a symbol. The third round then added: what a round removed
+from a shared symbol is shown from the working tree before and after the
+removal, in a row of the criterion's first block, the text the lifecycle
+binds.
 **Depends on:** WO-036 merged (hard: `pathfinding.ts` and `graph.ts`, which
 the builder runs, the wall avoidance and head-on policy the two avoidance
 studies demonstrate, and the inspector this order extends). WO-040 merged
@@ -415,7 +418,8 @@ baselines;
 5. The first rendered pair (A numbers in cells, B tone alone) at about 2080
    by 1460 and 360, read at 3840 by 1620; the rounds, or the record of what
    the operator did instead, as the Design states; the other implementation
-   removed with its record. Check:
+   removed with its record, criterion 10's `grep` run first where the two
+   shared a symbol. Check:
    `docs/evidence/WO-045/design/comparisons.md` exists and names the pair.
 6. The A* study: `studies/pathfinding/a-star.ts` and `a-star.spec.ts`, its
    entry in `study-models.ts`, the record
@@ -616,18 +620,19 @@ once each.
     ended them without a pick, with that round's pair; or, where a pair went
     unanswered by handoff, the first or a later one, that pair and the times
     it was presented.
-
-    In each case the decisions name the candidate that shipped, the last one
-    picked or A where none was, and what was removed: each file only the
-    removed implementation used, where it had one, on which `ls` prints
-    nothing; the removed implementation's own component, function or class by
-    its name, where it had one, for which `grep -rn "<name>" libs apps` prints
-    nothing; and, where the two candidates shared a symbol and differed in a
-    setting, a branch, markup or style declarations, what was removed of those
-    by its text and its file, for which `grep -cF "<text>" <file>` prints 0
-    where
-    `git show <the commit before the removal>:<file> | grep -cF "<text>"`
-    prints at least 1.
+    - In each case the decisions name the candidate that shipped, the last one
+      picked or A where none was, and what was removed: each file only the
+      removed implementation used, where it had one, on which `ls` prints
+      nothing; and the removed implementation's own component, function or
+      class by its name, where it had one, for which
+      `grep -rn "<name>" libs apps` prints nothing.
+    - Where the two candidates shared a symbol and differed in a setting, a
+      branch, markup or style declarations, the decisions name what was
+      removed of those by its text and its file, for which
+      `grep -cF "<text>" <file>` prints 0 after the removal and printed at
+      least 1 before it: no commit holds the rejected text, so the executor
+      runs that command in the working tree before it removes anything and
+      keeps both outputs in `removal.txt` beside `comparisons.md`.
 11. `npx nx build dotln --configuration=production` exits 0 within the
     declared budgets, `npm run check:bundle` passes with the `grid` family
     and the A* study in lazy chunks, and `package.json`'s `dependencies`

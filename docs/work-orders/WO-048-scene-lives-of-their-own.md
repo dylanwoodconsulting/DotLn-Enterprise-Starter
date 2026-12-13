@@ -364,12 +364,13 @@ next demo's order; this is that order.
   which the Objective's session asks to see.
 - **The run keeps going while a mind has work.** `isAtRest` is false while a
   unit is on an errand, now or on the tick it already looks ahead to, or a
-  unit with a mind has a need that is still rising, whether that unit is free,
-  sent or formed up. A camp therefore plays until the operator pauses it; a
-  formation given minds plays on while it holds, its needs rising, and rests
-  once every need has reached 100; a run with no mind rests exactly as it does
-  at the base; and a run whose needs have all reached 100 with nothing on the
-  field to relieve them rests.
+  unit with a mind has a need that is still rising, one below 100 whose rate
+  is above zero, whether that unit is free, sent or formed up. A camp
+  therefore plays until the operator pauses it; a formation given minds plays
+  on while it holds, its needs rising, and rests once none is still rising; a
+  run with no mind rests exactly as it does at the base; and a run in which
+  no need is still rising, each at 100 or held by a rate of zero, with
+  nothing on the field to relieve one that presses, rests.
 
   A unit with nothing to choose asks again a second later, and on the next
   tick after any step. The page resumes play after a step it applies, as it
@@ -867,15 +868,18 @@ once each.
      with no path tool, before it chooses again, though a second need
      presses all the while and though the point lies within reach across
      that wall from where its use ended; once back it chooses.
-   - A run in which a need is still rising, or a unit is on an errand, is
-     not at rest, and a run whose needs have all reached 100 with no prop
-     on the field is.
+   - A run in which a need is still rising, or a unit is on an errand, is not
+     at rest; a run whose needs have all reached 100 with no prop on the field
+     is; and so is one, with no prop on the field, whose only need below 100
+     has a rate of zero.
    - A prop step given to that run at rest sets it going: on the next
      tick a unit has an errand and the run is not at rest.
-   - Through the page, pieces given minds and formed up on a field with
-     no prop are not paused once the formation has settled: each holds its
-     slot while its levels rise from one frame to the next, and the facade
-     pauses only when every level has reached 100.
+   - Through the page, pieces given minds and formed up on a field with no
+     prop are not paused once the formation has settled: each holds its slot
+     while its levels rise from one frame to the next, and the facade pauses
+     only when no level is still rising. With every rate above zero that is
+     when each has reached 100; with `rest-rate` given as 0 it is when the
+     other three have, rest still below 100.
    - Through the page, a run of pieces with minds and no prop that the
      facade has paused at rest plays on when the geometry list's Add
      places a prop, and its next tick starts an errand with Play not
@@ -910,13 +914,16 @@ once each.
      whether its rule's `utility-power` is 2 or 4, and 1.04 with its first
      level at 60; two branches given different powers report equal series
      until a level differs.
-   - Two frames equal but for the prop a unit's errand names, or but for
-     its stage, or but for a prop's place, its places or its use time, have
-     different hashes, and two branches from one seed whose rules choose
-     different props part on the tick of the choice.
-   - Two branches from one seed that differ in one prop step alone, its
-     `places` or its `use-seconds`, part on that step's tick, before any
-     unit behaves differently, and a comparison of them marks that frame.
+   - Two frames equal but for the prop a unit's errand names, or but for its
+     stage, or but for one prop's shape number, its kind, its place, its
+     places or its use time, each in a case of its own, have different hashes,
+     and two branches from one seed whose rules choose different props part on
+     the tick of the choice.
+   - Two branches from one seed that differ in one prop step alone, its kind
+     (a bunk where the other places a cookfire, at the same shape number and
+     place, with the same `places` and `use-seconds` given), its `places` or
+     its `use-seconds`, part on that step's tick, before any unit behaves
+     differently, and a comparison of them marks that frame.
    - A comparison of two rules from one seed gives each branch a
      discontentment series, marks the frame at which they part, and lists
      that series first.
@@ -1015,8 +1022,9 @@ once each.
      placeholders.
    - A waiting unit reads its place in line.
    - A unit coming back reads that it is going back to the point and names
-     the kind of prop it used, and reads the same after that prop is
-     cleared.
+     the kind of prop it used, and reads the same after that prop is cleared
+     and after a `field.prop` step puts a bunk at a used cookfire's shape
+     number, when it still names the cookfire.
    - A prop's row in the geometry list reads how many of its places are
      taken and how many units wait.
    - Driven with `needs` off and `errands` on, the canvas renderer makes no
@@ -1026,8 +1034,9 @@ once each.
    - Each of the two switches is reached and changed by keyboard, and a
      switch turned off is still off after a reload.
 
-   Control: with the needs painter called whatever the set holds, the
-   fifth row's case fails.
+   Control: with the needs painter called whatever the set holds, the sixth
+   row's case fails: the renderer's case finds the needs painter called with
+   `needs` off.
 9. **Camp as the shelf opens it is the Camp that is pinned.** Shown by
    `npx nx test scene-engine`, `npx nx test scene` and
    `npm run check:fixtures`.

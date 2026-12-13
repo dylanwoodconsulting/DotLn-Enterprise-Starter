@@ -82,7 +82,10 @@ map is a tooling case the target's guard admits, and the publish steps and
 the dependency check are cited from the profile. A second round then added:
 the studied page fails one work's group and keeps the others, a link to a
 concept whose title cannot be read stays a link without a name, and criterion
-4 reads both, and a search that spans two works, through their retry.
+4 reads both, and a search that spans two works, through their retry. The
+third round then added: criterion 4's two retries change only the scope's next
+response, so Try again has to ask for the scope again, and its later
+paragraphs are rows of its first block, the text the lifecycle binds.
 **Depends on:** WO-028 merged (hard: the `MessageCatalog` route, the
 `StudyTranslate` boundary and the work-level study catalogs this order
 extends to the mined rows). WO-023 merged (reference-only: it removed the
@@ -549,36 +552,34 @@ once each.
    `studyAifg/en.json` answered 200 empty, and answered 200 without the
    opened study, the reading reaches the study's failure state with Try
    again and no raw key is visible (`npx nx e2e dotln-e2e`).
-
-   Under the test
-   language with the opened row's definition removed from its catalog
-   scope, the reading reaches the catalog page's failure alert with Try
-   again, and neither a raw key nor the row's English definition is visible
-   (`npx nx test tools`).
-
-   Under the test language with the last reading's
-   title removed from its catalog scope, the Tools home shows the untitled
-   link with its failure line and Try again and neither a raw key nor the
-   row's English title, and once the scope has the title Try again names
-   the reading (`npx nx test tools`).
-
-   Under the test language with one
-   studied title removed from one work's scope, a direct visit to
-   `/tools/studied` lists the other works' groups and shows that work's
-   group as its failure line with Try again, a study whose nearby concept
-   belongs to that work renders whole with that link unnamed in the page's
-   message, and a search whose results span that work and another keeps
-   the other's rows and says that work's are left out; none of the three
-   shows a raw key or the row's English, and once the scope has the title
-   that work's Try again brings back its group and its rows, and the link
-   then names the concept (`npx nx test tools`).
-
-   `MessageCatalog`'s
-   spec shows the translator raising on a missing key under the production
-   configuration. In the same session, navigate from the failed work to a
-   healthy work and then to the Scene. Their texts render from their own
-   scopes and the affected work still offers retry. The two e2e cases fail at the integrated base, both arms
-   in `controls.json`.
+   - Under the test language with the opened row's definition removed from its
+     catalog scope, the reading reaches the catalog page's failure alert with
+     Try again, and neither a raw key nor the row's English definition is
+     visible (`npx nx test tools`).
+   - Under the test language with the last reading's title removed from its
+     catalog scope, the Tools home shows the untitled link with its failure
+     line and Try again and neither a raw key nor the row's English title, and
+     once the scope's next response has the title, the loaded scope left as it
+     was, Try again requests that scope again and names the reading
+     (`npx nx test tools`).
+   - Under the test language with one studied title removed from one work's
+     scope, a direct visit to `/tools/studied` lists the other works' groups
+     and shows that work's group as its failure line with Try again, a study
+     whose nearby concept belongs to that work renders whole with that link
+     unnamed in the page's message, and a search whose results span that work
+     and another keeps the other's rows and says that work's are left out;
+     none of the three shows a raw key or the row's English
+     (`npx nx test tools`).
+   - For that case's retry the loaded scope is left as it was and only its
+     next response is given the title: that work's Try again requests that
+     scope again and brings back its group and its rows, and the link then
+     names the concept (`npx nx test tools`).
+   - `MessageCatalog`'s spec shows the translator raising on a missing key
+     under the production configuration. In the same session, navigate from
+     the failed work to a healthy work and then to the Scene. Their texts
+     render from their own scopes and the affected work still offers retry.
+     The two e2e cases fail at the integrated base, both arms in
+     `controls.json`.
 5. Under the test language, a search for a word that occurs only in one
    row's translated definition returns that row; the same case at the
    integrated base returns nothing; both arms in `controls.json`.

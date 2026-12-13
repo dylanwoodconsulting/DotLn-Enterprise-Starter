@@ -518,8 +518,10 @@ The route, draft at verified, is:
    included, has another identity, and the publish then requires a passing reviewer
    row: the review session runs `npm test -- --review` in the launchpad order
    worktree at the integrated identity and binds the row to its review with
-   `npm run resume -- correct <ordinal> --set productGate=<evidenceRef>` before it
-   publishes.
+   `npm run resume -- correct <ordinal> --set productGate=<evidenceRef> --reason <text> <actor-flags>`
+   (the execution guide's row on a passing final review that carries no product
+   gate). It then commits that correction on the order branch, because the publish
+   reads the bound row from committed history, and only then publishes.
 
 These four steps are the whole of an order's publish, review and records steps.
 An order names its branch, its title, its evidence directory and its

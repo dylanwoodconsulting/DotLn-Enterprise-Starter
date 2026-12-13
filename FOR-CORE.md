@@ -335,10 +335,10 @@ and cites the owner's direction as the word section 4 leaves to the owner.
 `node scripts/docs-check.mjs` lists each paragraph over 120 words that a
 branch adds or changes in a standing document, for the stage at hand to
 read and to rewrite where it is hard to follow. On this pass's branch it
-listed 111 once the pass had split what it could. Fifteen were the header of
+listed 113 at the pass's end. Fifteen were the header of
 a work order: the fields from `**Model:**` down to the Objective stand on
 consecutive lines, as the order template writes them, so the parser reads
-them as one paragraph of 428 to 1,247 words, and a pass that changes one
+them as one paragraph of 465 to 1,312 words, and a pass that changes one
 field is told the whole header is a long paragraph. One was the line a
 workstream keeps between its `dotln-workstream` markers, which is JSON on
 one line and was counted as 572 words. Neither can be written shorter: one
@@ -348,3 +348,27 @@ as a paragraph of its own, so that every line it prints is prose a writer
 can act on. Route used: the pass read the list, split the paragraphs that
 held several subjects, and said in its document which of the lines are
 structure.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — a criterion's text ends at its first blank line, and nothing a planner reads says so
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The lifecycle reads a criterion as its list item up to the first blank
+line: `declaredCriteria` in `scripts/lib/handoff-ledger.mjs` calls a later
+paragraph or list under it commentary, and the hash a defect record binds
+covers the first block alone. The planning section of the execution guide,
+the page on how work runs and the planner's role text do not state it, and
+no check reads an order for it. The document check, meanwhile, lists a
+criterion over 120 words as a long paragraph to rewrite. This pass answered
+that list by splitting fifteen criteria of eight open orders into
+paragraphs, which moved required checks out of the text the lifecycle
+binds. `npm run work-orders -- index --check` and
+`node scripts/docs-check.mjs` passed over the split orders, and a review
+worker found it by reading the reader. Expected: the planning text says
+where a criterion's text ends and what may follow it, such as a control,
+and the index check advises when an open order's criterion holds a later
+paragraph. Route used: the pass put each later paragraph back inside its
+criterion as a row directly under the first paragraph, with no blank line
+between, and kept each control after one.

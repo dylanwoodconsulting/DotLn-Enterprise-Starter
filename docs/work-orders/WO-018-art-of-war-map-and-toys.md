@@ -104,7 +104,10 @@ opens three toys and reads an unresolved tool's label on whichever toy
 names it, the rounds criterion names what was removed, and the publish
 steps and the dependency check are cited from the profile. A second round then
 added: the rounds criterion admits a removed setting or declaration where the
-candidates shared a symbol.
+candidates shared a symbol. The third round then added: what a round removed
+from a shared symbol is shown from the working tree before and after the
+removal, in a row of the criterion's first block, the text the lifecycle
+binds.
 **Depends on:** WO-014 merged (hard: the `Tool` schema and the catalog the
 toys' tools resolve against); WO-019 merged (hard: the reading a toy's tools
 link into, the Tools home and the catalog check as it leaves them; the
@@ -461,7 +464,8 @@ record, `walkthrough.md` and its screenshots.
    `npm run lint:components` exit 0.
 9. The first pair (A grouped by purpose, B in rank order) rendered at about
    2080 by 1460 and 360 and read at 3840 by 1620; the rounds, and how they
-   stood at handoff; the rejected implementation removed with its record.
+   stood at handoff; the rejected implementation removed with its record,
+   criterion 8's `grep` run first where the two shared a symbol.
    Check: `docs/evidence/WO-018/design/comparisons.md` records the pair.
 10. e2e `apps/dotln-e2e/src/toys.spec.ts`: the menu and the Tools home show
     Toys; `/tools/toys` lists the nineteen toys; a source filter narrows
@@ -595,17 +599,19 @@ once each.
    operator declined, or the word that ended them without a pick, with that
    round's pair; or, where a pair went unanswered by handoff, the first or a
    later one, that pair and the times it was presented.
-
-   In each case the decisions name the candidate that shipped, the last one
-   picked or A where none was, and what was removed: each file only the
-   removed implementation used, where it had one, on which `ls` prints
-   nothing; the removed implementation's own component, function or class by
-   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
-   nothing; and, where the two candidates shared a symbol and differed in a
-   setting, a branch, markup or style declarations, what was removed of those
-   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
-   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
-   prints at least 1.
+   - In each case the decisions name the candidate that shipped, the last one
+     picked or A where none was, and what was removed: each file only the
+     removed implementation used, where it had one, on which `ls` prints
+     nothing; and the removed implementation's own component, function or
+     class by its name, where it had one, for which
+     `grep -rn "<name>" libs apps` prints nothing.
+   - Where the two candidates shared a symbol and differed in a setting, a
+     branch, markup or style declarations, the decisions name what was removed
+     of those by its text and its file, for which `grep -cF "<text>" <file>`
+     prints 0 after the removal and printed at least 1 before it: no commit
+     holds the rejected text, so the executor runs that command in the working
+     tree before it removes anything and keeps both outputs in `removal.txt`
+     beside `comparisons.md`.
 9. **Build.** `npx nx build dotln --configuration=production` exits 0 within
    the declared budgets with the toy pages and the toys chunk lazy under
    Tools, `npm run check:bundle` passes, and `package.json`'s

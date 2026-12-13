@@ -99,7 +99,12 @@ the publish steps and the dependency check cited from the profile. A second
 round then added: criterion 6 seeds a value that parses and the restorer
 rejects, the records publish takes the route's case for a launchpad whose
 identity changed, and the rounds criterion admits a removed setting or
-declaration where the candidates shared a symbol.
+declaration where the candidates shared a symbol. The third round then added:
+a copy already standing under a later key is found and not written again, the
+records publish commits the correction that binds its gate row, what a round
+removed from a shared symbol is shown from the working tree before and after
+the removal, and each criterion's later paragraphs are rows of its first
+block, the text the lifecycle binds.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the Machinery
 menu group; DotLn-Angular #6, in the base). WO-046 (hard, sequenced ahead:
 the page at `/machinery` it leaves in place, `libs/features/machinery-data-access`
@@ -479,11 +484,13 @@ slots, select-then-apply, no generated cards, ideas saved to ignored intake.
   restore to its key with `.unreadable` added, where it reads the value and
   before it merges anything.
 
-  The copy comes first and decides what follows. A key that already holds that
-  same string is the copy; one that holds another string is left as it is, and
-  the copy goes to the next free of `.unreadable.2`, `.unreadable.3` and on,
-  so an earlier copy is never written over. Where the copy is written, saves
-  go on as they do. Where the browser refuses it, as a full or a private
+  The copy comes first and decides what follows. The feature reads
+  `.unreadable`, `.unreadable.2`, `.unreadable.3` and on in turn: a key that
+  holds that same string is the copy, and nothing more is written; a key that
+  holds another string is left as it is; and the first free key takes the
+  copy. So an earlier copy is never written over, and a reload before the next
+  save writes no second copy. Where the copy stands, written now or found,
+  saves go on as they do. Where the browser refuses it, as a full or a private
   storage does, the stored value is the only copy of the operator's ideas: the
   feature writes nothing under the key for the rest of that session and merges
   what the store's `unwritable` option returns, as a refused save does at the
@@ -702,8 +709,9 @@ disposable entry; `docs/evidence/WO-016/`.
    gain the Design's optional setting, with its cases in
    `data-access.spec.ts`: the copy written, for a value that does not
    parse and for one that parses and `restore` rejects; an earlier and
-   different copy kept with the next key taken; and the copy refused, after
-   which nothing is written under the key. In
+   different copy kept with the next key taken; the same string found under
+   a later key and nothing more written; and the copy refused, after which
+   nothing is written under the key. In
    `libs/features/machinery-data-access`:
    `order-machinery.ts` and `ReplayStore` with `withPersistedState` under
    `dotln-angular.machinery.replay` and that setting, the snapshot loads,
@@ -750,8 +758,9 @@ disposable entry; `docs/evidence/WO-016/`.
 13. The first pair (A slots above a horizontal strip, B slots beside a
     vertical one) rendered at about 2080 by 1460 and 360 and read at 3840 by
     1620; the rounds, and how they stood at handoff; the implementation that
-    did not ship removed with its record. Check: criterion 11's comparisons
-    and decisions.
+    did not ship removed with its record, criterion 11's `grep` run first
+    where the two shared a symbol. Check: criterion 11's comparisons and
+    decisions.
 14. e2e: `apps/dotln-e2e/src/machinery-replay.spec.ts` with criterion 7's
     cases; the menu tests of `sub-apps.spec.ts` read the Replay link;
     `storybook.spec.ts` gains the new stories; the whole-page visual
@@ -787,8 +796,8 @@ disposable entry; `docs/evidence/WO-016/`.
     `docs/final-reviews/WO-016/`. This order's branch changes
     `dotln.config.json`, so its records publish takes the route's
     changed-identity case: the review session runs `npm test -- --review`
-    in the launchpad order worktree and binds the row to its review before
-    it publishes.
+    in the launchpad order worktree, binds the row to its review with the
+    route's command and commits that correction before it publishes.
 
 **Preflight:** in the target worktree `npx nx format:check`,
 `npx nx run-many -t lint test build`, `npm run lint:fixtures`,
@@ -899,33 +908,34 @@ target gate plain and review once each.
    confirms only matching orders are shown. A storage round trip keeps
    an applied idea on its selected occupant and beat after an order switch.
    A form test confirms an oversized idea stays editable and unapplied.
-
-   The persisted-state spec asserts every key written starts with
-   `dotln-angular.machinery.replay` and no other storage, cookie or network
-   write occurs except the sink post when `ideaSinkUrl` is set, a spec with
-   that post failing asserts the dropped idea is applied and persisted and
-   one `errorEvents.httpFailed` dispatched.
-
-   A spec seeding
-   `dotln-angular.machinery.replay` with a value that does not parse asserts
-   the shelf renders empty with a line saying a saved state could not be
-   read, the strip renders, the unreadable value is kept under
-   `dotln-angular.machinery.replay.unreadable` and a later save leaves it
-   there; a spec with that key already holding another string asserts it
-   is left as it was and the copy is under
-   `dotln-angular.machinery.replay.unreadable.2`; a spec whose fake storage
-   refuses the write of the copy asserts that, after an idea is applied,
-   the stored value under `dotln-angular.machinery.replay` is the one
-   seeded, no write under that key was made, and the shelf says nothing is
-   being saved; a spec seeding that key with JSON that parses and that
-   `restore` rejects, an applied idea among it, asserts what the first of
-   these does, the seeded bytes under
-   `dotln-angular.machinery.replay.unreadable` and still there after a
-   later save, and, with the copy's write refused, the seeded value still
-   under the key after an idea is applied.
-
-   `grep -rlE "from 'node:|from \"node:|require\(" libs/shared/records/src libs/shared/replay/src libs/features/machinery/src libs/features/machinery-data-access/src --include='*.ts' | grep -v spec`
-   prints nothing.
+   - The persisted-state spec asserts every key written starts with
+     `dotln-angular.machinery.replay` and no other storage, cookie or network
+     write occurs except the sink post when `ideaSinkUrl` is set, a spec with
+     that post failing asserts the dropped idea is applied and persisted and
+     one `errorEvents.httpFailed` dispatched.
+   - A spec seeding `dotln-angular.machinery.replay` with a value that does
+     not parse asserts the shelf renders empty with a line saying a saved
+     state could not be read, the strip renders, the unreadable value is kept
+     under `dotln-angular.machinery.replay.unreadable` and a later save leaves
+     it there.
+   - A spec with `dotln-angular.machinery.replay.unreadable` already holding
+     another string asserts it is left as it was and the copy is under
+     `dotln-angular.machinery.replay.unreadable.2`; a spec seeded as that one
+     leaves storage, another string under `.unreadable` and the value's own
+     under `.unreadable.2`, and loaded again before any save asserts that no
+     third key is written and that a later save goes through.
+   - A spec whose fake storage refuses the write of the copy asserts that,
+     after an idea is applied, the stored value under
+     `dotln-angular.machinery.replay` is the one seeded, no write under that
+     key was made, and the shelf says nothing is being saved.
+   - A spec seeding `dotln-angular.machinery.replay` with JSON that parses and
+     that `restore` rejects, an applied idea among it, asserts what the spec
+     of the value that does not parse asserts, the seeded bytes under
+     `dotln-angular.machinery.replay.unreadable` and still there after a later
+     save, and, with the copy's write refused, the seeded value still under
+     the key after an idea is applied.
+   - `grep -rlE "from 'node:|from \"node:|require\(" libs/shared/records/src libs/shared/replay/src libs/features/machinery/src libs/features/machinery-data-access/src --include='*.ts' | grep -v spec`
+     prints nothing.
 7. `npx nx e2e dotln-e2e` exits 0 and includes, in
    `apps/dotln-e2e/src/machinery-replay.spec.ts`: sixteen beat buttons, four
    role slots and the operator figure on `/machinery/replay`; the executor
@@ -987,18 +997,19 @@ target gate plain and review once each.
     operator declined, or the word that ended them without a pick, with that
     round's pair; or, where a pair went unanswered by handoff, the first or a
     later one, that pair and the times it was presented.
-
-    In each case the decisions name the candidate that shipped, the last one
-    picked or A where none was, and what was removed: each file only the
-    removed implementation used, where it had one, on which `ls` prints
-    nothing; the removed implementation's own component, function or class by
-    its name, where it had one, for which `grep -rn "<name>" libs apps` prints
-    nothing; and, where the two candidates shared a symbol and differed in a
-    setting, a branch, markup or style declarations, what was removed of those
-    by its text and its file, for which `grep -cF "<text>" <file>` prints 0
-    where
-    `git show <the commit before the removal>:<file> | grep -cF "<text>"`
-    prints at least 1.
+    - In each case the decisions name the candidate that shipped, the last one
+      picked or A where none was, and what was removed: each file only the
+      removed implementation used, where it had one, on which `ls` prints
+      nothing; and the removed implementation's own component, function or
+      class by its name, where it had one, for which
+      `grep -rn "<name>" libs apps` prints nothing.
+    - Where the two candidates shared a symbol and differed in a setting, a
+      branch, markup or style declarations, the decisions name what was
+      removed of those by its text and its file, for which
+      `grep -cF "<text>" <file>` prints 0 after the removal and printed at
+      least 1 before it: no commit holds the rejected text, so the executor
+      runs that command in the working tree before it removes anything and
+      keeps both outputs in `removal.txt` beside `comparisons.md`.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-016/README.md`, `design/`, `docs/evidence/WO-016/walkthrough.md` and its screenshots, and `docs/evidence/WO-016/host-qualification.md`.
 

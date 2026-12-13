@@ -59,7 +59,11 @@ work and follows a second work's, the rounds criterion names what was
 removed, and the publish steps and the dependency check are cited from the
 profile. A second round then added: criterion 4 applies the query of a work
 that has no study, and the rounds criterion admits a removed setting or
-declaration where the candidates shared a symbol.
+declaration where the candidates shared a symbol. The third round then added:
+criterion 4's case for a work with no study opens the routed page, where the
+query is bound; what a round removed from a shared symbol is shown from the
+working tree before and after the removal; and each criterion's later
+paragraphs are rows of its first block, the text the lifecycle binds.
 **Depends on:** WO-019 merged (hard: the catalog as something to read, the
 shelf, the contents and the addressable reading this order makes findable;
 merged as DotLn-Angular #8, released as `DotLn Angular v0.5.0`). WO-024
@@ -327,7 +331,8 @@ screenshots; the documents.
     2080 by 1460 and 360 with 3840 by 1620 beside; the rounds, or the
     record of what the operator did instead, as the Design states; the
     other implementation removed with its record under
-    `docs/evidence/WO-044/design/`. Check:
+    `docs/evidence/WO-044/design/`, criterion 9's `grep` run first where the
+    two shared a symbol. Check:
     `grep -c "Round" docs/evidence/WO-044/design/comparisons.md` is at
     least 1.
 13. `libs/features/tools/src/lib/containers/tools-home/tools-home.ts`: each
@@ -337,8 +342,9 @@ screenshots; the documents.
     loads. Check: `npx nx test tools` exits 0.
 14. `libs/features/tools/src/lib/containers/catalog-page/catalog-page.ts`:
     the `work` input and its one-time arrival as the Design states;
-    `catalog-page.spec.ts` covers a known slug, an unknown one and an
-    addressed reading. Check: `npx nx test tools` exits 0.
+    `catalog-page.spec.ts` covers a known slug, an unknown one, an addressed
+    reading and a work the catalog has that has no study (criterion 4).
+    Check: `npx nx test tools` exits 0.
 15. `libs/features/tools/src/lib/mappers/study-mapper.ts`, `mapStudy`: the
     studied set as a parameter and `studied` on each nearby concept
     (`StudyView.nearby` in `src/lib/types.ts`); `study-mapper.spec.ts` gains
@@ -450,13 +456,13 @@ screenshots; the documents.
    nothing: opened with empty storage it shows no work chosen, and opened
    after AI for Games was chosen it keeps that choice; and that `/tools` still
    requests no work's chunk (the existing `tools-aifg` assertion holds).
-
-   All six shipped works have studies, so a spec of the catalog page's facade
-   over the catalog test kit (`npx nx test tools`) adds the work that has
-   none: the `work` query naming the kit's Gödel, Escher, Bach, a work with a
-   row and no study, applied with AI for Games the stored choice, chooses that
-   work and shows its contents, so the query is read against the catalog's
-   works and not the studied ones.
+   - All six shipped works have studies, so a case in `catalog-page.spec.ts`,
+     the routed page over the tools test kit (`npx nx test tools`), adds the
+     work that has none: opened at `/tools/catalog` with the `work` query
+     naming the kit's Gödel, Escher, Bach, a work with a row and no study, and
+     with AI for Games the stored choice, the page shows that work chosen and
+     its contents, so the query is read where the page binds it and against
+     the catalog's works, not the studied ones.
 5. **Studied counts in the contents.** `reading.spec.ts` asserts that
    `contentsFor` with a studied set gives each chapter and section the
    number of its rows in the set. The e2e, for each work the summary lists,
@@ -500,17 +506,19 @@ screenshots; the documents.
    the round the operator declined, or the word that ended them without a
    pick, with that round's pair; or, where a pair went unanswered by handoff,
    the first or a later one, that pair and the times it was presented.
-
-   In each case the decisions name the candidate that shipped, the last one
-   picked or A where none was, and what was removed: each file only the
-   removed implementation used, where it had one, on which `ls` prints
-   nothing; the removed implementation's own component, function or class by
-   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
-   nothing; and, where the two candidates shared a symbol and differed in a
-   setting, a branch, markup or style declarations, what was removed of those
-   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
-   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
-   prints at least 1.
+   - In each case the decisions name the candidate that shipped, the last one
+     picked or A where none was, and what was removed: each file only the
+     removed implementation used, where it had one, on which `ls` prints
+     nothing; and the removed implementation's own component, function or
+     class by its name, where it had one, for which
+     `grep -rn "<name>" libs apps` prints nothing.
+   - Where the two candidates shared a symbol and differed in a setting, a
+     branch, markup or style declarations, the decisions name what was removed
+     of those by its text and its file, for which `grep -cF "<text>" <file>`
+     prints 0 after the removal and printed at least 1 before it: no commit
+     holds the rejected text, so the executor runs that command in the working
+     tree before it removes anything and keeps both outputs in `removal.txt`
+     beside `comparisons.md`.
 10. **Baselines.** `npx nx e2e-visual dotln-e2e` exits 0 with baselines of
     `/tools/studied` at 360, 768 and 1440, and every baseline under
     `apps/dotln-e2e/src/visual-baselines/` that differs from the integrated
