@@ -40,7 +40,9 @@ v1.4.0 and stops an executor until a pass re-pins them. The pass's reviews
 then added: WO-035 as a typed dependency, with a statement shown as data
 no longer an alternative and a case that reads one through the translator;
 the rounds criterion naming what was removed; and the publish steps and the
-dependency check cited from the profile.
+dependency check cited from the profile. A second round then added: the rounds
+criterion admits a removed setting or declaration where the candidates shared
+a symbol.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the
 Machinery menu group; DotLn-Angular #6, in the base). WO-035 (hard: it
 lands the registration that puts mined text through the message system,
@@ -321,16 +323,22 @@ target gate plain and review once each.
    first pair (A by role, B by mechanism) at about 2080 by 1460 and 360 and
    every later pair, and the decisions file keeps every pick the operator
    made, round one's included, and how the rounds stood at handoff, which is
-   one of these: the operator's word that ended them; the operator's word
-   that delayed them; the round the operator declined, or the word that
-   ended them without a pick, with that round's pair; or, where a pair went
-   unanswered by handoff, the first or a later one, that pair and the times
-   it was presented. In each case the decisions name the candidate that
-   shipped, the last one picked or A where none was, and what was removed:
-   each file only the removed implementation used, where it had one, on
-   which `ls` prints nothing, and the removed implementation's own
-   component, function or class by its name, for which
-   `grep -rn "<name>" libs apps` prints nothing.
+   one of these: the operator's word that ended them; the operator's word that
+   delayed them; the round the operator declined, or the word that ended them
+   without a pick, with that round's pair; or, where a pair went unanswered by
+   handoff, the first or a later one, that pair and the times it was
+   presented.
+
+   In each case the decisions name the candidate that shipped, the last one
+   picked or A where none was, and what was removed: each file only the
+   removed implementation used, where it had one, on which `ls` prints
+   nothing; the removed implementation's own component, function or class by
+   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
+   nothing; and, where the two candidates shared a symbol and differed in a
+   setting, a branch, markup or style declarations, what was removed of those
+   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
+   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
+   prints at least 1.
 10. `node scripts/target-gate.mjs WO-046 --review` records a passing row for
     every declared command with no tracked-byte mutation, and
     `npm run test:docs` passes in the launchpad order worktree; the

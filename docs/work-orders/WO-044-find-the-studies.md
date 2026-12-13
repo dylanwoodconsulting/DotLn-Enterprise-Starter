@@ -57,7 +57,9 @@ verified written as a named step of the verification (WO-024-D031). The
 pass's reviews then added: criterion 4 holds each work's link to its own
 work and follows a second work's, the rounds criterion names what was
 removed, and the publish steps and the dependency check are cited from the
-profile.
+profile. A second round then added: criterion 4 applies the query of a work
+that has no study, and the rounds criterion admits a removed setting or
+declaration where the candidates shared a symbol.
 **Depends on:** WO-019 merged (hard: the catalog as something to read, the
 shelf, the contents and the addressable reading this order makes findable;
 merged as DotLn-Angular #8, released as `DotLn Angular v0.5.0`). WO-024
@@ -436,18 +438,25 @@ screenshots; the documents.
    prints nothing; and criterion 2's case takes its works and ids from the
    summary alone, so a batch that has landed, as WO-024's studies have, or
    one that lands before verification is asserted by the same case.
-4. **Each work links into it.** The e2e asserts that every work on `/tools`
-   is a link whose `work` parameter is that work's slug in the catalog
-   summary; that following AI for Games' link opens the catalog page at
+4. **Each work links into it.** The e2e asserts that every work on `/tools` is
+   a link whose `work` parameter is that work's slug in the catalog summary;
+   that following AI for Games' link opens the catalog page at
    `/tools/catalog` with AI for Games chosen on the shelf (`aria-current`),
    its contents shown and its studied concepts listed in the reading area;
    that the browser's Back then returns to `/tools`; that a second work's
-   link, followed with AI for Games the stored choice, opens the catalog
-   page with that second work chosen and its contents shown; that
+   link, followed with AI for Games the stored choice, opens the catalog page
+   with that second work chosen and its contents shown; that
    `/tools/catalog?work=` with a slug the catalog does not have changes
    nothing: opened with empty storage it shows no work chosen, and opened
-   after AI for Games was chosen it keeps that choice; and that `/tools` still requests no work's
-   chunk (the existing `tools-aifg` assertion holds).
+   after AI for Games was chosen it keeps that choice; and that `/tools` still
+   requests no work's chunk (the existing `tools-aifg` assertion holds).
+
+   All six shipped works have studies, so a spec of the catalog page's facade
+   over the catalog test kit (`npx nx test tools`) adds the work that has
+   none: the `work` query naming the kit's Gödel, Escher, Bach, a work with a
+   row and no study, applied with AI for Games the stored choice, chooses that
+   work and shows its contents, so the query is read against the catalog's
+   works and not the studied ones.
 5. **Studied counts in the contents.** `reading.spec.ts` asserts that
    `contentsFor` with a studied set gives each chapter and section the
    number of its rows in the set. The e2e, for each work the summary lists,
@@ -483,20 +492,25 @@ screenshots; the documents.
    768, 1440, about 2080 by 1460 and 3840 by 1620.
 9. **The design rounds, whatever the operator did (WS-001 rule 25;
    WO-024-D027).** `docs/evidence/WO-044/design/comparisons.md` records the
-   first pair (A the works side by side, B one after another), each
-   rendered at about 2080 by 1460 and 360 with 3840 by 1620 beside, and
-   every later pair, and the decisions file keeps every pick the operator
-   made, round one's included, and how the rounds stood at handoff, which
-   is one of these: the operator's word that ended them; the operator's
-   word that delayed them; the round the operator declined, or the word
-   that ended them without a pick, with that round's pair; or, where a pair
-   went unanswered by handoff, the first or a later one, that pair and the
-   times it was presented. In each case the decisions name the candidate
-   that shipped, the last one picked or A where none was, and what was
-   removed: each file only the removed implementation used, where it had
-   one, on which `ls` prints nothing, and the removed implementation's own
-   component, function or class by its name, for which
-   `grep -rn "<name>" libs apps` prints nothing.
+   first pair (A the works side by side, B one after another), each rendered
+   at about 2080 by 1460 and 360 with 3840 by 1620 beside, and every later
+   pair, and the decisions file keeps every pick the operator made, round
+   one's included, and how the rounds stood at handoff, which is one of these:
+   the operator's word that ended them; the operator's word that delayed them;
+   the round the operator declined, or the word that ended them without a
+   pick, with that round's pair; or, where a pair went unanswered by handoff,
+   the first or a later one, that pair and the times it was presented.
+
+   In each case the decisions name the candidate that shipped, the last one
+   picked or A where none was, and what was removed: each file only the
+   removed implementation used, where it had one, on which `ls` prints
+   nothing; the removed implementation's own component, function or class by
+   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
+   nothing; and, where the two candidates shared a symbol and differed in a
+   setting, a branch, markup or style declarations, what was removed of those
+   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
+   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
+   prints at least 1.
 10. **Baselines.** `npx nx e2e-visual dotln-e2e` exits 0 with baselines of
     `/tools/studied` at 360, 768 and 1440, and every baseline under
     `apps/dotln-e2e/src/visual-baselines/` that differs from the integrated

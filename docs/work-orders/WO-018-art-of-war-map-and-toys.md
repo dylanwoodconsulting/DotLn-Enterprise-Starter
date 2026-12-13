@@ -102,7 +102,9 @@ in the operator's form, and the draft at verified is a named step of the
 verification (WO-024-D031). The pass's reviews then added: criterion 1
 opens three toys and reads an unresolved tool's label on whichever toy
 names it, the rounds criterion names what was removed, and the publish
-steps and the dependency check are cited from the profile.
+steps and the dependency check are cited from the profile. A second round then
+added: the rounds criterion admits a removed setting or declaration where the
+candidates shared a symbol.
 **Depends on:** WO-014 merged (hard: the `Tool` schema and the catalog the
 toys' tools resolve against); WO-019 merged (hard: the reading a toy's tools
 link into, the Tools home and the catalog check as it leaves them; the
@@ -586,19 +588,24 @@ once each.
 8. **The design rounds, whatever the operator did (WS-001 rule 25;
    WO-024-D027).** `docs/evidence/WO-018/design/comparisons.md` records the
    first pair (A grouped by the run's five purposes, B one list in the run's
-   rank order) at about 2080 by 1460 and at 360 and every later pair, and
-   the decisions file keeps every pick the operator made, round one's
-   included, and how the rounds stood at handoff, which is one of these:
-   the operator's word that ended them; the operator's word that delayed
-   them; the round the operator declined, or the word that ended them
-   without a pick, with that round's pair; or, where a pair went unanswered
-   by handoff, the first or a later one, that pair and the times it was
-   presented. In each case the decisions name the candidate that shipped,
-   the last one picked or A where none was, and what was removed: each file
-   only the removed implementation used, where it had one, on which `ls`
-   prints nothing, and the removed implementation's own component, function
-   or class by its name, for which `grep -rn "<name>" libs apps` prints
-   nothing.
+   rank order) at about 2080 by 1460 and at 360 and every later pair, and the
+   decisions file keeps every pick the operator made, round one's included,
+   and how the rounds stood at handoff, which is one of these: the operator's
+   word that ended them; the operator's word that delayed them; the round the
+   operator declined, or the word that ended them without a pick, with that
+   round's pair; or, where a pair went unanswered by handoff, the first or a
+   later one, that pair and the times it was presented.
+
+   In each case the decisions name the candidate that shipped, the last one
+   picked or A where none was, and what was removed: each file only the
+   removed implementation used, where it had one, on which `ls` prints
+   nothing; the removed implementation's own component, function or class by
+   its name, where it had one, for which `grep -rn "<name>" libs apps` prints
+   nothing; and, where the two candidates shared a symbol and differed in a
+   setting, a branch, markup or style declarations, what was removed of those
+   by its text and its file, for which `grep -cF "<text>" <file>` prints 0
+   where `git show <the commit before the removal>:<file> | grep -cF "<text>"`
+   prints at least 1.
 9. **Build.** `npx nx build dotln --configuration=production` exits 0 within
    the declared budgets with the toy pages and the toys chunk lazy under
    Tools, `npm run check:bundle` passes, and `package.json`'s

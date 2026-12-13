@@ -86,7 +86,10 @@ start cell's place in the trace, the added numbers written only where a
 search asks for them, criterion 3's numbers written out and its cell pushed
 twice, the catalog page's three baselines, the rounds criterion naming what
 was removed, and the publish steps and the dependency check cited from the
-profile.
+profile. A second round then added: the record check reads a version 2
+record's messages before it compares steps with blocks, with a case that shows
+it, and the rounds criterion admits a removed setting or declaration where the
+candidates shared a symbol.
 **Depends on:** WO-036 merged (hard: `pathfinding.ts` and `graph.ts`, which
 the builder runs, the wall avoidance and head-on policy the two avoidance
 studies demonstrate, and the inspector this order extends). WO-040 merged
@@ -249,17 +252,21 @@ its height. The two avoidance studies' presentation modules and model specs,
   family loads with the study that reads it, in the study's lazy chunk.
 - **The record's version step.** The v1 schema's family enum and
   `visualFamilies` are closed, so `grid` is a shape change and a new version
-  (catalog rules: a change after shipping is a new schema version; WS-002
-  rule 7). `concept-study-v2.schema.json` is v1 with `grid` added to the
-  enum and `concept-study-v2` as the schema's constant, and nothing else
-  changed; `ConceptStudy.schema` admits both literals; `catalog-loader.ts`,
-  `check-studies.mjs` (its validator map and its rule on shipped records)
-  and the catalog test kit's record builder accept v1 and v2; a record that
-  names `grid` is v2, a v1 record is read unchanged, and a batch drawn by a
-  v1 family may keep writing v1; the v0 and v1 schemas stay byte-identical;
-  and the record check's negative control refuses a v1 record that names
-  `grid` and admits the same record as v2. WO-024's `relations` needs no
-  version: v1 already names it.
+  (catalog rules: a change after shipping is a new schema version; WS-002 rule
+  7).
+
+  `concept-study-v2.schema.json` is v1 with `grid` added to the enum and
+  `concept-study-v2` as the schema's constant, and nothing else changed;
+  `ConceptStudy.schema` admits both literals; `catalog-loader.ts`,
+  `check-studies.mjs` (its validator map, its rule on shipped records and
+  `studyProblems`, which at the base reads a record's messages for v1 alone
+  and would otherwise compare a v2 record's keys, not its text, with its
+  mechanism's steps) and the catalog test kit's record builder accept v1 and
+  v2; a record that names `grid` is v2, a v1 record is read unchanged, and a
+  batch drawn by a v1 family may keep writing v1; the v0 and v1 schemas stay
+  byte-identical; and the record check's negative control refuses a v1 record
+  that names `grid` and admits the same record as v2. WO-024's `relations`
+  needs no version: v1 already names it.
 - **The A* study.** One record, A* (`aifg-a:222`), as v2: its intuition and
   situation, one example (a small grid with a wall between start and goal),
   the mechanism's steps matched to the ordinary pseudocode's blocks,
@@ -364,7 +371,9 @@ baselines;
 2. `libs/shared/catalog/src/schema/concept-study-v2.schema.json`, with
    `visualFamilies` and `ConceptStudy` in `libs/shared/models/src/lib/concept-study.ts`,
    `libs/shared/catalog/src/lib/catalog-loader.ts`,
-   `tools/scripts/catalog/check-studies.mjs`,
+   `tools/scripts/catalog/check-studies.mjs` (the validator map, the rule
+   on shipped records and the reading of a record's messages in
+   `studyProblems`),
    `tools/scripts/catalog/check-study-messages.mjs` (it refuses every schema
    but `concept-study-v1` today, and `i18n:check` runs it first) and the
    record builder in
@@ -372,7 +381,11 @@ baselines;
    and v2, the message check validating a v2 record's messages as it does a
    v1 record's. Check: `npm run studies:check` exits 0; on a scratch copy of the
    studies directory a v1 record naming `grid` is refused and the same
-   record as v2 admitted (recorded with both exit codes); `npx nx test
+   record as v2 admitted (recorded with both exit codes); a case in
+   `tools/studies.test.mjs` gives `studyProblems` a v2 record with its
+   messages whole, which reports nothing, and with one block of its
+   ordinary pseudocode taken out of its message, which reports its steps
+   against its blocks; `npx nx test
    catalog`, `npx nx test models` and `npm run test:tooling` exit 0.
 3. `libs/features/tools/src/lib/studies/grid.ts` (`gridModel`), the
    `GridStudyModel` member and `ticksOf` in `study-model.ts`. Extend the
@@ -541,7 +554,12 @@ once each.
    A* record as `concept-study-v2` and every other as the version it
    declares; on a scratch copy it refuses a v1 record naming `grid` and
    admits the same record as v2 (both exit codes recorded in the evidence
-   README); `git diff --quiet <latest integrated main> --
+   README); step 2's case in `tools/studies.test.mjs` passes
+   (`npm run test:tooling`), in which `studyProblems` reads a v2 record's
+   text as it reads a v1 record's: with its messages whole it reports
+   nothing, and with one block of its ordinary pseudocode, which has more
+   than one, taken out of its message it reports the steps against the
+   blocks; `git diff --quiet <latest integrated main> --
    libs/shared/catalog/src/schema/concept-study-v0.schema.json
    libs/shared/catalog/src/schema/concept-study-v1.schema.json` exits 0; and
    `npx nx test catalog` passes with the loader serving the A* record.
@@ -590,19 +608,26 @@ once each.
    it, the catalog page's three among them for the shelf's count.
 10. **The design rounds, whatever the operator did (WS-001 rule 25;
     WO-024-D027).** `docs/evidence/WO-045/design/comparisons.md` records the
-    first pair (A numbers in cells, B tone alone) at about 2080 by 1460 and
-    at 360 and every later pair, and the decisions file keeps every pick the
-    operator made, round one's included, and how the rounds stood at
-    handoff, which is one of these: the operator's word that ended them; the
-    operator's word that delayed them; the round the operator declined, or
-    the word that ended them without a pick, with that round's pair; or,
-    where a pair went unanswered by handoff, the first or a later one, that
-    pair and the times it was presented. In each case the decisions name
-    the candidate that shipped, the last one picked or A where none was, and
-    what was removed: each file only the removed implementation used, where
-    it had one, on which `ls` prints nothing, and the removed
-    implementation's own component, function or class by its name, for
-    which `grep -rn "<name>" libs apps` prints nothing.
+    first pair (A numbers in cells, B tone alone) at about 2080 by 1460 and at
+    360 and every later pair, and the decisions file keeps every pick the
+    operator made, round one's included, and how the rounds stood at handoff,
+    which is one of these: the operator's word that ended them; the operator's
+    word that delayed them; the round the operator declined, or the word that
+    ended them without a pick, with that round's pair; or, where a pair went
+    unanswered by handoff, the first or a later one, that pair and the times
+    it was presented.
+
+    In each case the decisions name the candidate that shipped, the last one
+    picked or A where none was, and what was removed: each file only the
+    removed implementation used, where it had one, on which `ls` prints
+    nothing; the removed implementation's own component, function or class by
+    its name, where it had one, for which `grep -rn "<name>" libs apps` prints
+    nothing; and, where the two candidates shared a symbol and differed in a
+    setting, a branch, markup or style declarations, what was removed of those
+    by its text and its file, for which `grep -cF "<text>" <file>` prints 0
+    where
+    `git show <the commit before the removal>:<file> | grep -cF "<text>"`
+    prints at least 1.
 11. `npx nx build dotln --configuration=production` exits 0 within the
     declared budgets, `npm run check:bundle` passes with the `grid` family
     and the A* study in lazy chunks, and `package.json`'s `dependencies`

@@ -81,7 +81,11 @@ says plainly that the copyright guard is self-attested, the reading's
 maxim and the work colours are stated as accepted without a pair (rule
 25), the title is in the operator's form, and the draft at verified is a
 named step of the verification (WO-024-D031). The pass's reviews then
-added: the publish steps and the dependency check cited from the profile.
+added: the publish steps and the dependency check cited from the profile. A
+second round then added: a work whose chunk does not load fails by itself on
+the catalog page, which criterion 4 reads through the page and not the loader
+alone, and the data spec validates each checkpoint under the version it
+declares.
 **Depends on:** WO-018 (hard: the toy shelf, the `toy-v0` record with its
 `this-app` branch, the `toys` message scope and `toys:check`, to which this
 order adds six records); WO-035 (hard: the mined text's path to the screen,
@@ -238,6 +242,21 @@ adding a work or a visible field to it takes, is unknown until it merges.
   any other checkpoint, the six toy sources' included, since four of them
   are works in copyright, and the tooling test proves the refusal with a
   toy-source checkpoint given one.
+- **A work that does not load fails alone.** At the base the catalog page asks
+  the loader for every work at once (`CatalogStore` calls `load()` with no
+  work, `catalog-store.ts` line 146), the loader's answer fails when any one
+  chunk does, and `loadFailure` then empties the page's rows. With thirteen
+  works one chunk that does not arrive would close the catalog for all of
+  them.
+
+  So the whole-catalog load settles each work by itself: the loader gives the
+  rows of the works that loaded and names the works that did not, the store
+  keeps those rows, and a work that did not load shows on the catalog page as
+  WO-035 has a work whose scope lacks a message show: its place on the shelf
+  kept, its failure alert with Try again where its contents and reading would
+  be, and its rows left out of the lists that span works, with the line that
+  says so. Try again loads that work alone. A failed summary, and the scene's
+  toolbox, which asks for one work, behave as they do at the base.
 - **Typing and joining.** One classifier with WO-014's brief (the
   launchpad's `docs/evidence/WO-014/fan-out.md` §Classifier brief) over the
   map's rows writes `tools-artofwar.json`; `node
@@ -394,12 +413,22 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    over the text prints the recorded digest.
 4. The contract and the tools: `tool-v2.schema.json`; `Tool` and
    `CatalogCheckpoint` in `libs/shared/models/src/lib/toolbox.ts`; the
-   loader's version check; in `check-catalog.mjs` the per-version
+   loader's version check and its whole-catalog load, which settles each
+   work by itself, with `CatalogStore` keeping the rows that loaded and
+   the works that did not and the catalog page showing such a work as the
+   Design states; `catalog-data.spec.ts`, which at the base asserts every
+   checkpoint `tool-v1` and compiles that schema alone, made to hold the
+   eight earlier checkpoints to `tool-v1` and to validate each
+   checkpoint's rows under the schema of the version it declares.
+
+   In `check-catalog.mjs` the per-version
    validation, the batch table's root and public-work kind with its label,
    the repository map comparison; in `join-maps.mjs` the repository root,
    a row's `maxim` carried, each checkpoint's version kept, and
    `--batch <name>`; in `report.mjs`
-   each work's typed rows by kind; tooling tests in `tools/catalog.test.mjs`
+   each work's typed rows by kind; the `scripts.md` rows.
+
+   Tooling tests in `tools/catalog.test.mjs`
    and `tools/catalog-join.test.mjs` (a `tool-v1` row with `maxim` refused
    and a `tool-v2` one admitted; a public-work checkpoint with `maps: []`
    admitted and one holding a map row refused; a map batch with no maps
@@ -411,10 +440,13 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    Check each checkpoint against the bytes its batch actually reads. Keep
    eleven historical maps and add this repository map and six zero-map
    batches; every `maxim` of a repository map found verbatim in
-   the text beside it, and a scratch copy with one maxim altered refused);
-   the `scripts.md` rows. Check: `npm run test:tooling` and
-   `npm run check:scripts` exit 0, and `npm run catalog:check` exits 0 over
-   the unchanged eight.
+   the text beside it, and a scratch copy with one maxim altered refused).
+
+   Check: `npm run test:tooling` and
+   `npm run check:scripts` exit 0, `npm run catalog:check` exits 0 over
+   the unchanged eight, and `npx nx test catalog` and `npx nx test tools`
+   exit 0 with criterion 4's loading case, an existing work's chunk made
+   to reject.
 5. The mapper brief in `fan-out.md` (the row schema, the maxim rule, the
    chapter split, the house rules). The two mappers produce the rows, merged
    into `libs/shared/catalog/src/maps/art-of-war.jsonl`; the `artofwar`
@@ -570,24 +602,26 @@ target gate plain and review once each.
    records the text's source, URL, retrieval date and SHA-256, equal to
    `shasum -a 256` over that file, and the critic's sampled rows with their
    disposition.
-4. **Typing and the contract.** `npm run catalog:report` lists `artofwar`
-   with its scene type and its typed rows by transform kind, each kind a
-   member of `TransformKind`; `git diff --exit-code <the integrated base>
-   -- libs/shared/catalog/src/data/tools-aifg-a.json
-   libs/shared/catalog/src/data/tools-aifg-b.json
-   libs/shared/catalog/src/data/tools-eip.json
-   libs/shared/catalog/src/data/tools-poeaa.json
-   libs/shared/catalog/src/data/tools-rxjs-core.json
-   libs/shared/catalog/src/data/tools-rxjs-patterns.json
-   libs/shared/catalog/src/data/tools-geb.json
-   libs/shared/catalog/src/data/tools-tt.json
-   libs/shared/catalog/src/schema/tool-v1.schema.json` exits 0 on the
-   candidate; and step 4's tooling tests pass, so a `tool-v1` row with a
-   `maxim`, a public-work checkpoint holding a map row, a map batch with no
-   maps and a repository map that differs from its checkpoint are each
-   refused, and `--batch artofwar` reads no research run directory. A catalog
-   loading test makes one new work chunk unavailable, then opens a healthy
-   v1 work through the same loader. Its reading still renders.
+4. **Typing and the contract.** `npm run catalog:report` lists `artofwar` with
+   its scene type and its typed rows by transform kind, each kind a member of
+   `TransformKind`;
+   `git diff --exit-code <the integrated base> -- libs/shared/catalog/src/data/tools-aifg-a.json libs/shared/catalog/src/data/tools-aifg-b.json libs/shared/catalog/src/data/tools-eip.json libs/shared/catalog/src/data/tools-poeaa.json libs/shared/catalog/src/data/tools-rxjs-core.json libs/shared/catalog/src/data/tools-rxjs-patterns.json libs/shared/catalog/src/data/tools-geb.json libs/shared/catalog/src/data/tools-tt.json libs/shared/catalog/src/schema/tool-v1.schema.json`
+   exits 0 on the candidate; and step 4's tooling tests pass, so a `tool-v1`
+   row with a `maxim`, a public-work checkpoint holding a map row, a map batch
+   with no maps and a repository map that differs from its checkpoint are each
+   refused, and `--batch artofwar` reads no research run directory.
+
+   With one work's chunk rejecting, a new work's at the candidate, the catalog
+   page's facade over the real store and loader (`npx nx test tools`) shows a
+   healthy `tool-v1` work's contents and reading, shows the failed work's
+   alert with Try again in its place on the shelf, and after Try again with
+   the chunk resolving shows that work's contents; at the integrated base,
+   with one work's chunk rejecting, the same page shows its failure alone, and
+   both arms are recorded.
+
+   `catalog-data.spec.ts` (`npx nx test catalog`) holds the eight earlier
+   checkpoints to `tool-v1` and validates each checkpoint's rows under the
+   schema of the version it declares, each new one `tool-v2`.
 5. **The six toys and their tools.** `npm run toys:check` exits 0 over the
    shelf's records, six of origin `this-app`, one for each of `meadows`,
    `pirsig`, `poincare`, `gladwell`, `taleb` and `fives`, each with a scene

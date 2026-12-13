@@ -79,7 +79,10 @@ added: a missing row message fails its own work and no other, a title the
 Tools home cannot read is a visible failure with its retry, the prefix
 criterion opens the scene's two request notices, the check for a `titles`
 map is a tooling case the target's guard admits, and the publish steps and
-the dependency check are cited from the profile.
+the dependency check are cited from the profile. A second round then added:
+the studied page fails one work's group and keeps the others, a link to a
+concept whose title cannot be read stays a link without a name, and criterion
+4 reads both, and a search that spans two works, through their retry.
 **Depends on:** WO-028 merged (hard: the `MessageCatalog` route, the
 `StudyTranslate` boundary and the work-level study catalogs this order
 extends to the mined rows). WO-023 merged (reference-only: it removed the
@@ -283,23 +286,34 @@ while the mined rows still are one.
   `titles` maps leave the study catalogs, and `check-study-messages.mjs`
   stops requiring them and refuses one that remains.
 - **Fail closed** (D054). `MessageCatalog`'s translator raises on a key that
-  its language's loaded messages lack, under the production configuration
-  as under development, apart from the global missing handler; the
-  facades' failure paths catch it. A study message missing reaches the
-  study's failure state with Try again (`tools.study.failed`). A row
-  message missing fails the work whose scope lacks it and no other: the
-  catalog page keeps its shelf and shows that work's failure alert with
-  Try again where its contents and reading would be, the lists that span
-  works (the search results, the history and the studied list) leave that
-  work's rows out and say so, Try again reads that scope again, and
-  another work and the scene render from their own scopes. In the scene a
-  missing message reaches the rail's failed state with its retry. The
-  reader never sees a
-  key, nor a row's English in place of its message: a missing message is a
-  visible failure (WS-001 rule 9). D054's two cases, an empty study
-  catalog and one without the opened study, each answered 200, become e2e
-  cases; the launchpad's `docs/evidence/WO-028/ver-003/message-attack.mjs`
-  reproduces them at the base.
+  its language's loaded messages lack, under the production configuration as
+  under development, apart from the global missing handler; the facades'
+  failure paths catch it. A study message missing reaches the study's failure
+  state with Try again (`tools.study.failed`).
+
+  A row message missing fails the work whose scope lacks it and no other: the
+  catalog page keeps its shelf and shows that work's failure alert with Try
+  again where its contents and reading would be, the lists that span works
+  (the search results, the history and the studied list) leave that work's
+  rows out and say so, the studied page, which lists the studies by work,
+  shows that work's group as its failure line with Try again and keeps the
+  other groups, Try again reads that scope again, and another work and the
+  scene render from their own scopes.
+
+  A title read from another work's scope fails where it is shown and no
+  further: a study's nearby or next link to a concept of a work whose scope
+  lacks the title stays a link and says, in a message of the page's own, that
+  the concept's name could not be read; the study it stands in is otherwise
+  whole, and the failure and its retry stay with the work whose scope lacks
+  the title.
+
+  In the scene a missing message reaches the rail's failed state with its
+  retry. The reader never sees a key, nor a row's English in place of its
+  message: a missing message is a visible failure (WS-001 rule 9). D054's two
+  cases, an empty study catalog and one without the opened study, each
+  answered 200, become e2e cases; the launchpad's
+  `docs/evidence/WO-028/ver-003/message-attack.mjs` reproduces them at the
+  base.
 - **Checks.** The derivation's spec runs over every row of every bundled
   work and asserts that every listed field present on a row has its key. A
   prefix spec renders the catalog page, the Tools home and the scene page
@@ -388,10 +402,13 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    the `/tools/studied` page that WO-044 creates before this order runs,
    which registers the works it loads
    and builds its list from translated titles, so a direct visit renders no
-   raw row text and a missing title reaches that page's failure state with
-   Try again); builds the shelf, contents, reading, search
+   raw row text, and a work whose scope lacks a title shows there as its
+   own group's failure line with Try again while the other works' groups
+   stay); builds the shelf, contents, reading, search
    results, history, studied list and facets from translated strings; the
-   study's nearby and next titles read the row's title message; a missing
+   study's nearby and next titles read the row's title message, one whose
+   work's scope lacks it rendering as the Design's unnamed link with the
+   study otherwise whole; a missing
    row message fails its own work and no other, as the Design states, and a
    missing study message reaches the study's failure state with Try again.
    Check: `npx nx test tools` exits 0.
@@ -531,15 +548,32 @@ once each.
 4. **A missing message is a visible failure (WS-001 rule 9).** With
    `studyAifg/en.json` answered 200 empty, and answered 200 without the
    opened study, the reading reaches the study's failure state with Try
-   again and no raw key is visible (`npx nx e2e dotln-e2e`); under the test
+   again and no raw key is visible (`npx nx e2e dotln-e2e`).
+
+   Under the test
    language with the opened row's definition removed from its catalog
    scope, the reading reaches the catalog page's failure alert with Try
    again, and neither a raw key nor the row's English definition is visible
-   (`npx nx test tools`); under the test language with the last reading's
+   (`npx nx test tools`).
+
+   Under the test language with the last reading's
    title removed from its catalog scope, the Tools home shows the untitled
    link with its failure line and Try again and neither a raw key nor the
    row's English title, and once the scope has the title Try again names
-   the reading (`npx nx test tools`); `MessageCatalog`'s
+   the reading (`npx nx test tools`).
+
+   Under the test language with one
+   studied title removed from one work's scope, a direct visit to
+   `/tools/studied` lists the other works' groups and shows that work's
+   group as its failure line with Try again, a study whose nearby concept
+   belongs to that work renders whole with that link unnamed in the page's
+   message, and a search whose results span that work and another keeps
+   the other's rows and says that work's are left out; none of the three
+   shows a raw key or the row's English, and once the scope has the title
+   that work's Try again brings back its group and its rows, and the link
+   then names the concept (`npx nx test tools`).
+
+   `MessageCatalog`'s
    spec shows the translator raising on a missing key under the production
    configuration. In the same session, navigate from the failed work to a
    healthy work and then to the Scene. Their texts render from their own

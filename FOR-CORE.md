@@ -325,3 +325,26 @@ and how a second workstream's members are placed, or the sequence carries a
 standing a program reads. Route used: the pass document states each open
 order's standing in prose, keeps the four in their workstream's grouping,
 and cites the owner's direction as the word section 4 leaves to the owner.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the long-paragraph list counts an order's header fields and a workstream's marked block as paragraphs
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+`node scripts/docs-check.mjs` lists each paragraph over 120 words that a
+branch adds or changes in a standing document, for the stage at hand to
+read and to rewrite where it is hard to follow. On this pass's branch it
+listed 111 once the pass had split what it could. Fifteen were the header of
+a work order: the fields from `**Model:**` down to the Objective stand on
+consecutive lines, as the order template writes them, so the parser reads
+them as one paragraph of 428 to 1,247 words, and a pass that changes one
+field is told the whole header is a long paragraph. One was the line a
+workstream keeps between its `dotln-workstream` markers, which is JSON on
+one line and was counted as 572 words. Neither can be written shorter: one
+is the template's form and the other a program's input. Expected: the list
+leaves out a marked block and a run of header fields, or counts each field
+as a paragraph of its own, so that every line it prints is prose a writer
+can act on. Route used: the pass read the list, split the paragraphs that
+held several subjects, and said in its document which of the lines are
+structure.

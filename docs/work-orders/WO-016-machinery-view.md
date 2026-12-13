@@ -95,7 +95,11 @@ the shared feature and to step 8. The pass's reviews then added: what the
 shared feature does when the copy is refused or an earlier copy stands,
 with criterion 6's cases; criterion 3's reading of the role skills where no
 core clone is reachable; the rounds criterion naming what was removed; and
-the publish steps and the dependency check cited from the profile.
+the publish steps and the dependency check cited from the profile. A second
+round then added: criterion 6 seeds a value that parses and the restorer
+rejects, the records publish takes the route's case for a launchpad whose
+identity changed, and the rounds criterion admits a removed setting or
+declaration where the candidates shared a symbol.
 **Depends on:** WO-013 merged (hard: the `/machinery` route and the Machinery
 menu group; DotLn-Angular #6, in the base). WO-046 (hard, sequenced ahead:
 the page at `/machinery` it leaves in place, `libs/features/machinery-data-access`
@@ -465,8 +469,9 @@ slots, select-then-apply, no generated cards, ideas saved to ignored intake.
   `ReplayStore` (SignalStore) loads the selected order's core snapshot with
   WO-007's call state and holds the applied ideas and the shelf with WO-007's
   `withPersistedState({ key: 'machinery.replay', select, restore })` under
-  `dotln-angular.machinery.replay`, a stored value that does not parse moved
-  to `dotln-angular.machinery.replay.unreadable` before anything is written,
+  `dotln-angular.machinery.replay`, a stored value that does not parse, or
+  that parses and `restore` rejects, copied to
+  `dotln-angular.machinery.replay.unreadable` before anything is written,
   so a later save cannot overwrite the operator's ideas, and the shelf saying
   so. At `0f03947` `withPersistedState` calls its `unreadable` option with
   nothing and keeps no copy of the stored string, so the feature gains an
@@ -695,9 +700,11 @@ disposable entry; `docs/evidence/WO-016/`.
    replay` exits 0.
 8. In `libs/shared/data-access`: `with-persisted-state.ts` and `types.ts`
    gain the Design's optional setting, with its cases in
-   `data-access.spec.ts`: the copy written, an earlier and different copy
-   kept with the next key taken, and the copy refused, after which nothing
-   is written under the key. In `libs/features/machinery-data-access`:
+   `data-access.spec.ts`: the copy written, for a value that does not
+   parse and for one that parses and `restore` rejects; an earlier and
+   different copy kept with the next key taken; and the copy refused, after
+   which nothing is written under the key. In
+   `libs/features/machinery-data-access`:
    `order-machinery.ts` and `ReplayStore` with `withPersistedState` under
    `dotln-angular.machinery.replay` and that setting, the snapshot loads,
    its event groups and its testing kit (rule 5). Check: `npx nx test
@@ -777,7 +784,11 @@ disposable entry; `docs/evidence/WO-016/`.
     publish, review and records steps as the profile's route states them (§Publish a change), with the
     branch `feat/order-replay`, the title `:sparkles: Replay a recorded order
     in the machinery view`, `docs/evidence/WO-016/` and
-    `docs/final-reviews/WO-016/`.
+    `docs/final-reviews/WO-016/`. This order's branch changes
+    `dotln.config.json`, so its records publish takes the route's
+    changed-identity case: the review session runs `npm test -- --review`
+    in the launchpad order worktree and binds the row to its review before
+    it publishes.
 
 **Preflight:** in the target worktree `npx nx format:check`,
 `npx nx run-many -t lint test build`, `npm run lint:fixtures`,
@@ -888,11 +899,14 @@ target gate plain and review once each.
    confirms only matching orders are shown. A storage round trip keeps
    an applied idea on its selected occupant and beat after an order switch.
    A form test confirms an oversized idea stays editable and unapplied.
+
    The persisted-state spec asserts every key written starts with
    `dotln-angular.machinery.replay` and no other storage, cookie or network
    write occurs except the sink post when `ideaSinkUrl` is set, a spec with
    that post failing asserts the dropped idea is applied and persisted and
-   one `errorEvents.httpFailed` dispatched, a spec seeding
+   one `errorEvents.httpFailed` dispatched.
+
+   A spec seeding
    `dotln-angular.machinery.replay` with a value that does not parse asserts
    the shelf renders empty with a line saying a saved state could not be
    read, the strip renders, the unreadable value is kept under
@@ -903,7 +917,13 @@ target gate plain and review once each.
    refuses the write of the copy asserts that, after an idea is applied,
    the stored value under `dotln-angular.machinery.replay` is the one
    seeded, no write under that key was made, and the shelf says nothing is
-   being saved; and
+   being saved; a spec seeding that key with JSON that parses and that
+   `restore` rejects, an applied idea among it, asserts what the first of
+   these does, the seeded bytes under
+   `dotln-angular.machinery.replay.unreadable` and still there after a
+   later save, and, with the copy's write refused, the seeded value still
+   under the key after an idea is applied.
+
    `grep -rlE "from 'node:|from \"node:|require\(" libs/shared/records/src libs/shared/replay/src libs/features/machinery/src libs/features/machinery-data-access/src --include='*.ts' | grep -v spec`
    prints nothing.
 7. `npx nx e2e dotln-e2e` exits 0 and includes, in
@@ -960,19 +980,25 @@ target gate plain and review once each.
 11. **The design rounds, whatever the operator did (WS-001 rule 25;
     WO-024-D027).** `docs/evidence/WO-016/design/comparisons.md` records the
     first pair (A slots above a horizontal strip, B slots beside a vertical
-    one) rendered at about 2080 by 1460 and 360 and every later pair, and
-    the decisions file keeps every pick the operator made, round one's
-    included, and how the rounds stood at handoff, which is one of these:
-    the operator's word that ended them; the operator's word that delayed
-    them; the round the operator declined, or the word that ended them
-    without a pick, with that round's pair; or, where a pair went unanswered
-    by handoff, the first or a later one, that pair and the times it was
-    presented. In each case the decisions name the candidate that shipped,
-    the last one picked or A where none was, and what was removed: each file
-    only the removed implementation used, where it had one, on which `ls`
-    prints nothing, and the removed implementation's own component, function
-    or class by its name, for which `grep -rn "<name>" libs apps` prints
-    nothing.
+    one) rendered at about 2080 by 1460 and 360 and every later pair, and the
+    decisions file keeps every pick the operator made, round one's included,
+    and how the rounds stood at handoff, which is one of these: the operator's
+    word that ended them; the operator's word that delayed them; the round the
+    operator declined, or the word that ended them without a pick, with that
+    round's pair; or, where a pair went unanswered by handoff, the first or a
+    later one, that pair and the times it was presented.
+
+    In each case the decisions name the candidate that shipped, the last one
+    picked or A where none was, and what was removed: each file only the
+    removed implementation used, where it had one, on which `ls` prints
+    nothing; the removed implementation's own component, function or class by
+    its name, where it had one, for which `grep -rn "<name>" libs apps` prints
+    nothing; and, where the two candidates shared a symbol and differed in a
+    setting, a branch, markup or style declarations, what was removed of those
+    by its text and its file, for which `grep -cF "<text>" <file>` prints 0
+    where
+    `git show <the commit before the removal>:<file> | grep -cF "<text>"`
+    prints at least 1.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-016/README.md`, `design/`, `docs/evidence/WO-016/walkthrough.md` and its screenshots, and `docs/evidence/WO-016/host-qualification.md`.
 

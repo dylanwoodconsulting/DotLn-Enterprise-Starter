@@ -174,11 +174,14 @@ next demo's order; this is that order.
   `hashFrame` folds in what this order adds only where it is present, as it
   folds in health only where a unit has lost some: a unit's needs and, on an
   errand, the prop it chose and its stage, where the unit has a mind, and the
-  props, where the field has any. So a frame with no mind and no prop hashes
-  as it does at the base, two branches that differ in a choice part on the
-  tick of the choice, and two that differ in a prop part on the tick it was
-  placed. Walls stay out of the hash, as at the base, whose pins were made
-  without them.
+  props, where the field has any, each by its shape number, its kind, its
+  place, its places and its use time.
+
+  So a frame with no mind and no prop hashes as it does at the base, two
+  branches that differ in a choice part on the tick of the choice, and two
+  that differ in a prop, in any of those five, part on the tick of the step
+  that placed or changed it. Walls stay out of the hash, as at the base, whose
+  pins were made without them.
 
   The per-unit seed a mind draws from is made in `createSimulation` as
   `wanderSeed` and `critSeed` are, and is drawn from only when a unit is first
@@ -259,7 +262,8 @@ next demo's order; this is that order.
   both `sceneTransformKinds` in the step that writes their handlers, and this
   order's decision records the enum's growth (the target's catalog rule).
 - **The errand.** `UnitState.errand` is a unit's own destination: the prop it
-  chose by its shape number, the need, the rule that chose it, and four ticks:
+  chose, by its shape number and its kind, the need, the rule that chose it,
+  and four ticks:
   the one it set out on, the one it arrived on, the one its use began on and
   the one its use ended on, each of the last three empty until it happens. Its
   stage is read from them: going, waiting, using and, for a unit that steers
@@ -301,15 +305,24 @@ next demo's order; this is that order.
   read from what it carries and never from its mind or its errand.
   `weightsOf`, `isDriven` and `objectiveDrivers` keep their meaning, so a mind
   makes no unit an objective driver and an errand holds up no group's arrival.
-- **Arriving, waiting, using and coming back.** A unit has arrived when
-  nothing stands between it and its prop, the straight move from where it
-  stands to the prop's place being clear for a point as `clearMove` reads the
-  geometry, and it is within the prop's reach, widened for a crowd as
-  `crowdReach` widens an objective's, or has been held up short of the prop
-  for the half second the engine's stall count takes, which is as near as the
-  crowd lets it come, as a group stopped round its objective has arrived. So
-  units that Separation holds apart still arrive, and a unit within reach of a
-  prop across a wall has not.
+- **Arriving, waiting, using and coming back.** One test says a unit has
+  arrived at the place it heads for, its prop on the way out and the point on
+  the way back. The straight move from where it stands to that place is clear
+  for the unit itself, as `clearMove` reads the geometry with the unit's
+  radius for a follower's sight of its next waypoint; and either the unit is
+  within reach of the place, or it has stood held up for the half second the
+  engine's stall count takes while within twice that reach, which is as near
+  as the crowd lets it come.
+
+  The reach is the prop's on the way out and the unit's target radius at the
+  point, each widened for the crowd heading there as `crowdReach` widens an
+  objective's; the crowd at a prop is the units going to it, waiting at it or
+  using it, and at the point the units that steer for it. Twice the reach is
+  the bound `settleObjective` gives a unit of a group stopped round its
+  objective. A unit's stall count starts from nothing when it sets out on
+  either leg. So units that Separation holds apart still arrive; a unit within
+  reach across a wall, or past a wall's end its body cannot pass in a straight
+  move, has not; and neither has a unit held up far from where it heads.
 
   It then takes a place if one is free and waits if none is; waiting units
   take places in the order of their arrival ticks, the roster's order deciding
@@ -321,8 +334,9 @@ next demo's order; this is that order.
   there is no second record to free.
 
   A unit that steers for the objective then comes back: it heads for the
-  point, and it is back when it is within the reach `isThere` gives a loose
-  unit there or has been held up short of the point for that half second.
+  point, and it is back by the same test, so a point within reach across a
+  wall from where the use ended is not reached until the unit has walked
+  round.
 - **An errand ends in one place.** One function in `mind.ts` ends an errand
   and nothing else clears one. It ends when the use is complete, for a unit
   nothing drives to the objective, and when the unit is back at the point, for
@@ -348,17 +362,20 @@ next demo's order; this is that order.
   own prop was the one replaced or cleared, and a unit coming back comes
   back. So a second cookfire placed beside a queue takes units from it,
   which the Objective's session asks to see.
-- **The run keeps going while a mind has work.** `isAtRest` is false while
-  a unit is on an errand, now or on the tick it already looks ahead to, or
-  a free unit has a need that is still rising. A camp therefore plays until
-  the operator pauses it; a run with no mind rests exactly as it does at
-  the base; and a run whose needs have all reached 100 with nothing on the
-  field to relieve them rests. A unit with nothing to choose asks again a
-  second later, and on the next tick after any step. The page resumes play
-  after a step it applies, as it does at the base, and `isAtRest` looks a
-  tick ahead, so a prop placed before a camp paused at rest sets it going
-  without Play pressed. `SceneFacade`'s pause is unchanged: it asks
-  `isAtRest`.
+- **The run keeps going while a mind has work.** `isAtRest` is false while a
+  unit is on an errand, now or on the tick it already looks ahead to, or a
+  unit with a mind has a need that is still rising, whether that unit is free,
+  sent or formed up. A camp therefore plays until the operator pauses it; a
+  formation given minds plays on while it holds, its needs rising, and rests
+  once every need has reached 100; a run with no mind rests exactly as it does
+  at the base; and a run whose needs have all reached 100 with nothing on the
+  field to relieve them rests.
+
+  A unit with nothing to choose asks again a second later, and on the next
+  tick after any step. The page resumes play after a step it applies, as it
+  does at the base, and `isAtRest` looks a tick ahead, so a prop placed before
+  a camp paused at rest sets it going without Play pressed. `SceneFacade`'s
+  pause is unchanged: it asks `isAtRest`.
 - **Discontentment is a compared series.** `SceneMetrics.discontentment` is
   the mean, over the focus units that have a mind, of the sum of the
   squares of their levels as shares of 100, and null where no focus unit
@@ -376,7 +393,9 @@ next demo's order; this is that order.
   four needs and, on an errand, a sentence saying what it is doing, at which
   prop, for which need and why: one reason for each rule, for a waiting unit
   its place in line, and for a unit coming back that it is going back to the
-  point. Each word is a message, the words for a need, a prop and a rule
+  point. The sentence names the prop by the kind the errand keeps, so it
+  holds for a unit coming back from a prop that has since been cleared or
+  replaced. Each word is a message, the words for a need, a prop and a rule
   coming from `scene-labels.ts` with their keys written out.
 
   The geometry list lists each prop with its numbers, says how many of its
@@ -564,7 +583,8 @@ and known outcome and its story; the regenerated and new baselines;
    props;
    `leastValues` and `isSafeStep` for `places`, `use-seconds` and `prop`)
    and `simulation.ts` (`createSimulation`, `frameOf`), and `hash.ts` (the
-   props folded in where the field has any). Check: in
+   props folded in where the field has any, each by its shape number, kind,
+   place, places and use time). Check: in
    `props.spec.ts` the case in which a prop step leaves the state's
    geometry the object it was and, no unit having a mind yet, every unit's
    route as it was, run alone.
@@ -817,7 +837,8 @@ once each.
    Control: with a unit that has no mind given starting levels and those
    folded into `hashFrame`, the known-outcome case fails.
 3. **A piece with a pressing need looks after it.** Shown by
-   `npx nx test scene-engine` and, for its last row, `npx nx test scene`.
+   `npx nx test scene-engine` and, for its last two rows,
+   `npx nx test scene`.
    - Each need of a unit given `mind.goals` rises by its rate each second
      and stops at 100, and a unit given no mind step has no needs.
    - Two runs from one seed start every unit at the same levels, none
@@ -833,20 +854,28 @@ once each.
      prop takes.
    - With a wall between the unit and the prop, a unit that carries no
      path tool follows a planned route round it, and a unit within the
-     prop's reach across the wall has not arrived until it has walked
-     round.
+     prop's reach across the wall, or past a wall's end that leaves a
+     straight move clear for a point and not for the unit's body, has not
+     arrived until it has walked round.
+   - A unit held up for longer than half a second farther from its prop
+     than twice the prop's widened reach has not arrived.
    - Twelve units carrying Separation, each with food pressing and one
      cookfire of one place on the field, all arrive and are served one at
      a time in the order they arrived, the roster's order deciding a tie.
    - A unit sent to a point, its group arrived, goes to a prop when a need
      presses and afterwards walks back to the point, round a wall and
      with no path tool, before it chooses again, though a second need
-     presses all the while; once back it chooses.
+     presses all the while and though the point lies within reach across
+     that wall from where its use ended; once back it chooses.
    - A run in which a need is still rising, or a unit is on an errand, is
      not at rest, and a run whose needs have all reached 100 with no prop
      on the field is.
    - A prop step given to that run at rest sets it going: on the next
      tick a unit has an errand and the run is not at rest.
+   - Through the page, pieces given minds and formed up on a field with
+     no prop are not paused once the formation has settled: each holds its
+     slot while its levels rise from one frame to the next, and the facade
+     pauses only when every level has reached 100.
    - Through the page, a run of pieces with minds and no prop that the
      facade has paused at rest plays on when the geometry list's Add
      places a prop, and its next tick starts an errand with Play not
@@ -882,9 +911,12 @@ once each.
      level at 60; two branches given different powers report equal series
      until a level differs.
    - Two frames equal but for the prop a unit's errand names, or but for
-     its stage, or but for a prop's place, have different hashes, and two
-     branches from one seed whose rules choose different props part on the
-     tick of the choice.
+     its stage, or but for a prop's place, its places or its use time, have
+     different hashes, and two branches from one seed whose rules choose
+     different props part on the tick of the choice.
+   - Two branches from one seed that differ in one prop step alone, its
+     `places` or its `use-seconds`, part on that step's tick, before any
+     unit behaves differently, and a comparison of them marks that frame.
    - A comparison of two rules from one seed gives each branch a
      discontentment series, marks the frame at which they part, and lists
      that series first.
@@ -897,11 +929,17 @@ once each.
      with no errand, and the unit that waited longest takes the place.
    - A unit that goes down while using a prop frees its place.
    - A prop cleared by its shape, or with the whole field, ends every
-     errand to it, and a unit whose need still presses chooses again.
+     errand to it whose use is not complete, and a unit whose need still
+     presses chooses again.
+   - A unit coming back from a cookfire it has used keeps its errand when
+     that cookfire is cleared, or replaced, on its way: it reaches the
+     point before it chooses again, though rest presses all the while and
+     a bunk stands on the field.
    - A `field.prop` step that names a prop's shape ends every errand to
-     the prop it replaces, and a unit that was walking a planned route to
-     it follows that route no further: on the next tick its route leads to
-     the prop it then chooses, or it has none.
+     the prop it replaces whose use is not complete, and a unit that was
+     walking a planned route to it follows that route no further: on the
+     next tick its route leads to the prop it then chooses, or it has
+     none.
    - A step that places a second cookfire beside a cookfire of one place
      with one unit using it and four waiting makes the four choose again
      on the next tick: the unit using goes on, units leave the line for
@@ -915,8 +953,10 @@ once each.
      while its needs rise.
 
    Control: with the knockout taken out of the function that ends an
-   errand, the second row's case fails; and with the cleared prop taken
-   out of it, the third row's case fails.
+   errand, the second row's case fails; with the cleared prop taken out of
+   it, the third row's case fails; and with it ending the errand of a unit
+   coming back from the prop that was cleared, the fourth row's case
+   fails.
 6. **A prop is a field step.** Shown by `npx nx test scene-engine`,
    `npx nx test scene` and `npx nx test scene-data-access`.
    - A `field.prop` step places a prop of the kind its `prop` names at its
@@ -974,6 +1014,9 @@ once each.
      need and for which rule's reason, each word a message with named
      placeholders.
    - A waiting unit reads its place in line.
+   - A unit coming back reads that it is going back to the point and names
+     the kind of prop it used, and reads the same after that prop is
+     cleared.
    - A prop's row in the geometry list reads how many of its places are
      taken and how many units wait.
    - Driven with `needs` off and `errands` on, the canvas renderer makes no
@@ -1042,7 +1085,10 @@ once each.
 
     Control: run before the removal, the same `ls` and `grep` print the
     candidate's files and its function; the executor keeps that output in
-    `controls.json` beside the empty output after it.
+    `controls.json` beside the empty output after it. No program reads the
+    record's own entries: the verifier reads the comparisons and the
+    decisions against the list above, so this control reaches the removal
+    and nothing else.
 12. **The gates.** `node scripts/target-gate.mjs WO-048 --review` records a
     passing row for every declared command with no tracked-byte mutation,
     `package.json`'s `dependencies` keys equal the base's, and
@@ -1051,7 +1097,11 @@ once each.
 
     Control: each planted fault of criteria 2 to 10 fails a command the
     gate declares, as `controls.json` records, and with a line planted
-    inside `dependencies` the profile's dependency check shows it.
+    inside `dependencies` the profile's dependency check shows it. That
+    the row holds every declared command is the launchpad's own check: a
+    review reading refuses a row that leaves one out (`targetGateEvidence`
+    in `scripts/lib/target-gate.mjs`), which the launchpad's suite tests,
+    and this order plants no fault in the launchpad's records.
 
 **Evidence gate:** the gate rows, `docs/evidence/WO-048/README.md`,
 `controls.json`, `design/`, `perf.md`, `walkthrough.md` and its screenshots,

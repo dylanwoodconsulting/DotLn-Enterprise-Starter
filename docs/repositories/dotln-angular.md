@@ -504,11 +504,22 @@ The route, draft at verified, is:
    (WO-023-D020).
 4. The publish helper of step 1, without `--draft`, then reuses the branch and the
    pull request and marks it ready. The launchpad's own records go up in their own
-   pull request. An order branch that changes no launchpad code, as a target
-   order's changes none, needs no launchpad gate row for that publish: the helper
-   states the launchpad's identity itself (`reviewedLaunchpadIdentity` in
-   `scripts/lib/release-records.mjs`), and no control record is corrected to bind
+   pull request.
+
+   That publish compares the launchpad's code identity on the order branch with its
+   merge base (`reviewedLaunchpadIdentity` in `scripts/lib/release-records.mjs`).
+   The identity leaves out root Markdown, `.claude/`, `.agents/` and everything
+   under `docs/` but `docs/control/outward-vocabulary.json`, so an order branch that
+   changes only those, as most target orders' do, needs no launchpad gate row: the
+   helper states the identity itself, and no control record is corrected to bind
    one.
+
+   An order branch that changes anything else in the launchpad, `dotln.config.json`
+   included, has another identity, and the publish then requires a passing reviewer
+   row: the review session runs `npm test -- --review` in the launchpad order
+   worktree at the integrated identity and binds the row to its review with
+   `npm run resume -- correct <ordinal> --set productGate=<evidenceRef>` before it
+   publishes.
 
 These four steps are the whole of an order's publish, review and records steps.
 An order names its branch, its title, its evidence directory and its
