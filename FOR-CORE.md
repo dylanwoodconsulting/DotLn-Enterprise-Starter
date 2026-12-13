@@ -335,7 +335,7 @@ and cites the owner's direction as the word section 4 leaves to the owner.
 `node scripts/docs-check.mjs` lists each paragraph over 120 words that a
 branch adds or changes in a standing document, for the stage at hand to
 read and to rewrite where it is hard to follow. On this pass's branch it
-listed 113 at the pass's end. Fifteen were the header of
+listed 114 at the pass's end. Fifteen were the header of
 a work order: the fields from `**Model:**` down to the Objective stand on
 consecutive lines, as the order template writes them, so the parser reads
 them as one paragraph of 465 to 1,312 words, and a pass that changes one
@@ -372,3 +372,26 @@ and the index check advises when an open order's criterion holds a later
 paragraph. Route used: the pass put each later paragraph back inside its
 criterion as a row directly under the first paragraph, with no blank line
 between, and kept each control after one.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the refuter's subject lists a separate track's orders after the sequence with nothing to tell them apart
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The subject `npm run plan -- refute` builds takes the sequence and then the
+open members of each workstream whose block says `"track": "separate"`, and
+gives all of them in one `sequence` list whose entries hold an order's
+identifier, its title and its criterion identifiers. Nothing in an entry or
+beside the list says which orders the operator placed in the sequence and
+which stand on a separate track; the subject a receipt stores records it
+under `separateTrack`, and the prompt the worker reads does not. This
+instance's four research orders are such members. The refuter read them
+as the last four of fifteen, behind every product order, set that against
+the critical-path text and recorded a known issue on one of them for a
+placement the instance does not have.
+Expected: the subject marks an entry that comes from a separate track, or
+gives those members in a list of their own under the workstream's
+identifier, and the prompt says the sequence orders only the entries the
+operator listed. Route used: the pass document says of that known issue
+that the four orders stand on the research workstream's separate track.

@@ -30,7 +30,10 @@ bytes: the cited launchpad documents measure about 233 KB at this pass
 (WS-001 84 KB, the repository profile 56 KB, the operator record 35 KB,
 this order 58 KB) and the target's `state-rules.md`, `component-rules.md`
 and `events-and-state.md` 19 KB, plus the client library's documentation,
-unknown until run. Commands added in the target: none. Tokens: unknown
+unknown until run. Commands added in the target: one,
+`npx nx e2e-configured dotln-e2e` (step 14), which criterion 5 runs once
+for each arm after its build; neither selection of the target gate runs it,
+so it adds no recurring gate time. Tokens: unknown
 until run. Steps: 19. Re-mints: none. Refutations paid: every planning
 receipt from 001 to 031 names this order (`grep -l WO-008
 docs/planning/refutations/*.md`), and this pass's receipt judges this

@@ -925,8 +925,10 @@ once each.
      its `use-seconds`, part on that step's tick, before any unit behaves
      differently, and a comparison of them marks that frame.
    - A comparison of two rules from one seed gives each branch a
-     discontentment series, marks the frame at which they part, and lists
-     that series first.
+     discontentment series, marks the frame at which they part, lists that
+     series first, and gives in that series' line each branch's last value,
+     as the compare gives it for every series it lists, so the page says in
+     figures which rule left the camp less discontented.
 
    Control: with Overall utility scoring only the need that presses most,
    the first row's case fails.

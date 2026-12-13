@@ -594,13 +594,16 @@ once each.
    `@dotln-angular/scene-engine`, `grep -c "castWallRay"` prints 0 for its
    simulation, model and spec, and the Corner trap mechanism step accurately
    describes its own ray and the public helper in both message copies.
-   `npm run i18n:check` and `node --test tools/i18n-copies.test.mjs` pass.
-   The wall study's spec pins the straight-ahead run's
-   moment labels and steps and asserts that every input's moments are
-   listed in step order. A presentation test reads the two displayed traces
-   and compares them with two recorded runs from the same study inputs,
-   including the goal and starting state. Only the ray length varies. The
-   caption describes the difference those traces show.
+   `npm run i18n:check` and `node --test tools/i18n-copies.test.mjs` pass. The
+   wall study's spec pins the straight-ahead run's moment labels and steps and
+   asserts that every input's moments are listed in step order. A presentation
+   test reads the two displayed traces and compares them with two recorded
+   runs from the same study inputs, including the goal and starting state.
+   Only the ray length varies. The caption describes the difference those
+   traces show: in criterion 1's session the verifier reads it beside the two
+   traces, and this criterion is met only where the walkthrough says the
+   caption claims no more separation than the two recorded runs hold, a brief
+   correction described as brief.
 8. The scene inspector shows "read the study", linking the tool's reading,
    for a rail tool the summary lists as studied and no such line for one it
    does not (a scene spec covers both), and the e2e case follows A*'s line
