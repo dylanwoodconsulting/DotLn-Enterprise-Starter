@@ -79,7 +79,7 @@ the forty RxJS and messaging modules dropped with its criterion clause and
 named as a rejected alternative; a shared `motion` builder named as a
 rejected alternative; a step that rewords `catalog-rules.md`'s
 standards-pass sentence to WS-001 rule 31 as it now reads; and the pair
-WO-036 in place of WO-024. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): WO-047 as the order it runs beside in place of WO-008, the count of studies and the rule sentence's lines at the target's `main`, the crawl widened to the drawings' coordinates with a control of its own, and the draft at verified written as a named step of the verification (WO-024-D031).
+WO-036 in place of WO-024. Amended by the 2026-11-30 pass ([planning document](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)): WO-047 as the order it runs beside in place of WO-008, the count of studies and the rule sentence's lines at the target's `main`, the crawl widened to the drawings' coordinates with a control of its own, and the draft at verified written as a named step of the verification (WO-024-D031). Amended by the 2026-12-13 pass ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)): WO-048 as the order it runs beside in place of the merged WO-047, with the two orders' files compared, and the draft step's title in the operator's form with its body file named. The pass's reviews then added: the publish steps and the dependency check cited from the profile.
 **Depends on:** WO-034 merged (hard: the reshape rule, the shared
 formatter, the description-object shape, the tightened corpus test and the
 crawl this order is held to; merged as DotLn-Angular #16, released as
@@ -340,13 +340,14 @@ and sizes; the nineteen reworded labels with their specs;
     docs/ai-reference/catalog-rules.md` prints 0 (1 at `eb9d227`), and
     `grep -c "measured residue" docs/ai-reference/catalog-rules.md` prints
     at least 1 (0 at `eb9d227`).
-11. `catalog.md` §The models; dependency check as WO-015 step 15;
+11. `catalog.md` §The models; the dependency check as the profile states it
+    (§Run the app and its checks);
     `npm run check:bundle`; gate plain and review. Check: passing rows, no
     tracked-byte mutation.
 12. Launchpad write-back (WS-001's delivery states), then the publish,
-    review and records steps as WO-007 steps 15 to 17, with the branch
-    `refactor/movement-second-batch-presentations`, the title `refactor:
-    reshape the second movement batch's presentations and clear the first
+    review and records steps as the profile's route states them (§Publish a change), with the branch
+    `refactor/movement-second-batch-presentations`, the title `:recycle:
+    Reshape the second movement batch's presentations and clear the first
     batch's residue`, `docs/evidence/WO-040/` and
     `docs/final-reviews/WO-040/`; the final reviewer commits the order's
     records on the order branch before `npm run resume -- target-records`
@@ -423,10 +424,16 @@ audits, the two placeholder reports, `dom-diff.json`, `label-sweep.json`,
 `docs/evidence/WO-040/host-qualification.md`.
 
 **Known issues and carry-ins:** WO-039 supplied the loader used by the flow
-specs. The pinned target includes that merge and WO-036. WO-040 pairs with
-WO-047. Its standards work stays in the studies and their messages, while
-WO-047 works in the scene and types catalog rows of AI for Games. After either sibling merges, the remaining branch integrates target
-`main` and repeats the affected checks before it lands. A research batch
+specs. The pinned target includes that merge and WO-036, and the target's
+`main` has since taken WO-047's merge (`0f03947`, released as `DotLn
+Angular v0.15.0`), which changed none of this order's files. WO-040 pairs
+with WO-048. Its standards work stays in the studies and their messages,
+while WO-048 works in the scene, its engine and four catalog rows of AI for
+Games, and the two orders change no file in common; the movement studies
+this order reshapes import `@dotln-angular/scene-engine`, which WO-048
+extends without removing an export. After either sibling merges, the
+remaining branch integrates target `main` and repeats the affected checks,
+the Tools project's specs among them, before it lands. A research batch
 that lands first (WO-029 or WO-030) adds keys to `studyRxjs/en.json` or
 `studyEip/en.json` beside the nineteen this order rewords; this order integrates the target's `main` before its handoff and again before its final publish, reruns the stream specs, recaptures the before-crawl at the new base and records the sibling's regenerated catalog baselines as the sibling's. The next Movement research batch
 may be cut now that WO-034 has merged (WS-002 rule 6) and copies this
@@ -440,9 +447,7 @@ route, step 3; since starter v0.122.0 the filing refuses a source that is
 uncommitted at the launchpad's `HEAD`). No page changes, so no
 paired comparison runs (rule 25); the use criterion reads code and two
 studies. This order activates only on a launchpad whose starter carries
-core WO-221's `--draft` form; the draft pull request and its workflow runs
-are a final-review obligation read from
-`docs/evidence/WO-040/preview-pr.json`, never a criterion. Opening the draft is a named step of the verification (WO-024-D031): once `verification-result pass` is recorded, the verifier's session runs the profile's draft command from the launchpad root with the branch and title step 12 names and a body written under `docs/evidence/WO-040/`, and files `preview-pr.json` before it ends. `Target release
+core WO-221's `--draft` form. Opening the draft is a named step of the verification (WO-024-D031): once `verification-result pass` is recorded, the verifier's session writes the draft's body from the Objective, with no launchpad identifier in it, which the publish helper refuses in a target's pull request, to `docs/evidence/WO-040/draft-body.md`, opens the draft from the launchpad root with `node scripts/worktree.mjs publish WO-040 --target-worktree --draft --branch refactor/movement-second-batch-presentations --title ":recycle: Reshape the second movement batch's presentations and clear the first batch's residue" --body-file docs/evidence/WO-040/draft-body.md` and files `docs/evidence/WO-040/preview-pr.json` before it ends; the kit admits the draft form only in that phase. The draft and its workflow runs are a final-review obligation and never a criterion. `Target release
 classification: patch` and `Target release notes: reviewed` are set under
 WO-012's declared policy.
 

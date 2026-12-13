@@ -106,7 +106,7 @@ and that the run after a failed run is the same command.
 ## 2026-11-14 — planning pass standard-pass-v1-0-0 — the review helper refuses a criteria report whose Items table follows one sentence, as a report with no Items table
 
 ```json
-{ "kit": "v1.0.0", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.0.0", "stopsNextOrder": false, "answered": "v1.11.0" }
 ```
 
 A criteria recheck of the planning subject, launched through `npm run
@@ -241,7 +241,7 @@ corrected in the order's decisions, the report bytes left as filed.
 ## 2026-11-19 — WO-037 — the final reviewer's briefing says a defect in the order's surfaces is repaired in the order, where the execution guide says a reviewer never writes a behavioral fix it certifies
 
 ```json
-{ "kit": "v1.4.0", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.4.0", "stopsNextOrder": false, "answered": "v1.12.0" }
 ```
 
 At `resume: final review` the briefing told the reviewer that a repairable
@@ -263,7 +263,7 @@ follow-up with the repair's approach recorded on its decision.
 ## 2026-12-01 — WO-047 — the follow-up procedure a reviewer is told to read before recording a disposition is not carried, and the command prints no request shape
 
 ```json
-{ "kit": "v1.5.1", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.5.1", "stopsNextOrder": false, "answered": "v1.9.1" }
 ```
 
 The final review repaired a boarded defect and had to settle its register
@@ -282,3 +282,116 @@ export carries the procedure page. Route used: the reviewer read the shape
 in `scripts/lib/planning-followups.mjs`, wrote the request under the
 ignored control directory and applied it, and the row settled on the first
 try.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the host scratchpad grant builds a path the host no longer prints
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The planner's role text grants writes to the scratchpad Claude Code prints
+for the session. Under Claude Code 2.1.346 the session printed a scratchpad
+of the form `<tmp>/claude-<uid>/s/<number>/scratchpad`, and a shell
+redirect into it was refused: `DOTLN_HARNESS_REFUSED: outside-project write
+to <the printed scratchpad> lacks an equipped outside-write grant for role
+planner (WO-144)`. The kit builds the granted path from the transcript's
+location as `<tmp>/claude-<uid>/<project key>/<session id>/scratchpad`
+(`claudeHostScratchpad` in the skeleton's `harness-host.js`), which is the
+form an earlier host printed. Expected: the grant admits the scratchpad
+this host prints, or the role text names the DotLn session scratch alone.
+Route used: the DotLn scratch path the role dispatch prints, which the
+grant admits; nothing was lost.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — how work runs says every open order has a line in the marked list and a standing, and the index and the sequence give an instance no way to say either for a second workstream
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+`docs/product/14-how-work-runs.md` §4 says the queue is the marked list in
+the sequence, that every open order has one line in it and one standing,
+and that where another document says otherwise that page stands. This
+instance has a second workstream whose four open orders run apart from the
+road on the owner's recorded direction. The generated index's own rule,
+printed on `docs/work-orders/README.md` by `scripts/work-orders.mjs`, reads
+"Separate workstream members have their place in the grouping; other open
+orders need a sequence entry", and `npm run work-orders -- index --check`
+passes with those four outside the marked list. The sequence's format has
+lane pairs and a serial tail and no field for a standing, and no order
+header carries one. The page also names thirty-six of core's own orders by
+number, one of them with a pointer, in a repository whose own orders are
+numbered from one. Expected: the page says which of its rules an instance's passes apply
+and how a second workstream's members are placed, or the sequence carries a
+standing a program reads. Route used: the pass document states each open
+order's standing in prose, keeps the four in their workstream's grouping,
+and cites the owner's direction as the word section 4 leaves to the owner.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the long-paragraph list counts an order's header fields and a workstream's marked block as paragraphs
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+`node scripts/docs-check.mjs` lists each paragraph over 120 words that a
+branch adds or changes in a standing document, for the stage at hand to
+read and to rewrite where it is hard to follow. On this pass's branch it
+listed 114 at the pass's end. Fifteen were the header of
+a work order: the fields from `**Model:**` down to the Objective stand on
+consecutive lines, as the order template writes them, so the parser reads
+them as one paragraph of 465 to 1,312 words, and a pass that changes one
+field is told the whole header is a long paragraph. One was the line a
+workstream keeps between its `dotln-workstream` markers, which is JSON on
+one line and was counted as 572 words. Neither can be written shorter: one
+is the template's form and the other a program's input. Expected: the list
+leaves out a marked block and a run of header fields, or counts each field
+as a paragraph of its own, so that every line it prints is prose a writer
+can act on. Route used: the pass read the list, split the paragraphs that
+held several subjects, and said in its document which of the lines are
+structure.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — a criterion's text ends at its first blank line, and nothing a planner reads says so
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The lifecycle reads a criterion as its list item up to the first blank
+line: `declaredCriteria` in `scripts/lib/handoff-ledger.mjs` calls a later
+paragraph or list under it commentary, and the hash a defect record binds
+covers the first block alone. The planning section of the execution guide,
+the page on how work runs and the planner's role text do not state it, and
+no check reads an order for it. The document check, meanwhile, lists a
+criterion over 120 words as a long paragraph to rewrite. This pass answered
+that list by splitting fifteen criteria of eight open orders into
+paragraphs, which moved required checks out of the text the lifecycle
+binds. `npm run work-orders -- index --check` and
+`node scripts/docs-check.mjs` passed over the split orders, and a review
+worker found it by reading the reader. Expected: the planning text says
+where a criterion's text ends and what may follow it, such as a control,
+and the index check advises when an open order's criterion holds a later
+paragraph. Route used: the pass put each later paragraph back inside its
+criterion as a row directly under the first paragraph, with no blank line
+between, and kept each control after one.
+
+## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — the refuter's subject lists a separate track's orders after the sequence with nothing to tell them apart
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The subject `npm run plan -- refute` builds takes the sequence and then the
+open members of each workstream whose block says `"track": "separate"`, and
+gives all of them in one `sequence` list whose entries hold an order's
+identifier, its title and its criterion identifiers. Nothing in an entry or
+beside the list says which orders the operator placed in the sequence and
+which stand on a separate track; the subject a receipt stores records it
+under `separateTrack`, and the prompt the worker reads does not. This
+instance's four research orders are such members. The refuter read them
+as the last four of fifteen, behind every product order, set that against
+the critical-path text and recorded a known issue on one of them for a
+placement the instance does not have.
+Expected: the subject marks an entry that comes from a separate track, or
+gives those members in a list of their own under the workstream's
+identifier, and the prompt says the sequence orders only the entries the
+operator listed. Route used: the pass document says of that known issue
+that the four orders stand on the research workstream's separate track.

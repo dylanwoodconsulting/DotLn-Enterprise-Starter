@@ -72,6 +72,23 @@ left it: WO-018 keeps the toy shelf, and this order takes The Art of War's
 map, the six new toys and their tools, both worker fan-outs and the
 carry-ins of receipts 008 to 011 about them. Opaque identifier, not a
 priority. Amended by the 2026-11-14 pass ([planning document](../planning/passes/standard-pass-v1-0-0-2026-11-14.md) D6): the fan-out names its workers from the instance's worker table, since starter v1.0.0 removed the second worker definition it named.
+Amended by the 2026-12-13 pass
+([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)):
+the Observed gap's line numbers are read again at `0f03947`, step 6 and
+criterion 8 place the shelf title where the Design does, criterion 7 and
+step 10 name the WO-035 check that exists when this order runs, a carry-in
+says plainly that the copyright guard is self-attested, the reading's
+maxim and the work colours are stated as accepted without a pair (rule
+25), the title is in the operator's form, and the draft at verified is a
+named step of the verification (WO-024-D031). The pass's reviews then
+added: the publish steps and the dependency check cited from the profile. A
+second round then added: a work whose chunk does not load fails by itself on
+the catalog page, which criterion 4 reads through the page and not the loader
+alone, and the data spec validates each checkpoint under the version it
+declares. The third round then added: criterion 4 searches while a work is
+down and holds Try again to that work's chunk, step 6 moves the loading case
+to a new work's chunk, and the criterion's later paragraphs are rows of its
+first block, the text the lifecycle binds.
 **Depends on:** WO-018 (hard: the toy shelf, the `toy-v0` record with its
 `this-app` branch, the `toys` message scope and `toys:check`, to which this
 order adds six records); WO-035 (hard: the mined text's path to the screen,
@@ -98,7 +115,7 @@ is WO-014's and the join WO-019's, both merged and reached through WO-018.
 (house rules 3, 9, 15, 23, 24, 26, 27, 29 and 30; §The app and its
 sub-apps, G3 and §Design direction); `docs/repositories/dotln-angular.md`
 (§Run the app and its checks, §Run content workers, §Catalog and concept
-studies); `docs/operator/README.md`; `docs/control/budgets.json`
+studies, §Publish a change); `docs/operator/README.md`; `docs/control/budgets.json`
 (`subagentCap`); the launchpad's `docs/evidence/WO-014/fan-out.md`
 §Classifier brief and §Sampling protocol; the target's
 `docs/dev-reference/architecture/catalog.md` (§Data and provenance,
@@ -126,7 +143,8 @@ shelf to designed toys and decide which to build next. What the operator
 learns is what The Art of War offers the toolbox and what a toy for each of
 the six sources would show; what they decide is the next toy to build.
 
-**Observed gap (dated 2026-11-09 at `eb9d227`):** `artofwar`, `meadows`,
+**Observed gap (dated 2026-11-09 at `eb9d227`; its line numbers read
+again on 2026-12-12 at `0f03947`):** `artofwar`, `meadows`,
 `pirsig`, `poincare`, `gladwell`, `taleb` and `fives` are slugs in
 `workSlugs` (`libs/shared/models/src/lib/toolbox.ts`) and in the `tool-v1`
 schema's `work` enum with no rows; the run carries no Art of War rows and
@@ -134,16 +152,16 @@ its commander toy carries placeholders for it (the 2026-10-26 pass's
 reading of the run, not re-read here). The catalog's six works are listed
 by hand in several tables: `batches` in
 `tools/scripts/catalog/check-catalog.mjs` (lines 9 to 34), whose
-`checkSummary` pins 3,463 mapped rows (line 345), six works (line 354) and
-Team Topologies' shortfall (line 372); `chunks` in
+`checkSummary` pins 3,463 mapped rows (line 352), six works (line 361) and
+Team Topologies' shortfall (line 379); `chunks` in
 `libs/shared/catalog/src/lib/catalog-loader.ts` (lines 16 to 26); the
 shelf's titles and scene types in `libs/shared/catalog/src/lib/reading.ts`
-(lines 17 to 28); the summary's `works`; the `--dotln-work-<slug>` tokens in
+(lines 18 to 27); the summary's `works`; the `--dotln-work-<slug>` tokens in
 `libs/shared/ui/src/styles/_tokens.scss` and `_field-skin.scss` and the
 shelf's `@each` (`work-shelf.scss` line 56); `catalog-data.spec.ts` (eight
 checkpoints, eleven maps, 3,463 rows, six works); and the e2e totals
-(`catalog.spec.ts` lines 44, 61 and 63, `catalog.visual.spec.ts` line 7,
-`study-messages.spec.ts` line 23) with the `catalog-360`, `catalog-768` and
+(`catalog.spec.ts` lines 47, 64 and 66, `catalog.visual.spec.ts` line 7,
+`study-messages.spec.ts` line 45) with the `catalog-360`, `catalog-768` and
 `catalog-1440` baselines. The join (`join-maps.mjs`) reads every batch's
 maps from `<run>/out/<folder>/` (line 54), carries a row's `concept`,
 `definition`, `verified`, `related`, `dotlnHooks` and place fields (lines
@@ -153,7 +171,7 @@ maxim; the closed `tool-v1` schema has no field for one, names a map file
 while `checkCheckpoint` requires every row's `classifiedBy` to be
 `classifier-<batch>` (lines 163 to 166): a checkpoint of public-work tools
 alone is refused, and the join test's fixture builder reads `tool.map.file`
-for every row (`tools/catalog-join.test.mjs` line 26).
+for every row (`tools/catalog-join.test.mjs` line 27).
 `merge-checkpoints.mjs` is gone (the target's WO-019-D027);
 `node tools/scripts/catalog/check-catalog.mjs <checkpoint>` validates one
 classifier checkpoint's schema, provenance and line coverage, the job the
@@ -227,6 +245,21 @@ adding a work or a visible field to it takes, is unknown until it merges.
   any other checkpoint, the six toy sources' included, since four of them
   are works in copyright, and the tooling test proves the refusal with a
   toy-source checkpoint given one.
+- **A work that does not load fails alone.** At the base the catalog page asks
+  the loader for every work at once (`CatalogStore` calls `load()` with no
+  work, `catalog-store.ts` line 146), the loader's answer fails when any one
+  chunk does, and `loadFailure` then empties the page's rows. With thirteen
+  works one chunk that does not arrive would close the catalog for all of
+  them.
+
+  So the whole-catalog load settles each work by itself: the loader gives the
+  rows of the works that loaded and names the works that did not, the store
+  keeps those rows, and a work that did not load shows on the catalog page as
+  WO-035 has a work whose scope lacks a message show: its place on the shelf
+  kept, its failure alert with Try again where its contents and reading would
+  be, and its rows left out of the lists that span works, with the line that
+  says so. Try again loads that work alone. A failed summary, and the scene's
+  toolbox, which asks for one work, behave as they do at the base.
 - **Typing and joining.** One classifier with WO-014's brief (the
   launchpad's `docs/evidence/WO-014/fan-out.md` §Classifier brief) over the
   map's rows writes `tools-artofwar.json`; `node
@@ -309,7 +342,10 @@ adding a work or a visible field to it takes, is unknown until it merges.
 - **The reading.** The concept reading shows a row's maxim as a quotation
   above the mapper's definition, with the chapter it comes from and a
   message naming the translation; a row without a maxim reads as today.
-  The reading's layout is otherwise the integrated base's.
+  The reading's layout is otherwise the integrated base's. This order lands
+  no page, so no pair runs (WS-001 rule 25): the maxim takes the reading's
+  own type and measure, and each new work's colour token follows the
+  pattern of the six works'. The Operator-review assumptions name both.
 - **Documents:** `catalog.md` gains §Mining a new work (the public text and
   its record, the map in the repository with its maxim, the critic's
   sample, the typing, `tool-v2`, the repository root and `--batch` join,
@@ -380,12 +416,22 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    over the text prints the recorded digest.
 4. The contract and the tools: `tool-v2.schema.json`; `Tool` and
    `CatalogCheckpoint` in `libs/shared/models/src/lib/toolbox.ts`; the
-   loader's version check; in `check-catalog.mjs` the per-version
+   loader's version check and its whole-catalog load, which settles each
+   work by itself, with `CatalogStore` keeping the rows that loaded and
+   the works that did not and the catalog page showing such a work as the
+   Design states; `catalog-data.spec.ts`, which at the base asserts every
+   checkpoint `tool-v1` and compiles that schema alone, made to hold the
+   eight earlier checkpoints to `tool-v1` and to validate each
+   checkpoint's rows under the schema of the version it declares.
+
+   In `check-catalog.mjs` the per-version
    validation, the batch table's root and public-work kind with its label,
    the repository map comparison; in `join-maps.mjs` the repository root,
    a row's `maxim` carried, each checkpoint's version kept, and
    `--batch <name>`; in `report.mjs`
-   each work's typed rows by kind; tooling tests in `tools/catalog.test.mjs`
+   each work's typed rows by kind; the `scripts.md` rows.
+
+   Tooling tests in `tools/catalog.test.mjs`
    and `tools/catalog-join.test.mjs` (a `tool-v1` row with `maxim` refused
    and a `tool-v2` one admitted; a public-work checkpoint with `maps: []`
    admitted and one holding a map row refused; a map batch with no maps
@@ -397,10 +443,13 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    Check each checkpoint against the bytes its batch actually reads. Keep
    eleven historical maps and add this repository map and six zero-map
    batches; every `maxim` of a repository map found verbatim in
-   the text beside it, and a scratch copy with one maxim altered refused);
-   the `scripts.md` rows. Check: `npm run test:tooling` and
-   `npm run check:scripts` exit 0, and `npm run catalog:check` exits 0 over
-   the unchanged eight.
+   the text beside it, and a scratch copy with one maxim altered refused).
+
+   Check: `npm run test:tooling` and
+   `npm run check:scripts` exit 0, `npm run catalog:check` exits 0 over
+   the unchanged eight, and `npx nx test catalog` and `npx nx test tools`
+   exit 0 with criterion 4's loading case, an existing work's chunk made
+   to reject until step 6 lands a new work's.
 5. The mapper brief in `fan-out.md` (the row schema, the maxim rule, the
    chapter split, the house rules). The two mappers produce the rows, merged
    into `libs/shared/catalog/src/maps/art-of-war.jsonl`; the `artofwar`
@@ -413,13 +462,15 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    (`tool-v2`) validated by `node tools/scripts/catalog/check-catalog.mjs
    <checkpoint>` and placed in `libs/shared/catalog/src/data/`; its `works`
    entry seeded in `catalog-summary.json`, its loader chunk, its shelf title
-   and scene type
-   in `reading.ts`, its two tokens and the shelf's `@each`, and the pinned
+   as a message in the root catalog and its testing copy where WO-035 moved
+   the work titles (Design), its scene type in `reading.ts`, its two tokens
+   and the shelf's `@each`, and the pinned
    totals in `check-catalog.mjs` and `catalog-data.spec.ts` moved for it;
    `npm run catalog:join -- --batch artofwar`; `npx prettier --write
-   libs/shared/catalog/src/data`. Check: `npm run catalog:check` exits 0,
-   `npx nx test catalog` exits 0, and `npm run catalog:report` lists
-   `artofwar` with its typed rows by kind.
+   libs/shared/catalog/src/data`; criterion 4's loading case now rejects
+   this work's chunk. Check: `npm run catalog:check` exits 0,
+   `npx nx test catalog` and `npx nx test tools` exit 0, and
+   `npm run catalog:report` lists `artofwar` with its typed rows by kind.
    Once the typed checkpoint is joined, the map critic reads the same sample
    across source, map and typed output. Repair affected rows, repeat the
    join and record the critic’s dispositions before proceeding.
@@ -456,7 +507,10 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    root English catalog. In each case the agreement spec identifies the
    missing membership. Record the failing assertions in the README.
 10. The seven works and `maxim` through WO-035's mechanism as step 2
-    records it. Check: the check step 2 names exits 0 with the new works.
+    records it. Check: `npx nx test catalog` exits 0 with the spec of
+    `catalog-messages.ts` that WO-035 adds (its criterion 3), which derives
+    the messages of every row of every bundled work, covering the seven new
+    works.
 11. The maxim in the reading: the reading mapper and `concept-reading`, the
     translation's name as a `tools.reading.*` message, a component spec for
     a row with a maxim and one without. Check: `npx nx test tools` exits 0;
@@ -469,7 +523,9 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     into readings, and a case that alters the text WO-035's mechanism
     serves (as step 2 records it, extending WO-035's own case where it has
     one) and finds the altered text on an Art of War reading's maxim and
-    definition and a Meadows tool's definition; axe; no
+    definition and a Meadows tool's definition, the case for the combat
+    rows' words at the head of `study-messages.spec.ts` staying as it is;
+    axe; no
     horizontal overflow at 360, 768, 1440, about 2080 by 1460 and 3840 by
     1620; the catalog baselines refreshed on macOS with the command
     `storybook.md` documents (`npx nx e2e-visual dotln-e2e --
@@ -489,7 +545,8 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     Mining a new work" docs/dev-reference/architecture/catalog.md` prints
     the heading and `grep -c "maxim" docs/ai-reference/catalog-rules.md` is
     at least 1.
-15. Dependency check as WO-015 step 15; `npx nx build dotln
+15. The dependency check as the profile states it (§Run the app and its
+    checks); `npx nx build dotln
     --configuration=production` and `npm run check:bundle`, each new chunk's
     size recorded in the evidence README beside WO-019's figures; gate plain
     and review. Check: passing rows, no tracked-byte mutation.
@@ -498,9 +555,9 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     the maps directory, `tool-v2`, the `--batch` join) and §Run content
     workers, read against what the two fan-outs used; WS-001's delivery
     states updated by the final review. Check: `npm run test:docs`. Then
-    the publish, review and records steps as WO-007 steps 15 to 17, with
-    the branch `feat/art-of-war-and-new-toys`, the title `feat: map The Art
-    of War and design six new toys`, `docs/evidence/WO-043/` and
+    the publish, review and records steps as the profile's route states them (§Publish a change), with
+    the branch `feat/art-of-war-and-new-toys`, the title `:sparkles: Map The
+    Art of War and design six new toys`, `docs/evidence/WO-043/` and
     `docs/final-reviews/WO-043/`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
@@ -549,24 +606,27 @@ target gate plain and review once each.
    records the text's source, URL, retrieval date and SHA-256, equal to
    `shasum -a 256` over that file, and the critic's sampled rows with their
    disposition.
-4. **Typing and the contract.** `npm run catalog:report` lists `artofwar`
-   with its scene type and its typed rows by transform kind, each kind a
-   member of `TransformKind`; `git diff --exit-code <the integrated base>
-   -- libs/shared/catalog/src/data/tools-aifg-a.json
-   libs/shared/catalog/src/data/tools-aifg-b.json
-   libs/shared/catalog/src/data/tools-eip.json
-   libs/shared/catalog/src/data/tools-poeaa.json
-   libs/shared/catalog/src/data/tools-rxjs-core.json
-   libs/shared/catalog/src/data/tools-rxjs-patterns.json
-   libs/shared/catalog/src/data/tools-geb.json
-   libs/shared/catalog/src/data/tools-tt.json
-   libs/shared/catalog/src/schema/tool-v1.schema.json` exits 0 on the
-   candidate; and step 4's tooling tests pass, so a `tool-v1` row with a
-   `maxim`, a public-work checkpoint holding a map row, a map batch with no
-   maps and a repository map that differs from its checkpoint are each
-   refused, and `--batch artofwar` reads no research run directory. A catalog
-   loading test makes one new work chunk unavailable, then opens a healthy
-   v1 work through the same loader. Its reading still renders.
+4. **Typing and the contract.** `npm run catalog:report` lists `artofwar` with
+   its scene type and its typed rows by transform kind, each kind a member of
+   `TransformKind`;
+   `git diff --exit-code <the integrated base> -- libs/shared/catalog/src/data/tools-aifg-a.json libs/shared/catalog/src/data/tools-aifg-b.json libs/shared/catalog/src/data/tools-eip.json libs/shared/catalog/src/data/tools-poeaa.json libs/shared/catalog/src/data/tools-rxjs-core.json libs/shared/catalog/src/data/tools-rxjs-patterns.json libs/shared/catalog/src/data/tools-geb.json libs/shared/catalog/src/data/tools-tt.json libs/shared/catalog/src/schema/tool-v1.schema.json`
+   exits 0 on the candidate; and step 4's tooling tests pass, so a `tool-v1`
+   row with a `maxim`, a public-work checkpoint holding a map row, a map batch
+   with no maps and a repository map that differs from its checkpoint are each
+   refused, and `--batch artofwar` reads no research run directory.
+   - With one work's chunk rejecting, a new work's at the candidate, the
+     catalog page's facade over the real store and loader
+     (`npx nx test tools`) shows a healthy `tool-v1` work's contents and
+     reading, shows the failed work's alert with Try again in its place on the
+     shelf, answers a search for a word both works hold with the healthy
+     work's rows and the line that says the failed work's are left out, and on
+     Try again, the chunk then resolving, asks the loader for that work alone
+     and shows its contents and its rows in that search; at the integrated
+     base, with one work's chunk rejecting, the same page shows its failure
+     alone, and both arms are recorded.
+   - `catalog-data.spec.ts` (`npx nx test catalog`) holds the eight earlier
+     checkpoints to `tool-v1` and validates each checkpoint's rows under the
+     schema of the version it declares, each new one `tool-v2`.
 5. **The six toys and their tools.** `npm run toys:check` exits 0 over the
    shelf's records, six of origin `this-app`, one for each of `meadows`,
    `pirsig`, `poincare`, `gladwell`, `taleb` and `fives`, each with a scene
@@ -589,8 +649,11 @@ target gate plain and review once each.
    rows). Worker totals, the stop comparison and subagent accounting remain
    process duties in the Cost line, Design and decisions, not acceptance
    measurements.
-7. **Through the message system (rule 9).** The check step 2 names exits 0
-   with the seven new works; step 12's e2e case, which alters the text
+7. **Through the message system (rule 9).** `npx nx test catalog` exits 0
+   with the spec of `catalog-messages.ts` that WO-035 adds (its criterion
+   3), which derives the messages of every row of every bundled work and
+   asserts that every listed field present on a row has its key, covering
+   the seven new works; step 12's e2e case, which alters the text
    WO-035's mechanism serves for a loaded work as step 2 records it, shows
    the altered text on an Art of War reading's maxim and definition and on
    a Meadows tool's definition; and `npm run toys:check`'s message checks
@@ -599,7 +662,7 @@ target gate plain and review once each.
    works the loader loads, the shelf's titled works and the summary's works
    are one set and each has its two tokens and its shelf style; the README
    records the run on a scratch copy with `artofwar` removed from
-   `reading.ts` failing the spec.
+   `reading.ts`'s scene-type mapping failing the spec.
 9. **The pages.** `npx nx e2e dotln-e2e` exits 0 with step 12's cases, axe
    at the board spec's threshold and no horizontal overflow at 360, 768,
    1440, about 2080 by 1460 and 3840 by 1620; `npx nx e2e-visual dotln-e2e`
@@ -626,8 +689,10 @@ target gate plain and review once each.
 `docs/evidence/WO-043/host-qualification.md`.
 
 **Known issues and carry-ins:** WO-035, a hard dependency, moves the work titles out of `reading.ts` into the root message catalog; wherever this text names a shelf title, the executor adds it as a message beside the others at the integrated base, and `reading.ts` keeps the scene types. Carried from planning receipt 012 (2026-10-28), a known issue that still applies: the fan-out's stop has no degraded acceptance path, because the criteria require every chapter and all six toys, so a stop refuses the order instead of shipping part of the mining; a stop is recorded in the decisions file with what was mapped and returns to a planning pass. The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); WO-018 and WO-035 merge before this order
-activates, and step 1 fast-forwards to `main` as it finds it. From receipts
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024 and WO-047 have merged
+since (DotLn-Angular #19 to #22); in the sequence after the 2026-12-13
+pass this order runs last, after WO-018; WO-018 and WO-035 merge before
+it activates, and step 1 fast-forwards to `main` as it finds it. From receipts
 008 and 009, kept: the map lives in its own directory, and the committed
 map is held to its checkpoint by `catalog:check` rather than a script of its
 own (rule 26); the toy-source tools carry `provenance: 'public-work'` with
@@ -657,11 +722,42 @@ at the integrated base. Starter v0.96.1's plan
 gate no longer advises on this order's own launchpad record paths; they
 stay as the kit names them and the publish command's body file must not
 name them. This order activates only on a launchpad whose starter carries
-core WO-221's `--draft` form; the draft pull request and its workflow runs
-are a final-review obligation read from
-`docs/evidence/WO-043/preview-pr.json`, never a criterion. `Target release
+core WO-221's `--draft` form. Verification's named step (WO-024-D031):
+once `verification-result pass` is recorded, the verifier's session writes
+the draft's body from the Objective, with no launchpad identifier in it,
+which the publish helper refuses in a target's pull request, to
+`docs/evidence/WO-043/draft-body.md`, opens the draft from the launchpad
+root with `node scripts/worktree.mjs publish WO-043 --target-worktree
+--draft --branch feat/art-of-war-and-new-toys --title ":sparkles: Map The
+Art of War and design six new toys" --body-file
+docs/evidence/WO-043/draft-body.md` and files
+`docs/evidence/WO-043/preview-pr.json` before it ends; the kit admits the
+draft form only in that phase. The draft and its workflow runs are a
+final-review obligation and never a criterion. `Target release
 classification: minor` and `Target release notes: reviewed` are set by the
 2026-11-09 pass under WO-012's declared policy.
+
+- **The copyright guard is a self-attestation under one label.** The six
+  toy sources' tools all carry `provenance: 'public-work'` with
+  `map: null`, the one value `tool-v1` gives any source that is not a map
+  (`tool-v1.schema.json` lines 316 to 317; `toolbox.ts` line 142), so the
+  record does not say which sources are in copyright. The Design says four
+  of the six are works in copyright; neither this order nor the target
+  names which four, and the target records the six only as the slugs
+  `meadows`, `pirsig`, `poincare`, `gladwell`, `taleb` and `fives`
+  (`toolbox.ts` lines 11 to 18), so the guard treats all six alike. It has
+  two parts: `check-catalog.mjs` refuses a `maxim` on every checkpoint but
+  `artofwar`'s, keyed on the batch's name and proved by the tooling test
+  criterion 5 names; and each designer confirms that nothing it returned
+  carries a passage of its source, recorded in `fan-out.md`, which is the
+  worker's own word. The target's rule that a study quotes no passage of a
+  work in copyright (`catalog-rules.md` lines 81 to 82) covers studies
+  alone. No check compares a definition, hook or note with the text of a
+  work in copyright, which the repository does not hold. The verifier
+  judges the guard by reading the six confirmations in `fan-out.md` and the
+  refusal test's run (criterion 5), and, for the items its own random
+  sample draws, each tool against the work it names (criterion 2), the one
+  reading that is not a worker's own word.
 
 **Non-goals:** building any of the six toys; the commander scene; mining
 Gladwell book by book or any further work; a live agent; the graduation
@@ -672,6 +768,8 @@ rounds); the reading's layout; the mining store and the app's API
 **Operator-review assumptions:** the operator accepts the Giles translation
 as the public text, committed in the evidence, with its maxims carried
 verbatim; `tool-v2` as the record that carries a maxim; the six sources as
-small works on the catalog's shelf holding their designed tools; and the
-designers' toys as the shelf's records; and reads the one draft pull request
-before final review, which the final publish reuses.
+small works on the catalog's shelf holding their designed tools; the
+designers' toys as the shelf's records; the maxim set as a quotation above
+the definition in the reading's own type, and seven work colours on the
+pattern of the six, with no paired comparison; and reads the one draft pull
+request before final review, which the final publish reuses.

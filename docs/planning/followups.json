@@ -8641,6 +8641,14 @@
           "reopenWhen": "The pass after WO-047's merge reads the later road orders, or one of the seven is moved ahead of WO-047 or activated.",
           "targets": [],
           "at": "2026-11-30T16:50:14.008Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "settled",
+          "reason": "2026-12-13 planning pass (docs/planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md, D5): the seven orders the last pass left (WO-008, WO-044, WO-045, WO-046, WO-016, WO-017, WO-018) carry the rounds criterion in WO-047's form, which keeps every pick and records how the rounds stood at handoff whatever the operator did, with the candidate that shipped. WO-048 is filed in the same form.",
+          "reopenWhen": "A verification judges a rounds criterion in this form unmet for something the operator did or left undone.",
+          "targets": [],
+          "at": "2026-12-13T04:01:57.422Z"
         }
       ]
     },
@@ -8729,6 +8737,14 @@
           "reopenWhen": "The pass after WO-047's merge reads the later road orders, one of the nine is moved ahead of WO-047 or activated, or core admits the draft form in final review.",
           "targets": [],
           "at": "2026-11-30T16:10:21.674Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "settled",
+          "reason": "2026-12-13 planning pass (docs/planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md, D6): each of the eleven open road orders names the draft at verified as a step of its verification, with its branch, title, body file and preview-pr.json, and the profile's publish route says it of every order. The four research orders have named it since the last pass.",
+          "reopenWhen": "An order reaches final review without a draft, or core admits the draft form in final review.",
+          "targets": [],
+          "at": "2026-12-13T04:01:57.424Z"
         }
       ]
     },
@@ -8752,7 +8768,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 2,
+          "status": "deferred",
+          "reason": "2026-12-13 planning pass (docs/planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md, Register): the delayed shelf and layer-control rounds are WO-047's own criterion, run later as exactly that and combined with nothing (WS-001 rule 25). WO-048 adds two switches inside the same disclosure and four tools to the field tools, and moves neither.",
+          "reopenWhen": "The operator resumes WO-047's layout rounds.",
+          "targets": [],
+          "at": "2026-12-13T04:01:57.414Z"
+        }
+      ]
     },
     {
       "id": "FUP-e7ae5330e0c32ade",
@@ -8767,7 +8792,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-13 planning pass (docs/planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md, Register): WO-048 changes neither label-painter.ts nor floating-labels.ts, so the row's condition has not occurred. The talk item planned in WS-003 changes both and takes it.",
+          "reopenWhen": "A later order changes label-painter.ts or floating-labels.ts, or the operator's play finds a piece they cannot read under its amounts.",
+          "targets": [],
+          "at": "2026-12-13T04:01:57.420Z"
+        }
+      ]
     },
     {
       "id": "FUP-3b1af5be02be054a",
@@ -8813,7 +8847,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-13 planning pass (docs/planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md, Register): the field height two open disclosures take belongs to WO-047's delayed rounds. WO-048's criterion 10 holds the field heights the browser spec holds, with Camp added.",
+          "reopenWhen": "The operator resumes WO-047's design rounds, or reports the open controls crowding the field.",
+          "targets": [],
+          "at": "2026-12-13T04:01:57.418Z"
+        }
+      ]
     }
   ]
 }

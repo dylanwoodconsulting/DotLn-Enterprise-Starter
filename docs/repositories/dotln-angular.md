@@ -7,8 +7,8 @@
 | Application | `apps/dotln`, with its browser tests in `apps/dotln-e2e` |
 | Evidence root | `docs/dotln/` in the target |
 | Workstream | [WS-001](../workstreams/WS-001-dotln-angular.md), which holds the outcome, the house rules and the component taxonomy; [WS-003](../workstreams/WS-003-scene-toolbox.md) holds what the scene gains next |
-| Last reviewed target source | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5`, WO-024's merge (#21), 2026-11-21 |
-| Latest target release | `DotLn Angular v0.14.0`, published 2026-11-21 from that merge |
+| Last reviewed target source | `0f03947b3b13466f3b5a12e8113eb0bc810e411a`, WO-047's merge (#22), 2026-12-01 |
+| Latest target release | `DotLn Angular v0.15.0`, published 2026-12-01 from that merge |
 
 A session on an order whose `**Repository:**` line names `dotln-angular` reads this
 profile. The profile is the repo-native convention authority for sessions acting in
@@ -80,6 +80,20 @@ is required: MSW 3 answers the app's own API in development and in the optimized
 public local settings for whoever wants them. Production excludes the mock worker
 and the fixtures and reports HTTP unavailability when its configured API is
 absent.
+
+An order's check in the target worktree is a command the worktree's guard admits.
+Under Claude the guard refuses a program written inline (`node -e`, or
+`node --input-type=module -e`): the kit's own test of the target guard expects
+that refusal (`scripts/test-target-harness.mjs`). A check that needs a program is
+therefore a case in the tooling suite (`npm run test:tooling`), or a `git`, `npm`
+or `npx nx` command whose output is read.
+
+The dependency check, which an order that adds no runtime package cites: in the
+target worktree `git diff <base> -- package.json` shows no line added or removed
+inside `dependencies`, where `<base>` is the commit the order's comparisons name.
+An order that adds no package at all may show it with
+`git diff --stat <base> -- package.json package-lock.json`, which then prints
+nothing.
 
 ### Registered gate
 
@@ -302,7 +316,7 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 | Pure engine, tagged `type:util` so every later scene reuses it | `libs/shared/scene-engine/src/lib/` |
 | Reading a catalog tool through its parameter names, with no code per tool | `libs/shared/scene-engine/src/lib/interpreter.ts` |
 | A live run and its replay, kept the same | `libs/shared/scene-engine/src/lib/run.ts` |
-| Pinned frame hashes for a run | `libs/features/scene/src/testing/fixtures/trial-known-outcome.json`, and for routes round a wall with and without the gap sealed, `walls-known-outcome.json` beside it |
+| Pinned frame hashes for a run | `libs/features/scene/src/testing/fixtures/trial-known-outcome.json`, and for routes round a wall with and without the gap sealed, `walls-known-outcome.json` beside it. With the volley's and the two demos' pins there are five outcome files; `WRITE_SCENE_FIXTURES=1 npx nx test scene-engine --skip-nx-cache` rewrites them, followed by the formatter, and only when a change to the simulation is intended |
 | Walls and obstacles, the one shape model every clearance question is asked of, the ray cast and the stop at a shape | `libs/shared/scene-engine/src/lib/geometry.ts` |
 | Streaks, the two animation cues, knockout and squad re-formation | `libs/shared/scene-engine/src/lib/projectiles.ts`, `aiming.ts`, `formation.ts` and the `range-known-outcome.json` fixture |
 | The tile graph, A* with its heuristics and every expansion kept, smoothing, following and planning again | `libs/shared/scene-engine/src/lib/graph.ts`, `pathfinding.ts`, `path-following.ts` |
@@ -313,8 +327,10 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 | Health, seeded critical draws and the frame's contact feed | `libs/shared/scene-engine/src/lib/vitals.ts`, `events.ts` and `projectiles.ts` |
 | Floating label placement, health bars and text equivalents | `libs/features/scene/src/lib/mappers/floating-labels/`, `wrappers/scene-canvas/label-painter.ts`, `vitals-painter.ts` and `mappers/frame-mapper.ts` |
 | Fire settings and marks for the current selection | `libs/features/scene/src/lib/mappers/fire-settings.ts` |
-| Three scenes, their compositions and their replay pins | `libs/features/scene/src/lib/providers/provide-scene-feature.ts`, `composites/demo-shelf/` and `libs/features/scene/src/testing/fixtures/` |
-| Two independently persisted layer switches and label settings | `libs/features/scene/src/lib/facades/scene-layers.ts` and `composites/layer-switches/` |
+| Three scenes, their compositions and their replay pins | `libs/features/scene/src/lib/providers/provide-scene-feature.ts`, `composites/demo-shelf/` and `libs/features/scene/src/testing/fixtures/`. `?scene=numbers` and `?scene=gauntlet` open the demos, and an unknown id opens The Twenty with a notice |
+| The scene schemas: The Twenty under `scene-v0`, the demos under `scene-v1` with their own rosters, and the bundled compositions read by the import reader | `libs/features/scene/src/testing/fixtures/scene-v0.schema.json` and `scene-v1.schema.json`, held by `npm run check:fixtures` through `tools/scripts/check-scene-fixtures.mjs` |
+| Two independently persisted layer switches and label settings, stored as a version-one record under `dotln-angular.scene.layers` | `libs/features/scene/src/lib/facades/scene-layers.ts` and `composites/layer-switches/` |
+| Browser tests of the demos and their two baselines | `apps/dotln-e2e/src/scene-demos.spec.ts`; `scene-numbers-1440.png` and `scene-gauntlet-1440.png` under `apps/dotln-e2e/src/visual-baselines/darwin/` |
 | Renderer seam, with text and null painters beside it | `libs/features/scene/src/lib/renderers/scene-renderer.ts` |
 | Canvas painter behind the drawing wrapper | `libs/features/scene/src/lib/wrappers/scene-canvas/canvas-scene-renderer.ts` |
 | Scene store and persisted compositions | `libs/features/scene-data-access/src/lib/scene-store.ts`, `libs/features/scene-data-access/src/lib/stored-scene.ts` |
@@ -459,9 +475,15 @@ The route, draft at verified, is:
    ```
 
    It commits from the tree, pushes the branch and opens a draft pull request for
-   the operator and an automated reviewer.
+   the operator and an automated reviewer. The title and the body carry no
+   launchpad identifier, whether an order's, a workstream's or a follow-up's: the
+   helper's lint refuses one in a target's pull request, so a body written from
+   an order's Objective says such things in words.
 2. Final review collects the pull request's threads into the order's
-   `preview-pr.json` and gives each a route.
+   `preview-pr.json` and gives each a route. Where the order declares
+   `Target release notes: reviewed`, the reviewer writes
+   `docs/final-reviews/WO-NNN/RELEASE-NOTES.md`, the five sections the kit renders
+   on the target's Release, before the records are filed.
 3. After `final-review-result pass`, the reviewer records the pass, commits the
    order's records (the decisions, the evidence directory and the two reports) on
    the order branch, then runs `npm run resume -- target-records`, which moves the
@@ -483,6 +505,27 @@ The route, draft at verified, is:
 4. The publish helper of step 1, without `--draft`, then reuses the branch and the
    pull request and marks it ready. The launchpad's own records go up in their own
    pull request.
+
+   That publish compares the launchpad's code identity on the order branch with its
+   merge base (`reviewedLaunchpadIdentity` in `scripts/lib/release-records.mjs`).
+   The identity leaves out root Markdown, `.claude/`, `.agents/` and everything
+   under `docs/` but `docs/control/outward-vocabulary.json`, so an order branch that
+   changes only those, as most target orders' do, needs no launchpad gate row: the
+   helper states the identity itself, and no control record is corrected to bind
+   one.
+
+   An order branch that changes anything else in the launchpad, `dotln.config.json`
+   included, has another identity, and the publish then requires a passing reviewer
+   row: the review session runs `npm test -- --review` in the launchpad order
+   worktree at the integrated identity and binds the row to its review with
+   `npm run resume -- correct <ordinal> --set productGate=<evidenceRef> --reason <text> <actor-flags>`
+   (the execution guide's row on a passing final review that carries no product
+   gate). It then commits that correction on the order branch, because the publish
+   reads the bound row from committed history, and only then publishes.
+
+These four steps are the whole of an order's publish, review and records steps.
+An order names its branch, its title, its evidence directory and its
+final-review directory and cites this route for the rest.
 
 The kit admits only that `node` spelling for a registered target, run plainly from
 the launchpad root at the phases that make the draft and closed forms legal. Raw
@@ -700,6 +743,7 @@ here) and in Git. Earlier versions of this profile are in
 | `DotLn Angular v0.12.0` | WO-036 | #19 | `6eef542987ab2183817baba329a64373cb61b157` | 2026-11-15T23:31:07Z |
 | `DotLn Angular v0.13.0` | WO-037 | #20 | `08b4a7f717dedf5e7c971b1e7d700697ba61f44f` | 2026-11-19T14:47:51Z |
 | `DotLn Angular v0.14.0` | WO-024 | #21 | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` | 2026-11-21T07:10:47Z |
+| `DotLn Angular v0.15.0` | WO-047 | #22 | `0f03947b3b13466f3b5a12e8113eb0bc810e411a` | 2026-12-01T02:05:24Z |
 
 | Area | Order |
 | --- | --- |
@@ -713,6 +757,7 @@ here) and in Git. Earlier versions of this profile are in
 | The scene engine and soldier scene | WO-015 |
 | Field geometry, editable walls and obstacles, route search, following and replay | WO-036 |
 | Streaks, the two animation aims, counted hits, knockout and squad re-formation | WO-037 |
+| Health, damage and seeded critical hits, the frame's contact feed, floating numbers, health bars, the layer switches, the second scene schema and the shelf of demo scenes | WO-047 |
 | The study record, the `motion` and `timeline` families and the movement studies | WO-020 |
 | The `marbles` family and the RxJS studies | WO-021 |
 | The `flow` family and the messaging studies | WO-022 |

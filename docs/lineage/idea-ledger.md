@@ -4,6 +4,21 @@ Statuses: `adopted`, `preserved`, `raw`, `superseded`, `transformed`, `rejected`
 
 Insert this instance's dated sessions below, newest first.
 
+## 2026-12-13 — planning pass: starter v1.13.2, lives of their own filed as the scene's next order, and the open orders read again after damage you can read
+
+The [planning record](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)
+records the release taken on the operator's request, WO-048 filed at the head
+of the sequence beside WO-040 as one design, the recut of WS-003's first
+phase, what the reading of the ten road orders against the released scene
+changed in each, the research orders' titles, and the dispositions from
+WO-047 and WO-024. The dispatch is
+`docs/intake/notes/planning-2026-12-12-upstream.md`, SHA-256
+`ff9c3db3880e2ab9f4b07b5e909ee48e28a94fe5d1a33f5ed14ce9a836242098`. The
+operator's merge confirmation is
+`docs/intake/notes/planning-2026-12-13-update-merged.md`, SHA-256
+`e26503a3fa1e36c2f4dfd9a03739eccbaf7dfd970a8d677cfbc999743b8ba62d`. The pass
+was not an ideation dispatch and adds no ledger entry.
+
 ## 2026-11-30 — planning pass: starter v1.5.1, the scene's toolbox as a workstream and its first wave filed for a day of Codex capacity
 
 The [planning record](../planning/passes/standard-pass-v1-5-1-scene-toolbox-2026-11-30.md)

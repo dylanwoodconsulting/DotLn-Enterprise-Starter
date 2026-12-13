@@ -28,13 +28,13 @@ the evidence; how many lines change is unknown until run. Adds no runtime
 dependency, no study, no family and no tool script. Removes nothing from
 the app but the decided-against candidate after each round. Wall-clock:
 unknown until run, plus the design rounds and the fixed cycle. Context
-bytes: the 32 target files the plan names that exist at `eb9d227`, with
-`component-taxonomy.md`, measure 278,298 bytes (`wc -c`; the e2e spec
-63,960 and `catalog.md` 44,399 of them); WS-001, `concept-study.md`, the
-profile and the operator record measure 159,219 bytes; with this order, the
-total an executor reads is unknown until run. Commands added in the target: none. Tokens: unknown
-until run. Steps: 24. Re-mints: none. Refutations paid: this pass's
-receipt.
+bytes: the 32 target files the plan names that exist at `0f03947`, with
+`component-taxonomy.md`, measure 303,593 bytes (`wc -c`; the e2e spec
+71,966 and `catalog.md` 46,806 of them); WS-001, `concept-study.md`, the
+profile and the operator record measure about 180 KB at this pass; with
+this order, the total an executor reads is unknown until run. Commands
+added in the target: none. Tokens: unknown until run. Steps: 24.
+Re-mints: none. Refutations paid: this pass's receipt.
 **Nomination provenance:** the
 [2026-11-09 pass](../planning/passes/standard-pass-v0-122-1-open-orders-rejudged-2026-11-09.md)
 (D10), planner-synthesized from its review of the concept-study program:
@@ -46,14 +46,32 @@ the review found a hundred studies in the target that a reader cannot find
 from the Tools home (the Observed gap). It serves two standing wants in
 `docs/operator/README.md` §What the operator wants: depth in every concept
 of the catalog, and pages they would use. Opaque identifier, not a
-priority.
+priority. Amended by the 2026-12-13 pass
+([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)):
+WO-024's edge recorded as merged, the counts of studies and nearby concepts
+and the gap's lines re-read at `0f03947`, criterion 3's fixture work named
+as one the kit gives no study, the orders before and after it named,
+candidate A's columns given a rule for a seventh work, criterion 9 written
+as the record of whatever the operator did in the rounds, and the draft at
+verified written as a named step of the verification (WO-024-D031). The
+pass's reviews then added: criterion 4 holds each work's link to its own
+work and follows a second work's, the rounds criterion names what was
+removed, and the publish steps and the dependency check are cited from the
+profile. A second round then added: criterion 4 applies the query of a work
+that has no study, and the rounds criterion admits a removed setting or
+declaration where the candidates shared a symbol. The third round then added:
+criterion 4's case for a work with no study opens the routed page, where the
+query is bound; what a round removed from a shared symbol is shown from the
+working tree before and after the removal; and each criterion's later
+paragraphs are rows of its first block, the text the lifecycle binds.
 **Depends on:** WO-019 merged (hard: the catalog as something to read, the
 shelf, the contents and the addressable reading this order makes findable;
 merged as DotLn-Angular #8, released as `DotLn Angular v0.5.0`). WO-024
-(reference-only: it adds the Gödel, Escher, Bach and Team Topologies
-studies, which the studied list, the home's total and the contents' counts
-show with no change here because they read the studies summary; whichever
-lands later integrates the target's `main`).
+(reference-only, merged as DotLn-Angular #21 and released as
+`DotLn Angular v0.14.0`: it added the Gödel, Escher, Bach and Team
+Topologies studies, which the studied list, the home's total and the
+contents' counts show with no change here because they read the studies
+summary). WO-044 runs alone after WO-045 and before WO-035.
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -66,7 +84,7 @@ lands later integrates the target's `main`).
   {
     "workOrderId": "WO-024",
     "relation": "reference-only",
-    "reason": "it adds two works' studies, which the studied list, the home's total and the contents' counts show with no change here because they read the studies summary; the later of the two to land integrates the target's main"
+    "reason": "merged as DotLn-Angular #21: it added two works' studies, which the studied list, the home's total and the contents' counts show with no change here because they read the studies summary"
   }
 ]
 <!-- dotln-dependencies:end -->
@@ -78,7 +96,7 @@ taxonomy; §The app and its sub-apps: §Design direction, G1, G3, G6);
 of the catalog; pages they would use); `docs/product/concept-study.md`
 (§Several ways into the same idea: nearby concepts extend the reading);
 `docs/repositories/dotln-angular.md` (§Run the app and its checks;
-§Catalog and concept studies); the target's
+§Catalog and concept studies; §Publish a change); the target's
 `docs/dev-reference/architecture/catalog.md` §Loading and state and
 §Reading and studying, `docs/dev-reference/architecture/component-taxonomy.md`
 and `docs/ai-reference/catalog-rules.md`; the register row
@@ -103,13 +121,14 @@ books and chapters and which nearby links lead to another study; what they
 decide is which concept to read next and, from the counts, which chapters
 the studies have not reached.
 
-**Observed gap (dated 2026-11-09 at `eb9d227`):** `studies-summary.json`
-lists a hundred studies, forty in AI for Games and twenty each in
-Enterprise Integration Patterns, Patterns of Enterprise Application
-Architecture and RxJS; the filed batches (WO-024 in this workstream,
-WO-029 to WO-032 on WS-002's research track) add more. A reader cannot
-find them from the home (paths under `libs/features/tools/src/lib/` unless
-written in full):
+**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-12 at
+`0f03947`, `DotLn Angular v0.15.0`):** `studies-summary.json` lists 120
+studies in six works: forty in AI for Games, twenty each in Enterprise
+Integration Patterns, Patterns of Enterprise Application Architecture and
+RxJS, and ten each in Gödel, Escher, Bach and Team Topologies, which WO-024
+added; the filed batches WO-029 to WO-032 on WS-002's research track add
+more. A reader cannot find them from the home (paths under
+`libs/features/tools/src/lib/` unless written in full):
 
 - The Tools home lists each work's title, row count and studied count as
   plain text (`libs/features/tools/src/lib/containers/tools-home/tools-home.ts`
@@ -136,10 +155,10 @@ written in full):
   a studied concept only on its own row once its section is open (lines 48
   to 54). Neither count says how many rows are studied.
 - A study's nearby concepts render as a link and a reason with no mark
-  (`composites/study/study.html` lines 231 to 243; `mapStudy` carries the
-  id, title and reason only, `mappers/study-mapper.ts` lines 129 to 132).
-  Read against `studies-summary.json`, the hundred records name 472 nearby
-  concepts, every one a row of the record's own work, and 243 of them have
+  (`composites/study/study.html` lines 278 to 290; `mapStudy` carries the
+  id, title and reason only, `mappers/study-mapper.ts` lines 136 to 139).
+  Read against `studies-summary.json`, the 120 records name 538 nearby
+  concepts, every one a row of the record's own work, and 280 of them have
   no study.
 
 **Design:**
@@ -155,7 +174,10 @@ written in full):
   it is one column.
 - **The first pair.** A: the works side by side, one column per work at
   about 2080 and wider, wrapping to fewer columns as the width narrows and
-  to one at 360. B: the works one after another in one column at the
+  to one at 360; with the six works at `0f03947` that is six columns at
+  about 2080, and a work a later batch adds wraps to a second row where it
+  would make the columns narrower than the six are there. B: the works one
+  after another in one column at the
   reading measure, each work a heading with its chapters beneath. One
   variable, whether the works sit side by side or one after another. Both
   rendered at about 2080 by 1460 and at 360 (rule 25), with 3840 by 1620
@@ -166,10 +188,14 @@ written in full):
   usefulness before cosmetic polish; the rounds continue until the operator
   says the process is done, and the decisions file records each round's
   pair and pick; the rejected implementation leaves the code when its round
-  is decided. The operator may delay the rounds: the order then records its first pair without a pick, ships A and
-  carries the rounds as a boarded follow-up, this order's own criterion run later as exactly that (rule 25). The home's links, the contents' counts and the nearby
-  mark use the settled styles of the surfaces they join and run no pair;
-  WO-019's decided rounds are not relitigated.
+  is decided. If the operator delays the rounds, declines a round, ends
+  them without a pick or leaves a pair unanswered by handoff, the order
+  ships the last candidate picked, or A where none was, removes the other
+  implementation with its screenshots and record kept, and carries the
+  rounds as a boarded follow-up, this order's own criterion run later as
+  exactly that (rule 25; WO-024-D027). The home's links, the contents'
+  counts and the nearby mark use the settled styles of the surfaces they
+  join and run no pair; WO-019's decided rounds are not relitigated.
 - **The studied page.** `/tools/studied` (`ChildPaths.Studied` in `core`,
   rule 11) under the Tools routes' shared catalog provider. The facade
   `StudiedFacade` composes the view model through the pure
@@ -218,11 +244,11 @@ written in full):
 Rejected: the list on the Tools home itself (axis: what the home loads;
 titles and chapters need the rows, while the home loads no work's chunk
 (`ToolsHomeFacade`; `catalog.md` §Reading and studying) and an e2e case
-asserts it, and a hundred links would bury the works); titles and places
-copied into `studies-summary.json` so a list needs no rows (axis: one
-source for the mined text; WO-035 puts the rows' text through the message
-system from the catalog's own data, and a copy in the summary would be one
-more surface outside it); results and facets shown with an empty query (axis:
+asserts it, and more than a hundred links would bury the works); titles
+and places copied into `studies-summary.json` so a list needs no rows
+(axis: one source for the mined text; WO-035 puts the rows' text through
+the message system from the catalog's own data, and a copy in the summary
+would be one more surface outside it); results and facets shown with an empty query (axis:
 scope; that is the explicit search controls of `FUP-0fb531a975308a81`,
 deferred on the register since WO-019, and a list by work and chapter
 answers finding the studies without changing search); the work as a path
@@ -233,9 +259,9 @@ second mark on an unstudied nearby concept (axis: one convention across
 the contents, the search results and the nearby links).
 
 Live-run surfaces at the base: the Tools home, the catalog page with its
-shelf, contents, search and reading, and a hundred studies in four works,
-all in the production build; `/tools/studied` does not exist at the base
-and steps 9 to 11 create it.
+shelf, contents, search and reading, and the studies, 120 in six works at
+`0f03947`, all in the production build; `/tools/studied` does not exist at
+the base and steps 9 to 11 create it.
 
 **Deliverables:** the studied page with its route, facade, composite,
 grouping function and event group; the home's links; the catalog page's
@@ -303,8 +329,10 @@ screenshots; the documents.
     `npm run check:templates` exit 0.
 12. The first rendered pair (A side by side, B one after another) at about
     2080 by 1460 and 360 with 3840 by 1620 beside; the rounds, or the
-    operator's direction to delay them; the rejected implementation removed
-    with its record under `docs/evidence/WO-044/design/`. Check:
+    record of what the operator did instead, as the Design states; the
+    other implementation removed with its record under
+    `docs/evidence/WO-044/design/`, criterion 9's `grep` run first where the
+    two shared a symbol. Check:
     `grep -c "Round" docs/evidence/WO-044/design/comparisons.md` is at
     least 1.
 13. `libs/features/tools/src/lib/containers/tools-home/tools-home.ts`: each
@@ -314,8 +342,9 @@ screenshots; the documents.
     loads. Check: `npx nx test tools` exits 0.
 14. `libs/features/tools/src/lib/containers/catalog-page/catalog-page.ts`:
     the `work` input and its one-time arrival as the Design states;
-    `catalog-page.spec.ts` covers a known slug, an unknown one and an
-    addressed reading. Check: `npx nx test tools` exits 0.
+    `catalog-page.spec.ts` covers a known slug, an unknown one, an addressed
+    reading and a work the catalog has that has no study (criterion 4).
+    Check: `npx nx test tools` exits 0.
 15. `libs/features/tools/src/lib/mappers/study-mapper.ts`, `mapStudy`: the
     studied set as a parameter and `studied` on each nearby concept
     (`StudyView.nearby` in `src/lib/types.ts`); `study-mapper.spec.ts` gains
@@ -353,16 +382,19 @@ screenshots; the documents.
     `grep -c "/tools/studied" docs/dev-reference/architecture/catalog.md`
     and `grep -c "studiedWorks" docs/ai-reference/catalog-rules.md` are
     each at least 1.
-23. Dependency check as WO-015 step 15; `npm run check:bundle`; gate plain
+23. The dependency check as the profile states it (§Run the app and its
+    checks); `npm run check:bundle`; gate plain
     and review. Check: passing rows, no tracked-byte mutation.
 24. Launchpad write-back (`docs/repositories/dotln-angular.md` §Catalog and
     concept studies, the sentence that reads "`/tools` shows the works and
     the last reading" and the row "Page, facades and the addressable
     reading"; WS-001 §The app and its sub-apps, What has landed and what
     lies ahead, and §Delivery states by the final review), then the
-    publish, review and records steps as WO-007 steps 15 to 17, with the
-    branch `feat/find-the-studies`, the title `:sparkles: Make every
-    studied concept two steps from the Tools home`,
+    publish, review and records steps as the profile's route states them (§Publish a change), with the
+    draft opened by verification's named step (Known issues), its body
+    `docs/evidence/WO-044/draft-body.md` and its `preview-pr.json` filed by
+    the verifier's session, the branch `feat/find-the-studies`, the title
+    `:sparkles: Make every studied concept two steps from the Tools home`,
     `docs/evidence/WO-044/` and `docs/final-reviews/WO-044/`. Check:
     `npm run test:docs` in the launchpad order worktree.
 
@@ -404,23 +436,33 @@ screenshots; the documents.
    reading with its study. No step of the case types a query.
 3. **The list comes from the study records.** `studied.facade.spec.ts`
    gives `StudiedFacade` a catalog test kit whose records include a study of
-   the fixture's Gödel, Escher, Bach row (`sample:3`, a work with no study
-   at the base) and asserts that `vm` lists that work with that concept
+   the fixture's Gödel, Escher, Bach row (`sample:3`, in a work the kit
+   gives no study) and asserts that `vm` lists that work with that concept
    under its chapter, and `tools-home.facade.spec.ts` asserts the home's
    total counts it, with the same kit;
    `grep -rnE --exclude='*.spec.ts' --exclude='*.stories.ts' "'(aifg|eip|poeaa|rxjs|geb|tt)'" libs/shared/catalog/src/lib/studied.ts libs/features/tools/src/lib/facades/studied.facade.ts libs/features/tools/src/lib/containers/studied-page libs/features/tools/src/lib/composites/studied-list`
    prints nothing; and criterion 2's case takes its works and ids from the
-   summary alone, so a batch that lands first (WO-024's studies, if it
-   merges before verification) is asserted by the same case.
-4. **Each work links into it.** The e2e asserts that every work on `/tools`
-   is a link; that following AI for Games' link opens the catalog page at
+   summary alone, so a batch that has landed, as WO-024's studies have, or
+   one that lands before verification is asserted by the same case.
+4. **Each work links into it.** The e2e asserts that every work on `/tools` is
+   a link whose `work` parameter is that work's slug in the catalog summary;
+   that following AI for Games' link opens the catalog page at
    `/tools/catalog` with AI for Games chosen on the shelf (`aria-current`),
    its contents shown and its studied concepts listed in the reading area;
-   that the browser's Back then returns to `/tools`; that
+   that the browser's Back then returns to `/tools`; that a second work's
+   link, followed with AI for Games the stored choice, opens the catalog page
+   with that second work chosen and its contents shown; that
    `/tools/catalog?work=` with a slug the catalog does not have changes
    nothing: opened with empty storage it shows no work chosen, and opened
-   after AI for Games was chosen it keeps that choice; and that `/tools` still requests no work's
-   chunk (the existing `tools-aifg` assertion holds).
+   after AI for Games was chosen it keeps that choice; and that `/tools` still
+   requests no work's chunk (the existing `tools-aifg` assertion holds).
+   - All six shipped works have studies, so a case in `catalog-page.spec.ts`,
+     the routed page over the tools test kit (`npx nx test tools`), adds the
+     work that has none: opened at `/tools/catalog` with the `work` query
+     naming the kit's Gödel, Escher, Bach, a work with a row and no study, and
+     with AI for Games the stored choice, the page shows that work chosen and
+     its contents, so the query is read where the page binds it and against
+     the catalog's works, not the studied ones.
 5. **Studied counts in the contents.** `reading.spec.ts` asserts that
    `contentsFor` with a studied set gives each chapter and section the
    number of its rows in the set. The e2e, for each work the summary lists,
@@ -454,16 +496,29 @@ screenshots; the documents.
    violation and the document does not overflow horizontally on `/tools`,
    `/tools/studied` and a contents page showing studied counts, at 360,
    768, 1440, about 2080 by 1460 and 3840 by 1620.
-9. **The rounds (rule 25).** `docs/evidence/WO-044/design/comparisons.md`
-   records the first pair (A the works side by side, B one after another),
-   each rendered at about 2080 by 1460 and 360 with 3840 by 1620 beside,
-   and then either every later round with its pick, the decisions file
-   recording the operator's word that ended the rounds; or the operator's
-   direction to delay the rounds, captured
-   in ignored intake and cited by digest in the decisions file, the first
-   pair recorded without a pick, candidate A shipped and the rounds boarded
-   in the decisions file as this order's own criterion, run later as exactly that. On either route the decisions file names each removed candidate's
-   files and `ls` on each prints nothing.
+9. **The design rounds, whatever the operator did (WS-001 rule 25;
+   WO-024-D027).** `docs/evidence/WO-044/design/comparisons.md` records the
+   first pair (A the works side by side, B one after another), each rendered
+   at about 2080 by 1460 and 360 with 3840 by 1620 beside, and every later
+   pair, and the decisions file keeps every pick the operator made, round
+   one's included, and how the rounds stood at handoff, which is one of these:
+   the operator's word that ended them; the operator's word that delayed them;
+   the round the operator declined, or the word that ended them without a
+   pick, with that round's pair; or, where a pair went unanswered by handoff,
+   the first or a later one, that pair and the times it was presented.
+   - In each case the decisions name the candidate that shipped, the last one
+     picked or A where none was, and what was removed: each file only the
+     removed implementation used, where it had one, on which `ls` prints
+     nothing; and the removed implementation's own component, function or
+     class by its name, where it had one, for which
+     `grep -rn "<name>" libs apps` prints nothing.
+   - Where the two candidates shared a symbol and differed in a setting, a
+     branch, markup or style declarations, the decisions name what was removed
+     of those by its text and its file, for which `grep -cF "<text>" <file>`
+     prints 0 after the removal and printed at least 1 before it: no commit
+     holds the rejected text, so the executor runs that command in the working
+     tree before it removes anything and keeps both outputs in `removal.txt`
+     beside `comparisons.md`.
 10. **Baselines.** `npx nx e2e-visual dotln-e2e` exits 0 with baselines of
     `/tools/studied` at 360, 768 and 1440, and every baseline under
     `apps/dotln-e2e/src/visual-baselines/` that differs from the integrated
@@ -496,23 +551,41 @@ current-book preset the reader keeps or removes, cross-book search kept)
 was read by the filing pass; this order leaves it. It changes no search
 control and no ranking or matching: the studied list answers finding the
 studies without a query, and the row's own reopening conditions stand.
-WO-024 adds the Gödel, Escher, Bach and Team Topologies studies; whichever
-of the two lands first, the studied list, the home's total and the
+WO-024 added the Gödel, Escher, Bach and Team Topologies studies (merged
+as DotLn-Angular #21); the studied list, the home's total and the
 contents' counts read them from the summary, and the e2e expectations come
-from the summary the integrated base carries. WO-035, sequenced after this
-order, routes the mined titles through the translator; the studied list
-and the home's work links are two more places those titles render, and
-step 22 names them in `catalog.md` §Reading and studying for its executor.
+from the summary the integrated base carries, six works at `0f03947`.
+WO-045, which runs before this order, adds the `grid` case to
+`composites/study/study.html` and `study.ts` and its family to `types.ts`
+and `mappers/study-mapper.ts`, files steps 15 and 18 edit; step 1's
+integration carries it, and the gap's line numbers are those at
+`0f03947`. WO-035, sequenced after this order, routes the mined titles
+through the translator; the studied list and the home's work links are two
+more places those titles render, and step 22 names them in `catalog.md`
+§Reading and studying for its executor.
 WO-018 adds `ChildPaths.Toys` and a Tools home item; the later of the two
 to land integrates the target's `main` and regenerates the baselines the
-other moved. WO-037, sequenced ahead of this
-order, types five AI for Games rows in `tools-aifg-a.json`; this order
-reads those rows' ids and places, not their types. The rounds need the
-operator; their only other route is the operator's direction to delay
-them (rule 25). This order activates only on a launchpad whose starter
-carries core WO-221's `--draft` form; the draft pull request and its
-workflow runs are a final-review obligation read from
-`docs/evidence/WO-044/preview-pr.json`, never a criterion. Before
+other moved. WO-037, merged as DotLn-Angular #20, typed five AI for Games
+rows in `tools-aifg-a.json` (`aifg-a:161`, `162`, `163`, `166` and `167`),
+and WO-048, which runs before this order, types four more (`aifg-a:346`,
+`349`, `350` and `351`); this order reads those rows' ids and places, not
+their types. The rounds need the operator; where the operator delays them,
+declines a round, ends them without a pick or leaves a pair unanswered by
+handoff, criterion 9 is judged on the record of how they stood (rule 25;
+WO-024-D027). This order activates only on a launchpad whose starter
+carries core WO-221's `--draft` form. Verification's named step
+(WO-024-D031): once `verification-result pass` is recorded, the
+verifier's session writes the draft's body from the Objective, with no
+launchpad identifier in it, which the publish helper refuses in a target's
+pull request, to `docs/evidence/WO-044/draft-body.md`, opens the draft
+from the launchpad
+root with `node scripts/worktree.mjs publish WO-044 --target-worktree
+--draft --branch feat/find-the-studies --title
+":sparkles: Make every studied concept two steps from the Tools home"
+--body-file docs/evidence/WO-044/draft-body.md` and files
+`docs/evidence/WO-044/preview-pr.json` before it ends; the kit admits the
+draft form only in that phase. The draft pull request and its workflow
+runs are a final-review obligation and never a criterion. Before
 `target-records`, the final reviewer commits the order's records on the
 order branch so the launchpad commit the filed records' footer names holds
 them (the profile's publish route, step 3). `Target release
@@ -527,8 +600,10 @@ history and the home's last-reading link; the work as part of the
 address; the shell's menu; the reading's and the shelf's look.
 
 **Operator-review assumptions:** the operator judges the first pair at the
-centre window and ends the rounds in their own words, or delays them; accepts that the studied page loads the
-catalog's rows as the catalog page does while the home still loads none;
-accepts that the list's titles stay mined text until WO-035; and reads the
-one draft pull request before final review, which the final publish
-reuses.
+centre window and ends, delays or declines the rounds in their own words,
+or leaves a pair unanswered and finds the last candidate picked, or A
+where none was, shipped with the rounds carried; accepts that the studied
+page loads the catalog's rows as the catalog page does while the home
+still loads none; accepts that the list's titles stay mined text until
+WO-035; and reads the one draft pull request before final review, which
+the final publish reuses.
