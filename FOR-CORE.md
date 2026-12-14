@@ -395,3 +395,51 @@ gives those members in a list of their own under the workstream's
 identifier, and the prompt says the sequence orders only the entries the
 operator listed. Route used: the pass document says of that known issue
 that the four orders stand on the research workstream's separate track.
+
+## 2026-12-14 — WO-048 — a verifier wrapped the draft publish in a directory change and a pipe, the host refused it without naming the allowed spelling, and the session asked the operator for a push the kit already allows
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+A target order's verification ends with the draft: the session that records
+the pass runs `node scripts/worktree.mjs publish <order> --target-worktree
+--draft …` from the launchpad root. The emitted Claude settings allow that
+command in exactly that spelling, so the host admits it before its auto-mode
+check. The verifying session prefixed the command with `cd <launchpad> &&` and
+piped it to `tail`. No allow rule matches a wrapped command, the host's
+auto-mode check judged it by itself and refused it as an unsanctioned outward
+action, and its message named neither the allow rule nor the spelling that
+would have passed. The session read the refusal as a missing authorization,
+recorded the draft as blocked and asked the operator to approve the push. The
+operator called that a critical error. The same command without the prefix and
+the pipe ran in under seven seconds. Expected: the verifier's role text and
+the draft step of the publish route say that the session opens the draft
+without asking and runs the helper exactly as spelled, with no directory
+change, pipe or redirect, and a publish helper wrapped that way is stopped by
+the kit's own hook with the allowed spelling named, before the host judges
+it. Route used: the operator corrected the session, the helper ran in its
+spelling, and the instance's operator record now states the rule for every
+role, which is the one place an instance can put it, because the role texts
+are kit files.
+
+## 2026-12-14 — WO-048 — the final-review briefing offers the waiver and defect routes for a criterion the executor left to the verifier and the verification then met
+
+```json
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+```
+
+The order's first criterion is met by a use session that the house rules give
+to the verifier, so the executor recorded it unmet at handoff, as its role
+text says. The verification performed the session and judged the criterion
+met, and the status projection reads `1 met by VER-001 (executor: unmet at
+handoff, ordinal 2)`. The briefing the hook delivered at `resume: final
+review` still opened its criteria paragraph with `The executor recorded
+criterion 1 unmet`, listed the defect, waiver, amendment and re-cut routes
+with their commands, and ended `Without a route the criterion is judged as it
+stands`. `unmetBriefing` in `scripts/resume.mjs` leaves out a criterion the
+record waives or records defective and keeps one that a later passing
+verification met. Expected: the paragraph is left out for such a criterion,
+or says which verification met it, as the status line does. Route used: the
+reviewer read the status line and the verification's judgment and judged the
+criterion on its own session.

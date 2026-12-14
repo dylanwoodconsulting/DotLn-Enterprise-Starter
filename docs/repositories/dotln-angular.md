@@ -309,39 +309,57 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 
 ### The soldier scene
 
-`docs/dev-reference/architecture/scene.md` holds the scene's rules.
+`docs/dev-reference/architecture/scene.md` holds the scene's rules. The map below
+reads the scene as WO-048's reviewed change leaves it, DotLn-Angular #23 over the
+last reviewed source, which awaits the operator's merge.
 
 | Responsibility | Source |
 | --- | --- |
 | Pure engine, tagged `type:util` so every later scene reuses it | `libs/shared/scene-engine/src/lib/` |
 | Reading a catalog tool through its parameter names, with no code per tool | `libs/shared/scene-engine/src/lib/interpreter.ts` |
 | A live run and its replay, kept the same | `libs/shared/scene-engine/src/lib/run.ts` |
-| Pinned frame hashes for a run | `libs/features/scene/src/testing/fixtures/trial-known-outcome.json`, and for routes round a wall with and without the gap sealed, `walls-known-outcome.json` beside it. With the volley's and the two demos' pins there are five outcome files; `WRITE_SCENE_FIXTURES=1 npx nx test scene-engine --skip-nx-cache` rewrites them, followed by the formatter, and only when a change to the simulation is intended |
+| Pinned frame hashes for a run | `libs/features/scene/src/testing/fixtures/trial-known-outcome.json`, and for routes round a wall with and without the gap sealed, `walls-known-outcome.json` beside it. With the volley and all three demos there are six outcomes. `WRITE_SCENE_FIXTURES=1 npx nx test scene-engine --skip-nx-cache` rewrites them, followed by the formatter, and only when a change to the simulation is intended |
 | Walls and obstacles, the one shape model every clearance question is asked of, the ray cast and the stop at a shape | `libs/shared/scene-engine/src/lib/geometry.ts` |
 | Streaks, the two animation cues, knockout and squad re-formation | `libs/shared/scene-engine/src/lib/projectiles.ts`, `aiming.ts`, `formation.ts` and the `range-known-outcome.json` fixture |
 | The tile graph, A* with its heuristics and every expansion kept, smoothing, following and planning again | `libs/shared/scene-engine/src/lib/graph.ts`, `pathfinding.ts`, `path-following.ts` |
-| Field tools in the transport and the list of walls and obstacles under the unit list | `libs/features/scene/src/lib/composites/field-tools/field-tools.ts`, `libs/features/scene/src/lib/composites/geometry-list/geometry-list.ts` |
+| Unobstructed props, seeded needs, three ways to choose and one line per prop | `libs/shared/scene-engine/src/lib/props.ts` and `mind.ts`. `path-following.ts` resolves the destination. `simulation.ts` checks the proposed step against neighbours. |
+| Field tools in the transport and the list of walls, obstacles and props under the unit list | `libs/features/scene/src/lib/composites/field-tools/field-tools.ts`, `libs/features/scene/src/lib/composites/geometry-list/geometry-list.ts` |
 | Public study imports for route search | `libs/shared/scene-engine/src/public_api.ts` exposes the graph and search functions. Wall casting and avoidance remain internal until WO-045. |
 | Page, facade and mappers | `libs/features/scene/src/lib/containers/scene-page/scene-page.ts`, `libs/features/scene/src/lib/facades/scene.facade.ts`, `libs/features/scene/src/lib/mappers/` |
-| Rail of the thirty-three tools the engine runs | `libs/features/scene/src/lib/composites/toolbox-rail/toolbox-rail.ts`, `libs/features/scene/src/lib/mappers/rail-mapper.ts` |
+| Rail of the thirty-seven tools the engine runs | `libs/features/scene/src/lib/composites/toolbox-rail/toolbox-rail.ts`, `libs/features/scene/src/lib/mappers/rail-mapper.ts`, and the group each tool falls in, `tool-mapper.ts` beside it |
 | Health, seeded critical draws and the frame's contact feed | `libs/shared/scene-engine/src/lib/vitals.ts`, `events.ts` and `projectiles.ts` |
 | Floating label placement, health bars and text equivalents | `libs/features/scene/src/lib/mappers/floating-labels/`, `wrappers/scene-canvas/label-painter.ts`, `vitals-painter.ts` and `mappers/frame-mapper.ts` |
 | Fire settings and marks for the current selection | `libs/features/scene/src/lib/mappers/fire-settings.ts` |
-| Three scenes, their compositions and their replay pins | `libs/features/scene/src/lib/providers/provide-scene-feature.ts`, `composites/demo-shelf/` and `libs/features/scene/src/testing/fixtures/`. `?scene=numbers` and `?scene=gauntlet` open the demos, and an unknown id opens The Twenty with a notice |
+| Four scenes, their compositions and their replay pins | `libs/features/scene/src/lib/providers/provide-scene-feature.ts`, `composites/demo-shelf/` and `libs/features/scene/src/testing/fixtures/`. `?scene=numbers`, `?scene=gauntlet` and `?scene=camp` open the demos, and an unknown id opens The Twenty with a notice |
 | The scene schemas: The Twenty under `scene-v0`, the demos under `scene-v1` with their own rosters, and the bundled compositions read by the import reader | `libs/features/scene/src/testing/fixtures/scene-v0.schema.json` and `scene-v1.schema.json`, held by `npm run check:fixtures` through `tools/scripts/check-scene-fixtures.mjs` |
-| Two independently persisted layer switches and label settings, stored as a version-one record under `dotln-angular.scene.layers` | `libs/features/scene/src/lib/facades/scene-layers.ts` and `composites/layer-switches/` |
-| Browser tests of the demos and their two baselines | `apps/dotln-e2e/src/scene-demos.spec.ts`; `scene-numbers-1440.png` and `scene-gauntlet-1440.png` under `apps/dotln-e2e/src/visual-baselines/darwin/` |
+| Four layer switches, a choice of characters or arrows and label settings, stored as a version-two record under `dotln-angular.scene.layers` | `libs/features/scene/src/lib/facades/scene-layers.ts` and `composites/layer-switches/` |
+| Browser tests of the three demos and their baselines | `apps/dotln-e2e/src/scene-demos.spec.ts`; `scene-numbers-1440.png`, `scene-gauntlet-1440.png` and `scene-camp-1440.png` under `apps/dotln-e2e/src/visual-baselines/darwin/` |
+| Need marks, trips and prop capacity | `needs-painter.ts`, `errand-painter.ts` and `prop-painter.ts` in `libs/features/scene/src/lib/wrappers/scene-canvas/`. The selection reads all four levels from the unit row. |
 | Renderer seam, with text and null painters beside it | `libs/features/scene/src/lib/renderers/scene-renderer.ts` |
 | Canvas painter behind the drawing wrapper | `libs/features/scene/src/lib/wrappers/scene-canvas/canvas-scene-renderer.ts` |
 | Scene store and persisted compositions | `libs/features/scene-data-access/src/lib/scene-store.ts`, `libs/features/scene-data-access/src/lib/stored-scene.ts` |
 | Field skin | `libs/shared/ui/src/styles/_field-skin.scss` |
 
-A run is a seed and a list of steps, the walls and obstacles drawn on the field among them
-as field steps. The thirty-three tools are the catalog's rows whose transform kinds the
-interpreter runs: ten `steer.blend`, two `steer.priority`, one `formation.fixed`, five
-`formation.twoLevel`, two `path.find`, one `path.smooth`, two `path.follow`, five `path.cost`,
-one `combat.fire`, one `combat.projectile` and three `combat.aim`, grouped on the rail as move, ways, group, avoid, form and fight. A later painter changes
-neither the engine nor the feature. The field skin is a token layer under
+A run records its seed and the tick of each step. Walls, obstacles and props are
+field steps. The rail groups 37 catalog tools under move, ways, group, avoid,
+form, fight and mind. They comprise ten `steer.blend`, two `steer.priority`, one
+`formation.fixed`, five `formation.twoLevel`, two `path.find`, one `path.smooth`,
+two `path.follow`, five `path.cost`, one `combat.fire`, one `combat.projectile`,
+three `combat.aim`, one `mind.goals` and three `mind.select`.
+
+A mind chooses a reachable prop and holds a place in line by arrival tick.
+A piece has arrived once it is within the prop's reach widened for the crowd
+bound there (`crowdReach` in `mind.ts`), or has been held up within twice that,
+and it stands there through its wait and its use. In a busy camp that is well
+short of the prop, which `FUP-d9c69dd65c9317f9` carries. Camp puts twelve
+travellers on the field. Compare reads discontentment first when either branch
+has minds. The three older pinned outcomes keep their fifteen series and gain a
+discontentment series with no values. The
+[replay and display decisions](../evidence/WO-048/decisions.md) explain the new
+Camp outcome, contact handling and the provisional icon.
+
+A later painter changes neither the engine nor the feature. The field skin is a
+token layer under
 `[data-skin='field']` over the plain skin, reaching the shell around the page
 through `html:has()`; `[data-full-bleed]` in the app's styles is the one rule that
 is not a token.
