@@ -263,6 +263,8 @@ Each sentence below was read against the target at `220a248` or the kit at v1.14
 | WO-046 | The starter it names is v1.14.0, and the inventory it cites is the one at its pin. Its re-pin waits, as below. |
 | WO-016 | The re-reading is dated at `220a248`: 28 whole-page baselines, and no cited code file changed. |
 
+After the receipt eight repairs went into criteria of six of these orders and into WO-049's Cost line, each bound by a disposition; the table under Validation's refutation lists them.
+
 Five open orders say that the launchpad commit named in the filed records' footer holds them. The sentence is still true of the Markdown records, which carry the footer, and the profile now says what is filed without one, so the orders are left as they read.
 
 ## Register
@@ -530,7 +532,7 @@ Each claim was read or measured before it was acted on: the app's build configur
 
 ### The checks
 
-`npm run work-orders -- index --check` passes with no criteria advisory line, and `node scripts/lineage.mjs index --check` passes over 31 sections. `npm run plan -- check` holds receipt 033 and prints no criteria advisory and no preflight advisory. It prints four advisories on paths, which the pass read: WO-030, WO-035 and WO-040 each name in a plan a file under the launchpad's evidence whose path carries an order's or a verification's identifier, one in WO-030, one in WO-035 and two in WO-040. Each file exists and is read by its order, and none is written. `npm run plan -- conditions` reports no hold and nothing unknown, and says what it does not evaluate: 643 decision conditions and 253 register rows.
+`npm run work-orders -- index --check` passes with no criteria advisory line, and `node scripts/lineage.mjs index --check` passes over 31 sections. `npm run plan -- check` holds receipt 033 and prints no criteria advisory and no preflight advisory. It prints four advisories on paths, which the pass read: WO-030, WO-035 and WO-040 each name in a plan a file whose path carries an order's or a verification's identifier, one in WO-030, one in WO-035 and two in WO-040. Three are under the launchpad's evidence and WO-030's is under the target's. Each file exists and is read by its order, and none is written. `npm run plan -- conditions` reports no hold and nothing unknown, and says what it does not evaluate: 643 decision conditions and 253 register rows.
 
 `node scripts/docs-check.mjs` passes with no failure, and its verbatim screen found no run shared with a capture, over 21 changed files and 169 captures. It lists 72 paragraphs over 120 words that the branch writes. Thirty are in WO-049: its header, thirteen in its Design with the single `Rejected:` list among them, six in its criteria, four steps and six others. Thirteen are in WO-035 and five in WS-003. The other twenty-four are in eleven documents the pass amended: five order headers, seven known-issues fields, three observed gaps, three criteria the repairs after the receipt changed and six others. The pass read each paragraph it wrote or changed, and after the final round split six that held two subjects. A criterion stays whole with its rows beneath it, and the `Rejected:` list is one list by the order's form.
 
