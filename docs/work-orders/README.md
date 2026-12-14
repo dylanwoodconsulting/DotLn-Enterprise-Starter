@@ -4,7 +4,7 @@
 
 ## Proposed order
 
-- [ ] [WO-049] — A camp that holds: a line and spots at a prop, and a place to come back to · **queued** · pair 1
+- [ ] [WO-049] — A figure to beat: courses, a deck that answers while a knob is dragged, a best to race · **queued** · pair 1
 - [ ] [WO-040] — Standards pass III: the second movement batch's code and the first batch's residue · **queued** · pair 1
 - [ ] [WO-008] — Authentication and permissions · **queued**
 - [ ] [WO-045] — The grid family and the A* study · **queued**
@@ -88,13 +88,13 @@ None.
 
 ### WO-049
 
-[WO-049 — A camp that holds: props with a ground, spots and a line, pieces that walk up when called and come away to their own places, Camp pinned over five minutes and a comparison that says what a rule did](WO-049-scene-a-camp-that-holds.md)
+[WO-049 — A figure to beat: courses with a figure and marks, a deck of knobs that answers while it is dragged, the whole attempt drawn on the field, a best to race and courses rolled from a seed](WO-049-scene-a-figure-to-beat.md)
 
 - State: draft.
 - Repository: dotln-angular @ main.
 - Application target: unassigned.
 - Dependencies: typed; dependency-ready.
-- References: WO-048: hard (met) — the props, minds, errands and stages, Camp with its composition and pin, and the compared discontentment series this order changes.
+- References: WO-048: hard (met) — the scene as released in DotLn Angular v0.16.0: the engine's run and frames, the renderer and its layers, the ghost painter, and the shelf with its four scenes, which this order builds beside and leaves unchanged.
 - Verification: none recorded.
 - Final review: none recorded.
 - Release: none recorded.
@@ -102,7 +102,7 @@ None.
 - Effort: executor xhigh; verifier xhigh; reviewer xhigh.
 - Track: delivery
 - Review ladder: paired
-- Authority: [docs/work-orders/WO-049-scene-a-camp-that-holds.md](WO-049-scene-a-camp-that-holds.md)
+- Authority: [docs/work-orders/WO-049-scene-a-figure-to-beat.md](WO-049-scene-a-figure-to-beat.md)
 
 ### WO-040
 
@@ -383,4 +383,4 @@ None.
 [WO-046]: WO-046-machinery-view-what-core-has.md
 [WO-047]: WO-047-scene-damage-you-can-read.md
 [WO-048]: WO-048-scene-lives-of-their-own.md
-[WO-049]: WO-049-scene-a-camp-that-holds.md
+[WO-049]: WO-049-scene-a-figure-to-beat.md

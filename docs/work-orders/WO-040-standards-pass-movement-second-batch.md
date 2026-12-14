@@ -429,8 +429,8 @@ specs. The pinned target includes that merge and WO-036, and the target's
 Angular v0.15.0`) and WO-048's (`220a248`, released as `DotLn Angular
 v0.16.0`), neither of which changed a file of this order's. WO-040 pairs
 with WO-049. Its standards work stays in the studies and their messages,
-while WO-049 works in the scene and its engine, and the two orders change
-no file in common; the movement studies this order reshapes import
+while WO-049 works in the scene, its engine and the app's build settings,
+and the two orders change no file in common; the movement studies this order reshapes import
 `@dotln-angular/scene-engine`, which WO-049 extends without removing an
 export. After either sibling merges, the
 remaining branch integrates target `main` and repeats the affected checks,

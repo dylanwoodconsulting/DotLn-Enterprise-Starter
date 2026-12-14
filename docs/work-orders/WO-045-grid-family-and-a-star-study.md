@@ -345,7 +345,8 @@ WO-028-D009, the study demonstrates the engine).
 
 Live-run surfaces at the base (the integrated `main` after WO-036, WO-048
 and WO-040, with WO-049 and WO-008, which run before this order): the scene
-with its `ways` group and the inspector; the catalog with its studies, 120
+with its `ways` group and the inspector, in free play at
+`/scene?scene=the-twenty` once WO-049 has merged; the catalog with its studies, 120
 in six works at `0f03947` with WO-024's `relations` among the six families,
 or more where a research batch has landed; the Collision avoidance and wall
 studies as WO-040 leaves them.
@@ -657,8 +658,14 @@ head pair, WO-049 beside WO-040. WO-048, merged as DotLn-Angular #23,
 extended the engine's `types.ts` and `public_api.ts`, `scene.facade.ts`
 and the scene's messages, files steps 3, 9 and 10 edit, and the e2e specs
 `scene.spec.ts` and `storybook.spec.ts`, all by addition, and added four
-rail tools with no study (`aifg-a:346`, `349`, `350` and `351`); WO-049
-extends the same engine and facade files again. Step 1's integration
+rail tools with no study (`aifg-a:346`, `349`, `350` and `351`). WO-049
+adds three modules to the engine with their exports in `public_api.ts`,
+changes the lines of `scene.facade.ts` that keep The Twenty's address,
+adds messages, and moves the opening address of `scene.spec.ts`'s cases
+to `/scene?scene=the-twenty`, where the rail and the inspector then are;
+`/scene` alone opens the scene's courses. The course page's deck draws a
+tool's knobs through `tool-mapper.ts` and shows no study line, which stays
+the inspector's in this order. Step 1's integration
 carries both, and the inspector's study line shows for none of the four. The
 `concept-study-v2` schema is this order's shared-infrastructure
 change (WS-002 rule 7), bounded to the family enum; a research batch that

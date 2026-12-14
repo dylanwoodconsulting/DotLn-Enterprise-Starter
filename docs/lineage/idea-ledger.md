@@ -4,19 +4,28 @@ Statuses: `adopted`, `preserved`, `raw`, `superseded`, `transformed`, `rejected`
 
 Insert this instance's dated sessions below, newest first.
 
-## 2026-12-14 — planning pass: starter v1.14.0, a camp that holds filed as the scene's next order, core's answers read, and the open orders read again after lives of their own
+## 2026-12-14 — planning pass: starter v1.14.0, the scene re-cut around a core, a figure to beat filed as that core, core's answers read, and the open orders read again after lives of their own
 
 The [planning record](../planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md)
-records the release taken on the operator's request, WO-049 filed at the head
-of the sequence beside WO-040 as one design, the measurements of the released
-Camp it was written from, core's reading of this instance's entries for it,
-what the reading of the open orders against the released scene changed in
-each, and the dispositions from WO-048. The dispatch is
+records the release taken on the operator's request, the operator's two
+directions given while the pass ran (hours at the scene's knobs as the
+measure, with the questions behind WO-048's work applied in full; an
+engaging core first and features layered on it), WS-003 re-cut around a
+core with three rules added, WO-049 filed as that core at the head of the
+sequence beside WO-040, the measurements of the released engine it was
+written from, Camp's repair kept as a planned layer with its design,
+core's reading of this instance's entries for it, what the reading of the
+open orders against the released scene changed in each, and the
+dispositions from WO-048. The dispatch is
 `docs/intake/notes/planning-2026-12-14-upstream-core-message.md`, SHA-256
 `c09fe958554d81b757d3344b9b8ba208322ae6ca4ecd6a54c6cf2063aff68b2d`. The
 operator's merge confirmation is
 `docs/intake/notes/planning-2026-12-14-update-merged.md`, SHA-256
-`b5adbb1d5c908b3976ac4d1da40418e428336d4df6684af3b6e49fd6f6b020cd`. The pass
+`b5adbb1d5c908b3976ac4d1da40418e428336d4df6684af3b6e49fd6f6b020cd`. The two
+directions are `docs/intake/notes/planning-2026-12-14-hours-of-play.md`,
+SHA-256 `c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a`,
+and `docs/intake/notes/planning-2026-12-14-engaging-core-first.md`, SHA-256
+`308a7d851b68005ec377d9f10b11227932ab1aef16270ea52bc741cb214316b1`. The pass
 was not an ideation dispatch and adds no ledger entry.
 
 ## 2026-12-13 — planning pass: starter v1.13.2, lives of their own filed as the scene's next order, and the open orders read again after damage you can read

@@ -268,7 +268,11 @@ is how many of them the catalog has.
   (Camp added by WO-048, DotLn-Angular #23). Numbers, Gauntlet and Camp are
   scenes the soldier scene's own demo shelf opens. They are not toys and get
   no entry on the toy shelf, and The Twenty stays the scene's one built toy
-  entry. A toy's `route` takes a `BasePaths` value only, a bare path segment
+  entry. WO-049, which runs before this order, opens `/scene` on the scene's
+  courses and leaves The Twenty in free play at `/scene?scene=the-twenty`,
+  listed on the course page. The toy's `route` stays `BasePaths.Scene`: the
+  toy became the scene as a whole, and its link leads to the scene's front
+  page. A toy's `route` takes a `BasePaths` value only, a bare path segment
   (`libs/shared/core/src/lib/paths/routes.ts` lines 4 to 9), while the scene
   reads `?scene=` from the query (`scene.facade.ts` line 493), so a demo's
   address is no toy route. Three things in the app are called a shelf: the
@@ -637,7 +641,9 @@ screenshots, and `docs/evidence/WO-018/host-qualification.md`.
 `eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047 and WO-048 have
 merged since (DotLn-Angular #19 to #23), and in the sequence the head pair,
 WO-049 beside WO-040, then WO-008, WO-045, WO-044, WO-035, WO-046, WO-017
-and WO-016 run before this order, and WO-043 after it; step 1
+and WO-016 run before this order, and WO-043 after it. WO-049 makes
+`/scene` the scene's course page, so step 10's case that follows The
+Twenty's status into `/scene` lands there, with The Twenty one link on; step 1
 fast-forwards the target worktree to `main` as it finds it.
 From the 2026-11-01 pass's criteria adversary (its R1
 and R9), carried into this text by the 2026-11-01 second pass: step 1's

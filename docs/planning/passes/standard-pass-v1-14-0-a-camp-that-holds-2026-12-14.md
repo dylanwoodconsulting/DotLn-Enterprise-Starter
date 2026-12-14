@@ -2,12 +2,18 @@
 
 ## Dispatch and capture
 
-The operator asked on 2026-12-14 for a standard planning pass and the latest starter, and pasted a message a core session had written; later that day they said the update branch was merged. Both messages are in ignored intake under `docs/intake/notes/`:
+The operator asked on 2026-12-14 for a standard planning pass and the latest starter, and pasted a message a core session had written; later that day they said the update branch was merged. The pass then filed a repair of Camp as the scene's next order and committed it. While its reviews were starting, the operator gave two directions that moved the pass's subject: the scene is to hold hours of play at its knobs, and it is to start from a core that is engaging by itself, with features layered on it. The pass stopped the reviews and did the work again in the same pass: it re-cut the scene's workstream around a core and rewrote the order as that core. This document keeps the name its branch gave it, since the kit derives the path from the branch; its subject is the core, and the Camp repair it first filed is kept below as a planned item's design.
+
+The four messages are in ignored intake under `docs/intake/notes/`:
 
 | Capture | SHA-256 | Received | What it says |
 | --- | --- | --- | --- |
 | `planning-2026-12-14-upstream-core-message.md` | `c09fe958554d81b757d3344b9b8ba208322ae6ca4ecd6a54c6cf2063aff68b2d` | 2026-12-14T05:40:02Z, the dispatch's start in the session's readback | a standard planning pass, the latest upstream release taken first, and a message from core |
 | `planning-2026-12-14-update-merged.md` | `b5adbb1d5c908b3976ac4d1da40418e428336d4df6684af3b6e49fd6f6b020cd` | 2026-12-14T06:43:16Z | the update branch is merged |
+| `planning-2026-12-14-hours-of-play.md` | `c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a` | 2026-12-14T07:32:27Z | read the operator's messages from WO-048's run, those sent as thoughts running behind the work, and apply them to these updates too; by the operator's judgment that order took about a tenth of the advice; as the scenes stand the operator cannot picture more than 30 to 60 seconds with their knobs, and the number they want is five to six hours |
+| `planning-2026-12-14-engaging-core-first.md` | `308a7d851b68005ec377d9f10b11227932ab1aef16270ea52bc741cb214316b1` | 2026-12-14T07:33:14Z | take World of Warcraft as the example: start from a core, a foundation, that is engaging by itself, and then layer features on top of it |
+
+The last two captures hold the messages' bytes, so each file's SHA-256 is the digest the session journal records for its row. The messages they point to are two captures from WO-048's run, read again by this pass: `wo048-execution-muse.md`, SHA-256 `a38cf4196085faa7b55f13fdc416c5d2e235246f131ab3425dce8fb1ed6bcf82`, and `wo048-execution-code.md`, SHA-256 `45d68ec8687c6d9f0d77b9df6991bc6b79dc2d3b47267dad453c1712782a4a61`.
 
 The block the core session wrote is kept whole in the ignored local planning lane as `docs/control/local/plan/core-message-2026-12-14.md`, SHA-256 `3fcec4800f5c20573ec808a863ca82fe746bc7bff1db30370fe7a8c946f1a928`. It is a core session's text and no direction of the operator's, and this document paraphrases it.
 
@@ -25,17 +31,17 @@ The release carries core's WO-301. Each phase now ends with a `PhaseResult` reco
 
 Core's planning pass of 2026-12-13 read this instance's `FOR-CORE.md` and answered by entry, counted by position. It filed three as one core order, WO-348: the rerun flag the target gate refuses (the third entry), a review recorded without naming the target (the tenth) and the host scratchpad grant's path (the thirteenth). It answered two by a sentence it changed in its own guide on 2026-12-13: how work runs on a separate track's members (the fourteenth), and where a criterion's text ends (the sixteenth), whose advisory it declined. It read six and filed none: the fifth, sixth, seventh, ninth, fifteenth and seventeenth. It says nothing below blocks this instance's next order.
 
-The pass read each answer against the kit it had just taken. v1.14.0 predates all of them: the executor's root still names the flag, a target order's review still binds the launchpad where no target is named, the scratchpad grant still builds the older path (five workers of this pass were refused a write there and wrote to the session scratch), and the two sentences are not in the guide this instance holds. So no entry's `answered` changes: the field takes the version of a taken release that answered the entry, and none has. The entries core declined keep `null` for the same reason. The two entries WO-048's final review added, on the wrapped draft publish and on the final-review briefing, were written after core's pass and are unanswered. This document holds no block for core, and the pass appends no entry of its own: nothing the kit did in this pass went wrong that the file does not already hold.
+The pass read each answer against the kit it had just taken. v1.14.0 predates all of them: the executor's root still names the flag, a target order's review still binds the launchpad where no target is named, the scratchpad grant still builds the older path (five workers of this pass were refused a write there and wrote to the session scratch, and the pass's own session was refused one later), and the two sentences are not in the guide this instance holds. So no entry's `answered` changes: the field takes the version of a taken release that answered the entry, and none has. The entries core declined keep `null` for the same reason. The two entries WO-048's final review added, on the wrapped draft publish and on the final-review briefing, were written after core's pass and are unanswered. This document holds no block for core, and the pass appends no entry of its own: nothing the kit did in this pass went wrong that the file does not already hold.
 
 ### The closed order
 
 WO-048 closed on 2026-12-14: DotLn-Angular #23 merged at `220a2487` and `DotLn Angular v0.16.0` was published from it. It passed its first verification with twelve of twelve criteria and its first final review. Its implementation took 2 h 29 min against the 3 to 6 hours estimated. `plan failures` since the last pass shows no failed judgment, one correction (WO-048-D017, the verifier's stop to ask approval for the draft), one escape and one finding of new scope at final review, fourteen interventions, one host denial and two long phases. `plan conditions` reads no numeric reopening condition as holding.
 
-The escape is the pass's subject. The final review judged the use criterion met on its own session and then left Camp playing: inside a minute it settles into a standing clump at the windbreak's ends with its needs at the ceiling (WO-048-D019). The same review found that a ten-second comparison of two rules can end level (D020), and the verification that the page does not say how the compared figure is formed (D015).
+The escape was the pass's first subject. The final review judged the use criterion met on its own session and then left Camp playing: inside a minute it settles into a standing clump at the windbreak's ends with its needs at the ceiling (WO-048-D019). The same review found that a ten-second comparison of two rules can end level (D020), and the verification that the page does not say how the compared figure is formed (D015).
 
 ### The scene as it stands
 
-Two workers read the engine and the scene feature at `220a248`, and the pass then ran the engine alone, outside any test runner, with six read-only probes kept in session scratch. The run reproduces the 61 hashes of Camp's pin, so it is the run the page makes.
+Two workers read the engine and the scene feature at `220a248`, and the pass then ran the engine alone, outside any test runner, with eight read-only probes kept in session scratch. The run reproduces the 61 hashes of Camp's pin, so it is the run the page makes.
 
 The released Camp was left for 18,000 ticks under Simple selection, the rule it opens with. Over those five minutes none of its 290 uses begins inside the reach the page draws: the median distance at which a use begins is 9.5 field units at the cookfire against a drawn reach of 4, 14.9 at a bunk against 2.5, 8.5 at the bench against 3 and 7.3 at the dartboard against 3. Pieces waiting for a bunk stand a median 16 units from it. From the second minute the four needs have mean levels of 90, 88, 99 and 90 of 100 and spend 66%, 53%, 95% and 60% of piece-time at the ceiling, the bench begins between one and three uses a minute, and standing pieces spend 22,634 piece-ticks within six units of the windbreak's ends. No two pieces touch in the engine's count at any tick, so what the final review saw as overlap is the drawn figures.
 
@@ -45,40 +51,135 @@ With the rates lowered to 3, 1.5, 2 and 2 points a second and nothing else chang
 
 A third reading decided Camp's starting values. At 3, 1.5, 2 and 2 with the press level at 45 a piece is on no errand for 0.2% of its time and no such spell lasts two seconds: some need always presses. A grid of ten settings showed the trade: the more time pieces have to themselves, the less the rules differ. At 2, 1.7, 1.2 and 1.2 with the press level at 70 the released engine gives mean levels of 55 to 61, at most 3% of piece-time at the ceiling, 12 to 21 uses of each kind a minute, 8% of piece-time on no errand in spells of which 25 last four seconds or more, among all twelve pieces, and Timing 22% below Simple selection in mean discontentment; over twenty forks Timing's sixty-second mean is lower in all twenty, by 0.20 at the least. At 1.5, 1.6, 1 and 1 with the press at 70 the spells are longer and Timing's lead falls to 10%.
 
-The comparison was run as the page builds it. With Overall utility given to all twelve at each of twenty ticks between 600 and 14,400, the after figure is lower in 9 of the twenty over the page's 600 frames, in 19 over 1,800 and in all twenty over 3,600. Timing's is lower in all twenty at every window. At rates of 3, 1.5, 2 and 2 the last sample favours Overall utility in 9 of twenty over 3,600 frames while the mean over the window favours it in 19, which is why the compared figure becomes the mean. The shelf's line for Camp tells the operator to try Overall utility and compare.
+The comparison was run as the page builds it. With Overall utility given to all twelve at each of twenty ticks between 600 and 14,400, the after figure is lower in 9 of the twenty over the page's 600 frames, in 19 over 1,800 and in all twenty over 3,600. Timing's is lower in all twenty at every window. At rates of 3, 1.5, 2 and 2 the last sample favours Overall utility in 9 of twenty over 3,600 frames while the mean over the window favours it in 19, which is why the planned item's compared figure is the mean. The shelf's line for Camp tells the operator to try Overall utility and compare.
 
 ### The open orders against the released scene
 
 Three workers read the ten sequenced orders and the four research orders against the target at `220a248` and against the kit as updated. No step of any order collides with what WO-048 changed: where an order edits a file WO-048 touched, WO-048 added to it. What they found stale is in the table of amendments below. WO-017 and the research orders WO-029, WO-030 and WO-032 needed nothing.
 
+### The operator's directions, and what was read for them
+
+The two directions are in the table above. The pass read them as three things. The measure of the scene is hours at its knobs, where it holds for under a minute. The order of work is a core first and layers after it. And the questions the operator ran behind WO-048's work are requirements of a design, to be answered in it. The first reading rests on the operator's own figures, the second on their example, and the third on their judgment that an order which answered the questions once, at its end, took about a tenth of them.
+
+The questions are nine. Is it cool? Can it be added to or updated later? What unplanned interactions could occur? Can procedural generation apply? What emergent behaviour is possible? How does it integrate with future and past updates? Is it cool and not hollow, and worth the time spent with it? Is it antifragile on more than one level? Is the code beautiful? WO-048 gave them to its executor as one addition to make before the walkthrough, and so did the order this pass first filed. Both put the questions after the design; the operator's direction puts them in it.
+
+Three more workers then read for the core. One read the engine's fight and every knob on the rail. It found that the fight is wired by hand and nothing reacts to it: there is no side, no target a piece chooses, no retargeting, no behaviour that reads health or fire, no end and no result. It also found which knobs are inert or duplicates: Moving targets and The firing solution, two of the path cost tools wholly and three in their layer parameters, Dijkstra's algorithm and A\* in the route they return, and Scalable formations and Formation pattern interface. One read the page's play loop: a knob acts on release as a step that can never be undone, time runs only at real time, no instrument states an aim, and The Twenty opens standing still in about a fifth of the screen. One read what is written about play that holds, from primary sources where it could reach them, and set out why a toy of knobs stops holding inside a minute: no goal and so no sign of getting better; a knob's effect buried in the noise of one slow run; nothing a run produced counting later; knobs with no trade-off; a pattern learned at once with nothing after it; and the interesting part hidden in state the player cannot see. It named five candidate cores and ranked a contest of two doctrines first and puzzles with a goal and several metrics second, each answered over paired seeds with overlaid trails and never by one run in real time.
+
+### The loop on the released engine
+
+The pass then measured a loop before it chose one. Ten read-only probe scripts ran the released engine alone at `220a248`, each under the bounded wrapper through the runtime's type stripping. An attempt is twenty pieces run from tick 0 until the engine's stopwatch for the group stops or a limit of 2,400 ticks passes. Its figure is the seconds, plus one for each touch between two pieces, plus five for each piece down, and none where the group never arrives. A set-up's figure is the mean over five starts, each scattered by up to one field unit by a generator local to the probes. The house is A\*, Arrive, Separation and Collision avoidance at the catalog's defaults.
+
+**Speed.** 12,635 attempts took 474.8 seconds in one thread, 38 milliseconds an attempt.
+
+**One start is noise, and a few are a reading.** On one layout the figure across Separation's weight jumps by a second or more from one step of the knob to the next (17.30, 14.32, 13.90, 13.15, 11.37, 11.62). As a mean of eight scattered layouts it falls smoothly (15.88, 13.63, 13.14, 12.30, 12.05, 11.62), with a spread of 0.4 to 2.5 across the layouts.
+
+**Every knob of the house's cards has a cliff or a valley.** On open ground, twenty scattered pieces sent to the centre, the house's figure is 12.69. Across seventeen values of each knob, the other cards as the house has them:
+
+| Knob | What the figure does across its range |
+| --- | --- |
+| Separation, weight 0 to 5 | none below about 0.9; 14.00 at 0.94; lowest, 8.65, at 2.5; 10.55 at 5 |
+| Separation, threshold 0.5 to 10 | none below about 2.9; 18.02 there; near 8.3 to 9 from 5.8 up |
+| Collision avoidance, weight 0 to 5 | 49.08 at 0, with 44 touches; lowest, 10.99, at 1.25; 16.75 at 5 |
+| Arrive, weight 0 to 5 | none at 0; 11.62 at 0.63; none from about 1.6 up |
+| Arrive, slow radius 1 to 50 | none below about 10; lowest, 7.29, near 35 |
+| Arrive, target radius 0 to 10 | none at 0; 15.47 at 0.63; lowest, 7.62, at 7.5 |
+| Arrive, time to target 0.05 to 2 | none below about 0.2; lowest, 10.38, at 0.29; 23.21 at 2 |
+
+On a course with a door eight units wide the same knobs have the same kinds of shape with other numbers: Separation's weight has no figure below about 0.9 and is lowest, 11.05, at 2.5; Collision avoidance's weight gives 46.20 at 0, 13.91 at 1.25 and 21.15 at 5.
+
+**There is room to find, and the tools matter.** A seeded random search of 120 set-ups for each family of tools found these, each the best of its family:
+
+| Course | The house | Its own cards, tuned | With a path tool | A formation |
+| --- | --- | --- | --- | --- |
+| open ground | 12.69 | 7.59 | 5.10 | 7.90 |
+| a door 8 wide | 17.74 | 10.15 | 8.24 | 30.71 |
+| a door 5 wide | 27.04 | 12.90 | 10.63 | 30.71 |
+| a needle 3 wide | none arrives | none arrives | none arrives | 29.11, a column |
+| a slalom of two walls | 23.72 | 14.55 | 11.82 | none arrives |
+| two doors | 17.48 | 12.12 | 8.62 | none arrives |
+| a dog-leg | 21.05 | 15.39 | 12.57 | none arrives |
+
+**No set-up is best everywhere.** Each course's tuned set-up, judged on four courses, is the best of the four on its own. With a path tool the search's bests are not optima: the one found for open ground beats the door's own on the door (8.11 against 8.24) and misses the slalom's by 15% (13.65 against 11.82).
+
+**When a card starts is a knob.** On two needles, two walls each with a door three wide, the house has no figure and neither has the house with a wedge. With a column the figure is 41.66. With A\* given again from ten seconds, which takes the pieces out of the column once it is through the first needle, it is 31.65: the group is there at 13.8 seconds against 19.5. From eight seconds or earlier the group never arrives, from eighteen the figure is 52.44, and from twenty on the card changes nothing.
+
+**Under fire a set-up decides who is left.** Twelve runners cross between six launchers and two screens. At a damage of 24 and two shots a second the house loses 7.8 of the twelve on average, for 52.16; with a wander it loses 4.0, with path smoothing 2.5, in a column 4.3 and in a line at a spacing of 2 it loses 1.3, for 15.52. At a damage of 12, or at one shot a second, most set-ups lose nobody.
+
+**Ground nobody drew still leaves room.** Forty courses rolled from seeds, one to three walls with one or two doors four to ten wide, all leave the house able to finish on each of three starts. A tuned set-up beats it on all forty, at a median 55% of its figure (37% to 71%), and which of two tuned set-ups is the better changes from roll to roll.
+
+**Dead cards.** Of sixteen movement tools added to the house's set-up on the door, every one changes the attempt at some value of a knob but Dijkstra's algorithm. Cost functions changes it only with a travel weight below 1.
+
+**The stopwatch can start again.** The engine restarts its stopwatch when a later step first sends a piece to the point (`restartForNewDrivers` in `interpreter.ts`). With Arrive and A\* given from five seconds and nothing driving a piece before, it reads 12.1 seconds on a start that took 17.1 from tick 0. In the release on two needles it does not restart, so that gain is real. An attempt's seconds are therefore counted from its first tick.
+
 ## Orders filed and amended
 
-### WO-049, a camp that holds (D2 to D5)
+### The first filing, and what became of it (D2)
 
-**D2. The next scene order is the repair, ahead of orders, scent and talk.** WS-003's layout says a pass files the next item when WO-048 is released, the one the operator's play picks, and its list of unknowns left to that play whether the clump and the level comparison come first. WO-048 is released and no pick was given. The pass files the repair first, for three reasons. Each of the three planned items stands on where a piece waits and where it goes afterwards: a command is given to a piece that has a place to return to, scent leads a piece to a line, and talk needs pieces that stand near one another on purpose. The clump is what Camp shows a watcher after its first minute, under the rule of cool. And the operator remarked during WO-048's run that the pieces did not always keep clear of one another (ignored capture `wo048-execution-contact.md`, SHA-256 `a8e0aacf372e777d27e33b6607d433ac79c44a438afc9ac220cfdfa110fb4727`). The filing condition that occurred is WO-048's release. Reversal: the operator names another item; a pass files it ahead of WO-049, which activates only on the operator's phrase.
+**D2.** The pass first filed WO-049 as a repair of Camp, committed as `b920a07c`: props with a ground, spots and a line, pieces that walk up when called and come away to their own places, Camp held to rows over five minutes, and a comparison that says what a rule did. WS-003's layout left the next item to the operator's play, no pick had been given, and the pass chose the repair because the next planned items stood on where a piece waits and returns. The operator's directions arrived before any review had reported and before any session had activated the order. They are a pick, and they pick something else: the repair deepens actors on a page whose loop holds for under a minute. So the pass rewrote the order under the same identifier, which no record outside this branch names, and kept the repair as a planned layer with its design and measurements ([Design kept](#design-kept-a-camp-that-holds)). Reversal: the operator names Camp's repair ahead of the layers, and a pass files it from the kept design.
 
-**D3. A prop step asks for the new manners.** A composition saved from v0.16.0 must replay to its frames (WS-003 rule 6), so the released manners stay in the engine and a prop keeps them unless its step carries a `line`. The released reader already admits an unknown numeric parameter (`isSafeStep` in `interpreter.ts`, `isNumberRecord` in `stored-scene.ts`), so no stored shape changes. The released Camp's composition and outcome are kept under new names and replayed, and they serve as the control for the five-minute rows. Reversal: none while rule 6 stands.
+### WS-003 re-cut around a core (D3)
 
-**D4. Where a piece stands, and where it goes.** A lined prop has a ground, spots on a ring inside it and a line of slots along its heading; a piece arrives at the back of the line, is called to a spot, and its use begins when it stands there. A mind holds a place, and an errand at a lined prop ends there: a use must leave its spot free, and a piece with nothing pressing needs somewhere to stand that is not the spot. The line is as long as its standing room and is not capped, because a cap would keep Simple selection out of the long line that tells it from Timing.
+**D3.** The workstream's outcome is now hours at the knobs, by the operator's measure. Three rules are added. Rule 10: the core comes first, and a later member deepens its loop or adds a layer that arrives with a course, its knobs and, where it has one, a part of the figure. Rule 11: a member's Objective says what the operator is still doing with the knobs after the first minute, and its criteria hold what it adds to rows that show there is something to find. Rule 12: the nine questions are answered in every member's Design, each with its mechanism and, where a behaviour is claimed, a criterion row. The first sentence of each rule is the operator's direction; what a layer arrives with, and the rows, are the pass's method for holding an order to it.
 
-The pass walked each step of the Objective's session through these rules and the engine's `decide`, `tickNeeds` and `afterStep` before the reviews, and the walk changed four things. An edit of a prop replaces the prop at the base and releases every piece bound for it, so a turned line forms again in the order its pieces reach it, not the order they held. A piece whose use an edit cut short would have stood on a spot with no errand, so a cut errand goes on as a walk back. A place recorded at every setting out would have made the middle of a line a piece's home when a second prop drew it away, and one recorded once would have tied a sent piece to its old post; so only a piece on no errand records it, and a piece that chooses again on an errand keeps the one it has. And at the first starting values nobody would have been seen to come home, which the third reading above measured; the starting values moved and criterion 6 gained a row. Reversal: the design rounds, and the operator's play.
+The layout is re-cut into a base (WO-047 and WO-048, released), the core (WO-049), layers on the loop, actor depth and a game. The layers are courses without end, the landscape of two knobs, sides and bouts, a camp that holds as a camp course, and squads on a course. The items the 2026-12-13 pass kept (orders, scent, talk and care, targets and threats, ground that matters, minds, cover and tactics, formations) are actor depth, and each now arrives as courses. Reversal: the operator's word on the order of work.
 
-**D5. The five-minute rows and their figures.** Criterion 6 holds Camp to ten rows over 18,000 ticks. Four of them the released Camp fails as measured above, and the spec keeps that as a control in the tree. The figures are the planner's reading of a camp that holds: a mean level between 45 and 85 for each need, less than 30% of piece-time at the ceiling, at least 5% below the press level, at least six uses of each kind a minute, no piece held up beyond 120 frames, Timing at least 15% below Simple selection in mean discontentment, and at least twelve errands that end at their piece's place, among at least six pieces. The released engine at the starting values sits inside each band with room (55 to 61, at most 3%, at least 66%, at least 12 uses, a longest hold of 30 frames under each rule, 22%, and 25 spells long enough to walk home in among twelve pieces). The last is a reading of time on no errand, since the released engine has no walk home. The new manners add walking, which no probe could measure without building them, so the executor sets Camp's rates, press level, places and headings to meet the rows; that freedom is what keeps a correct candidate from failing them. Reversal: the operator's play judges the camp, and a pass moves a figure the play shows wrong.
+### WO-049, a figure to beat (D4 to D10)
 
-The order has eleven criteria. Three are the house's fixed ones. Each of the other eight was asked the two questions product 14 sets.
+**D4. The core is a course with a figure to beat, answered while the knob turns.** Five candidates were weighed: a laboratory of what-ifs with no goal, a contest of two doctrines, a colony whose story is watched, one unit under direct control, and courses with a goal and several costs. The research ranked the contest first and the courses second. The pass chose the courses, with the laboratory's instant answer as how every figure is read and rolled courses as their supply, for three reasons. Their landscape could be measured on the released engine, and it was found rich in the ways the reading says matter: a goal, trade-offs inside every knob, different winners on different ground, and a second kind of decision in when a card starts. A contest needs sides, a chosen target, a reaction to fire, an end and a result, none of which the engine has, so its landscape is unknown and its first order would be machinery with the play arriving later. And a contest reuses everything the courses build: the attempt, the figure over seeds, the curve, the paths and the ghost. It is the first large layer in the layout.
+
+The research also said that if the operator's example is meant literally, a core that is the moment-to-moment act of playing one character, then direct control is the faithful candidate. The pass read the example as about the order of work, since the operator's measure the minute before was time at the knobs. That reading is an assumption. Reversal: the operator names another core, the contest or direct control, and a pass files it; reopen also when the operator plays the core and finds the knobs are not where they want to play.
+
+**D5. The engine's files do not change, and attempts run off the page's thread.** An attempt, a course's start and a rolled course are three new modules over the run as it stands, so every released composition and pin replays as it did and the row that shows it is a diff. The scatter of a start is applied to the scene before a run exists, not as a step, so no interpreter and no hash changes. A figure over five starts costs about a fifth of a second in one thread, so the page asks a runner behind a port: a worker in the app, an inline one in specs and stories. The page simulates nothing of a course, which also makes time a slider: play, a hold and a scrub in either direction are each the frame at a tick. Reversal: a measured figure time in the browser that a worker does not help, which the order's performance record states.
+
+**D6. The figure.** Seconds from the attempt's first tick, plus one for each touch, plus five for each piece down, as a mean over a course's five scattered starts, and none where the group does not arrive on every start. One number so that there is one thing to beat; three parts so that speed, crowding and losses trade against each other, and the board always shows them; a mean over starts because one start is noise; none on a miss because a set-up that fails one start in five should not look good. The costs are a course's own numbers. Reversal: the operator's play finds the costs unfair or the number opaque, and a pass moves them.
+
+**D7. The ladder, the hands and the marks.** Six courses, each a lesson the engine can teach: open ground (the knobs of four cards), the door (a jam), two doors (a choice of way), the slalom (turns), two needles (a formation, and when to let it go), under fire (who is left). A hand grows by a few tools a course and holds sixteen on the last, since thirty-seven names at once are what a first visit meets today. Each course has three marks: to beat the house, and two set in its file with the set-up that proves each. The executor finds the proofs with the engine as built and sets the marks from them, inside relations the ladder's criterion holds; the pass's own figures are where it starts. Every course is open from the first visit. Reversal: the operator's play shows a hand reads as a fence, and a pass opens the hands.
+
+**D8. Rolled courses belong in the core.** A ladder of six is finite. A course rolled from a seed, with the house's figure to beat, is the pass's answer to the question on procedure and the cheapest supply of new ground: forty rolls all left room under the house. It is one pure function and a button, and it uses nothing the ladder does not build. Reversal: none expected; more generators are a layer.
+
+**D9. Where the app lands, and free play.** The root and `/scene` open the ladder's next course, because the core should be what the app opens on. The Twenty and the three demos keep their page untouched and are one link away; The Twenty's address becomes `/scene?scene=the-twenty`, which the page already honours. The free-play page gains nothing, so its twelve baselines are this order's control, and the app menu's Scene link is the way back to the courses. Reversal: the operator wants free play first, and the landing moves by one route.
+
+**D10. The design walk, and what it changed.** Before the reviews the pass walked each step of the Objective's session through the Design's rules and the target's code, as the last pass's cost account asked. It changed nine things.
+
+1. An attempt's seconds are counted from its first tick, since the engine's stopwatch can restart (measured above).
+2. A new card starts at second 0. Starting at the playhead's second, as first written, a card added after watching an attempt would start after the group had arrived and change nothing.
+3. The first mark is to beat the house. As first written a best equal to the house's figure earned it, so an edit that changed nothing would have.
+4. Under fire's second mark is proved within its hand. The house's own cards re-tuned gave 47.54 against 52.16 in the one such set-up measured, too little to hold a mark to.
+5. Two needles' session and its row were measured as a player would do it, with the house's cards, a column and A\* given again, and the row's figures come from that.
+6. The first course's first drag was measured, so that what the Objective says of the curve under Separation's weight is what the page will show.
+7. `/scene` keeps its address and the course page keeps the sub-app's heading: two cases outside the scene's specs land on `/scene` (`sub-apps.spec.ts` and `catalog.spec.ts`) and hold as written, and the order's row says which three things change in the scene's own specs.
+8. The set-up last on each course's deck is kept, so a course survives a visit to another page as free play does.
+9. The ghost's frames are handed over once: the canvas indexes its ghost by frame number and stands it where it finished.
+
+The order has twelve criteria. Three are the house's fixed ones. Each of the other nine was asked the two questions product 14 sets.
 
 | Criterion | Can a correct candidate fail it? | What ends the order if it comes back twice |
 | --- | --- | --- |
-| 2, what was saved before plays as it did | Only by changing a released file or the released manners; the six long hashes were computed twice at `220a248` and agree | the diff the row names shows the changed byte, and the released branch is restored |
-| 3, where a piece stands | The geometry is a function of the prop; the tolerances (half a unit at a spot, 0.2 at a slot) are wider than the arrive steering's own 0.15 | the failing row names its case, and the case is small |
-| 4, coming away | No: each row is one piece and one prop | the same |
-| 5, new meets old | The row on a turned line was first written to keep the pieces' order, which the base's edit rule cannot give; it now states what the base does | the row's case |
-| 6, Camp holds | Yes, if no setting of Camp met every row: time at home and a lead for Timing pull against each other. The executor's freedom over rates, press level, places and headings is the answer, and the bands were measured at a setting that holds both | a row no setting meets is recorded with the settings tried and returns to a planning pass, which moves the figure or the design |
-| 7, reading it | No | the row's case |
-| 8, the comparison | The fourth row needs Timing to beat Simple selection by 0.05 at five ticks; the smallest gap measured over twenty forks at the starting values is 0.20 | Camp's settings, as for criterion 6 |
-| 9, the page at every size | Only by a baseline taken on another system, which the carry-in covers | the visual diff |
+| 2, what was there before plays as it did | Only by changing a released file. The scene's own specs change in three named ways, and three specs outside them are held to no change. | The diff the row names shows the changed byte, and it is restored. |
+| 3, an attempt and its figure | The row on a late card rests on the engine's restart rule, read at `220a248` and measured (12.1 against 17.1 seconds). The fuzz row needs every refusal to be a result. | The failing row's case is small. A place where the engine throws is boarded under WS-001 rule 21 with its case. |
+| 4, the ladder holds what it promises | Yes, if no marks met the relations. The executor is free over the marks, the proofs, a wall, a door or a point, the fire's damage and a dead tool in a hand, and each relation was measured with room: a third mark at 30% to 50% of the house's figure against three quarters, the release on two needles 24% under the column against 15%, the valley's ends 52% and 232% above its floor against a fifth. | A row no setting meets is recorded with the settings tried and returns to a planning pass, which moves the relation or the course. |
+| 5, the deck answers while dragged | The worker row needs the builder to bundle a worker; the order names the fallback, an entry in the app. | The executor records which was built. A browser build with no worker at all returns to a planning pass. |
+| 6, edited in place, and no tool named | No. | The row's case. |
+| 7, time, the paths and the ghost | No. | The row's case. |
+| 8, bests, marks and addresses | The landing row reads stored bests, which its case sets itself. | The row's case. |
+| 9, rolled courses | The house must have a figure on twelve rolls. The pass's ranges gave forty of forty, and the executor may narrow them. | The generator's ranges. |
+| 10, the page at every size and by keyboard | Only by a baseline taken on another system, which the carry-in covers. The row on the field, the figure and the card in view together binds both layout candidates. | The visual diff, or the layout. |
 
-`work-orders index --check` printed two criteria advisories for the order and both were read. Criterion 2 named `HEAD` in a comparison of two blobs; the row now gives the two files' digests and names no revision. Criterion 6's percentages are shares of the run the spec computes, not a count or cost of the order's work, and they stand.
+### Design kept: a camp that holds
+
+The design the pass first filed is kept here for the pass that files the planned item. It was written against the released engine and walked through `decide`, `tickNeeds` and `afterStep`; it has had no review. As a layer it needs one thing more than it had: a camp course, with a figure formed from the camp's mean discontentment.
+
+- **A prop step asks for the new manners.** A composition saved from v0.16.0 must replay to its frames (WS-003 rule 6), so the released manners stay and a prop keeps them unless its step carries a `line`, the heading of its line in degrees. The released reader already admits an unknown numeric parameter (`isSafeStep` in `interpreter.ts`, `isNumberRecord` in `stored-scene.ts`), so no stored shape changes. `hashFrame` folds in what is added only where it is present.
+- **Ground, spots and line.** A lined prop has a ground, a disc of the kind's reach or more where its places need the room; spots on a ring inside it, one for each place, the first on the heading; and a line of slots out along the heading, each `2r + 1` beyond the last, for as long as a slot is inside the field, reachable by a clear straight move and clear of every other prop's ground. The geometry is one function of the engine, and the page draws from it.
+- **Arriving, waiting, the call and the use.** A piece heads for the lowest free spot, or the slot behind the last piece in line, and has arrived within a unit and a half of it. A waiting piece stands on its slot and walks up as the line shortens. A free spot goes to the head of the line; the piece steps up, and its use begins, and its seconds count, when it stands within half a unit of the spot. A piece held up for 30 frames begins where it stands. The line is as long as its standing room and is not capped, because a cap would keep Simple selection out of the long line that tells it from Timing.
+- **A place of its own, and coming away.** A mind holds a place: where its piece stood when it last set out from rest for a lined prop. An errand at a lined prop ends there, as a walk back, and a piece nothing drives chooses again on the way when a need presses. Only a piece on no errand records a place, so a chain of errands ends where the first began.
+- **Edits.** An edit of a prop replaces it and releases every piece bound for it, so a turned line forms again in the order its pieces reach it. A cut errand goes on as a walk back.
+- **The comparison.** A comparison in which either branch holds a mind step runs 3,600 frames; the discontentment series is summarised by its mean over the window and says so, and beside it the page says how the figure is formed and which pieces it covers.
+- **Camp.** The scene definition stays byte for byte and the bundled composition is re-authored with a `line` on every prop. The starting rates and press level are 2, 1.7, 1.2 and 1.2 points a second and 70, measured above. The released pair is kept under new names and replayed, as the control.
+- **The five-minute rows.** Over 18,000 ticks under each of the three rules: every use begins inside the drawn ground with its piece at its spot; every waiting piece is within three units of its line; no two pieces touch; no piece is held up beyond 120 frames; nobody standing is within six units of the windbreak's ends after the first minute; each need has a mean level between 45 and 85, is at the ceiling for less than 30% of piece-time and below the press level for at least 5%; each kind of prop begins at least six uses in each later minute; Timing leaves mean discontentment at least 15% below Simple selection; at least twelve errands end at their piece's place, among at least six pieces. The released Camp fails four of them as measured, which is the control.
+- **What no probe could measure.** The new manners add walking, so the executor sets Camp's rates, press level, places and headings to meet the rows. Time at home and a lead for Timing pull against each other, and the bands were measured at a setting that holds both.
+
+Rejected then, and still: Camp's rates lowered and nothing else (every use still begins outside the drawn reach); every errand a round trip, with a piece choosing only at its place (it doubles every walk and sends a hungry, tired piece home between the fire and the bunk); the new manners for every prop, released steps included (a saved composition would replay to other frames).
 
 ### Amendments
 
@@ -86,12 +187,12 @@ Each sentence below was read against the target at `220a248` or the kit at v1.14
 
 | Order | What changed |
 | --- | --- |
-| WO-040 | Its pair is WO-049; WO-048's merge is named as having changed none of its files. The two orders' named files were intersected and share none. |
-| WO-045 | 21 of 37 rail tools have studies, at `220a248`; the four of the `mind` group have none. WO-048 is named as merged, with the two e2e specs it also extended. An unmet criterion's class goes in the handoff record's `evidence` (D1). |
-| WO-035 | The catalog's figures at `220a248`: 145 typed, 1,891 untyped, 1,427 background, 1,483,834 registered bytes. The reading mapper's and the facade's line numbers. The inspector's tables also name the four `mind.*` rows. |
-| WO-008 | The head pair's name, twice. Its nineteenth step now records the pass and commits the order's records before `target-records`, as the profile's route says. |
+| WO-040 | Its pair is WO-049, which works in the scene, its engine and the app's build settings; WO-048's merge is named as having changed none of its files. The two orders' named files were intersected and share none. |
+| WO-045 | 21 of 37 rail tools have studies, at `220a248`; the four of the `mind` group have none. WO-048 is named as merged, with the two e2e specs it also extended. After WO-049 the rail and the inspector are in free play at `/scene?scene=the-twenty`, the files its steps edit gain WO-049's exports and address change, and the course page's deck shows no study line, which stays the inspector's. An unmet criterion's class goes in the handoff record's `evidence` (D1). |
+| WO-035 | The catalog's figures at `220a248`: 145 typed, 1,891 untyped, 1,427 background, 1,483,834 registered bytes. The reading mapper's and the facade's line numbers. The inspector's tables also name the four `mind.*` rows. A course's deck and hand name a tool by its mined title, so they join the surfaces the order routes: its list of where the text shows, its crawl, the mapper its ninth step names, the spec its tenth adds, and the first two criteria. |
+| WO-008 | The head pair's name, twice. Its nineteenth step now records the pass and commits the order's records before `target-records`, as the profile's route says. The root still redirects to `/scene`. |
 | WO-044 | Its context bytes at `220a248` (306,501); WO-048 as merged. |
-| WO-018 | The shelf lists four scenes; `scene.facade.ts` line 493; WO-048 among the merged; the sequence named without a date; `catalog.md` at 47 KB. |
+| WO-018 | The shelf lists four scenes; `scene.facade.ts` line 493; WO-048 among the merged; the sequence named without a date; `catalog.md` at 47 KB. After WO-049 `/scene` is the scene's course page; The Twenty's toy keeps the route `BasePaths.Scene`, since the toy became the scene as a whole, and its link leads to the scene's front page. |
 | WO-043 | Three line numbers of `check-catalog.mjs`, two of the schema and one of `toolbox.ts`; WO-048 among the merged; `catalog.md` at 47 KB. |
 | WO-046 | The starter it names is v1.14.0, and the inventory it cites is the one at its pin. Its re-pin waits, as below. |
 | WO-016 | The re-reading is dated at `220a248`: 28 whole-page baselines, and no cited code file changed. |
@@ -100,18 +201,18 @@ Five open orders say that the launchpad commit named in the filed records' foote
 
 ## Register
 
-The register held four rows without a disposition, all from WO-048's close.
+The register held four rows without a disposition, all from WO-048's close. The pass disposed them twice: first with the Camp repair filed, and again when the order became the core.
 
 | Source | Disposition | Evidence and reopening |
 | --- | --- | --- |
-| WO-048-D019, Camp left playing | Allocate to WO-049 | D2 to D5. Reopen if WO-049 is withdrawn or closes with its criterion 6 unmet or waived, or the operator judges the clump acceptable. |
-| WO-048-D020, a comparison of rules that ends level | Allocate to WO-049 | Its criterion 8: sixty seconds where a branch has a mind step, and the mean as the figure. Reopen as above for criterion 8, or when the operator finds ten seconds enough. |
-| WO-048-D015, how the compared figure is formed | Allocate to WO-049 | The third row of its criterion 8. Reopen as above, or when the operator judges the figure clear as it reads. |
+| WO-048-D019, Camp left playing | Defer to the planned item a camp that holds | The design kept above. Reopen when a pass files that item or a camp course, when the operator names Camp's repair ahead of the layers, or when the operator watches the released Camp and judges the clump acceptable. |
+| WO-048-D020, a comparison of rules that ends level | Defer to the same item | Its comparison runs sixty seconds where a branch has a mind step and reads the mean. Reopen when a pass files the item, when an order changes Compare's window, or when the operator finds ten seconds enough. |
+| WO-048-D015, how the compared figure is formed | Defer to the same item | Its comparison says how the figure is formed and which pieces it covers. Reopen when a pass files the item, when an order changes Compare's words, or when the operator judges the figure clear as it reads. |
 | WO-048-D018, the kit carrying the rule on the draft at verification | Defer | The rule stands where an instance can put it: the operator record, the profile's publish route from this pass, and WO-049's carry-in. The kit's half is core's, `FOR-CORE.md` carries it, and v1.14.0 does not answer it. Reopen when a taken release states the rule in the verifier's root or stops a wrapped publish helper, or a verifying session again stops to ask. |
 
-The four were applied as one batch against register revision `3823d1f1`. The register holds 253 rows: 137 settled, 47 allocated, 44 deferred, 15 declined and 10 duplicates, and none without a disposition.
+The first batch was applied against register revision `3823d1f1` and allocated the first three rows to WO-049. The second was applied against `1607ca75` and deferred them, and the register stands at `62586beb`. It holds 253 rows: 137 settled, 44 allocated, 47 deferred, 15 declined and 10 duplicates, and none without a disposition.
 
-All 47 pending rows' reopening conditions were read. Those that open with an order's merge name WO-046, WO-017 or WO-016, none of which has merged, or WO-015 together with the operator's word, which was not given. The row on the three reviews as a kit step waits on a core order the v1.14.0 guide still names as carrying it. `followups --touching`, run over WO-048, WO-047 and eighteen files WO-049 changes, matched ten rows: the four above and six deferred ones, each left as it is. Four are design rounds the operator resumes (WO-037's hit markers, WO-047's two and WO-048's need marks, which WO-049 leaves alone by a non-goal). The row on a crowd under priority steering reopens on the operator's play. The row on a number's box hiding a piece reopens when an order changes the label painter or its mapper, and WO-049 changes neither.
+All pending rows' reopening conditions were read at the first batch. Those that open with an order's merge name WO-046, WO-017 or WO-016, none of which has merged, or WO-015 together with the operator's word, which was not given. The row on the three reviews as a kit step waits on a core order the v1.14.0 guide still names as carrying it. `followups --touching`, run over WO-048, WO-047 and the scene's files, matched ten rows: the four above and six deferred ones, each left as it is. Four are design rounds the operator resumes (WO-037's hit markers, WO-047's two and WO-048's need marks), all on the free-play page, which the core leaves as it is. The row on a crowd under priority steering reopens on the operator's play. The row on a number's box hiding a piece reopens when an order changes the label painter or its mapper, and WO-049 changes neither.
 
 ## Red tags
 
@@ -132,26 +233,31 @@ The census reads 88 standing documents, 784 records and 13 generated documents. 
 
 | Candidate (kind) | Reason and evidence | Reevaluate when | Useful when |
 | --- | --- | --- | --- |
-| Orders, scent, or talk and care filed now, ahead of or beside WO-049 (NoOp) | D2. All three change the scene's files, so they run one at a time, and each is designed against a piece that waits and returns somewhere. The operator gave no pick. | The operator names one, or WO-049 is released. | The operator has played a camp that holds. |
-| The clump deferred and the comparison's two rows filed alone (NoOp) | The comparison's pin needs a Camp in which the rules stay apart, which is the re-authored one; and the shelf's line to try is rewritten with Camp either way. Split, the second order would re-pin the first's Camp. | The operator asks for the comparison without the standing. | The standing is declined as a design. |
-| Camp's rates lowered and nothing else (NoOp) | Measured: at lowered rates the needs move and every use still begins outside the drawn reach, with pieces waiting a median 14 units from a bunk. | The operator judges the standing acceptable once needs move. | A release is wanted before WO-049 can run. |
-| Every errand a round trip, with a piece choosing only at its place (NoOp) | It would show homes in any camp and needs no tuning, and it doubles every walk and has a hungry, tired piece go home between the fire and the bunk. The chain is the more lifelike, and criterion 6's row on coming home holds Camp to showing both. | The operator's play finds pieces turning back and forth between home and props, or no setting of Camp meets the row on coming home. | Camp has been played with the chain. |
-| A camp generated from a seed, as a planned item (NoOp) | The executor's standing question on procedure is asked in WO-049's one addition; a generator is a second design and no direction names it. | The operator asks for generated scenes, or an executor's answer to that question proposes one. | Lines and places exist for a generator to lay out. |
+| A contest of two doctrines as the core (NoOp) | D4. The engine has no side, chosen target, reaction, end or result, so its first order would be machinery; the courses' landscape is measured. It is the first large layer. | The operator names it as the core, or WO-049 is released and the operator's play asks for an opponent. | The loop, the figure over seeds and the ghost exist for it to reuse. |
+| One unit under the operator's direct control as the core (NoOp) | D4. It moves play from the knobs to the pointer, and the operator's measure was time at the knobs. The reading is an assumption. | The operator says the core should be played by hand, or plays WO-049 and finds the knobs are not where they want to play. | A course exists for a hand-played unit to run. |
+| A colony whose story is watched as the core (NoOp) | It is Camp's direction: the released camp holds a watcher for under a minute, and its repair is a planned layer. Watching is the least active of the five candidates. | A camp course is released and holds the operator. | Lines, places and a camp course exist. |
+| Camp's repair first, as first filed (NoOp) | D2. It deepens actors on a page whose loop does not hold. Its design and measurements are kept. | The operator names it ahead of the layers. | The core is released and a camp course can carry it. |
+| Knobs that answer while dragged on the free-play page, with no courses (NoOp) | Without a figure a faster answer has nothing to be about; the reading's first cause of a toy that stops holding is no goal. | The operator asks for it in free play. | The runner exists, which the free-play page could ask. |
+| Rolled courses as an order of their own after the core (NoOp) | D8. One function and a button, using nothing the ladder does not build; a ladder of six alone is finite. | The executor's bound shows the order too large, and a pass splits it. | Never before the core. |
+| Every tool in every hand (NoOp) | D7. | The operator's play shows a hand reads as a fence. | The ladder has been played. |
+| A step kind for a start's scatter, or any change to a file a run passes through (NoOp) | D5. It would change the interpreter and every released hash for something that happens before a run exists. | A layer needs chance inside a run that the seed does not give. | A layer's design names it. |
+| Orders, scent, or talk and care filed now (NoOp) | D3. They are actor depth, they change the scene's files and run one at a time, and each now arrives as courses on the core. | The operator names one, or the core is released. | The core is released. |
 | WO-046 re-pinned to starter v1.14.0 (NoOp) | Six orders stand ahead of it, and the starter released again since the last pass. Its text says its facts are as of v1.4.0 and that the pass before its turn re-pins them. | WO-046 is within two orders of the head, or the operator moves it. | The pin can be set at the pass before activation. |
 | The ten road orders' pins removed, or their criteria cut again to product 14's form (NoOp) | As the 2026-12-13 pass recorded: a pinned start works, and no order has returned from a judgment since. `plan failures` shows no failed judgment in this instance since that pass. | An order returns from a judgment on a criterion that holds several behaviours, an order within two of the head is amended for another reason, or the operator asks. | A re-cut order's controls can be run at the base it will start from. |
-| A standards pass over the scene's code (NoOp) | The engine grew from 154,841 to 182,716 bytes with WO-048, in two new modules; no reading found a function in the hundreds of lines. WO-049 extends `mind.ts`, and its one addition asks whether the code is beautiful. | A reading finds a function in the hundreds of lines that is not a table, or a model file carrying presentation. | WO-049 lands and its additions are read. |
+| A standards pass over the scene's code (NoOp) | The engine grew from 154,841 to 182,716 bytes with WO-048, in two new modules; no reading found a function in the hundreds of lines. WO-049 adds three modules and changes none, and its Design answers whether the code is beautiful with rows. | A reading finds a function in the hundreds of lines that is not a table, or a model file carrying presentation. | WO-049 lands and its additions are read. |
 | A refill of the research track (NoOp) | Four orders are queued and none has started; WS-002 rule 6 refills below two. | The queue drops below two. | Capacity is free again. |
 | An entry for core from this pass (NoOp) | Nothing the kit did here went wrong that `FOR-CORE.md` does not hold: the one refusal met, the scratchpad grant, is its thirteenth entry and core has filed it. | A later step of this pass meets a kit fault. | The operator next carries entries to core. |
+| A second document for the pass, named for its subject (NoOp) | The kit derives the document's path from the branch and checks it at the publish, and one pass has one document. Its first paragraph says why the name and the subject differ. | Never for this pass. | A pass whose subject moves before its branch is opened. |
 
 ## Sequence
 
-WO-049 leads beside WO-040. The two share no file: one works in the scene and its engine, the other in the studies and their messages. WO-008 follows by itself, then WO-045, WO-044, WO-035, WO-046, WO-017, WO-016, WO-018 and WO-043 one at a time. WO-048 left the list on its close. The research track's four orders, WO-029 to WO-032, keep their place in WS-002, a separate track, and run apart on spare Codex capacity, each in its own worktree. The eleven road orders stand in the sequence, and no open order is on a trigger, held or parked. [Current sequence](../sequence.md)
+WO-049 leads beside WO-040. The two share no file: one works in the scene, its engine and the app's build settings, the other in the studies and their messages. WO-008 follows by itself, then WO-045, WO-044, WO-035, WO-046, WO-017, WO-016, WO-018 and WO-043 one at a time. WO-048 left the list on its close. The research track's four orders, WO-029 to WO-032, keep their place in WS-002, a separate track, and run apart on spare Codex capacity, each in its own worktree. The eleven road orders stand in the sequence, and no open order is on a trigger, held or parked. [Current sequence](../sequence.md)
 
 What the operator sees after each sequenced order lands (WS-001 rule 24):
 
 | Order | On screen afterwards |
 | --- | --- |
-| WO-049 | a ground at every prop and a line where pieces wait; a piece that walks up when called and goes back to its own place; Camp left playing with its needs rising and falling; a comparison of minds over sixty seconds that says what its figure is |
+| WO-049 | the app opening on a course with a figure to beat; a deck of cards whose knobs move the figure and redraw the whole attempt's paths while they are dragged, with a curve under the knob in hand; a playhead that holds or scrubs time; a best raced as a ghost; six courses with marks, and courses rolled from a seed; The Twenty and the demos one link away |
 | WO-040 | nineteen flow state sentences that read as English; nothing else changes |
 | WO-008 | sign-in through the mocked provider, an account page in prose, a denied page naming the missing permission |
 | WO-045 | A* stepped cell by cell; the inspector's link from a tool to its study |
@@ -165,25 +271,90 @@ What the operator sees after each sequenced order lands (WS-001 rule 24):
 
 ## Write-backs
 
-WS-003's layout reads the scene at the released commit, names WO-048 as released and WO-049 as its third member with the reason it comes first, gains one unknown (whether a line of standing pieces gets in a walker's way) and rewrites the one on Camp, and its member table, dependency plan, delivery states and marked block gain WO-049. WS-001 says both scene orders are released and WO-049 leads beside WO-040, and its table of what each order puts on screen gains WO-049's row. The profile's facts moved to the target's `main` of 2026-12-14: the reviewed source, the release, one release row and the scene map's opening sentence. Its publish route says in its first step that the verifying session opens the draft itself in the helper's exact spelling, and in its third that the two judgment records are committed and filed with the reports. The sequence's marked list has WO-049 in WO-048's place. The idea ledger registers the pass. The generated index and the lineage index are regenerated. `FOR-CORE.md` is unchanged.
+WS-003 has a new outcome, rules 10 to 12, and a layout re-cut around the core: what exists gains how the page is played today and what the engine already gives a loop, the way there is a base, a core, layers, actor depth and a game, and its unknowns now open with whether the loop holds the operator. Its member table, dependency plan, delivery states and marked block carry WO-049 as the core. The operator record gains three items under the app and its subject: hours with the knobs, the questions applied in full, and an engaging core first. WS-001 says both scene orders are released and WO-049, the core, leads beside WO-040, and its table of what each order puts on screen has WO-049's row. The profile's facts moved to the target's `main` of 2026-12-14: the reviewed source, the release, one release row and the scene map's opening sentence. Its publish route says in its first step that the verifying session opens the draft itself in the helper's exact spelling, and in its third that the two judgment records are committed and filed with the reports. The sequence's marked list has WO-049 in WO-048's place. The idea ledger registers the pass. The generated index and the lineage index are regenerated. `FOR-CORE.md` is unchanged.
 
 ## Rules recorded
 
-The dispatch set no rule. WS-003's rules are unchanged.
+The dispatch set no rule. The two directions set three, each recorded in the operator record and as a rule of WS-003.
 
 <!-- dotln-rules-recorded:start -->
 
 ```json
-[]
+[
+  {
+    "rule": "Hours with the knobs: as the scenes stand the operator cannot picture more than 30 to 60 seconds with their knobs, and the number they want is five to six hours.",
+    "document": "docs/operator/README.md",
+    "section": "The app and its subject",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:32:27.528Z"
+    },
+    "captureDigest": "sha256:c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a"
+  },
+  {
+    "rule": "The questions behind the work apply in full: the questions the operator kept running behind WO-048's work are to be applied to the scene's updates as well.",
+    "document": "docs/operator/README.md",
+    "section": "The app and its subject",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:32:27.528Z"
+    },
+    "captureDigest": "sha256:c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a"
+  },
+  {
+    "rule": "An engaging core first: the scene starts from a core that is engaging by itself, and features are layered on top of it afterwards.",
+    "document": "docs/operator/README.md",
+    "section": "The app and its subject",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:33:14.636Z"
+    },
+    "captureDigest": "sha256:308a7d851b68005ec377d9f10b11227932ab1aef16270ea52bc741cb214316b1"
+  },
+  {
+    "rule": "WS-003 rule 10, the core comes first and features are layered on it: a later member deepens the core's loop or adds a layer to it.",
+    "document": "docs/workstreams/WS-003-scene-toolbox.md",
+    "section": "Rules",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:33:14.636Z"
+    },
+    "captureDigest": "sha256:308a7d851b68005ec377d9f10b11227932ab1aef16270ea52bc741cb214316b1"
+  },
+  {
+    "rule": "WS-003 rule 11, hours with the knobs is the measure: a member's Objective says what the operator is still doing with the knobs after the first minute.",
+    "document": "docs/workstreams/WS-003-scene-toolbox.md",
+    "section": "Rules",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:32:27.528Z"
+    },
+    "captureDigest": "sha256:c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a"
+  },
+  {
+    "rule": "WS-003 rule 12, the standing questions are design requirements: each is answered in every member's Design.",
+    "document": "docs/workstreams/WS-003-scene-toolbox.md",
+    "section": "Rules",
+    "message": {
+      "sessionKey": "a728d9f2a71e158d266ecede10d260ef7401d295470dea27b43a59e95446e440",
+      "recordedAt": "2026-12-14T07:32:27.528Z"
+    },
+    "captureDigest": "sha256:c258c096a146c930953aae831fdf0b77e3e5951f4a26537b0803897e74f5155a"
+  }
+]
 ```
 
 <!-- dotln-rules-recorded:end -->
 
 ## Process cost
 
-Five workers on the instance's `default` worker for Claude served the pass before it was reviewed: two read the engine and the scene feature, and three read the fourteen open orders against the released target and the updated kit. Each wrote its report to session scratch. The parent was the sole repository writer, and it wrote nothing in the target, which it read at `220a248`.
+Eight workers on the instance's `default` worker for Claude served the pass before it was reviewed. Two read the engine and the scene feature and three read the fourteen open orders against the released target and the updated kit, before the first filing. Three more read for the core after the directions: the engine's fight and its knobs, the page's play loop, and what is written about play that holds. Each wrote its report to session scratch. The parent was the sole repository writer, and it wrote nothing in the target, which it read at `220a248`.
 
-The pass's own measurements were six read-only probes in session scratch, each run under the bounded wrapper with the target's engine loaded through the runtime's type stripping; 18,000 ticks of Camp take under a second, so every figure in this document was cheap to take twice. The design walk of D4 was done before the reviews, as the last pass's cost account asked, and changed three rules.
+The pass's own measurements were eighteen read-only probes in session scratch, eight of Camp and ten of the loop, each run under the bounded wrapper with the target's engine loaded through the runtime's type stripping. The loop's probes ran about 16,000 attempts; the largest, the search that found the table of marks, took 0 h 8 min, and each of the others under a minute.
+
+The costliest gap was the pass's own, and the operator named it. The first filing took the route a standard pass gives, the repair of what the last final review found, and it carried the operator's nine questions as WO-048 had: one addition the executor answers before its walkthrough. The questions were in two captures the pass had read, and it read them as an executor's exercise and not as what the design owed. From the dispatch to the directions was 1 h 52 min, which the starter update, the readings, that filing, its design walk and its three starting reviews shared. Its measurements and its design are kept as the planned item's, and its reading of the open orders stands; the order's text and the three review launches, stopped with no report, were spent.
+
+A second gap would have been the first one again. The research ranked a contest of two sides first, and a pass that filed it would have filed machinery: sides, targets, reactions, an end and a result, with the play arriving an order later. Measuring before choosing is what showed that a loop worth playing was already inside the released engine, and what the order's rows are held to.
 
 ## Validation
 

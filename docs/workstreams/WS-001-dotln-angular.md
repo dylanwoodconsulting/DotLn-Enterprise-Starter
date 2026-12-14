@@ -97,7 +97,7 @@ operator on 2026-11-09, journal row 2026-11-10T02:37:58Z, digest
 shooting. What the scene gains next is its own workstream,
 [WS-003](WS-003-scene-toolbox.md): its first two members, WO-047 and WO-048,
 are released as `DotLn Angular v0.15.0` and `v0.16.0`, and its third,
-WO-049, leads the sequence beside WO-040. WO-008, the last member of the purpose’s critical path, follows.
+WO-049, the core the scene's later orders are layered on, leads the sequence beside WO-040. WO-008, the last member of the purpose’s critical path, follows.
 Its authentication prerequisite merged on 2026-10-24. The road then continues
 to the machinery view of what core has,
 WO-046; the twin's first lane, WO-017; the later replay of a recorded
@@ -109,7 +109,7 @@ Two road orders do not share a pair because each brings comparison rounds
 the operator attends (rule 25), not because their files collide: `nx.json`
 last changed with WO-006 and `tsconfig.base.json` with WO-015, and a new
 library's lines there merge mechanically. The one pair today is WO-049 beside WO-040, and the two share no file: WO-049
-works in the scene and its engine, WO-040 in the studies
+works in the scene, its engine and the app's build settings, WO-040 in the studies
 and their messages. Either order can open its verified
 draft first. After one sibling merges, the remaining branch integrates target
 `main`, reconciles shared files and repeats the affected checks before landing.
@@ -860,7 +860,7 @@ sequence's order, then the later members with their reopening conditions
 | WO-024 levels, loops and teams | ten Gödel, Escher, Bach and ten Team Topologies concepts, each stepped as a map of named things and the relationships between them, four with a small mechanism the reader can change | merged in DotLn-Angular #21 and released as `DotLn Angular v0.14.0`. [Evidence](../evidence/WO-024/README.md) |
 | WO-047 damage you can read ([WS-003](WS-003-scene-toolbox.md)) | floating damage and critical hits in three placements, health bars, persistent switches, current fire settings and a shelf with Numbers and Gauntlet beside The Twenty | merged in DotLn-Angular #22 and released as `DotLn Angular v0.15.0`. [Evidence](../evidence/WO-047/README.md) |
 | WO-048 lives of their own ([WS-003](WS-003-scene-toolbox.md)) | Camp on the shelf: twelve pieces with four needs that walk to a cookfire, two bunks, a bench and a dartboard, wait their turn and choose by one of three rules from the catalog; props placed on the field; need marks and errand lines that switch, and pieces drawn as characters or arrows; one piece's four levels beside the field; two rules compared by how discontented they leave the camp | merged in DotLn-Angular #23 and released as `DotLn Angular v0.16.0`. [Evidence](../evidence/WO-048/README.md) |
-| WO-049 a camp that holds ([WS-003](WS-003-scene-toolbox.md)) | a ground, spots and a line drawn at every prop; pieces that join the back of a line, walk up when called and go back to a place of their own; Camp left playing for five minutes with its needs rising and falling and the way round the windbreak clear; a comparison of minds over sixty seconds that says what its figure is | filed beside WO-040 |
+| WO-049 a figure to beat ([WS-003](WS-003-scene-toolbox.md)) | the app opening on a course with a figure to beat: a ladder of six courses with marks, a deck of cards whose knobs move the figure and redraw the whole attempt's paths while they are dragged, a curve under the knob in hand, a playhead that holds or scrubs time, a best raced as a ghost, courses rolled from a seed; The Twenty and the demos one link away | filed beside WO-040 |
 | WO-008 authentication and permissions | sign-in through the mocked provider, an account page that says in prose who is signed in and what they may do, a denied page that names the missing permission, a session that refreshes once and ends cleanly | filed |
 | WO-040 standards pass III | nothing new on screen but nineteen flow state sentences that read as English; both movement batches reading as one example | filed beside WO-049 |
 | WO-045 the grid family and the A* study | the A* search stepped cell by cell with its heuristic switched off and on; the inspector's link from a tool to its study; the two avoidance studies showing what the scene runs | filed after WO-040 |
