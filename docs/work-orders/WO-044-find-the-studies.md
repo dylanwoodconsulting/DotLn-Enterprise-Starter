@@ -28,8 +28,8 @@ the evidence; how many lines change is unknown until run. Adds no runtime
 dependency, no study, no family and no tool script. Removes nothing from
 the app but the decided-against candidate after each round. Wall-clock:
 unknown until run, plus the design rounds and the fixed cycle. Context
-bytes: the 32 target files the plan names that exist at `0f03947`, with
-`component-taxonomy.md`, measure 303,593 bytes (`wc -c`; the e2e spec
+bytes: the 32 target files the plan names that exist at `220a248`, with
+`component-taxonomy.md`, measure 306,501 bytes (`wc -c`; the e2e spec
 71,966 and `catalog.md` 46,806 of them); WS-001, `concept-study.md`, the
 profile and the operator record measure about 180 KB at this pass; with
 this order, the total an executor reads is unknown until run. Commands
@@ -567,7 +567,7 @@ WO-018 adds `ChildPaths.Toys` and a Tools home item; the later of the two
 to land integrates the target's `main` and regenerates the baselines the
 other moved. WO-037, merged as DotLn-Angular #20, typed five AI for Games
 rows in `tools-aifg-a.json` (`aifg-a:161`, `162`, `163`, `166` and `167`),
-and WO-048, which runs before this order, types four more (`aifg-a:346`,
+and WO-048, merged as DotLn-Angular #23, typed four more (`aifg-a:346`,
 `349`, `350` and `351`); this order reads those rows' ids and places, not
 their types. The rounds need the operator; where the operator delays them,
 declines a round, ends them without a pick or leaves a pair unanswered by

@@ -171,8 +171,8 @@ or relationship study is its example as data and a stepped enterprise study
 hands its simulation's snapshots and its presentation's words to
 `statesModel`, while each movement study hand-writes a presentation module.
 The scene inspector shows a tool's definition and no link to its study,
-while at `0f03947` 21 of the 33 rail tools have studies; WO-048, which runs
-before this order, adds four rail tools with no study. The two avoidance
+while at `220a248` 21 of the 37 rail tools have studies; the four of the
+`mind` group, which WO-048 added, have none. The two avoidance
 tools are now on the rail. The Collision avoidance study's simulation calls the engine's `avoid`
 (line 144), and `collision-avoidance.model.spec.ts` pins the exact head-on
 zero and the overlap (lines 137 to 157), the honest record of WO-028-D009's
@@ -343,8 +343,8 @@ draws, where the immutable-schema rule wants the old version read, not
 replaced); a fallback inside the Collision avoidance study's model (axis:
 WO-028-D009, the study demonstrates the engine).
 
-Live-run surfaces at the base (the integrated `main` after WO-036 and
-WO-040, with WO-048 and WO-008, which run before this order): the scene
+Live-run surfaces at the base (the integrated `main` after WO-036, WO-048
+and WO-040, with WO-049 and WO-008, which run before this order): the scene
 with its `ways` group and the inspector; the catalog with its studies, 120
 in six works at `0f03947` with WO-024's `relations` among the six families,
 or more where a research batch has landed; the Collision avoidance and wall
@@ -438,8 +438,9 @@ baselines;
    record and its output recorded, the record `checked` with two reviewers.
    A critic's launch the cap or the host refuses is recorded with the
    refusal's text in `review.md`; the record is then left unchecked and
-   criterion 5 recorded unmet with its class, host-behavior, the executor
-   standing in for no critic. Check: `npm run studies:check` exits 0.
+   criterion 5 recorded unmet in the handoff record, its class,
+   host-behavior, named in that entry's `evidence`, the executor standing in
+   for no critic. Check: `npm run studies:check` exits 0.
 8. `studies/movement/collision-avoidance.simulation.ts`,
    `collision-avoidance.presentation.ts` and `collision-avoidance.model.spec.ts`
    with their messages: the head-on comparison under `avoid` and under the
@@ -652,11 +653,13 @@ once each.
 **Known issues and carry-ins:** The provisional base is WO-036's merge. WO-040 still
 blocks activation. Once it merges, use the integrated target containing
 both predecessors. This order runs alone after WO-008, which follows the
-head pair, WO-048 beside WO-040. WO-048 extends the engine's `types.ts`
-and `public_api.ts`, `scene.facade.ts` and the scene's messages, files
-steps 3, 9 and 10 edit, and adds four rail tools with no study
-(`aifg-a:346`, `349`, `350` and `351`); step 1's integration carries it,
-and the inspector's study line shows for none of the four. The
+head pair, WO-049 beside WO-040. WO-048, merged as DotLn-Angular #23,
+extended the engine's `types.ts` and `public_api.ts`, `scene.facade.ts`
+and the scene's messages, files steps 3, 9 and 10 edit, and the e2e specs
+`scene.spec.ts` and `storybook.spec.ts`, all by addition, and added four
+rail tools with no study (`aifg-a:346`, `349`, `350` and `351`); WO-049
+extends the same engine and facade files again. Step 1's integration
+carries both, and the inspector's study line shows for none of the four. The
 `concept-study-v2` schema is this order's shared-infrastructure
 change (WS-002 rule 7), bounded to the family enum; a research batch that
 draws a v1 family writes v1 or v2 with no other change, and one that draws

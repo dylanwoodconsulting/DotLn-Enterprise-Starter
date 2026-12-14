@@ -56,7 +56,7 @@ the repairs of receipt 001's known issues.
 **Depends on:** WO-007 merged (hard: the event tiers, interceptors, stores and
 MSW this order extends; merged on 2026-10-24 as DotLn-Angular #5, `2ab4f28`,
 released as `DotLn Angular v0.2.0`). WO-008 follows the head pair of the
-sequence, WO-048 beside WO-040, and runs alone; WO-045 follows it. Amended by the 2026-10-21
+sequence, WO-049 beside WO-040, and runs alone; WO-045 follows it. Amended by the 2026-10-21
 UI planning pass ([planning document](../planning/passes/ui-planning-2026-10-21.md)
 §6 D1 and D4): the release header, the node-spelled draft publish and the
 board's path enum. Amended by the 2026-10-23 standard pass
@@ -596,7 +596,9 @@ pages and the header link; the matrix tests; the two documents;
 19. At final review: read the draft's threads and workflow runs and route
     each item, write
     `docs/final-reviews/WO-008/RELEASE-NOTES.md` (the five sections the
-    kit renders on the target Release), `target-records`, then step 18's
+    kit renders on the target Release), record the pass and commit the
+    order's records on the order branch (the profile's publish route, step
+    3), run `npm run resume -- target-records`, then step 18's
     publish command without `--draft` and with the body
     `docs/final-reviews/WO-008/TARGET-PR.md` (the profile's publish route),
     which force-pushes with lease against the recorded draft head and
@@ -796,7 +798,7 @@ then the target gate plain and review once each.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-008/README.md` (naming the `kid` and the marker), `design/` with `comparisons.md` and the first pair's renders, `docs/evidence/WO-008/walkthrough.md` with its screenshots, and `docs/evidence/WO-008/host-qualification.md`.
 
-**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16), and the 2026-12-13 pass keeps it next after the head pair, WO-048 beside WO-040. Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. Where another order merges into the target's `main` while this one runs, the branch integrates again, that integration replaces the started base, and the affected checks are repeated before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
+**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16), and it stays next after the head pair, which since the 2026-12-14 pass is WO-049 beside WO-040. Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. Where another order merges into the target's `main` while this one runs, the branch integrates again, that integration replaces the started base, and the affected checks are repeated before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
 core's fix for the plan gate's moved-record reader, so criterion 9's
 `npm run test:docs` clause is judged as written and no waiver is carried.
 Starter v0.96.1's plan gate no longer advises on this order's own launchpad record paths (core's answer of 2026-10-24, item 1); they stay as the kit names them and the publish command's body file must not name them. From receipt 008 (the 2026-10-24 pass's refutation), carried

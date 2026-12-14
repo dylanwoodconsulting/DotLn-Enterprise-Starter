@@ -25,7 +25,7 @@ executor work plus the design rounds and the fixed cycle; unknown until run.
 Context bytes: WS-001 rules 9, 23 to 26 and 29 and §The app and its
 sub-apps; the catalog's loader, store, reading and filters, the Tools
 routes, home, facades and catalog page and the models' `toolbox.ts` (about
-77 KB at `eb9d227`); `catalog.md` (44 KB) and `catalog-rules.md` (14 KB);
+77 KB at `eb9d227`); `catalog.md` (47 KB) and `catalog-rules.md` (14 KB);
 `toys.jsonl` and the design files its anchors name (unknown until run); this
 order; about 200 KB for the executor. Commands added in the target:
 `npm run toys:check` (with its `-- --source <toys.jsonl>` mode). Tokens:
@@ -261,16 +261,16 @@ is how many of them the catalog has.
 - **Status and routes.** The Twenty is `built` with `route` `BasePaths.Scene`.
   Every other run toy, The patience lane among them, is `designed` with a
   null route, and a designed toy's page shows no route link.
-- **The scene's demos, and three shelves.** At `0f03947`, `/scene` with no
+- **The scene's demos, and three shelves.** At `220a248`, `/scene` with no
   `?scene=` opens The Twenty, and the scene's demo shelf (WO-047's
-  `demo-shelf`, titled Scenes) lists The Twenty, Numbers and Gauntlet, the
-  last two at `?scene=numbers` and `?scene=gauntlet`; WO-048 adds Camp at
-  `?scene=camp` before this order runs. Numbers, Gauntlet and Camp are
+  `demo-shelf`, titled Scenes) lists The Twenty, Numbers, Gauntlet and Camp,
+  the last three at `?scene=numbers`, `?scene=gauntlet` and `?scene=camp`
+  (Camp added by WO-048, DotLn-Angular #23). Numbers, Gauntlet and Camp are
   scenes the soldier scene's own demo shelf opens. They are not toys and get
   no entry on the toy shelf, and The Twenty stays the scene's one built toy
   entry. A toy's `route` takes a `BasePaths` value only, a bare path segment
   (`libs/shared/core/src/lib/paths/routes.ts` lines 4 to 9), while the scene
-  reads `?scene=` from the query (`scene.facade.ts` line 482), so a demo's
+  reads `?scene=` from the query (`scene.facade.ts` line 493), so a demo's
   address is no toy route. Three things in the app are called a shelf: the
   toy shelf this order builds at `/tools/toys`, the scene's demo shelf, and
   the catalog's works shelf (`work-shelf`, titled The works). In this order
@@ -634,11 +634,11 @@ once each.
 screenshots, and `docs/evidence/WO-018/host-qualification.md`.
 
 **Known issues and carry-ins:** The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024 and WO-047 have merged
-since (DotLn-Angular #19 to #22), and in the sequence after the 2026-12-13
-pass the head pair, WO-048 beside WO-040, then WO-008, WO-045, WO-044,
-WO-035, WO-046, WO-017 and WO-016 run before this order, and WO-043 after
-it; step 1 fast-forwards the target worktree to `main` as it finds it.
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047 and WO-048 have
+merged since (DotLn-Angular #19 to #23), and in the sequence the head pair,
+WO-049 beside WO-040, then WO-008, WO-045, WO-044, WO-035, WO-046, WO-017
+and WO-016 run before this order, and WO-043 after it; step 1
+fast-forwards the target worktree to `main` as it finds it.
 From the 2026-11-01 pass's criteria adversary (its R1
 and R9), carried into this text by the 2026-11-01 second pass: step 1's
 base guard is an ancestor check and the fast-forward, and the nineteen
@@ -679,8 +679,8 @@ classification: minor` and `Target release notes: reviewed` were set by
 the 2026-10-24 pass under WO-012's declared policy.
 
 **Non-goals:** building any of the toys; The Art of War, the six new toys
-and their tools (WO-043); the scene's demos (Numbers, Gauntlet and, once
-WO-048 lands, Camp) as toys or toy-shelf entries, since the scene's demo
+and their tools (WO-043); the scene's demos (Numbers, Gauntlet and Camp)
+as toys or toy-shelf entries, since the scene's demo
 shelf opens them; the commander scene; a live agent; the graduation
 route's issue export (candidate C4); the catalog's search controls
 (WO-019-D017); the mining store and the app's API (candidate C1).

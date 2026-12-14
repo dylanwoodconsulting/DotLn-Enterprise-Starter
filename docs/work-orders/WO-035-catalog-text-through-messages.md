@@ -154,20 +154,21 @@ a key on the page. What the operator learns is that the hard rule now
 covers the last text that was outside it; what they decide is when a second
 language is worth adding.
 
-**Observed gap (checked 2026-11-19 at `6eef542`; read again on 2026-12-12
-at `0f03947`, `DotLn Angular v0.15.0`):** the eight bundled
+**Observed gap (checked 2026-11-19 at `6eef542`; read again on 2026-12-14
+at `220a248`, `DotLn Angular v0.16.0`):** the eight bundled
 `libs/shared/catalog/src/data/tools-*.json` files hold 3,463 rows. At
-`0f03947`, 141 have typed transforms, 1,895 have an untyped transform and
+`220a248`, 145 have typed transforms, 1,891 have an untyped transform and
 1,427 are background rows, and the fields this order registers contain
-1,483,779 UTF-8 bytes, counting each field occurrence. Definitions
+1,483,834 UTF-8 bytes, counting each field occurrence. Definitions
 contribute 549,464 bytes, place fields 340,793, provenance notes 165,476,
-untyped reasons 155,881, hook clauses 117,229, titles 104,018, titles of
+untyped reasons 155,617, hook clauses 117,229, titles 104,018, titles of
 unlinked relations 30,018 and the typed rows' observables, metric names,
-parameter names and units 20,900. WO-048 runs before this order: it types
-four more rows (`aifg-a:346`, `349`, `350` and `351`) and adds the rail
-group `mind`, two layer switches and the Camp demo to the scene, so these
-figures move before this order starts, and its executor measures them again
-at the integrated base.
+parameter names and units 21,219. WO-048, merged as DotLn-Angular #23,
+typed four of those rows (`aifg-a:346`, `349`, `350` and `351`) and added
+the rail group `mind`, two layer switches and the Camp demo to the scene.
+WO-049 runs before this order and adds messages to the scene and no
+catalog row, and this order's executor measures the figures again at the
+integrated base.
 
 In Tools, the reading, contents, search, history and catalog page bind the
 mined fields. The scene's rail and inspector bind definitions and derive
@@ -177,12 +178,15 @@ group from WO-037 exercise the same translation boundary. For the five
 `combat.*` rows (`aifg-a:161`, `162`, `163`, `166` and `167`) the reading
 and the inspector already name the faces and parameters through board-word
 tables of messages, `tools.boardWords.*` in `reading-mapper.ts` (lines 73
-to 101, applied at lines 179 to 181) and `scene.boardWords.*` and
+to 101, applied at lines 181 to 183) and `scene.boardWords.*` and
 `scene.inspector.*` in `scene-labels.ts`'s `faceWords` and `paramWords`,
 falling back to `readable()` for a word a table lacks; for those rows the
 inspector shows an authored definition in place of the row's
-(`scene.facade.ts` lines 321 to 328); and `study-messages.spec.ts` lines 5
-to 25 hold the words. The catalog's own words are app literals or raw values:
+(`scene.facade.ts` lines 328 to 335); and `study-messages.spec.ts` lines 5
+to 25 hold the words. The inspector's two tables name the four `mind.*`
+rows' faces and parameters as well (`scene-labels.ts` lines 15 to 18 and 39
+to 49, applied at `scene.facade.ts` lines 353 to 358), while the reading's
+table is applied to the combat rows alone. The catalog's own words are app literals or raw values:
 the work titles (`reading.ts` lines 18 to 27), the shelf's scene label
 (`work-shelf.ts` lines 37 to 39), the row type in the place line
 (`concept-reading.html` line 3) and the kind and status facet options
@@ -222,9 +226,10 @@ while the mined rows still are one.
   parameter's `name` and `unit`, whose English is today's `readable()` form
   so nothing on screen changes. Where the reading or the inspector names a
   face or a parameter through a board-word table of messages, as both do
-  for the five `combat.*` rows at `0f03947` (`tools.boardWords.*` in
-  `reading-mapper.ts`; `scene.boardWords.*` and `scene.inspector.*` in
-  `scene-labels.ts`), those words stay messages in their tables and are what
+  for the five `combat.*` rows, and the inspector for the four `mind.*`
+  rows, at `220a248` (`tools.boardWords.*` in `reading-mapper.ts`;
+  `scene.boardWords.*` and `scene.inspector.*` in `scene-labels.ts`), those
+  words stay messages in their tables and are what
   shows, the row's registered message shows only for a word the table
   lacks, and the inspector keeps its authored definitions for those rows, so
   nothing on screen changes there either (criterion 6). The catalog's own
@@ -613,16 +618,16 @@ once each.
 **Known issues and carry-ins:** This order settles WO-028-D044
 (`FUP-277d3741530b7979`) and D054 (`FUP-86db793258214c51`): the hard rule
 reaches the mined text, and until this order lands an order is not judged
-on the mined rows (WS-001 rule 9). In the sequence after the 2026-12-13
-pass it runs after the head pair, WO-048 beside WO-040, and after WO-008,
+on the mined rows (WS-001 rule 9). In the sequence after the 2026-12-14
+pass it runs after the head pair, WO-049 beside WO-040, and after WO-008,
 WO-045 and WO-044, and before WO-046, WO-017, WO-016, WO-018 and WO-043.
-WO-024 merged in DotLn-Angular #21, and WO-037 (#20) and WO-047 (#22)
-changed the scene's facade, the reading and inspector mappers and the root
-catalog after this order's base.
+WO-024 merged in DotLn-Angular #21, and WO-037 (#20), WO-047 (#22) and
+WO-048 (#23) changed the scene's facade, the reading and inspector mappers
+and the root catalog after this order's base.
 It takes the screens as they stand at activation: the before-crawl runs at
 the integrated base, the list's fields cover what those orders show,
 WO-024's `studyGeb` and `studyTt` `titles` maps leave with the others, and
-the four rows WO-048 types register like every typed row. WO-043 adds mined
+the four rows WO-048 typed register like every typed row. WO-043 adds mined
 Art of War rows; their text registers like every work's, and that order
 adds its work's title, scene label and any new row type as messages.
 `readable()` turns a typed row's observable sentence's full stop and

@@ -217,14 +217,16 @@ the arriving page with its view of what core has and adds
 `MachineryFacade`, the miner `tools/scripts/core-snapshot.mjs` with its
 `--check` in `check:fixtures`, `apps/dotln-e2e/src/machinery.spec.ts` and the
 two documents this order extends; this order activates on the `main` that
-holds it. Re-read on 2026-12-12 at `0f03947` (WO-047's merge, released as
-`DotLn Angular v0.15.0`) by the 2026-12-13 pass: every fact above still
-holds; of the code and configuration files the Cites name at the base,
-only `catalog-loader.ts` changed after `eb9d227`, gaining two study chunks,
-and it is still a lazy `import()` loader; WO-046 has not merged, so none
-of its files named above exists yet; and the app's whole-page visual
-baselines, each showing the menu, number 27 there against 23 at `eb9d227`,
-WO-047's two scene demo baselines among them.
+holds it. Re-read on 2026-12-14 at `220a248` (WO-048's merge, released as
+`DotLn Angular v0.16.0`): every fact above still holds; of the code and
+configuration files the Cites name at the base, only `catalog-loader.ts`
+changed after `eb9d227`, gaining two study chunks, and it is still a lazy
+`import()` loader, and none changed after `0f03947`, while
+`docs/ai-reference/scene-rules.md` did; WO-046 has not merged, so none of
+its files named above exists yet; and the app's whole-page visual
+baselines, each showing the menu, number 28 there against 23 at `eb9d227`,
+WO-047's two scene demo baselines and WO-048's `scene-camp-1440.png` among
+them.
 
 The platform's public segments at core
 `49d8c4c364dc5986e8c76b4ac27a0110c380206f` (SHA-256 `WO-221.jsonl`

@@ -6,8 +6,8 @@
       "members": [
         {
           "workOrderId": "WO-003",
-          "base": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
-          "targetCommit": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
+          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
           "integration": "current",
           "stale": "no"
         },
@@ -20,8 +20,8 @@
         },
         {
           "workOrderId": "WO-011",
-          "base": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
-          "targetCommit": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
+          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
           "integration": "current",
           "stale": "no"
         },
@@ -34,8 +34,8 @@
         },
         {
           "workOrderId": "WO-012",
-          "base": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
-          "targetCommit": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
+          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
           "integration": "current",
           "stale": "no"
         },
@@ -111,8 +111,8 @@
         },
         {
           "workOrderId": "WO-025",
-          "base": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
-          "targetCommit": "16c8775cd4115e2007ef2496ae3c4aa0e99b34da",
+          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
           "integration": "current",
           "stale": "no"
         },
@@ -293,6 +293,13 @@
           "targetCommit": "220a2487acb6271741aee7bc47a426885d3bb6de",
           "integration": "behind",
           "stale": "yes"
+        },
+        {
+          "workOrderId": "WO-049",
+          "base": "unknown",
+          "targetCommit": "220a2487acb6271741aee7bc47a426885d3bb6de",
+          "integration": "unknown",
+          "stale": "unknown"
         }
       ]
     }

@@ -4,7 +4,7 @@
 
 ## Proposed order
 
-- [x] [WO-048] — Lives of their own, opened as Camp · **final-reviewed** · pair 1
+- [ ] [WO-049] — A camp that holds: a line and spots at a prop, and a place to come back to · **queued** · pair 1
 - [ ] [WO-040] — Standards pass III: the second movement batch's code and the first batch's residue · **queued** · pair 1
 - [ ] [WO-008] — Authentication and permissions · **queued**
 - [ ] [WO-045] — The grid family and the A* study · **queued**
@@ -30,11 +30,11 @@ Full evidence for the active and sequenced orders follows; the Open cards are in
 
 ### WS-001
 
-- [WO-003] — repository: self; base: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da; phase: closed; verdict: pass; integration: current; stale: no; observed target: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da.
+- [WO-003] — repository: self; base: c58b0322976caf21e2bd1d4f24f9a804cc868dce; phase: closed; verdict: pass; integration: current; stale: no; observed target: c58b0322976caf21e2bd1d4f24f9a804cc868dce.
 - [WO-004] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
-- [WO-011] — repository: self; base: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da; phase: closed; verdict: pass; integration: current; stale: no; observed target: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da.
+- [WO-011] — repository: self; base: c58b0322976caf21e2bd1d4f24f9a804cc868dce; phase: closed; verdict: pass; integration: current; stale: no; observed target: c58b0322976caf21e2bd1d4f24f9a804cc868dce.
 - [WO-005] — repository: dotln-angular; base: 651d76ff68e9b3a38fe770226deb634bca28b54c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
-- [WO-012] — repository: self; base: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da; phase: closed; verdict: pass; integration: current; stale: no; observed target: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da.
+- [WO-012] — repository: self; base: c58b0322976caf21e2bd1d4f24f9a804cc868dce; phase: closed; verdict: pass; integration: current; stale: no; observed target: c58b0322976caf21e2bd1d4f24f9a804cc868dce.
 - [WO-006] — repository: dotln-angular; base: 5102783f5cf575a6b487e75ed9bb0c064d6dbd9c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-007] — repository: dotln-angular; base: 90fa6e8d879cb499107ff79d1051c200d17c1cbc; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-013] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
@@ -45,7 +45,7 @@ Full evidence for the active and sequenced orders follows; the Open cards are in
 - [WO-008] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-017] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-018] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
-- [WO-025] — repository: self; base: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da; phase: closed; verdict: pass; integration: current; stale: no; observed target: 16c8775cd4115e2007ef2496ae3c4aa0e99b34da.
+- [WO-025] — repository: self; base: c58b0322976caf21e2bd1d4f24f9a804cc868dce; phase: closed; verdict: pass; integration: current; stale: no; observed target: c58b0322976caf21e2bd1d4f24f9a804cc868dce.
 - [WO-026] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-020] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-021] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
@@ -78,12 +78,31 @@ Separate track; outside the proposed serial order.
 
 - [WO-047] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 - [WO-048] — repository: dotln-angular; base: 0f03947b3b13466f3b5a12e8113eb0bc810e411a; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
+- [WO-049] — repository: dotln-angular; base: main; phase: draft; verdict: unknown; integration: unknown; stale: unknown; observed target: 220a2487acb6271741aee7bc47a426885d3bb6de.
 
 ## Active
 
 None.
 
 ## Open
+
+### WO-049
+
+[WO-049 — A camp that holds: props with a ground, spots and a line, pieces that walk up when called and come away to their own places, Camp pinned over five minutes and a comparison that says what a rule did](WO-049-scene-a-camp-that-holds.md)
+
+- State: draft.
+- Repository: dotln-angular @ main.
+- Application target: unassigned.
+- Dependencies: typed; dependency-ready.
+- References: WO-048: hard (met) — the props, minds, errands and stages, Camp with its composition and pin, and the compared discontentment series this order changes.
+- Verification: none recorded.
+- Final review: none recorded.
+- Release: none recorded.
+- Model: any capable model; state the model and effort actually run (07-execution-guide.md §Model-specific notes). The order is written for the operator's Codex capacity (WS-003 rule 9): the executor and its workers on the instance's &#96;default&#96; worker for Codex, which &#96;npm run worker -- list&#96; prints. The attended phrases on either host and &#96;drive: WO-049 --host codex&#96; are admitted.
+- Effort: executor xhigh; verifier xhigh; reviewer xhigh.
+- Track: delivery
+- Review ladder: paired
+- Authority: [docs/work-orders/WO-049-scene-a-camp-that-holds.md](WO-049-scene-a-camp-that-holds.md)
 
 ### WO-040
 
@@ -364,3 +383,4 @@ None.
 [WO-046]: WO-046-machinery-view-what-core-has.md
 [WO-047]: WO-047-scene-damage-you-can-read.md
 [WO-048]: WO-048-scene-lives-of-their-own.md
+[WO-049]: WO-049-scene-a-camp-that-holds.md

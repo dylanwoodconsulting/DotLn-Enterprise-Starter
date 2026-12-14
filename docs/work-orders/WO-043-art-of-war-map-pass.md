@@ -33,7 +33,7 @@ plus the data; adds no runtime dependency. Removes nothing. Wall-clock:
 about 6 h 0 min to 10 h 0 min of executor work, of which two fan-outs run
 in parallel, plus the fixed cycle; unknown until run. Context bytes: WS-001
 rules 9, 23, 24, 26, 27, 29 and 30 and §The app and its sub-apps;
-`catalog.md` (44 KB) and `catalog-rules.md` (14 KB); `check-catalog.mjs`,
+`catalog.md` (47 KB) and `catalog-rules.md` (14 KB); `check-catalog.mjs`,
 `join-maps.mjs`, their tooling tests, the loader, `reading.ts`, the
 `tool-v1` schema and the data spec (about 61 KB at `eb9d227`); WO-035's
 mechanism and WO-018's toy record as they land (unknown until run); the
@@ -144,7 +144,7 @@ learns is what The Art of War offers the toolbox and what a toy for each of
 the six sources would show; what they decide is the next toy to build.
 
 **Observed gap (dated 2026-11-09 at `eb9d227`; its line numbers read
-again on 2026-12-12 at `0f03947`):** `artofwar`, `meadows`,
+again on 2026-12-14 at `220a248`):** `artofwar`, `meadows`,
 `pirsig`, `poincare`, `gladwell`, `taleb` and `fives` are slugs in
 `workSlugs` (`libs/shared/models/src/lib/toolbox.ts`) and in the `tool-v1`
 schema's `work` enum with no rows; the run carries no Art of War rows and
@@ -152,8 +152,8 @@ its commander toy carries placeholders for it (the 2026-10-26 pass's
 reading of the run, not re-read here). The catalog's six works are listed
 by hand in several tables: `batches` in
 `tools/scripts/catalog/check-catalog.mjs` (lines 9 to 34), whose
-`checkSummary` pins 3,463 mapped rows (line 352), six works (line 361) and
-Team Topologies' shortfall (line 379); `chunks` in
+`checkSummary` pins 3,463 mapped rows (line 354), six works (line 363) and
+Team Topologies' shortfall (line 381); `chunks` in
 `libs/shared/catalog/src/lib/catalog-loader.ts` (lines 16 to 26); the
 shelf's titles and scene types in `libs/shared/catalog/src/lib/reading.ts`
 (lines 18 to 27); the summary's `works`; the `--dotln-work-<slug>` tokens in
@@ -689,9 +689,9 @@ target gate plain and review once each.
 `docs/evidence/WO-043/host-qualification.md`.
 
 **Known issues and carry-ins:** WO-035, a hard dependency, moves the work titles out of `reading.ts` into the root message catalog; wherever this text names a shelf title, the executor adds it as a message beside the others at the integrated base, and `reading.ts` keeps the scene types. Carried from planning receipt 012 (2026-10-28), a known issue that still applies: the fan-out's stop has no degraded acceptance path, because the criteria require every chapter and all six toys, so a stop refuses the order instead of shipping part of the mining; a stop is recorded in the decisions file with what was mapped and returns to a planning pass. The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024 and WO-047 have merged
-since (DotLn-Angular #19 to #22); in the sequence after the 2026-12-13
-pass this order runs last, after WO-018; WO-018 and WO-035 merge before
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047 and WO-048 have
+merged since (DotLn-Angular #19 to #23); in the sequence this order runs
+last, after WO-018; WO-018 and WO-035 merge before
 it activates, and step 1 fast-forwards to `main` as it finds it. From receipts
 008 and 009, kept: the map lives in its own directory, and the committed
 map is held to its checkpoint by `catalog:check` rather than a script of its
@@ -740,7 +740,7 @@ classification: minor` and `Target release notes: reviewed` are set by the
 - **The copyright guard is a self-attestation under one label.** The six
   toy sources' tools all carry `provenance: 'public-work'` with
   `map: null`, the one value `tool-v1` gives any source that is not a map
-  (`tool-v1.schema.json` lines 316 to 317; `toolbox.ts` line 142), so the
+  (`tool-v1.schema.json` lines 318 to 319; `toolbox.ts` line 146), so the
   record does not say which sources are in copyright. The Design says four
   of the six are works in copyright; neither this order nor the target
   names which four, and the target records the six only as the slugs

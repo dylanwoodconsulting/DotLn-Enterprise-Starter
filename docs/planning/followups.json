@@ -8895,7 +8895,18 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "allocated",
+          "reason": "2026-12-14 planning pass (docs/planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md): the third row of WO-049's criterion 8 takes it: beside the series the page says how the discontentment figure is formed, how many pieces it was measured over, and that a rule changes only later choices.",
+          "reopenWhen": "WO-049 is withdrawn, or closes with its criterion 8 unmet or waived, or the operator judges the figure clear enough as it reads.",
+          "targets": [
+            "WO-049"
+          ],
+          "at": "2026-12-14T07:02:55.144Z"
+        }
+      ]
     },
     {
       "id": "FUP-8f32464ae257c536",
@@ -8917,7 +8928,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 2,
+          "status": "deferred",
+          "reason": "2026-12-14 planning pass (docs/planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md): the rule stands where an instance can put it: the operator record's The draft at verification, the repository profile's publish route (step 1, from this pass) and WO-049's carry-in for its own verification. The kit's half is core's to make: FOR-CORE.md's entry of 2026-12-14 on the wrapped draft publish carries it, and starter v1.14.0, which this pass took, does not answer it.",
+          "reopenWhen": "A taken starter release states the rule in the verifier's root or stops a wrapped publish helper with the allowed spelling named, or a verifying session again stops to ask approval for an order's named draft.",
+          "targets": [],
+          "at": "2026-12-14T07:02:55.146Z"
+        }
+      ]
     },
     {
       "id": "FUP-d9c69dd65c9317f9",
@@ -8939,7 +8959,18 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 2,
+          "status": "allocated",
+          "reason": "2026-12-14 planning pass (docs/planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md): WO-049 is filed from this row. A prop whose step carries a line has a ground, spots and a line; a piece joins the back of the line, walks up when it is called and comes back to a place of its own; Camp is set again and held to rows over 18,000 ticks. The pass measured the released Camp at 220a248: none of its 290 uses begins inside the drawn reach, and each need's mean level is 88 to 99 from the second minute.",
+          "reopenWhen": "WO-049 is withdrawn, or closes with its criterion 6 unmet or waived, or the operator watches the released Camp and judges the clump acceptable as it is.",
+          "targets": [
+            "WO-049"
+          ],
+          "at": "2026-12-14T07:02:55.137Z"
+        }
+      ]
     },
     {
       "id": "FUP-17945f66c947846f",
@@ -8954,7 +8985,18 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "allocated",
+          "reason": "2026-12-14 planning pass (docs/planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md): WO-049's criterion 8 takes it. A comparison in which either branch holds a mind step runs 3,600 frames, its discontentment figure is the mean over the window, and the page says that a rule changes only the choices made after it is given. Measured at 220a248 over twenty forks: Overall utility's after figure is lower in 9 over 600 frames and in all twenty over 3,600.",
+          "reopenWhen": "WO-049 is withdrawn, or closes with its criterion 8 unmet or waived, or the operator finds the ten-second figures enough.",
+          "targets": [
+            "WO-049"
+          ],
+          "at": "2026-12-14T07:02:55.142Z"
+        }
+      ]
     }
   ]
 }

@@ -7,8 +7,8 @@
 | Application | `apps/dotln`, with its browser tests in `apps/dotln-e2e` |
 | Evidence root | `docs/dotln/` in the target |
 | Workstream | [WS-001](../workstreams/WS-001-dotln-angular.md), which holds the outcome, the house rules and the component taxonomy; [WS-003](../workstreams/WS-003-scene-toolbox.md) holds what the scene gains next |
-| Last reviewed target source | `0f03947b3b13466f3b5a12e8113eb0bc810e411a`, WO-047's merge (#22), 2026-12-01 |
-| Latest target release | `DotLn Angular v0.15.0`, published 2026-12-01 from that merge |
+| Last reviewed target source | `220a2487acb6271741aee7bc47a426885d3bb6de`, WO-048's merge (#23), 2026-12-14 |
+| Latest target release | `DotLn Angular v0.16.0`, published 2026-12-14 from that merge |
 
 A session on an order whose `**Repository:**` line names `dotln-angular` reads this
 profile. The profile is the repo-native convention authority for sessions acting in
@@ -310,8 +310,7 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 ### The soldier scene
 
 `docs/dev-reference/architecture/scene.md` holds the scene's rules. The map below
-reads the scene as WO-048's reviewed change leaves it, DotLn-Angular #23 over the
-last reviewed source, which awaits the operator's merge.
+reads the scene at the last reviewed source, WO-048's merge.
 
 | Responsibility | Source |
 | --- | --- |
@@ -486,7 +485,10 @@ The route, draft at verified, is:
    This is a step of every order's verification, whether or not the order's
    text names it: the session that records the pass opens the draft and files
    the order's `preview-pr.json` before it ends, because the kit admits the
-   draft form in no later phase (WO-024-D031).
+   draft form in no later phase (WO-024-D031). The session opens the draft
+   itself and asks nobody, and it runs the helper in exactly the spelling
+   below, with no `cd` before it and no pipe or redirect after it
+   ([the operator record](../operator/README.md), The draft at verification).
 
    ```sh
    node scripts/worktree.mjs publish WO-NNN --target-worktree --draft --branch <type>/<slug> --title <title> --body-file <path>
@@ -503,14 +505,17 @@ The route, draft at verified, is:
    `docs/final-reviews/WO-NNN/RELEASE-NOTES.md`, the five sections the kit renders
    on the target's Release, before the records are filed.
 3. After `final-review-result pass`, the reviewer records the pass, commits the
-   order's records (the decisions, the evidence directory and the two reports) on
-   the order branch, then runs `npm run resume -- target-records`, which moves the
-   order's decisions and reports into the target's `docs/dotln/` as one
-   records-only commit. Since starter v0.122.0 the filing refuses a source, or a
-   file a source links, that is uncommitted at the launchpad's `HEAD`, and every
-   filed record ends with a footer naming the launchpad commit at which its
-   relative links resolve; the records pull request pushes that commit's history,
-   so a reader of the two public repositories can follow a filed record's links.
+   order's records (the decisions, the evidence directory, the two reports and,
+   since starter v1.14.0, the `VER-NNN.json` and `FINAL-NNN.json` records beside
+   them) on the order branch, then runs `npm run resume -- target-records`, which
+   moves the order's decisions, reports and records into the target's
+   `docs/dotln/` as one records-only commit. Since starter v0.122.0 the filing
+   refuses a source, or a file a source links, that is uncommitted at the
+   launchpad's `HEAD`, and every filed Markdown record ends with a footer naming
+   the launchpad commit at which its relative links resolve, while a
+   `PhaseResult` record is filed byte for byte; the records pull request pushes
+   that commit's history, so a reader of the two public repositories can follow
+   a filed record's links.
    WO-039's records were the first filed with the records committed first: their
    footer names `62c22c9` and every link destination resolves there on GitHub (the
    second 2026-11-08 pass, D6); WO-034-D016 records the earlier footer that named
@@ -762,6 +767,7 @@ here) and in Git. Earlier versions of this profile are in
 | `DotLn Angular v0.13.0` | WO-037 | #20 | `08b4a7f717dedf5e7c971b1e7d700697ba61f44f` | 2026-11-19T14:47:51Z |
 | `DotLn Angular v0.14.0` | WO-024 | #21 | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` | 2026-11-21T07:10:47Z |
 | `DotLn Angular v0.15.0` | WO-047 | #22 | `0f03947b3b13466f3b5a12e8113eb0bc810e411a` | 2026-12-01T02:05:24Z |
+| `DotLn Angular v0.16.0` | WO-048 | #23 | `220a2487acb6271741aee7bc47a426885d3bb6de` | 2026-12-14T05:30:42Z |
 
 | Area | Order |
 | --- | --- |

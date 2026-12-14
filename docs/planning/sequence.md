@@ -6,7 +6,7 @@ Two entries between blank lines are a lane pair; the entries after the last
 pair run one at a time.
 
 <!-- dotln-work-order-sequence:start -->
-- WO-048 — Lives of their own, opened as Camp
+- WO-049 — A camp that holds: a line and spots at a prop, and a place to come back to
 - WO-040 — Standards pass III: the second movement batch's code and the first batch's residue
 
 - WO-008 — Authentication and permissions
