@@ -122,9 +122,9 @@ batch adds records, one visual family and its evidence and edits no
 workspace configuration; a standards pass reads code that has landed and
 changes no output; WO-044 changes the Tools feature's pages and nothing in
 the scene or the machinery view; WO-035 changes the text path of the Tools
-feature and of the scene, whose provider, facade and rail, inspector and
-log mappers come to take translated text, and nothing in the machinery
-view. The research
+feature and of the scene, whose provider, source of tools, facade and rail,
+inspector, log and course mappers come to take translated text, and nothing
+in the machinery view. The research
 track's batches (WS-002) run apart from both lanes on spare Codex capacity.
 
 **The typed edges of the open members:**
@@ -136,7 +136,7 @@ track's batches (WS-002) run apart from both lanes on spare Codex capacity.
 | WO-016 | WO-013 (the machinery route; merged) and WO-046 (the page at `/machinery`, the machinery data-access library, the snapshot schema and the miner) |
 | WO-045 | WO-036 (the merged pathfinding module and avoidance policy) and WO-040 (it reshapes the two avoidance studies this order edits) |
 | WO-044 | WO-019 (the reading surface; merged); WO-024 by reference (two more works' studies its lists must show) |
-| WO-035 | WS-002's WO-028 (the study message system; merged) and WO-044 (the studied page it routes through the translator); WO-023 and WO-024 by reference (the scopes it finds) |
+| WO-035 | WS-002's WO-028 (the study message system; merged), WO-044 (the studied page it routes through the translator) and WS-003's WO-049 (the scene's course page, and the one source of tools in which it registers a work's scope; this edge too lives in the order's block and this table); WO-023 and WO-024 by reference (the scopes it finds) |
 | WO-017 | WO-008 (the gated `/twin` route) |
 | WO-018 | WO-014 and WO-019 (both merged) and WO-035 (the registration of the mined text and the title resolver the toy page names a resolved tool through) |
 | WO-043 | WO-018 (the shelf and the toy record) and WO-035 (the mined text's path to the screen) |

@@ -179,8 +179,8 @@ None.
 - State: draft.
 - Repository: dotln-angular @ 6eef542987ab2183817baba329a64373cb61b157.
 - Application target: unassigned.
-- Dependencies: typed; blocked on WO-044.
-- References: WO-028: hard (met) — the MessageCatalog route, the StudyTranslate boundary and the work-level message catalogs this order extends from the authored studies to the mined rows; WO-023: reference-only (non-blocking) — merged: it removed the tool-v0 reader from catalog-loader.ts and added the studyPoeaa scope whose titles map this order removes; WO-024: reference-only (non-blocking) — merged: it added the studyGeb and studyTt scopes with their titles maps and edited catalog-loader.ts's study chunks; WO-044: hard (unmet) — it lands the studied page and its StudiedFacade, which steps 5 and 10 route through the translator, and changes the Tools home, the contents and the study's nearby links.
+- Dependencies: typed; blocked on WO-044, WO-049.
+- References: WO-028: hard (met) — the MessageCatalog route, the StudyTranslate boundary and the work-level message catalogs this order extends from the authored studies to the mined rows; WO-023: reference-only (non-blocking) — merged: it removed the tool-v0 reader from catalog-loader.ts and added the studyPoeaa scope whose titles map this order removes; WO-024: reference-only (non-blocking) — merged: it added the studyGeb and studyTt scopes with their titles maps and edited catalog-loader.ts's study chunks; WO-044: hard (unmet) — it lands the studied page and its StudiedFacade, which steps 5 and 10 route through the translator, and changes the Tools home, the contents and the study's nearby links; WO-049: hard (unmet) — it lands the scene's course page with its facade and course-mapper.ts, and the feature's one source of tools, which steps 2, 9 and 10 and criteria 1, 2 and 4 use.
 - Verification: none recorded.
 - Final review: none recorded.
 - Release: none recorded.

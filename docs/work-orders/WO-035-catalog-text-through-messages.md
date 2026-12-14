@@ -97,7 +97,9 @@ study chunks; DotLn-Angular #21, released as `DotLn Angular v0.14.0`).
 WO-044 (hard: it lands `/tools/studied` and its `StudiedFacade`, which
 steps 5 and 10 route through the translator, with the links from the Tools
 home into each work, the studied counts on chapter rows and the marks on
-nearby links).
+nearby links). WO-049 (hard: it lands the scene's course page with its
+facade and `course-mapper.ts`, and the feature's one source of tools,
+`scene-tools.ts`, which steps 2, 9 and 10 and criteria 1, 2 and 4 use).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -121,6 +123,11 @@ nearby links).
     "workOrderId": "WO-044",
     "relation": "hard",
     "reason": "it lands the studied page and its StudiedFacade, which steps 5 and 10 route through the translator, and changes the Tools home, the contents and the study's nearby links"
+  },
+  {
+    "workOrderId": "WO-049",
+    "relation": "hard",
+    "reason": "it lands the scene's course page with its facade and course-mapper.ts, and the feature's one source of tools, which steps 2, 9 and 10 and criteria 1, 2 and 4 use"
   }
 ]
 <!-- dotln-dependencies:end -->
@@ -381,7 +388,12 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    that does not contain the pin stops for a planning pass); the target
    worktree then fast-forwards to the target's `main`, and that integrated
    commit is the baseline of every later comparison; then the route guard
-   and activation as WO-005 step 1. Read the installed Transloco's API for
+   and activation as WO-005 step 1. At the integrated commit
+   `ls libs/features/scene/src/lib/mappers/course-mapper.ts
+   libs/features/scene/src/lib/facades/scene-tools.ts` lists both files; a
+   base without them stops for a planning pass, since a hard edge can be
+   met at a final review before the target has merged. Read the installed
+   Transloco's API for
    setting a scope's translation at run time and whether a registered scope
    is then fetched. Check: the decisions carry the integrated commit and
    the API as read.
@@ -457,14 +469,18 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    that case. A program written inline is no check here: the target
    worktree's guard refuses one (the profile, §Run the app and its
    checks).
-9. The scene: `provide-scene-feature.ts` provides `MessageCatalog`;
-   `scene.facade.ts`, `SceneFacade`, registers the works it loads and names
-   log steps, request notices and saved compositions through the
-   translator; `rail-mapper.ts`, `inspector-mapper.ts`, `log-mapper.ts` and
-   `course-mapper.ts`, which WO-049 adds for a course's deck and hand,
-   take translated text, `scene-labels.ts`'s board-word tables and authored
-   definitions keeping their words (Design); a missing message reaches the
-   rail's failed state.
+9. The scene: `provide-scene-feature.ts` provides `MessageCatalog`; the
+   feature's source of tools, `scene-tools.ts`, which WO-049 adds and both
+   the scene's and the course's facades read, registers the works it loads,
+   and its retry asks for their scopes again, so a first visit to a course
+   registers what its deck names as a first visit to free play does;
+   `scene.facade.ts`, `SceneFacade`, names log steps, request notices and
+   saved compositions through the translator; `rail-mapper.ts`,
+   `inspector-mapper.ts`, `log-mapper.ts` and `course-mapper.ts`, which
+   WO-049 adds for a course's deck and hand, take translated text,
+   `scene-labels.ts`'s board-word tables and authored definitions keeping
+   their words (Design); a missing message reaches the rail's failed state
+   in free play and the deck's on a course.
    Check: `npx nx test scene` exits 0 and `git diff --exit-code
    <integrated base> -- libs/features/scene/src/testing/fixtures` exits 0,
    so no scene definition, composition, schema or known outcome changed.
@@ -588,6 +604,13 @@ once each.
      next response is given the title: that work's Try again requests that
      scope again and brings back its group and its rows, and the link then
      names the concept (`npx nx test tools`).
+   - Under the test language with one hand tool's title removed from its
+     catalog scope, `/scene?course=open-ground` opened with no other page of
+     the app opened before it shows the deck's failure with Try again, and
+     neither a raw key nor the tool's English title; once the scope's next
+     response has the title, the loaded scope left as it was, Try again
+     requests that scope again and the card names the tool
+     (`npx nx test scene`).
    - `MessageCatalog`'s spec shows the translator raising on a missing key
      under the production configuration. In the same session, navigate from
      the failed work to a healthy work and then to the Scene. Their texts
@@ -638,7 +661,10 @@ inspector, the log and the saved list are then in free play at
 `/scene?scene=the-twenty`. A course's deck and hand name each tool by its
 mined title through `course-mapper.ts`, so that mapper takes translated
 text with the rail's, and on the course page a missing title fails in the
-form that page gives a failed load, with its retry.
+form that page gives a failed load, with its retry. Both pages read the
+rail's tools from one source, `scene-tools.ts`, so the registration of a
+work's scope is in that one place and a course opened first registers what
+it names.
 It takes the screens as they stand at activation: the before-crawl runs at
 the integrated base, the list's fields cover what those orders show,
 WO-024's `studyGeb` and `studyTt` `titles` maps leave with the others, and
