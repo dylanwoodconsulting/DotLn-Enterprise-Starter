@@ -8857,6 +8857,104 @@
           "at": "2026-12-13T04:01:57.418Z"
         }
       ]
+    },
+    {
+      "id": "FUP-190f42fc6cee0a9e",
+      "key": "decision:docs/evidence/WO-048/decisions.md#wo-048-d006",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "daa1524e79576bed3fdd4c3854b9858770613d07c0cfd3db860d58ddff1d05a7",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d006",
+          "title": "WO-048-D006: Resume the Camp need-mark rounds with the operator when requested. Compare the provisional single icon and four selected values against a new candidate at 2080, 360 and 3840. Keep the…",
+          "summary": "{ \"id\": \"WO-048-D006\", \"date\": \"2026-12-13\", \"dispatch\": \"resume: next\", \"decision\": \"Defer further rounds. Use B provisionally, with one pressing-need icon on the field and four labelled levels when one traveller is selected.\", \"evidence\": [ \"At 18:15 UTC on 2026-12-13 round 1 presented A then B at 2080 and 360. Both were read at 3840. See design/comparisons.md.\", \"The operator delayed the decision and expressed a working preference for the single icon with the four values elsewhere on selection. Ignored capture SHA-256 998f75b038660a65cacd352c455096189a95ac026cb0e04e2c984993029576b3. This is a provisional selection and leaves the final judgment open.\", \"The removed drawing fourBars shared ",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "The operator deferred the final decision on how Camp displays needs. The working single icon and the selected readings are recorded in WO-048-D006.",
+          "reopenWhen": "The operator resumes the need-mark rounds or asks to change the current presentation.",
+          "targets": [],
+          "at": "2026-12-13T18:25:22.326Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-91e32608646ce891",
+      "key": "decision:docs/evidence/WO-048/decisions.md#wo-048-d015",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "798c68fa0d7577dcdd15012c4a910c1b8e31fcf11fedeb2c639ac8f3d0689a85",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d015",
+          "title": "WO-048-D015: Say on the page how the compare's discontentment figure is formed: the mean, over the measured pieces that have minds, of each piece's squared level fractions, and which pieces were…",
+          "summary": "{ \"id\": \"WO-048-D015\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: verify\", \"decision\": \"Record in VER-001 that the compare says in figures which rule left Camp less discontented, and that the page does not say how that camp figure is formed from the pieces. Send the second to a follow-up. Neither is a ground to return the order.\", \"evidence\": [ \"In VER-001's use session at 2080 by 1460, Simple selection against Overall utility from frame 60 listed Discontentment · lower is better first, with 1.1361 → 1.0949 under the Before and After legend, and marked the first difference at frame 137. Criterion 4's last row asks for this, and it holds at all five sizes.\", \"Nothing on the page says that the",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-8f32464ae257c536",
+      "key": "decision:docs/evidence/WO-048/decisions.md#wo-048-d018",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "9ae5ff88b8e6d2ef2deeb2cba2db831436fa56a31b1aecaae0591cec8853db78",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d018",
+          "title": "WO-048-D018: Critical (operator direction, 2026-12-14): make the kit carry this rule for every instance. The verifier's role text and the profile route's draft step should say that the verifying…",
+          "summary": "{ \"id\": \"WO-048-D018\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: verify, the operator's direction to mark the draft-step error critical\", \"decision\": \"Mark the verifying session's stop to ask approval for the draft (D016, corrected by D017) as a critical error. Put the rule where every role reads it: the operator record's Review preference now says the verifying session opens the draft itself, never asks, and runs the publish helper only in its allowed spelling. Route the kit-side rule to a follow-up so that every instance's verifier carries it.\", \"evidence\": [ \"In this dispatch the operator directed that the error be marked critical and that no later verifier repeat it (2026-12-14, capture",
+          "missing": false
+        },
+        {
+          "hash": "b88c963c5fdd61c82eec9cd5be86f5c2feebe89c5d140ae6cd83a11209978c73",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d018",
+          "title": "WO-048-D018: Critical (operator direction, 2026-12-14): make the kit carry this rule for every instance. The verifier's role text and the profile route's draft step should say that the verifying…",
+          "summary": "{ \"id\": \"WO-048-D018\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: verify, the operator's direction to mark the draft-step error critical\", \"decision\": \"Mark the verifying session's stop to ask approval for the draft (D016, corrected by D017) as a critical error. Put the rule where every role reads it: the operator record's new standing preference, The draft at verification, says the verifying session opens the draft itself, never asks, and runs the publish helper only in its allowed spelling. Route the kit-side rule to a follow-up so that every instance's verifier carries it.\", \"evidence\": [ \"In this dispatch the operator directed that the error be marked critical and that no later verifier ",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-d9c69dd65c9317f9",
+      "key": "decision:docs/evidence/WO-048/decisions.md#wo-048-d019",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "2c2ade24f77742c186e5f9f74aafaba51654d125dede7048bbae13b51af82d3d",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d019",
+          "title": "WO-048-D019: Make Camp read well when left playing. Have a piece wait and use a prop at the prop, in a line or a ring inside the drawn reach, walking up when its turn comes, in place of standing…",
+          "summary": "{ \"id\": \"WO-048-D019\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Judge criterion 1 met on the final review's own session and on the rule of cool taken over the whole screen. Send to a follow-up what the session found past VER-001's 25 simulated seconds: left playing under the rule it opens with, Camp settles inside a minute into a standing clump at the windbreak's ends, where pieces overlap and wait for and use a bunk from 12 to 18 field units away, with the needs pinned near 100. It is no ground to return the order.\", \"evidence\": [ \"The session ran in a browser the session launched, against a copy of the production build (main-BQ3JZSCF.js, the bundle VER-001 nam",
+          "missing": false
+        },
+        {
+          "hash": "cc03d9707da340e5fa5e95f6b8ab8bb338eb490768465f6b0db522470158590d",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d019",
+          "title": "WO-048-D019: Make Camp read well when left playing. Have a piece wait and use a prop at the prop, in a line or a ring inside the drawn reach, walking up when its turn comes, in place of standing…",
+          "summary": "{ \"id\": \"WO-048-D019\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Judge criterion 1 met on the final review's own session and on the rule of cool taken over the whole screen. Send to a follow-up what the session found past VER-001's 25 simulated seconds: left playing under the rule it opens with, Camp settles inside a minute into a standing clump at the windbreak's ends, where pieces overlap and wait for and use a bunk from 8 to 18 field units away, with the needs pinned near 100. It is no ground to return the order.\", \"evidence\": [ \"The session ran in a browser the session launched, against a copy of the production build (main-BQ3JZSCF.js, the bundle VER-001 name",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-17945f66c947846f",
+      "key": "decision:docs/evidence/WO-048/decisions.md#wo-048-d020",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "28592c8fbce9b4c95a3d9dfdc5dbc562b8f0cb43b371da9ecc97e2fc0b96a349",
+          "ref": "docs/evidence/WO-048/decisions.md#wo-048-d020",
+          "title": "WO-048-D020: Let a comparison of rules show what the rules do. Lengthen the window for a trial whose step is a rule, or run it until the branches have differed for some seconds, and say on the page…",
+          "summary": "{ \"id\": \"WO-048-D020\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Record that a ten-second comparison of two rules can end level, and send it to a follow-up beside D015's. It is no ground to return the order.\", \"evidence\": [ \"In the final review's session at 2080 by 1460, a fork at frame 749 with Overall utility given to all twelve pieces at frame 756 compared as Discontentment · lower is better 2.6508 → 2.6508, under the line The branches first differ at frame 1130 (walkthrough/fin1-2080-05-compare-utility-f787.png). Cohesion radius and path length did differ, 37.9 → 38.3 and 22.3 → 19.8.\", \"A rule changes only the choices a piece makes after it is given, so a pi",
+          "missing": false
+        }
+      ],
+      "dispositions": []
     }
   ]
 }

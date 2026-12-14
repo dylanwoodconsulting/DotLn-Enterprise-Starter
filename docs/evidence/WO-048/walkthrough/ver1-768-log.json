@@ -1,0 +1,421 @@
+[
+ {
+  "at": "2026-12-14T00:59:43.580Z",
+  "step": "camp-from-shelf",
+  "file": "ver1-768-01-camp-from-shelf.png",
+  "frame": 0,
+  "overflow": 0,
+  "shelf": "Scenes Camp",
+  "units": 12,
+  "props": [
+   "Wall 1",
+   "Cookfire 2 · 0 of 3 in use · 0 waiting",
+   "Bunk 3 · 0 of 1 in use · 0 waiting",
+   "Bunk 4 · 0 of 1 in use · 0 waiting",
+   "Bench 5 · 0 of 3 in use · 0 waiting",
+   "Dartboard 6 · 0 of 2 in use · 0 waiting"
+  ]
+ },
+ {
+  "at": "2026-12-14T00:59:44.554Z",
+  "step": "need-presses",
+  "file": "ver1-768-02-need-presses.png",
+  "frame": 21,
+  "overflow": 0,
+  "row": "executor north-east · walking · moving · on its path unit-02 Food 32 · Rest 25 · Company 9 · Fun 45 Heading to Dartboard 6 for fun. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T00:59:45.139Z",
+  "step": "cookfire-one-place",
+  "file": "ver1-768-03-cookfire-one-place.png",
+  "frame": 30,
+  "overflow": 0,
+  "cookfire": "Cookfire 2 · 0 of 1 in use · 0 waiting"
+ },
+ {
+  "at": "2026-12-14T00:59:48.546Z",
+  "step": "piece-using",
+  "file": "ver1-768-04-piece-using.png",
+  "frame": 119,
+  "overflow": 0,
+  "row": "executor north · still · arrived · on its path unit-02 Food 42 · Rest 32 · Company 14 · Fun 50 Using Dartboard 6 for fun. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T00:59:51.677Z",
+  "step": "queue-forms",
+  "file": "ver1-768-05-queue-forms.png",
+  "frame": 199,
+  "overflow": 0,
+  "cookfire": "Cookfire 2 · 1 of 1 in use · 4 waiting",
+  "line": [
+   "unit-01 waiting Place 3 in line at Cookfire 2 for food. ",
+   "unit-07 waiting Place 1 in line at Cookfire 2 for food. ",
+   "unit-08 using Using Cookfire 2 for food. Simple select",
+   "unit-10 waiting Place 2 in line at Cookfire 2 for food. ",
+   "unit-11 waiting Place 4 in line at Cookfire 2 for food. "
+  ]
+ },
+ {
+  "at": "2026-12-14T00:59:52.068Z",
+  "step": "second-cookfire-split",
+  "file": "ver1-768-06-second-cookfire-split.png",
+  "frame": 200,
+  "overflow": 0,
+  "props": [
+   "Wall 1",
+   "Cookfire 2 · 1 of 1 in use · 0 waiting",
+   "Bunk 3 · 0 of 1 in use · 0 waiting",
+   "Bunk 4 · 0 of 1 in use · 0 waiting",
+   "Bench 5 · 3 of 3 in use · 0 waiting",
+   "Dartboard 6 · 1 of 2 in use · 0 waiting",
+   "Cookfire 7 · 1 of 3 in use · 0 waiting"
+  ],
+  "placedBefore": [
+   "Wall 1",
+   "Cookfire 2 · 1 of 1 in use · 4 waiting",
+   "Bunk 3 · 0 of 1 in use · 0 waiting",
+   "Bunk 4 · 0 of 1 in use · 0 waiting",
+   "Bench 5 · 3 of 3 in use · 0 waiting",
+   "Dartboard 6 · 1 of 2 in use · 0 waiting",
+   "Cookfire 7 · 0 of 3 in use · 0 waiting"
+  ],
+  "line": [
+   "unit-01 going Heading to Cookfire 7 for food. Simple selection",
+   "unit-07 going Heading to Cookfire 7 for food. Simple selection",
+   "unit-08 using Using Cookfire 2 for food. Simple selection pick",
+   "unit-10 going Heading to Cookfire 7 for food. Simple selection",
+   "unit-11 using Using Cookfire 7 for food. Simple selection pick"
+  ]
+ },
+ {
+  "at": "2026-12-14T00:59:52.118Z",
+  "step": "bunk-walker",
+  "frame": 201,
+  "walker": "unit-09",
+  "text": "Food 44 · Rest 46 · Company 33 · Fun 13 Heading to Bunk 4 for rest. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T00:59:52.183Z",
+  "step": "bunk-removed-same-frame",
+  "frame": 201,
+  "props": [
+   "Wall 1",
+   "Cookfire 2 · 1 of 1 in use · 0 waiting",
+   "Bunk 3 · 0 of 1 in use · 0 waiting",
+   "Bench 5 · 3 of 3 in use · 0 waiting",
+   "Dartboard 6 · 1 of 2 in use · 0 waiting",
+   "Cookfire 7 · 1 of 3 in use · 0 waiting"
+  ],
+  "walkerNow": "Food 44 · Rest 46 · Company 33 · Fun 13"
+ },
+ {
+  "at": "2026-12-14T00:59:52.475Z",
+  "step": "bunk-cleared",
+  "file": "ver1-768-07-bunk-cleared.png",
+  "frame": 202,
+  "overflow": 0,
+  "cleared": "Bunk 4",
+  "walker": "unit-09",
+  "now": "Food 44 · Rest 46 · Company 33 · Fun 13 Heading to Bunk 3 for rest. Simple selection picked the most pressing need with a reachable prop.",
+  "props": [
+   "Wall 1",
+   "Cookfire 2 · 1 of 1 in use · 0 waiting",
+   "Bunk 3 · 0 of 1 in use · 0 waiting",
+   "Bench 5 · 3 of 3 in use · 0 waiting",
+   "Dartboard 6 · 1 of 2 in use · 0 waiting",
+   "Cookfire 7 · 1 of 3 in use · 0 waiting"
+  ]
+ },
+ {
+  "at": "2026-12-14T00:59:56.060Z",
+  "step": "piece-relieved",
+  "file": "ver1-768-08-piece-relieved.png",
+  "frame": 299,
+  "overflow": 0,
+  "row": "executor north · walking · moving unit-02 Food 60 · Rest 56 · Company 23 · Fun 0",
+  "before": "executor north · still · arrived · on its path unit-02 Food 42 · Rest 32 · Company 14 · Fun 50 Using Dartboard 6 for fun. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T00:59:56.060Z",
+  "step": "phase-B",
+  "phase": {
+   "going": true,
+   "using": true,
+   "relieved": true,
+   "edited": true,
+   "queued": true,
+   "split": true,
+   "bunk": true
+  }
+ },
+ {
+  "at": "2026-12-14T00:59:57.415Z",
+  "step": "compare-overall-utility",
+  "file": "ver1-768-09-compare-overall-utility.png",
+  "frame": 60,
+  "overflow": 0,
+  "divergence": "The branches first differ at frame 137.",
+  "first": [
+   "discontentment",
+   "Discontentment · lower is better",
+   "1.1361 → 1.0949",
+   "Discontentment ends at 1.1361 before and 1.0949 after."
+  ],
+  "series": [
+   "discontentment: 1.1361 → 1.0949",
+   "cohesionRadius: 40.1 → 40.9",
+   "collisions: 0 → 0",
+   "headingVariance: 0.53 → 0.93",
+   "stalledUnits: 0 → 0",
+   "pathLength: 21.9 → 23.3",
+   "replans: 0 → 0",
+   "blockedUnits: 0 → 0"
+  ]
+ },
+ {
+  "at": "2026-12-14T00:59:58.773Z",
+  "step": "compare-timing",
+  "file": "ver1-768-10-compare-timing.png",
+  "frame": 60,
+  "overflow": 0,
+  "divergence": "The branches first differ at frame 137.",
+  "first": [
+   "discontentment",
+   "Discontentment · lower is better",
+   "1.1361 → 1.1908",
+   "Discontentment ends at 1.1361 before and 1.1908 after."
+  ],
+  "series": [
+   "discontentment: 1.1361 → 1.1908",
+   "cohesionRadius: 40.1 → 43.3",
+   "collisions: 0 → 0",
+   "headingVariance: 0.53 → 0.88",
+   "stalledUnits: 0 → 0",
+   "pathLength: 21.9 → 16.3",
+   "replans: 0 → 0",
+   "blockedUnits: 0 → 0"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:00:00.087Z",
+  "step": "compare-simple-after-timing",
+  "file": "ver1-768-11-compare-simple-after-timing.png",
+  "frame": 0,
+  "overflow": 0,
+  "divergence": "The branches first differ at frame 21.",
+  "first": [
+   "discontentment",
+   "Discontentment · lower is better",
+   "1.0729 → 1.0314",
+   "Discontentment ends at 1.0729 before and 1.0314 after."
+  ],
+  "series": [
+   "discontentment: 1.0729 → 1.0314",
+   "cohesionRadius: 43.8 → 38.2",
+   "collisions: 0 → 0",
+   "headingVariance: 0.91 → 0.53",
+   "stalledUnits: 0 → 0",
+   "pathLength: 12.8 → 19.3",
+   "replans: 0 → 0",
+   "blockedUnits: 0 → 0"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:00:00.715Z",
+  "step": "six-sent-same-frame",
+  "frame": 250,
+  "rows": [
+   "unit-07 null",
+   "unit-08 null",
+   "unit-09 null",
+   "unit-10 null",
+   "unit-11 null",
+   "unit-12 null"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:00:00.998Z",
+  "step": "six-sent",
+  "file": "ver1-768-12-six-sent.png",
+  "frame": 251,
+  "overflow": 0,
+  "before": [
+   "unit-07 using",
+   "unit-08 using",
+   "unit-09 going",
+   "unit-10 using",
+   "unit-11 waiting",
+   "unit-12 going"
+  ],
+  "after": [
+   "unit-07 null executor centre · walking · moving · replanning unit-07 Food",
+   "unit-08 null executor centre · walking · moving · replanning unit-08 Food",
+   "unit-09 null verifier centre · running · moving · replanning unit-09 Food",
+   "unit-10 null planner centre · walking · moving · replanning unit-10 Food ",
+   "unit-11 null executor centre · walking · moving · replanning unit-11 Food",
+   "unit-12 null executor north · running · moving · replanning unit-12 Food "
+  ]
+ },
+ {
+  "at": "2026-12-14T01:00:20.586Z",
+  "step": "goes-off-for-a-need",
+  "file": "ver1-768-13-goes-off-for-a-need.png",
+  "frame": 799,
+  "overflow": 0,
+  "unit": "unit-07",
+  "row": "executor south-east · walking · moving · replanning unit-07 Food 56 · Rest 91 · Company 51 · Fun 65 Heading to Bunk 3 for rest. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T01:00:46.197Z",
+  "step": "uses-away-from-point",
+  "file": "ver1-768-14-uses-away-from-point.png",
+  "frame": 1532,
+  "overflow": 0,
+  "unit": "unit-07",
+  "row": "executor east · still · arrived · on its path unit-07 Food 100 · Rest 100 · Company 88 · Fun 100 Using Bunk 3 for rest. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T01:00:59.270Z",
+  "step": "comes-back",
+  "file": "ver1-768-15-comes-back.png",
+  "frame": 1892,
+  "overflow": 0,
+  "unit": "unit-07",
+  "row": "executor east · walking · moving · replanning unit-07 Food 100 · Rest 52 · Company 100 · Fun 100 Returning to the point after Bunk 3 for rest. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T01:01:05.488Z",
+  "step": "back-at-point",
+  "file": "ver1-768-16-back-at-point.png",
+  "frame": 2063,
+  "overflow": 0,
+  "unit": "unit-07",
+  "row": "executor south-east · running · arrived · replanning unit-07 Food 100 · Rest 63 · Company 100 · Fun 100"
+ },
+ {
+  "at": "2026-12-14T01:01:05.815Z",
+  "step": "goes-off-again",
+  "file": "ver1-768-17-goes-off-again.png",
+  "frame": 2064,
+  "overflow": 0,
+  "unit": "unit-07",
+  "row": "executor south-east · running · moving · replanning unit-07 Food 100 · Rest 63 · Company 100 · Fun 100 Heading to Cookfire 2 for food. Simple selection picked the most pressing need with a reachable prop."
+ },
+ {
+  "at": "2026-12-14T01:01:05.815Z",
+  "step": "six-story",
+  "watched": "unit-07",
+  "story": [
+   "252 unit-07 - Food 1 · Rest 54 · Company 24 · Fun 37",
+   "252 unit-08 - Food 3 · Rest 56 · Company 41 · Fun 36",
+   "252 unit-09 - Food 49 · Rest 50 · Company 35 · Fun 16",
+   "252 unit-10 - Food 5 · Rest 24 · Company 17 · Fun 54",
+   "252 unit-11 - Food 57 · Rest 33 · Company 46 · Fun 26",
+   "252 unit-12 - Food 48 · Rest 53 · Company 36 · Fun 41",
+   "799 unit-07 going Food 56 · Rest 91 · Company 51 · Fun 65 Heading to Bunk 3 for rest. Simple selection picked the most pressing need with ",
+   "799 unit-08 going Food 58 · Rest 93 · Company 68 · Fun 63 Heading to Bunk 4 for rest. Simple selection picked the most pressing need with ",
+   "799 unit-09 going Food 100 · Rest 86 · Company 63 · Fun 43 Heading to Cookfire 2 for food. Simple selection picked the most pressing need ",
+   "799 unit-10 going Food 59 · Rest 60 · Company 44 · Fun 81 Heading to Dartboard 6 for fun. Simple selection picked the most pressing need w",
+   "799 unit-11 going Food 100 · Rest 70 · Company 73 · Fun 53 Heading to Cookfire 2 for food. Simple selection picked the most pressing need ",
+   "799 unit-12 going Food 100 · Rest 89 · Company 63 · Fun 68 Heading to Cookfire 2 for food. Simple selection picked the most pressing need ",
+   "875 unit-08 waiting Food 65 · Rest 98 · Company 72 · Fun 67 Place 1 in line at Bunk 4 for rest. Simple selection picked the most pressing ne",
+   "1008 unit-12 using Food 100 · Rest 100 · Company 73 · Fun 79 Using Cookfire 2 for food. Simple selection picked the most pressing need with",
+   "1018 unit-07 waiting Food 78 · Rest 100 · Company 62 · Fun 76 Place 2 in line at Bunk 3 for rest. Simple selection picked the most pressing n",
+   "1034 unit-08 using Food 81 · Rest 100 · Company 80 · Fun 75 Using Bunk 4 for rest. Simple selection picked the most pressing need with a re",
+   "1042 unit-09 using Food 100 · Rest 100 · Company 75 · Fun 55 Using Cookfire 2 for food. Simple selection picked the most pressing need with",
+   "1100 unit-11 using Food 100 · Rest 90 · Company 88 · Fun 68 Using Cookfire 2 for food. Simple selection picked the most pressing need with ",
+   "1188 unit-12 returning Food 43 · Rest 100 · Company 82 · Fun 88 Returning to the point after Cookfire 2 for food. Simple selection picked the m",
+   "1206 unit-10 using Food 100 · Rest 87 · Company 65 · Fun 100 Using Dartboard 6 for fun. Simple selection picked the most pressing need with",
+   "1222 unit-09 returning Food 43 · Rest 100 · Company 84 · Fun 64 Returning to the point after Cookfire 2 for food. Simple selection picked the m",
+   "1280 unit-11 returning Food 43 · Rest 100 · Company 97 · Fun 77 Returning to the point after Cookfire 2 for food. Simple selection picked the m",
+   "1386 unit-10 returning Food 100 · Rest 100 · Company 74 · Fun 49 Returning to the point after Dartboard 6 for fun. Simple selection picked the ",
+   "1394 unit-08 returning Food 100 · Rest 52 · Company 100 · Fun 93 Returning to the point after Bunk 4 for rest. Simple selection picked the most",
+   "1434 unit-11 - Food 58 · Rest 100 · Company 100 · Fun 85",
+   "1435 unit-11 going Food 59 · Rest 100 · Company 100 · Fun 85 Heading to Bunk 4 for rest. Simple selection picked the most pressing need wit",
+   "1442 unit-08 - Food 100 · Rest 55 · Company 100 · Fun 95",
+   "1443 unit-08 going Food 100 · Rest 55 · Company 100 · Fun 95 Heading to Cookfire 2 for food. Simple selection picked the most pressing need",
+   "1448 unit-09 - Food 66 · Rest 100 · Company 95 · Fun 75",
+   "1449 unit-09 going Food 66 · Rest 100 · Company 95 · Fun 75 Heading to Bunk 4 for rest. Simple selection picked the most pressing need with",
+   "1474 unit-12 - Food 72 · Rest 100 · Company 97 · Fun 100",
+   "1475 unit-12 going Food 72 · Rest 100 · Company 97 · Fun 100 Heading to Bunk 3 for rest. Simple selection picked the most pressing need wit",
+   "1532 unit-07 using Food 100 · Rest 100 · Company 88 · Fun 100 Using Bunk 3 for rest. Simple selection picked the most pressing need with a ",
+   "1556 unit-11 waiting Food 71 · Rest 100 · Company 100 · Fun 91 Place 2 in line at Bunk 4 for rest. Simple selection picked the most pressing ",
+   "1593 unit-09 waiting Food 80 · Rest 100 · Company 100 · Fun 83 Place 3 in line at Bunk 4 for rest. Simple selection picked the most pressing ",
+   "1659 unit-08 using Food 100 · Rest 70 · Company 100 · Fun 100 Using Cookfire 2 for food. Simple selection picked the most pressing need wit",
+   "1712 unit-12 waiting Food 95 · Rest 100 · Company 100 · Fun 100 Place 2 in line at Bunk 3 for rest. Simple selection picked the most pressing",
+   "1755 unit-10 - Food 100 · Rest 100 · Company 92 · Fun 67",
+   "1756 unit-10 going Food 100 · Rest 100 · Company 92 · Fun 67 Heading to Cookfire 2 for food. Simple selection picked the most pressing need",
+   "1839 unit-08 returning Food 43 · Rest 82 · Company 100 · Fun 100 Returning to the point after Cookfire 2 for food. Simple selection picked the ",
+   "1892 unit-07 returning Food 100 · Rest 52 · Company 100 · Fun 100 Returning to the point after Bunk 3 for rest. Simple selection picked the mos",
+   "2012 unit-10 using Food 100 · Rest 100 · Company 100 · Fun 80 Using Cookfire 2 for food. Simple selection picked the most pressing need wit",
+   "2063 unit-07 - Food 100 · Rest 63 · Company 100 · Fun 100",
+   "2064 unit-07 going Food 100 · Rest 63 · Company 100 · Fun 100 Heading to Cookfire 2 for food. Simple selection picked the most pressing nee"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:01:06.173Z",
+  "step": "layers-off",
+  "file": "ver1-768-18-layers-off.png",
+  "frame": 2064,
+  "overflow": 0,
+  "needs": false,
+  "errands": false
+ },
+ {
+  "at": "2026-12-14T01:01:06.479Z",
+  "step": "layers-on",
+  "file": "ver1-768-19-layers-on.png",
+  "frame": 2064,
+  "overflow": 0,
+  "needs": true,
+  "errands": true
+ },
+ {
+  "at": "2026-12-14T01:01:08.950Z",
+  "step": "twenty-eight-minds",
+  "file": "ver1-768-20-twenty-eight-minds.png",
+  "frame": 900,
+  "overflow": 0,
+  "props": [
+   "Cookfire 1 · 2 of 3 in use · 0 waiting"
+  ],
+  "eight": [
+   "unit-02",
+   "unit-04",
+   "unit-06",
+   "unit-08",
+   "unit-10",
+   "unit-12",
+   "unit-14",
+   "unit-16"
+  ],
+  "withNeeds": [
+   "unit-02",
+   "unit-04",
+   "unit-06",
+   "unit-08",
+   "unit-10",
+   "unit-12",
+   "unit-14",
+   "unit-16"
+  ],
+  "tripTakers": [
+   "unit-06",
+   "unit-10",
+   "unit-12",
+   "unit-02",
+   "unit-14",
+   "unit-08",
+   "unit-16",
+   "unit-04"
+  ],
+  "othersUnchanged": true,
+  "sampleOther": "executor north-west · still · idle unit-01",
+  "sampleMind": "verifier centre · still · idle unit-02 Food 14 · Rest 46 · Company 84 · Fun 66"
+ },
+ {
+  "at": "2026-12-14T01:01:08.950Z",
+  "step": "errors",
+  "errors": []
+ }
+]

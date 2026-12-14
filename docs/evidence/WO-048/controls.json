@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-13",
+  "order": "WO-048",
+  "procedure": "For tests, run the clean filter first. Make the listed change, run the same filter, reverse the edit and check the file SHA-256. Engine Nx runs are paired with the underlying Vitest filter to expose the failure. The dependency diff itself exits 0 on both arms. Read its output.",
+  "cases": [
+    {
+      "criterion": "1",
+      "base": "0f03947",
+      "shelf": [
+        "The Twenty",
+        "Numbers",
+        "Gauntlet"
+      ],
+      "lastRailGroup": "fight",
+      "observation": "No Camp entry or mind transform. The opening scene and the rail actions cannot be run."
+    },
+    {
+      "criterion": "2",
+      "file": "libs/shared/scene-engine/src/lib/hash.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='reproduces the committed frame hashes' --testFile=known-outcome.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts known-outcome.spec.ts -t 'reproduces the committed frame hashes'",
+      "change": [
+        "- if(unit.needs) values.push(index+1,unit.needs.food, unit.needs.rest, unit.needs.company, unit.needs.fun);",
+        "+ if(unit.needs) values.push(index+1,unit.needs.food, unit.needs.rest, unit.needs.company, unit.needs.fun); else values.push(index+1,0,0,0,0);"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 14 skipped (15)",
+      "plantedOutput": [
+        "× reproduces the committed frame hashes and metric series 65ms",
+        "FAIL  |scene-engine| src/lib/known-outcome.spec.ts > the known outcome over the twenty > reproduces the committed frame hashes and metric series",
+        "AssertionError: expected { …(11) } to deeply equal { …(11) }"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "3",
+      "file": "libs/shared/scene-engine/src/lib/path-following.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='walks to the cookfire' --testFile=mind.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts mind.spec.ts -t 'walks to the cookfire'",
+      "change": [
+        "- unit.errand && unit.errand.ended === null ? unit.errand.prop.position : state.objective?.position ?? null;",
+        "+ state.objective?.position ?? null;"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 37 skipped (38)",
+      "plantedOutput": [
+        "× walks to the cookfire, uses it and leaves relieved 4ms",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > walks to the cookfire, uses it and leaves relieved",
+        "AssertionError: expected 0 to be greater than 0"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "4",
+      "file": "libs/shared/scene-engine/src/lib/mind.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='picks the most pressing' --testFile=mind.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts mind.spec.ts -t 'picks the most pressing'",
+      "change": [
+        "- if(mind.rule==='simple') return -mind.levels[use.need];",
+        "+ if(mind.rule!=='timing') return -mind.levels[use.need];"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 37 skipped (38)",
+      "plantedOutput": [
+        "× picks the most pressing need or the larger total relief 6ms",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > picks the most pressing need or the larger total relief",
+        "AssertionError: expected 1 to be 2 // Object.is equality"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "5a",
+      "file": "libs/shared/scene-engine/src/lib/mind.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='frees a place immediately' --testFile=mind.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts mind.spec.ts -t 'frees a place immediately'",
+      "change": [
+        "- if(unit.down || isBlocked(unit) || formed(unit,state) || called) return true;",
+        "+ if(isBlocked(unit) || formed(unit,state) || called) return true;"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 37 skipped (38)",
+      "plantedOutput": [
+        "× frees a place immediately on knockout 5ms",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > frees a place immediately on knockout",
+        "AssertionError: expected { …(7) } to be null"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "5b",
+      "file": "libs/shared/scene-engine/src/lib/mind.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='ends unfinished uses' --testFile=mind.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts mind.spec.ts -t 'ends unfinished uses'",
+      "change": [
+        "- return errand.ended===null && !state.props.includes(errand.prop);",
+        "+ return false;"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  2 passed | 36 skipped (38)",
+      "plantedOutput": [
+        "× ends unfinished uses and waits on clear 0 5ms",
+        "× ends unfinished uses and waits on clear 1 1ms",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > ends unfinished uses and waits on clear 0",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > ends unfinished uses and waits on clear 1"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "5c",
+      "file": "libs/shared/scene-engine/src/lib/mind.ts",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='returns past a wall' --testFile=mind.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts mind.spec.ts -t 'returns past a wall'",
+      "change": [
+        "- return errand.ended===null && !state.props.includes(errand.prop);",
+        "+ return !state.props.includes(errand.prop);"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  2 passed | 36 skipped (38)",
+      "plantedOutput": [
+        "× returns past a wall before choosing again after a used prop changes 0 14ms",
+        "× returns past a wall before choosing again after a used prop changes 1 6ms",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > returns past a wall before choosing again after a used prop changes 0",
+        "FAIL  |scene-engine| src/lib/mind.spec.ts > returns past a wall before choosing again after a used prop changes 1"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "6",
+      "file": "libs/shared/scene-engine/src/lib/interpreter.ts",
+      "cmd": "npx nx test scene --output-style=static --testNamePattern='numbers a new prop' --testFile=scene.facade.spec.ts",
+      "change": [
+        "- return Math.max(0, ...onField, ...named) + 1;",
+        "+ return Math.max(0,...geometry.walls.map(w=>w.shape),...geometry.obstacles.map(o=>o.shape),...steps.filter(s=>s.kind==='field.wall'||s.kind==='field.obstacle').map(s=>s.params['shape']??0))+1;"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 129 skipped (130)",
+      "plantedOutput": [
+        "× numbers a new prop past every shape the composition draws and records its true tick 32ms",
+        "FAIL  |scene| src/lib/facades/scene.facade.spec.ts > the field > numbers a new prop past every shape the composition draws and records its true tick",
+        "TypeError: Cannot read properties of undefined (reading 'shape')"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "7a",
+      "file": "libs/shared/catalog/src/data/tools-aifg-a.json",
+      "cmd": "npx nx test scene --output-style=static --testNamePattern='holds the four mind tools' --testFile=scene.facade.spec.ts",
+      "change": [
+        "- \"default\": 4,",
+        "+ \"default\": 5,"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 129 skipped (130)",
+      "plantedOutput": [
+        "× holds the four mind tools to their parameter contracts 29ms",
+        "FAIL  |scene| src/lib/facades/scene.facade.spec.ts > the rail > holds the four mind tools to their parameter contracts",
+        "AssertionError: expected [ [ 'aifg-a:346', …(2) ], …(3) ] to deeply equal [ [ 'aifg-a:346', …(2) ], …(3) ]"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "7b",
+      "file": "libs/shared/models/src/lib/toolbox.ts",
+      "cmd": "npx nx test scene --output-style=static --testNamePattern='agrees with the kinds' --testFile=scene.facade.spec.ts",
+      "change": [
+        "- TransformKind.MindSelect,"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 129 skipped (130)",
+      "plantedOutput": [
+        "× agrees with the kinds the shared models say the engine runs 6ms",
+        "FAIL  |scene| src/lib/facades/scene.facade.spec.ts > the rail > agrees with the kinds the shared models say the engine runs",
+        "AssertionError: expected [ 'combat.aim', 'combat.fire', …(12) ] to deeply equal [ 'combat.aim', 'combat.fire', …(11) ]"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "8",
+      "file": "libs/features/scene/src/lib/wrappers/scene-canvas/canvas-scene-renderer.ts",
+      "cmd": "npx nx test scene --output-style=static --testNamePattern='paints props with needs' --testFile=canvas-scene-renderer.spec.ts",
+      "change": [
+        "- if (layers?.has('needs')) paintNeeds(this.#context,frame,view,this.#tokens);",
+        "+ paintNeeds(this.#context,frame,view,this.#tokens);"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 2 skipped (3)",
+      "plantedOutput": [
+        "× paints props with needs and errands switched independently 43ms",
+        "FAIL  |scene| src/lib/wrappers/scene-canvas/canvas-scene-renderer.spec.ts > paints props with needs and errands switched independently",
+        "AssertionError: expected \"vi.fn()\" to not be called at all, but actually been called 1 times"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "9a",
+      "file": "libs/features/scene/src/testing/fixtures/scene-camp.composition.json",
+      "cmd": "npx nx test scene-engine --output-style=static --testNamePattern='camp demo bundled' --testFile=known-outcome.spec.ts",
+      "diagnostic": "npx vitest run --config libs/shared/scene-engine/vite.config.mts known-outcome.spec.ts -t 'camp demo bundled'",
+      "change": [
+        "- \"press-level\": 45",
+        "+ \"press-level\": 46"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "Tests  1 passed | 14 skipped (15)",
+      "plantedOutput": [
+        "× replays the shipped composition twice to the pinned frames and contacts 51ms",
+        "FAIL  |scene-engine| src/lib/known-outcome.spec.ts > the camp demo bundled on the shelf > replays the shipped composition twice to the pinned frames and contacts",
+        "AssertionError: expected { …(10) } to deeply equal { …(10) }"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "9b",
+      "file": "libs/features/scene/src/testing/fixtures/camp-known-outcome.json",
+      "cmd": "npm run check:fixtures",
+      "change": [
+        "- \"schema\": \"scene-demo-outcome-v2\",",
+        "+ \"schema\": \"scene-demo-outcome-v3\","
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "check-studies: 120 records; 0 problems",
+      "plantedOutput": [
+        "FAIL scene fixture validation: camp-known-outcome.json: unknown scene fixture schema"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "10",
+      "file": "libs/features/scene/src/lib/composites/field-tools/field-tools.scss",
+      "cmd": "npx nx e2e dotln-e2e --output-style=static --grep=all.four.scenes.at.360px",
+      "change": [
+        "+ min-inline-size: 650px;"
+      ],
+      "clean": 0,
+      "planted": 1,
+      "cleanOutput": "1 passed (15.9s)",
+      "plantedOutput": [
+        "1) [chromium] › src/scene-demos.spec.ts:153:7 › the field and open shelf fit all four scenes at 360px",
+        "Error: expect(received).toBeLessThanOrEqual(expected)",
+        "Expected: <= 360",
+        "Received:    662"
+      ],
+      "restored": true
+    },
+    {
+      "criterion": "11",
+      "fileScope": "Both drawings lived in needs-painter.ts, which still paints the chosen icon. There was no file unique to the removed candidate.",
+      "before": [
+        {
+          "cmd": "ls libs/features/scene/src/lib/wrappers/scene-canvas/needs-painter.ts",
+          "status": 0,
+          "log": "libs/features/scene/src/lib/wrappers/scene-canvas/needs-painter.ts\n"
+        },
+        {
+          "cmd": "grep -rn \"fourBars\" libs/features/scene/src",
+          "status": 0,
+          "log": "libs/features/scene/src/lib/wrappers/scene-canvas/needs-painter.ts:6:function fourBars(ctx:CanvasRenderingContext2D,levels:Levels,press:number,ink:CampColours){\n"
+        }
+      ],
+      "after": [
+        {
+          "cmd": "ls libs/features/scene/src/lib/wrappers/scene-canvas/needs-painter.ts",
+          "status": 0,
+          "log": "libs/features/scene/src/lib/wrappers/scene-canvas/needs-painter.ts\n"
+        },
+        {
+          "cmd": "grep -rn \"fourBars\" libs/features/scene/src",
+          "status": 1,
+          "log": ""
+        }
+      ]
+    },
+    {
+      "criterion": "12",
+      "file": "package.json",
+      "cmd": "git diff 0f03947b3b13466f3b5a12e8113eb0bc810e411a -- package.json",
+      "change": [
+        "+ \"control-probe\": \"1.0.0\","
+      ],
+      "clean": 0,
+      "planted": 0,
+      "cleanOutput": "",
+      "plantedOutput": "diff --git a/package.json b/package.json\nindex 3fa28cf..b510036 100644\n--- a/package.json\n+++ b/package.json\n@@ -38,6 +38,7 @@\n   },\n   \"private\": true,\n   \"dependencies\": {\n+    \"control-probe\": \"1.0.0\",\n     \"@angular-architects/ngrx-toolkit\": \"22.0.0\",\n     \"@angular/aria\": \"22.2.3\",\n     \"@angular/cdk\": \"22.2.3\",\n",
+      "restored": true
+    }
+  ]
+}
