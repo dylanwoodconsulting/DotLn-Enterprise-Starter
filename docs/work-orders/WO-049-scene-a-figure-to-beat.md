@@ -91,8 +91,8 @@ are deferred to it. Planner-synthesized by the
 [2026-12-14 pass](../planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md),
 which read the engine's fight and knobs, the page's play loop and what
 makes a core hold in three research reports, measured the loop on the
-released engine with twenty read-only probe scripts, and chose this core
-among five; the operator reverses the choice by naming another. Opaque
+released engine with twenty-six read-only probe scripts, and chose this
+core among five; the operator reverses the choice by naming another. Opaque
 identifier, not a priority.
 **Depends on:** WO-048 merged (hard: the scene as `DotLn Angular v0.16.0`
 released it, which this order builds beside and leaves as it is: the
@@ -148,10 +148,12 @@ the page says why: on every start its twenty runners are blocked, because
 the route tool finds no way through a door that narrow. They take A\* out
 and get a figure. They put it back, add Two-level formation steering,
 choose the column and get a better one. They add Seek and move its start
-along. Started at once, it breaks the column up short of the first needle
-and the figure is four times the column's. Started eight seconds in, the
-figure falls under the column's. The curve under that card's start shows
-both, and every start between.
+along, and the board answers at each half second it passes. Started at
+once, it breaks the column up short of the first needle and the figure is
+four times the column's. Started eight seconds in, the figure falls under
+the column's. The curve under that card's start shows the shape at the
+seventeen starts it samples: highest at once, lowest six and a half seconds
+in, and level at the column's own figure from the nineteenth second on.
 
 On **Under fire** numbers float off the hits, and a set-up that crosses in
 a line loses one piece where the house loses eight. They reload the page
@@ -189,7 +191,7 @@ the scene has knobs and nothing to turn them for.
   best or a result, and nothing says how a run went.
 
 The engine underneath already has a landscape worth searching, which the page
-hides. The pass ran the released engine alone, with twenty read-only probe
+hides. The pass ran the released engine alone, with twenty-six read-only probe
 scripts, through the runtime's type stripping and outside any test runner. An
 attempt was twenty pieces run from tick 0 until the group was there or 2,400
 ticks had passed, 3,000 on two needles and on a rolled course. The group is
@@ -251,12 +253,18 @@ differ a little from these.
 - When a card starts is a knob with a landscape of its own. On two needles,
   with the house's cards and a column, Seek as one more card gives 153.48
   started at second 0, 54.06 at second 4, 33.75 at second 8 and 38.55 at
-  second 14. A\* as that card leaves no figure when it starts before
-  second 16, for it blocks every runner still short of a needle. A card
-  that starts after the group is there changes nothing: from second 18 on,
-  either card leaves the column's 35.21. The best
-  found of that family, a line let go by Seek at second 7 with the house's
-  knobs tuned, gives 23.25, against 32.45 for the best formation alone.
+  second 14. At the seventeen starts a curve samples across the course's fifty
+  seconds it gives 153.48 at once, 42.36 at second 3, 33.77 at 6.5, 34.14 at
+  9.5, 36.55 at 12.5, 36.53 at 15.5, and the column's own 35.21 at each of the
+  eleven from second 19 on.
+
+  A\* as that card leaves no figure when it starts before second 15, for it
+  blocks every runner still short of a needle, and from second 15 to 17.5 it
+  leaves one between 43.71 and 51.01, above the column's. A card that starts
+  after the group is there changes nothing: from second 18 on, either card
+  leaves the column's 35.21. The best found of that family, a line let go by
+  Seek at second 7 with the house's knobs tuned, gives 23.25, against 32.45
+  for the best formation alone.
 - Under fire a set-up decides who is left. With six launchers at a damage
   of 24 and two shots a second, as means over six starts, the house loses
   7.8 of twelve runners for a figure of 52.16, a blend with path smoothing
@@ -273,14 +281,34 @@ differ a little from these.
   one changes the attempt at some value of a knob but Dijkstra's algorithm,
   which finds A\*'s route. Cost functions changes it only with a travel
   weight below 1.
-- Every knob of the sixteen tools the ladder's hands hold moves a figure.
-  Of the forty-one parameters the catalog types for them, forty move the
-  set-up's figure over every start where their tool is added to the house's
-  set-up, or changed in it, on the course that brings the tool in (the
-  formation's own knobs with its pattern a column). The last, Priority
-  steering's separation priority, does once the card's avoidance priority
-  is 2: on two doors 13.23 at its default against 11.83 at 1. A change
-  between a figure and none counts, and a change no figure shows does not.
+- Every card and every knob is alive on every course that offers it. A
+  hand holds its course's tools and those of the courses before it, so the
+  six hands offer sixty-six cards and 167 knobs between them. Each was
+  judged over every start of its own course, in set-ups made of that
+  course's hand at values the deck can give: a card by a set-up with a
+  figure that is judged differently without it, a knob by two of its
+  values judged differently. A change between a figure and none counts,
+  and a change no figure shows does not.
+
+  Sixty-two of the cards and 153 of the knobs showed it with the tool beside
+  the house's cards and one knob moved at a time, fifty of the cards at the
+  catalog's defaults. On two needles, where the house's four cards have no
+  figure, that was beside its other three, or after a column.
+
+  The rest need a second thing moved. Priority steering's separation priority
+  moves nothing until the card's avoidance or seek priority leaves its
+  default: on two doors 13.23 at its default against 11.83 at 1, once the
+  avoidance priority is 2. On under fire three knobs of Obstacle and wall
+  avoidance move nothing until its look-ahead is raised, and its avoid
+  distance only with the whisker angle raised as well. On two needles A\* and
+  the three path tools have a figure only as late cards: after the house's
+  other three cards and a column, A\* from second 15 gives 46.84 against the
+  column's 35.21, its heuristic moves that, and each path tool beside it moves
+  it again, Path following with its waypoint radius at its least.
+- On the first twelve courses rolled, fourteen of the sixteen tools change
+  the house's judgment at the catalog's defaults on every one. Arrive and
+  Path following wait on a knob, as they do on the ladder, and were not
+  searched further there.
 - The engine's stopwatch starts again when a later step first sends a
   piece to the point. On the door, with Arrive and A\* given from five
   seconds and nothing driving a piece before, it reads 12.1 seconds on a
@@ -448,23 +476,30 @@ differ a little from these.
   result is a fact under that key, and the page is built from such facts.
 
   The unit of the runner's work is one attempt. A request names the course,
-  the set-up and the seed. For an attempt the field is to show, it also
-  asks for the runners' paths and the frame at one tick, or for the
-  attempt's recording: the frame at every tick, handed over in parts of at
-  most 120 ticks, so that no one reply is long to read (the Observed gap
-  gives a whole recording's weight). Every reply carries its request's key,
-  a frame its tick and a part its first tick.
+  the set-up and the seed, and what is wanted of the attempt: its result
+  alone; its result with its drawing, which is the runners' paths and the
+  frame at one tick; or its recording, the frame at every tick, handed over
+  in parts of at most 120 ticks so that no one reply is long to read (the
+  Observed gap gives a whole recording's weight). Every reply carries its
+  request's key, a frame its tick and a part its first tick.
 
   The page keeps what it is handed in a ledger (`attempt-ledger.ts`): a memo
   under those keys, and three lanes that ask for what the memo lacks. Each
   thing the page shows reads the memo under the key it wants now. The board
   wants the shown set-up's results over the course's seeds. The field wants
-  the shown seed's frame at the playhead's tick. The ghost wants its own
-  set-up's recording on the shown seed. The curve wants each sample's results,
-  and the best each committed set-up's. A reply that comes late is therefore
-  never wrong: it is a fact, shown when something wants it. A setting judged
-  once in a visit is not computed again, so a knob dragged back over values it
-  has passed answers at once.
+  the shown seed's drawing at the playhead's tick, or its recording. The
+  ghost wants its own set-up's recording on the shown seed. The curve wants
+  each sample's results, and the best each committed set-up's. A reply that
+  comes late is therefore never wrong: it is a fact, shown when something
+  wants it.
+
+  A result and a drawing are held apart, since many more results are kept
+  than drawings. A result the memo holds is not asked for again, so a knob
+  dragged back over values it has passed has its figure waiting. A drawing
+  the memo lacks is asked for whether or not the result is there, at the
+  cost of one attempt: a set-up whose results a curve left in the memo, or
+  whose drawing has been dropped, still gets its paths and its frame when
+  the deck comes to it.
 
   The ledger keeps as many attempts with the runner as the runner can run
   at once, and gives it the next as each answers. It takes the lanes in
@@ -472,10 +507,10 @@ differ a little from these.
   work, of any three attempts started one is each lane's.
 
   1. **Shown.** The set-up on the deck: its attempt on the shown seed
-     first, with its paths and the frame at the playhead's tick, then its
-     other seeds. Once the set-up on the deck is a committed one, the shown
-     seed's recording follows. When the deck moves on, what this lane has
-     not started is let go.
+     first, with its drawing at the playhead's tick, then its other seeds'
+     results. While the deck is at rest, on the set-up a course opened with
+     or on a committed one, the shown seed's recording follows. When the
+     deck moves on, what this lane has not started is let go.
   2. **Kept.** Never let go, and in the order asked, the open course's
      ahead of any other's: each committed set-up over every seed; a stored
      best over every seed, when its course is listed; a rolled course's
@@ -484,22 +519,30 @@ differ a little from these.
      and the middle first. When the focus or the rest of the set-up
      changes, what this lane has not started is let go.
 
-  An attempt that has started always finishes, and what it found is kept.
-  The memo holds the results of the last 4,096 attempts, two recordings,
-  the shown attempt's and the ghost's, and the one frame the field draws.
-  Its bounds are arguments of the ledger, and what it drops is computed
-  again when wanted.
+  An attempt that has started always finishes, and what it found is kept
+  where the memo has room. The memo holds the results of the last 4,096
+  attempts, the drawings of the last sixteen, and two recordings, the shown
+  attempt's and the ghost's. Its bounds are arguments of the ledger. A
+  reply is taken in first and the page moves to it where it is what the
+  page wants; then the memo drops down to its bounds, what was wanted
+  longest ago first and never what the page is showing. So a drawing that
+  comes for a tick the playhead has left cannot push out the one on the
+  field, and with room for one drawing the page still moves to the next.
+  What the memo drops is computed again when wanted.
 
-  What the page shows follows from the keys. The board and the field show
-  the latest set-up the deck has shown whose attempt on the shown seed is
-  in the memo, and while that is not the set-up on the deck the board names
-  the knob's value its figure is for. A set-up's figure covers more starts
-  as their results arrive, and the board says how many of the course's
-  starts it covers. Once one of them has no figure the set-up has none, and
-  the board names that start and what its runners were doing. So the
-  figure, its parts, the seeds' figures, the paths and the frame on the
-  page always belong to one set-up, and the paths and the frame to its
-  attempt on the shown seed.
+  What the page shows follows from the keys. The board and the field move
+  together: they show the latest set-up the deck has shown for which the
+  memo holds what the field draws, the shown seed's result with its drawing
+  at the playhead's tick or its recording. While that is not the set-up on
+  the deck the board names the knob's value its figure is for. So the
+  figure, its parts, the seeds' figures, the paths and the frame on the page
+  always belong to one set-up, and the paths and the frame to its attempt on
+  the shown seed.
+
+  A set-up's figure covers more starts as their results arrive, and the
+  board says how many of the course's starts it covers. As soon as one of
+  them has no figure the set-up has none, whatever is still to answer, and
+  the board names that start and what its runners were doing.
 
   The runner is a port, a token of the feature beside the clock's driver and
   the renderer's factory. The app's provider gives one over a pool of
@@ -550,9 +593,9 @@ differ a little from these.
   edit: one entry of a history that undo and redo walk, and a set-up the
   kept lane judges over every start. A card added, removed or moved, a
   card's start set, a knob set back to its default, an undo and a redo
-  commit too. Every committed set-up is judged, in the order committed, and
-  each can become the best; a set-up the deck only passed through in a drag
-  cannot.
+  commit too. Every set-up committed is judged while the page stays open, in
+  the order committed, and each can become the best; a set-up the deck only
+  passed through in a drag cannot.
 
   The set-up is edited in place: its steps are its cards, however often a knob
   has moved. Results reach the page's view model at most once in an animation
@@ -572,9 +615,8 @@ differ a little from these.
   the values sampled all give it. Neither says more than the samples show.
   A change to another knob or card asks for the curve again under the new
   set-up. The knob's own drag keeps it, since its samples are the same
-  set-ups. No tool of a hand is flat at every knob on its course, and every
-  knob moves a figure in some set-up on a course whose hand holds its tool
-  (criterion 4).
+  set-ups. On every course each card of its hand, and each knob of each
+  card, changes a judgment in some set-up that hand can make (criterion 4).
 - **Time, the paths and the ghost.** The playhead is a tick on the course's
   clock. Its slider spans the longer of the shown attempt and the ghost's,
   and never less than the tick it stands at. The field shows the shown
@@ -591,10 +633,17 @@ differ a little from these.
   sooner.
 
   Play moves the playhead at the clock's rate and stops at the shown
-  attempt's end. On arrival the attempt plays once. After a change, an
-  attempt that stood at its end plays again, and a playhead the player holds
-  elsewhere stays where it is. Under reduced motion nothing plays until
-  asked (G2).
+  attempt's end. It reads the recording: it starts once the recording's
+  first part is held, and waits at a tick whose part has not come. A set-up
+  the deck only shows has no recording, so an edit of the deck made while
+  the attempt plays stops the play at the tick it has reached, as a hand on
+  the playhead does, and each setting the knob then passes shows that one
+  tick.
+
+  On arrival the attempt plays once. After a change, an attempt that stood
+  at its end plays again, and a playhead held elsewhere, by the player or
+  by such an edit, stays where it is. Under reduced motion nothing plays
+  until asked (G2).
 
   The paths of the shown seed's runners are drawn for the whole attempt
   whatever the playhead's tick, with a mark where each touch began and where
@@ -619,11 +668,19 @@ differ a little from these.
   feature under a key of its own, `dotln-angular.scene.courses`, with a
   version; an unknown version or a malformed value is left unread. It holds
   the id of the ladder's course last open and one record for each course of
-  the ladder: the set-up last on its deck, and its best's set-up with the
-  figure it earned. So a course opens as it was left, or with the house's
-  set-up on a first visit, and the deck can be set to the house's set-up or
-  the best's. For rolled courses it holds the twenty most recent rolls, each
-  roll's deck and best in one record.
+  the ladder: the set-up last committed on its deck, and its best's set-up
+  with the figure it earned. So a course opens as it was left, or with the
+  house's set-up on a first visit, and the deck can be set to the house's
+  set-up or the best's. For rolled courses it holds the twenty most recent
+  rolls, each roll's deck and best in one record.
+
+  The store writes a course's deck at each commit, and a best when its
+  judgment answers. Opening a course commits its stored deck again: it is
+  judged over every start as a kept request and can become the best. So a
+  page closed before a judgment answers gives up only what it had not
+  finished. The next visit judges the stored best and the stored deck, and
+  a set-up committed before that deck whose judgment had not answered,
+  which the page never showed a whole figure for, is not judged again.
 
   What is stored is a claim and never a fact, since a course's entry, its
   hand or the engine may have changed after it was kept. A stored set-up is
@@ -674,10 +731,12 @@ differ a little from these.
   A hand holds the tools of the courses before it and its own. A tool comes
   into the hands on the first course where a set-up that holds it has a
   figure: Fixed formations had none on Two needles in anything the pass
-  tried, and comes in on Under fire. The executor takes out of a hand a
-  tool that criterion 4's rows find dead on that course, or with a knob
-  dead on every course that holds it, and records it. The house is the same
-  four cards at the catalog's defaults on every course.
+  tried, and comes in on Under fire. No card and no knob is without effect
+  on a course that offers it (WS-003 rule 11), which the pass found true of
+  all six hands (the Observed gap). The executor takes out of a hand a tool
+  that criterion 4's rows find dead on that course, or with a knob dead
+  there, and records it. The house is the same four cards at the catalog's
+  defaults on every course.
 
   Two needles is drawn so that a column can close up on its point: the
   point lies twenty units and more from the field's east edge and from the
@@ -736,6 +795,10 @@ differ a little from these.
   block at the west, the house's four cards and the widest hand of the
   ladder, held by the checker as a course is. So the engine holds no list of
   tools, and a tool that leaves a hand leaves the template in the same file.
+  A rolled course offers that whole hand, and no row holds each card to an
+  effect on a course nobody drew: the rows on dead cards and knobs hold the
+  ladder's six. On the first twelve the pass rolled, fourteen of the sixteen
+  tools changed the house's judgment at the catalog's defaults on every one.
 
   The page offers Roll, which takes a seed from the feature's seed source
   and asks for the house's judgment on that roll, a kept request. Where the
@@ -861,7 +924,17 @@ a stamp on a stored best that says what it was set under (axis: a second
 claim to keep true, where judging the best again in each visit trusts
 nothing that was stored); the next course not yet beaten as where `/scene`
 lands (axis: it rests on stored marks before any is confirmed, where the
-course last open rests on nothing but its id).
+course last open rests on nothing but its id); a list in the store of
+committed set-ups still waiting for their judgment (axis: it would be written
+at every step of a held arrow key to guard a window one judgment long, in
+which the set-up given up was never shown a whole figure; the stored deck is
+the last commit, and the next visit judges it); a stored best kept out of use
+once its cards no longer fit its course's hand (axis: nothing would read it
+again, and the page says what it forgot); a second browser configuration that
+serves the production build for the worker's row (axis: the builds differ in
+one environment file and one flag, which a `grep` shows the feature's
+provider and its runners do not read, so the production build runs the
+runner the served build's row holds to its worker).
 
 Live-run surfaces at the base: the scene at `/scene` with its rail, field
 tools, geometry list, unit list, layer switches, shelf, compare,
@@ -940,9 +1013,10 @@ the documents.
    `libs/features/scene/src/lib/courses/ladder.ts` (`ladderOf`: a ladder
    document's courses in order and its template) and its two spec files,
    `courses/ladder.spec.ts` (the file, the figures and the marks) and
-   `courses/ladder-liveness.spec.ts` (no card and no knob dead), which
-   between them hold criterion 4's rows, each case with a timeout of its
-   own; Under fire's damage set inside the Design's limits. The decisions
+   `courses/ladder-liveness.spec.ts` (no card and no knob dead on any
+   course, with the table of set-ups its rows try first), which between
+   them hold criterion 4's rows, each case with a timeout of its own; Under
+   fire's damage set inside the Design's limits. The decisions
    record how the search ran, the figures it found on each course, each
    mark it set and the time each of the two files takes. Check:
    `npx nx test scene` passes the ladder's cases.
@@ -952,17 +1026,17 @@ the documents.
    case in which each of the first forty seeds gives a course valid under the
    schema's rules, run alone.
 8. The runner port, the inline runner and the ledger:
-   `libs/features/scene/src/lib/models/attempt-runner.ts` (a request, its
-   key and its replies: a result, a frame at a tick, a recording's parts),
-   `models/scene-tokens.ts` (the runner's and the ladder's tokens),
-   `workers/inline-attempt-runner.ts` and `workers/attempt-runner.spec.ts`
-   (the contract both runners meet: every reply under its request's key, a
-   recording in parts of at most 120 ticks, an attempt once started always
-   answered), and `facades/attempt-ledger.ts` with
-   `facades/attempt-ledger.spec.ts` (the memo and its bounds, what each of
-   the three lanes wants, and the turn between them). Check: the ledger's
-   case in which, with work in all three lanes, six attempts started in a
-   row are two of each lane, run alone.
+   `libs/features/scene/src/lib/models/attempt-runner.ts` (a request, its key
+   and its replies: a result, a frame at a tick, a recording's parts),
+   `models/scene-tokens.ts` (`SceneAttemptRunnerToken` and
+   `SceneLadderToken`), `workers/inline-attempt-runner.ts` and
+   `workers/attempt-runner.spec.ts` (the contract both runners meet: every
+   reply under its request's key, a recording in parts of at most 120 ticks,
+   an attempt once started always answered), and `facades/attempt-ledger.ts`
+   with `facades/attempt-ledger.spec.ts` (the memo and its bounds, what each
+   of the three lanes wants, and the turn between them). Check: the ledger's
+   case in which, with work in all three lanes, six attempts started in a row
+   are two of each lane, run alone.
 9. The worker: `workers/attempt.worker.ts` and
    `workers/worker-attempt-runner.ts` (the pool); `apps/dotln/project.json`
    (`webWorkerTsConfig`) and `apps/dotln/tsconfig.worker.json`;
@@ -1015,8 +1089,8 @@ the documents.
     `layouts/course-layout/` (candidates A and B, each a layout of its own),
     `scene.routes.ts` (the course page where the address holds neither `scene`
     nor `tool`), `facades/scene.facade.ts` (The Twenty's address kept) and the
-    provider (the ladder's document, read through its token, whose default is
-    the shipped file, and given to `ladderOf`). Check: the route's case in
+    provider (the shipped file, imported as the scenes' files are and given
+    whole to `ladderOf` under `SceneLadderToken`). Check: the route's case in
     which `/scene` opens the course page and `/scene?scene=the-twenty` the
     scene page, run alone.
 17. Messages: `apps/dotln/public/i18n/en.json` and
@@ -1053,10 +1127,11 @@ the documents.
     time from a knob's input event to the figure's change over thirty events
     of one drag; the time a curve's samples take to arrive; the longest task
     on the page's thread while a recording arrives; how long Roll waited for a
-    course; how many workers ran; and one sample of frame time while an
-    attempt plays with its ghost. Check: the file names the build, the size,
-    the course, the units and each sample's length, and its frame time beside
-    WO-047's two and WO-048's one.
+    course; how long the kept lane took to empty after an arrow key was held
+    across one knob's range; how many workers ran; and one sample of frame
+    time while an attempt plays with its ghost. Check: the file names the
+    build, the size, the course, the units and each sample's length, and its
+    frame time beside WO-047's two and WO-048's one.
 22. The walkthrough as WO-020 step 11, under `docs/evidence/WO-049/`, with
     screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620, a
     knob in mid-drag with its curve and a held playhead among them. Check:
@@ -1118,10 +1193,11 @@ once each.
    and raced as a ghost; on The door a tool added from the hand, removed, and
    the removal undone; on Two needles the page's words for why the house has
    no figure read, a figure got by taking a card out and another with a
-   column, and a card's start moved along its curve; on Under fire an attempt
-   watched with its numbers; the page reloaded and the marks and bests found;
-   a course rolled, and its address opened afresh to the same course; free
-   play opened from the course page, with The Twenty and one demo seen as
+   column, Seek's start set at once and at eight seconds with the board's
+   figure read at each, and the curve under that start read; on Under fire an
+   attempt watched with its numbers; the page reloaded and the marks and bests
+   found; a course rolled, and its address opened afresh to the same course;
+   free play opened from the course page, with The Twenty and one demo seen as
    before. The VER report carries a `## Walkthrough` section with the dated
    steps and screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by
    1620 under `docs/evidence/WO-049/walkthrough/`, and states in the
@@ -1160,9 +1236,11 @@ once each.
      `git diff --exit-code <base> -- F ':(exclude)F/scene-courses.json'
      ':(exclude)F/scene-courses-v1.schema.json'` prints nothing, and
      `git ls-files --others --exclude-standard -- F` prints nothing.
-   - `git diff --exit-code <base> --
+   - `git diff --exit-code --diff-filter=MDRT <base> --
      'apps/dotln-e2e/src/visual-baselines/darwin/scene-*.png'` prints
-     nothing, and the visual suite passes against those twelve images.
+     nothing: none of the twelve images the base holds is changed, removed
+     or renamed, whatever images the course page adds beside them. The
+     visual suite passes against those twelve.
    - `/scene?scene=the-twenty` opens The Twenty with twenty units standing;
      the shelf's entry for The Twenty leads to that address; each demo
      opens at its address and plays as its cases hold; and
@@ -1286,17 +1364,20 @@ once each.
    - No one set-up is best everywhere: of the third marks' proofs of Open
      ground, The door, Two doors and The slalom, judged on each of those
      four courses, none earns the third mark on all four.
-   - No card is dead: for each tool of the ladder's hands, on the course
-     that brings it in, some set-up that holds the tool has a figure over
-     every start, and the same set-up without the tool is judged
-     differently. The case tries the tool in the house's set-up at the
-     catalog's defaults, then with each of its knobs at each end of its
-     range, and names the set-up it found.
-   - No knob is dead: for each tool of the ladder's hands and each parameter
-     the catalog types for it, on at least one course whose hand holds the
-     tool, two values of that parameter give one set-up two different
-     judgments over every start, at least one of them a figure. The case
-     names the course, the set-up and the two values.
+   - No card is dead where it is offered: for each course and each tool of
+     its hand, some set-up made of that hand that holds the tool has a
+     figure over every start, and the same set-up without that card is
+     judged differently. The case tries a set-up the spec's table names for
+     that course and tool where it names one, then the tool in the house's
+     set-up at the catalog's defaults, then with each of its knobs at each
+     end of its range, and names the set-up it found.
+   - No knob is dead where it is offered: for each course, each tool of its
+     hand and each parameter the catalog types for that tool, two values
+     the deck can give that parameter give one set-up made of that hand two
+     different judgments over every start, at least one of them a figure.
+     The case tries a set-up the spec's table names where it names one,
+     then the house's set-up with the tool, and names the course, the
+     set-up and the two values.
    - There is a valley to find: on The door, with the other cards as the
      house has them, Collision avoidance's weight at seventeen values across
      its range gives its lowest figure strictly inside the range, with the
@@ -1305,11 +1386,12 @@ once each.
 
    Control: with Dijkstra's algorithm, which finds A\*'s route, added to The
    door's hand, the row on a dead card fails and names it, having judged a
-   set-up with it and without; with `stepsOf` leaving one parameter of a
-   card out of its step, the row on a dead knob fails and names that
-   parameter; and with a path tool's card put into a proof of Open ground,
-   whose hand holds none, the checker's case over that document fails and
-   names the card.
+   set-up with it and without; with the path tools' entries taken out of the
+   spec's table for Two needles, the same row fails there and names the three;
+   with `stepsOf` leaving one parameter of a card out of its step, the row on
+   a dead knob fails and names that parameter; and with a path tool's card put
+   into a proof of Open ground, whose hand holds none, the checker's case over
+   that document fails and names the card.
 5. **The deck answers a knob while it is dragged.** Shown by
    `npx nx test scene`, with the cases in `facades/course.facade.spec.ts`,
    `facades/attempt-ledger.spec.ts`, `workers/attempt-runner.spec.ts` and
@@ -1337,19 +1419,29 @@ once each.
      six attempts started in a row are two from each lane, and with none
      waiting in the curve's they alternate between the other two.
    - A judgment covers the starts answered. With two of five answered, at 8
-     and 9, the board shows 8.5 over two of five starts. With the five
-     answered at 8, 9, none, 10 and 9, the board shows no figure, names the
-     third start and says what its runners were doing, and the chips show
-     the other four figures.
+     and 9, the board shows 8.5 over two of five starts. With the third
+     answered with no figure and the last two still held, the board already
+     shows no figure, names the third start and says what its runners were
+     doing. With the five answered, at 8, 9, none, 10 and 9, it shows the
+     same, and the chips show the other four figures.
    - A recording is handed over in parts of at most 120 ticks, each with
      its first tick, and the parts together are every frame of the attempt,
      the frames `runAttempt` gives for it. The frame asked for at a tick is
      the recording's at that tick, and past the attempt's last tick its
      last.
-   - The memo answers what it holds: a set-up put on the deck a second time
-     asks the runner for no attempt it has answered. It is bounded: with a
-     bound of three results given in the case, a fourth drops the first,
-     which is asked for again when wanted.
+   - The memo answers what it holds, a result and a drawing each under its
+     own bound, given in the case. With the playhead held and room for two
+     drawings, set-ups A, B and A again put on the deck by `input` ask the
+     runner for nothing the third time. With room for one, the third asks
+     for A's attempt on the shown seed with its drawing and for no other
+     seed's; the board and the field stay B's until that drawing has come,
+     and then show A's figure, paths and frame together. With room for
+     three results, a fourth drops the first, which is asked for again when
+     wanted.
+   - A result is not a drawing. With a knob's curve answered and the
+     playhead held, the knob moved to one of the values sampled asks for
+     that set-up's attempt on the shown seed with its drawing, and the
+     board and the field move to it together once the drawing has come.
    - Three replies inside one animation frame make one write to the page's
      view model.
    - A knob that takes focus is given its curve: the figure at seventeen of
@@ -1366,14 +1458,29 @@ once each.
      holds its own samples and no other, whenever the first's arrive. After
      a change to another knob or card no sample of the earlier set-up is
      drawn, and the knob's own drag asks for no sample again.
-   - In the served build the shown figure is computed in a worker. With a
-     course open, Playwright's `page.workers()` lists at least one. With
-     the replies of every worker the page has held inside the worker,
+   - In the served build the figure on the page is the one a worker sent.
+     With a course open, Playwright's `page.workers()` lists at least one.
+     With the replies of every worker the page has held inside the worker,
      through Playwright's `worker.evaluate`, a knob moved with the pointer
      to a value it has not had leaves the figure as it was while the
-     pointer stays down; the replies let go, the figure changes before the
-     pointer is released.
-   - With `C` for `libs/features/scene/src/lib`, `grep -rnE
+     pointer stays down. The held replies are then let go with the seconds
+     of each result raised by 1,000, and before the pointer is released
+     the seconds on the board are over 1,000.
+   - Every build takes that runner. With `C` for
+     `libs/features/scene/src/lib`, each of three commands prints nothing:
+     `grep -rn "SceneAttemptRunnerToken" apps/dotln/src`; `grep -rnE
+     "environment|DOTLN_MOCKS_ENABLED|isDevMode|ngDevMode"
+     --exclude='*.spec.ts' C/providers/provide-scene-feature.ts C/workers`;
+     and `git diff --exit-code
+     -G'fileReplacements|environment|DOTLN_MOCKS_ENABLED|"define"' <base> --
+     apps/dotln/project.json`. So the runner is given in the feature's
+     provider alone, neither that provider nor a runner reads a flag of a
+     build, and the builds differ from one another only as they did at the
+     base: by one environment file and one flag, which the app's `main.ts`
+     and `app.config.ts` alone read, and one asset. The production build of
+     criterion 1 therefore runs what the row before this one shows of the
+     served build.
+   - With `C` as in the row before, `grep -rnE
      "startRun|advanceRun|runAttempt|judgeSetup" --include='*.ts'
      --exclude='*.spec.ts' --exclude='*.stories.ts'
      C/facades/course.facade.ts C/facades/attempt-ledger.ts
@@ -1386,10 +1493,13 @@ once each.
    Control: with the set-up put on the deck on `change` in place of
    `input`, the first row's case fails; with the board showing the newest
    reply whatever set-up it is for, the row on A and B fails on its case of
-   A's reply after B's; and with the app's provider giving the inline
-   runner while the worker is still built and started, the row on the
-   served build fails, the figure changing while the workers' replies are
-   held.
+   A's reply after B's; with the app's provider giving the inline runner
+   while the worker is still built and started, the row on the served
+   build fails, the figure changing while the workers' replies are held;
+   and with the figure computed on the page's thread while the worker
+   sends the drawing, that row fails again, the seconds on the board never
+   over 1,000; and with the provider choosing its runner by `isDevMode()`,
+   the row on every build fails on the line its `grep` prints.
 6. **The set-up is edited in place, and the page's code names no tool.**
    Shown by `npx nx test scene`, with the cases in
    `facades/course.facade.spec.ts`, `mappers/mappers.spec.ts`,
@@ -1424,17 +1534,18 @@ once each.
      `grep -rnE "aifg-[ab]:[0-9]+|open-ground|the-door|two-doors|the-slalom|two-needles|under-fire"
      --include='*.ts' --include='*.html' --exclude='*.spec.ts'
      --exclude='*.stories.ts'` over the same ten paths prints nothing.
-   - A seventh course works by being added. The page's spec gives the
-     feature's route a ladder document of seven entries through the
-     ladder's token, whose default is the shipped file, and the test
-     translator the seventh's three messages: the seventh is listed after
-     the six, `?course=` with its id opens it, and it plays to a figure.
-     The checker's case passes that document.
+   - A seventh course works by being added. A case of the page's spec
+     stands a copy of `scene-courses.json` that holds a seventh course in
+     the place of the file the feature's provider imports, and gives the
+     test translator the shipped English messages with the seventh's three
+     added. It gives the route no ladder: the route's providers are
+     `provideSceneFeature()`'s own. The seventh is listed after the six,
+     `?course=` with its id opens it, and it plays to a figure. The
+     checker's case passes that copy.
 
    Control: with each `input` event entered in the history, the second
-   row's case fails; and with the course page's ladder made from the
-   shipped file in place of the token's document, the row on a seventh
-   course fails.
+   row's case fails; and with the provider's ladder cut to the file's
+   first six courses, the row on a seventh course fails.
 7. **Time, the paths and the ghost.** Shown by `npx nx test scene`, with
    the cases in `facades/course.facade.spec.ts`,
    `wrappers/scene-canvas/canvas-scene-renderer.spec.ts` and
@@ -1446,7 +1557,10 @@ once each.
    - The field draws no frame of another tick. With the frames asked for
      held, the playhead moved to tick 100, then 200, then 150, and the
      replies let go in the order 200, 100, 150, the canvas is given tick
-     150's frame and neither of the other two.
+     150's frame and neither of the other two. Let go in the order 150,
+     200, 100, the canvas is given tick 150's frame and keeps it as each of
+     the other two comes, and the runner is asked for tick 150 once. Both
+     hold with room in the memo for one drawing.
    - With the playhead held at a tick, a knob turned shows the new set-up's
      frame at that tick, and the playhead's tick is unchanged. Where the new
      attempt ended before that tick, the field shows its last frame, the
@@ -1458,6 +1572,13 @@ once each.
    - With motion on, the attempt plays once when a course opens. After a
      set-up changes, an attempt that stood at its last tick plays again,
      and a playhead held at another tick stays there.
+   - Play reads the recording. With the recording handed over in parts of
+     120 ticks that the case holds, Play pressed leaves the playhead at
+     tick 0 until the first part comes, and at tick 119 until the second.
+   - An edit made while the attempt plays stops the play. With the attempt
+     playing, a knob's `input` leaves the playhead at the tick it had
+     reached and the field showing the new set-up's frame at that tick,
+     and after the `change` the playhead is still there.
    - The paths of the shown seed's runners are drawn for the whole attempt
      whatever the playhead's tick, with a mark where each touch began and
      where each runner went down, and the runners' list gives each
@@ -1471,13 +1592,18 @@ once each.
      that seed's attempt, paths and ghost. With replies delayed, a seed
      chosen while the frame, the paths or the ghost of the seed before it
      are still on their way leaves the page showing the chosen seed's, the
-     playhead's tick unchanged.
+     playhead's tick unchanged. With best A kept, set-up B on the deck and
+     replies delayed, a seed chosen is given A's attempt on that seed as
+     its ghost when that recording comes, whether it comes before B's
+     frame or after it.
    - A layer switched off in free play is off on a course, and the
      reverse.
 
    Control: with the paths drawn only as far as the playhead's tick, the
-   renderer's case of the row on the paths fails; and with a frame drawn
-   whenever one arrives, the row on tick 150 fails.
+   renderer's case of the row on the paths fails; with a frame drawn
+   whenever one arrives, the row on tick 150 fails; and with the play left
+   running through an edit of the deck, the row on an edit made while the
+   attempt plays fails.
 8. **Bests, marks and addresses.** Shown by `npx nx test scene-data-access`,
    with the cases in `course-store.spec.ts`, by `npx nx test scene` and by
    `npx nx e2e dotln-e2e`.
@@ -1485,11 +1611,18 @@ once each.
      its set-up when its figure is under the course's best, or is the first
      figure a course gets. It is kept in the store's own key
      `dotln-angular.scene.courses`, with a version.
-   - Every committed set-up is judged. With a runner that answers when the
-     case tells it to, `change` A, `change` B and `change` C sent while an
-     attempt runs leave each of the three judged over every start, in that
-     order; where B's figure is the lowest, B's set-up and figure are the
-     best though C is on the deck.
+   - Every set-up committed in a visit is judged in it. With a runner that
+     answers when the case tells it to, `change` A, `change` B and
+     `change` C sent while an attempt runs leave each of the three judged
+     over every start, in that order; where B's figure is the lowest, B's
+     set-up and figure are the best though C is on the deck.
+   - A page closed before a judgment answers keeps the last commit. With a
+     best stored, `change` A and `change` B sent and every reply held, the
+     store holds B as the course's deck and the best as it was. The course
+     opened afresh from that store judges the stored best and B, each over
+     every start, and B's set-up and figure become the best where its
+     figure is under the one the best earns now. A is not judged in the
+     new visit.
    - A set-up the deck only passed through is never the best. With `input`
      at a value whose figure is under the best and `change` at another, the
      best is the released value's own figure where that is under the best,
@@ -1532,14 +1665,19 @@ once each.
 
    Control: with the stored version left unchecked on reading, the row on an
    unknown version fails; with a stored best counted before the visit has
-   judged it, the row on a stored best fails; and with a committed set-up
-   let go when a newer one is committed, the row on A, B and C fails.
+   judged it, the row on a stored best fails; with a committed set-up let
+   go when a newer one is committed, the row on A, B and C fails; and with
+   a course's deck stored when its judgment answers in place of at its
+   commit, the row on a page closed sooner fails.
 9. **Courses rolled from a seed.** Shown by `npx nx test scene-engine`, with
    the cases in `roll.spec.ts` and `course.spec.ts`, by `npx nx test scene`,
    by `npx nx test scene-data-access` and by `npx nx e2e dotln-e2e`.
    - `rolledCourse` gives the same course for the same seed and template,
-     equal as JSON, and among the first forty seeds no two courses have the
-     same walls and doors.
+     equal as JSON. Among the first forty seeds no two courses have the
+     same ground: their walls compared as segments, each with its ends in
+     one order and the list sorted, with no shape number, and their points.
+     Two courses given in the case with the same segments in another order
+     and under other shape numbers count as the same ground.
    - Its chance is the engine's generator and the seed alone: with
      `Math.random` replaced by a function that throws, each of the first
      forty seeds gives its course, and `startOf` gives each start its
@@ -1548,13 +1686,23 @@ once each.
      field, each with one or two doors between four and ten units wide, a
      point in the east, the template's runners, house and hand, and no set
      marks, in a shape the course's schema admits.
-   - On at least thirty of the first forty seeds the house has a figure: it
-     is there on every start of the course.
-   - Roll offers a course with a figure to beat. With a seed source that
-     gives three seeds and a runner that answers the house's judgment on
-     the first two with no figure and on the third with one, Roll opens
-     the third at `/scene?roll=<seed>`. With eight seeds answered with no
-     figure, Roll opens none and says it found no course.
+   - On at least thirty of the first forty seeds of the template the
+     shipped file holds, the house has a figure: it is there on every start
+     of the course (`courses/ladder.spec.ts`).
+   - Roll offers a course with a figure to beat, and waits for the house
+     on every start. The case gives a seed source of three seeds and a
+     runner that answers one attempt at a time, when told to, with the
+     result the case gives: the first seed's house has a figure on its
+     first start and none on its second, the second seed's has none on its
+     first, and the third's has one on all five. Roll opens nothing while
+     only the first seed's first start has answered, passes that seed once
+     its second start has answered, and opens the third at
+     `/scene?roll=<seed>` only when its fifth start has answered. The
+     first seed's own address opens its course saying the house has no
+     figure, and the third's, opened afresh with the same answers, shows
+     the house's figure Roll had.
+     With eight seeds answered with no figure, Roll opens none and says it
+     found no course.
    - An address may name any seed. With a runner that answers the house's
      judgment on a rolled course with no figure, the course opens saying
      so, and any figure earns its mark.
@@ -1567,8 +1715,11 @@ once each.
      changed, it holds twenty roll records and the first roll's is gone.
 
    Control: with one draw of the generator taken from `Math.random`, the
-   second row's case fails on the function that throws; and with Roll
-   opening the first seed it takes, the row on Roll fails.
+   second row's case fails on the function that throws; with Roll opening
+   the first seed it takes, the row on Roll fails; and with Roll opening a
+   seed as soon as one of its starts has a figure, that row fails on the
+   first seed; and with the grounds compared as the walls the file lists,
+   the first row's case on the same segments in another order fails.
 10. **The page holds at every size and by keyboard.** Shown by
     `npx nx e2e dotln-e2e` and `npx nx e2e-visual dotln-e2e`.
     - No horizontal overflow at 360, 768, 1440, about 2080 by 1460 and
@@ -1621,13 +1772,17 @@ once each.
     Preflight line ran before the first full gate; and `controls.json`
     holds both arms of the control of each of criteria 2 to 10.
 
-    Control: each planted fault of criteria 2 to 10 fails a command the
-    gate declares, as `controls.json` records, and with a line planted
-    inside `dependencies` the profile's dependency check shows it. That
-    the row holds every declared command is the launchpad's own check: a
-    review reading refuses a row that leaves one out (`targetGateEvidence`
-    in `scripts/lib/target-gate.mjs`), which the launchpad's suite tests,
-    and this order plants no fault in the launchpad's records.
+    Control: each planted fault of criteria 2 to 10 fails the check its
+    control names, and `controls.json` records each arm's command, what it
+    printed and its verdict. A command the gate declares fails by exiting
+    other than 0. A `git` or `grep` command of a row that must print nothing
+    fails by printing the planted file or line, whatever it exits with. With a
+    line planted inside `dependencies` the profile's dependency check shows
+    it. That the row holds every declared command is the launchpad's own
+    check: a review reading refuses a row that leaves one out
+    (`targetGateEvidence` in `scripts/lib/target-gate.mjs`), which the
+    launchpad's suite tests, and this order plants no fault in the launchpad's
+    records.
 
 **Evidence gate:** the gate rows, `docs/evidence/WO-049/README.md`,
 `controls.json`, `design/`, `perf.md`, `walkthrough.md` and its screenshots,
@@ -1661,38 +1816,57 @@ and `docs/evidence/WO-049/host-qualification.md`.
   with a scatter local to its probes and will not be the built engine's to
   the last digit. Criterion 4 holds the marks to relations, not to the
   pass's numbers, and the executor's search sets them.
-- **Every card and knob of the hands was probed.** The pass judged each of
-  the forty-one parameters the catalog types for the ladder's sixteen tools
-  at five values across its range, or at each value where it has fewer, as
-  a figure over every start of the course that brings its tool in, with the
-  tool in the house's set-up. Forty change that judgment there, a change
-  between a figure and none counted and a change no figure shows not. The
-  last, Priority steering's separation priority, orders three groups and
-  moves nothing while the other two stand at their defaults; on Two doors
-  it moves the figure from 11.83 to 13.23 once the card's avoidance
-  priority is 2. So criterion 4's row on knobs names its set-up.
+- **Every card and knob of the hands was probed, on every course that offers
+  it.** The pass judged each of the sixty-six cards and 167 knobs the six
+  hands offer, over every start of its own course, in set-ups made of that
+  course's hand at values the deck can give (the Observed gap gives the method
+  and the count). All are alive. Fifty cards are alive beside the house's
+  cards at the catalog's defaults and twelve more with one knob moved; Arrive
+  and Path following are among those that wait on a knob. On Two needles the
+  house's four cards have no figure, so the spec's table names a set-up for
+  every tool of that hand, for most of them the house's other three cards with
+  the tool. Dijkstra's algorithm, the control, is not alive on The door.
 
-  Each of the sixteen tools is alive by criterion 4's own method: thirteen
-  at the catalog's defaults, and Arrive, Path following and Two-level
-  formation steering at one end of one knob. Dijkstra's algorithm, the
-  control, is not. A tool the built engine leaves dead on its course, or
-  with a knob dead on every course of its hands, leaves the hands under the
-  executor's own authority, with what was tried recorded.
+  Eighteen need a set-up a fixed search would not reach quickly, and are why
+  criterion 4's rows let the spec's table name one. Priority steering's
+  separation priority needs the card's avoidance priority at 2, on each of the
+  four courses that offer it. On Under fire, Obstacle and wall avoidance's
+  weight showed with its look-ahead at 15.25, its whisker angle with a
+  look-ahead of 20, and its avoid distance with a look-ahead of 20 and a
+  whisker angle of 60. On Two needles A\* and its heuristic, and the three
+  path tools with their six knobs, need A\* as a late card: after the house's
+  other three cards and a column, from second 15, with the path tool from the
+  same second.
+
+  A tool the built engine leaves dead on a course, or with a knob dead there,
+  leaves that hand under the executor's own authority, with what was tried
+  recorded.
 - **The ladder's two spec files are slow for unit tests.** Their rows run
-  about a thousand attempts, which took the pass some forty seconds in one
-  thread, and the scene project's cases have Vitest's default of five
-  seconds each. So each case of the two files takes a timeout of its own,
-  at least three times what it measured on the executor's host and never
-  under twenty seconds, the allowance the tools project gives its study
-  sweeps for a hosted runner. The rows on a dead card and a dead knob are
-  one case for each tool, so no case runs long and a failure names its
-  tool. The executor records the time each file adds and may cut the
-  number of seeds a row judges only where the row's words allow it.
+  about three thousand attempts, some 2,300 of them the rows on dead cards and
+  knobs where the spec's table names each set-up. The pass's probes ran
+  twenty-four to fifty-six attempts a second in one thread, so the two files
+  add a minute or two, and the scene project's cases have Vitest's default of
+  five seconds each.
+
+  So each case of the two files takes a timeout of its own, at least three
+  times what it measured on the executor's host and never under twenty
+  seconds, the allowance the tools project gives its study sweeps for a hosted
+  runner. The rows on a dead card and a dead knob are one case for each course
+  and tool, so no case runs long and a failure names both. The executor
+  records the time each file adds and may cut the number of seeds a row judges
+  only where the row's words allow it.
 - **Roll's search is bounded by the kept lane.** Each seed Roll takes costs
   the house's five attempts before the course opens, about a fifth of a second
   in one thread at the pass's measure, and a course without a house figure was
   not met in forty rolls. The executor records what Roll's wait was in
   `perf.md`.
+- **A held arrow key commits at every step.** A slider moved by a key is
+  expected to send `change` with each `input`, so a key held across a
+  knob's range commits every value it passes and the kept lane judges each
+  over every start. The memo answers the values a curve has sampled and
+  any passed before, and the lanes take turns, so the deck and the curve
+  keep theirs. The executor confirms the events in the served build and
+  records in `perf.md` how long the kept lane took to empty (step 21).
 - **Verification's named step (WO-024-D031).** Once `verification-result
   pass` is recorded, the verifier's session writes the draft's body from the
   Objective, with no launchpad identifier in it, which the publish helper

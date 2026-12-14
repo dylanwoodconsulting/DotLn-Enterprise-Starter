@@ -620,8 +620,17 @@ once each.
      the app opened before it shows the deck's failure with Try again, and
      neither a raw key nor the tool's English title; once the scope's next
      response has the title, the loaded scope left as it was, Try again
-     requests that scope again and the card names the tool
-     (`npx nx test scene`).
+     requests that scope again and the card names the tool. The case
+     provides the feature as its route does, with the feature's own source
+     of tools and its `MessageCatalog` and no stand-in for either, and
+     answers the scope's requests itself, so the loading and the retry it
+     shows are the ones the course's route ships (`npx nx test scene`).
+   - In the default language a card's title comes through the translator
+     too. With a `MessageCatalog` in the case that drops the first
+     registration of a work's messages and takes the next,
+     `/scene?course=open-ground` shows the deck's failure with Try again and
+     no tool's title; Try again registers the work, and each card and each
+     tool of the hand is shown by its title (`npx nx test scene`).
    - In the served build, a browser context that has opened no page of the
      app, with `/scene?course=open-ground` as its first address, shows each
      card of the deck and each tool of the hand by its title, with no raw

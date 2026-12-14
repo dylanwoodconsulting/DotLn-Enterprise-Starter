@@ -101,7 +101,9 @@ WO-047 took 3 h 9 min of implementation against a first estimate of 10 to 16 hou
 
 ## Dependency and compatibility plan
 
-WO-047 depended on WO-036 and WO-037, and WO-048 on WO-047 and WO-036; both are released. WO-049 depends on WO-048, merged: the scene as `DotLn Angular v0.16.0` released it, which it builds beside and leaves as it is. It adds three modules to the engine and changes no file a run passes through, so every composition and pin that release shipped replays as it did. No member of WS-001 or WS-002 waits for a member of this workstream.
+WO-047 depended on WO-036 and WO-037, and WO-048 on WO-047 and WO-036; both are released. WO-049 depends on WO-048, merged: the scene as `DotLn Angular v0.16.0` released it, which it builds beside and leaves as it is. It adds three modules to the engine and changes no file a run passes through, so every composition and pin that release shipped replays as it did.
+
+One member of WS-001 waits for a member of this workstream: WO-035, on WO-049, for the reason the paragraph on the orders that edit its files gives. That edge lives in WO-035's own block and in WS-001's table of typed edges: the kit admits a workstream edge only from a member, WS-001's block runs each edge from the order waited on, and WO-049 is no member of it. No member of WS-002 waits for one.
 
 WO-049 moves where the app's root and `/scene` land, to the ladder's course last open, and The Twenty to `/scene?scene=the-twenty`; the demos and `?tool=` keep their addresses.
 
