@@ -1,0 +1,100 @@
+[
+ {
+  "at": "2026-12-14T01:09:10.184Z",
+  "step": "camp-plays",
+  "playing": true,
+  "unitsOpenByDefault": false,
+  "framesIn2s": 126,
+  "raf": {
+   "count": 121,
+   "median": 16.7,
+   "p95": 16.7,
+   "max": 16.8
+  }
+ },
+ {
+  "at": "2026-12-14T01:09:14.370Z",
+  "step": "camp-playing-viewport",
+  "file": "ver1-2080-normal-01-camp-playing-viewport.png",
+  "frame": 395,
+  "overflow": 0
+ },
+ {
+  "at": "2026-12-14T01:09:15.473Z",
+  "step": "edit-while-playing",
+  "cookfire": "Cookfire 2 · 1 of 1 in use · 0 waiting",
+  "stillPlaying": true,
+  "framesAfterEdit": 60
+ },
+ {
+  "at": "2026-12-14T01:09:17.282Z",
+  "step": "one-selected-viewport",
+  "file": "ver1-2080-normal-02-one-selected-viewport.png",
+  "frame": 574,
+  "overflow": 0,
+  "inspector": "1 selected. Choose a tool from the rail. Note, kept with the composition"
+ },
+ {
+  "at": "2026-12-14T01:09:20.797Z",
+  "step": "camp-later-full",
+  "file": "ver1-2080-normal-03-camp-later-full.png",
+  "frame": 761,
+  "overflow": 0,
+  "units": "unit-01:using unit-02:going unit-03:waiting unit-04:waiting unit-05:using unit-06:waiting unit-07:using unit-08:using unit-09:waiting unit-10:waiting unit-11:using unit-12:waiting"
+ },
+ {
+  "at": "2026-12-14T01:09:22.221Z",
+  "step": "goal-params",
+  "paramLabels": [
+   "Hunger 4 points per second",
+   "Fatigue 2 points per second",
+   "Need for company 3 points per second",
+   "Need for fun 2.5 points per second",
+   "Act at 50 points"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:09:22.268Z",
+  "step": "goal-params-set",
+  "paramLabels": [
+   "Hunger 20 points per second",
+   "Fatigue 20 points per second",
+   "Need for company 20 points per second",
+   "Need for fun 20 points per second",
+   "Act at 50 points"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:09:27.637Z",
+  "step": "twenty-paused-at-rest",
+  "file": "ver1-2080-normal-04-twenty-paused-at-rest.png",
+  "frame": 300,
+  "overflow": 0,
+  "appliedAt": 0,
+  "pausedAt": 300,
+  "playing": false,
+  "levels": [
+   "Food 100 · Rest 100 · Company 100 · Fun 100",
+   "Food 100 · Rest 100 · Company 100 · Fun 100",
+   "Food 100 · Rest 100 · Company 100 · Fun 100"
+  ]
+ },
+ {
+  "at": "2026-12-14T01:09:30.605Z",
+  "step": "twenty-plays-on-after-add",
+  "file": "ver1-2080-normal-05-twenty-plays-on-after-add.png",
+  "frame": 309,
+  "overflow": 0,
+  "playing": true,
+  "props": [
+   "Cookfire 1 · 2 of 3 in use · 0 waiting"
+  ],
+  "heading": 20,
+  "later": "unit-01:going unit-02:waiting unit-03:waiting unit-04:waiting unit-05:going unit-06:waiting unit-07:waiting unit-08:using"
+ },
+ {
+  "at": "2026-12-14T01:09:30.605Z",
+  "step": "errors",
+  "errors": []
+ }
+]

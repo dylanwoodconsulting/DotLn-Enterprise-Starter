@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "workOrder": "WO-048",
+  "repository": "DylanBWood/DotLn-Angular",
+  "number": 23,
+  "url": "https://github.com/DylanBWood/DotLn-Angular/pull/23",
+  "baseBranch": "main",
+  "headBranch": "feat/scene-lives-of-their-own",
+  "draft": {
+    "publication": "draft",
+    "publisher": {
+      "command": "node scripts/worktree.mjs publish WO-048 --target-worktree --draft --branch feat/scene-lives-of-their-own --title \":sparkles: Give the soldier scene's pieces needs, errands and props, with a Camp demo\" --body-file docs/evidence/WO-048/draft-body.md",
+      "session": "the verifying Claude Code session, from the launchpad root at 01:57 UTC on 2026-12-14, after verification-result pass (VerificationCompleted for VER-001 at 2026-12-14T01:27:47.081Z)",
+      "output": "Pushed draft feat/scene-lives-of-their-own at 564eb69c4940689c9f989a1a94d1645ff911bf96 and opened draft pull request #23 on github.com/DylanBWood/DotLn-Angular; HEAD and the index are unchanged.",
+      "firstAttempt": "refused by Claude Code's auto-mode check before it ran, because the session wrapped the command in a cd prefix and a pipe that the allow rule does not match; docs/evidence/WO-048/decisions.md#wo-048-d016 records the block and #wo-048-d017 the correction"
+    },
+    "readBack": {
+      "command": "gh pr view 23 --repo DylanBWood/DotLn-Angular --json number,url,isDraft,state,headRefName,baseRefName,headRefOid,title",
+      "observedAt": "2026-12-14T01:58Z",
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "564eb69c4940689c9f989a1a94d1645ff911bf96",
+      "title": ":sparkles: Give the soldier scene's pieces needs, errands and props, with a Camp demo"
+    },
+    "headSha": "564eb69c4940689c9f989a1a94d1645ff911bf96",
+    "parent": "0f03947b3b13466f3b5a12e8113eb0bc810e411a",
+    "tree": "121ef386a9da98ce04278c48aed86bb61d9fe9ba",
+    "titleAsPublished": ":sparkles: Give the soldier scene's pieces needs, errands and props, with a Camp demo",
+    "body": "docs/evidence/WO-048/draft-body.md",
+    "verification": {
+      "id": "VER-001",
+      "path": "docs/verifications/WO-048/VER-001.md",
+      "verdict": "pass",
+      "treeHash": "121ef386a9da98ce04278c48aed86bb61d9fe9ba"
+    },
+    "targetGate": "target-gate:588c9cb8-04f4-4ee9-ace3-37e018de6d69"
+  },
+  "finalReview": {
+    "observedAt": "2026-12-14T04:27Z",
+    "source": "the final review read the pull request back from the forge: one GraphQL query for its state, reviews, comments, review threads and title events, gh run list --repo DylanBWood/DotLn-Angular --branch feat/scene-lives-of-their-own for its workflow runs, and gh run view for each run's jobs",
+    "state": "OPEN",
+    "isDraft": true,
+    "headSha": "564eb69c4940689c9f989a1a94d1645ff911bf96",
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "CLEAN",
+    "reviews": 0,
+    "comments": 0,
+    "reviewThreads": 0,
+    "titleEvents": [],
+    "workflowRuns": [
+      {
+        "workflow": "CI",
+        "runId": 49195156177,
+        "event": "pull_request",
+        "headSha": "564eb69c4940689c9f989a1a94d1645ff911bf96",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "checks",
+            "conclusion": "success",
+            "startedAt": "2026-12-14T01:57:48Z",
+            "completedAt": "2026-12-14T02:08:53Z"
+          },
+          {
+            "name": "visual",
+            "conclusion": "success",
+            "startedAt": "2026-12-14T01:57:47Z",
+            "completedAt": "2026-12-14T02:01:19Z"
+          }
+        ]
+      },
+      {
+        "workflow": "Pull request title",
+        "runId": 49195156204,
+        "event": "pull_request",
+        "headSha": "564eb69c4940689c9f989a1a94d1645ff911bf96",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "title",
+            "conclusion": "success",
+            "startedAt": "2026-12-14T01:57:48Z",
+            "completedAt": "2026-12-14T01:58:07Z"
+          }
+        ]
+      }
+    ],
+    "threads": [],
+    "routes": "No review, comment or review thread existed when the final review read the pull request, so no item needed a route. The draft was opened with its gitmoji title and the title workflow left it as written. The final publish replaces the draft head with the reviewed commits and the records commit under a lease on this head, and marks the pull request ready."
+  }
+}
