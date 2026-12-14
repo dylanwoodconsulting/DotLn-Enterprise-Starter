@@ -355,7 +355,7 @@ short of the prop, which `FUP-d9c69dd65c9317f9` carries. Camp puts twelve
 travellers on the field. Compare reads discontentment first when either branch
 has minds. The three older pinned outcomes keep their fifteen series and gain a
 discontentment series with no values. The
-[replay and display decisions](../evidence/WO-048/decisions.md) explain the new
+[replay and display decisions](https://github.com/DylanBWood/DotLn-Angular/blob/68e56b8259b13e4fddf3ec7406aae53b427ada6d/docs/dotln/evidence/WO-048/decisions.md) explain the new
 Camp outcome, contact handling and the provisional icon.
 
 A later painter changes neither the engine nor the feature. The field skin is a

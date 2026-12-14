@@ -492,6 +492,97 @@
       "reason": "missing file",
       "count": 1,
       "note": "WO-047's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-01, records commit 196d57f4); the launchpad record keeps its original link; declared by WO-047's final review (FINAL-001, 2026-12-01) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/README.md",
+      "href": "decisions.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/README.md",
+      "href": "decisions.md#wo-048-d004",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/README.md",
+      "href": "decisions.md#wo-048-d005",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/README.md",
+      "href": "decisions.md#wo-048-d006",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/design/comparisons.md",
+      "href": "../decisions.md#wo-048-d006",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d006",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d007",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d009",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d010",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d011",
+      "reason": "missing file",
+      "count": 2,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d012",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d013",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-048/handoff.md",
+      "href": "decisions.md#wo-048-d014",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
     }
   ],
   "homePaths": {

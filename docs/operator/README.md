@@ -295,13 +295,13 @@ an audience beyond the operator (2026-11-05, journal row
   merged orders already authorize the push, and stopping to ask is a critical
   error that no later verifier repeats (2026-12-14, capture
   `a30a69be7956e815b8ec043979a1a715d25ea98d8045d3abef6b194c4989114c`;
-  [WO-048-D018](../evidence/WO-048/decisions.md#wo-048-d018)). The helper
+  [WO-048-D018](https://github.com/DylanBWood/DotLn-Angular/blob/68e56b8259b13e4fddf3ec7406aae53b427ada6d/docs/dotln/evidence/WO-048/decisions.md#wo-048-d018)). The helper
   runs in exactly the spelling `.claude/settings.json` allows,
   `node scripts/worktree.mjs publish …` from the launchpad root, with no
   `cd` prefix, pipe or redirect. A wrapped command falls outside the allow
   rule, and the host's auto-mode check refuses it. That refusal comes from
   the command's spelling, never from a missing authorization
-  ([WO-048-D017](../evidence/WO-048/decisions.md#wo-048-d017)).
+  ([WO-048-D017](https://github.com/DylanBWood/DotLn-Angular/blob/68e56b8259b13e4fddf3ec7406aae53b427ada6d/docs/dotln/evidence/WO-048/decisions.md#wo-048-d017)).
 - **Releases:** this launchpad's releases are named `Launchpad vX.Y.Z`;
   DotLn-Angular's are named `DotLn Angular vX.Y.Z` under the release policy
   WO-012 declared; the releases are the operator's to name, and a pass does
