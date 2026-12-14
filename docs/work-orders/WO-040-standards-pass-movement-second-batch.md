@@ -426,12 +426,13 @@ audits, the two placeholder reports, `dom-diff.json`, `label-sweep.json`,
 **Known issues and carry-ins:** WO-039 supplied the loader used by the flow
 specs. The pinned target includes that merge and WO-036, and the target's
 `main` has since taken WO-047's merge (`0f03947`, released as `DotLn
-Angular v0.15.0`), which changed none of this order's files. WO-040 pairs
-with WO-048. Its standards work stays in the studies and their messages,
-while WO-048 works in the scene, its engine and four catalog rows of AI for
-Games, and the two orders change no file in common; the movement studies
-this order reshapes import `@dotln-angular/scene-engine`, which WO-048
-extends without removing an export. After either sibling merges, the
+Angular v0.15.0`) and WO-048's (`220a248`, released as `DotLn Angular
+v0.16.0`), neither of which changed a file of this order's. WO-040 pairs
+with WO-049. Its standards work stays in the studies and their messages,
+while WO-049 works in the scene, its engine and the app's build settings,
+and the two orders change no file in common; the movement studies this order reshapes import
+`@dotln-angular/scene-engine`, which WO-049 extends without removing an
+export. After either sibling merges, the
 remaining branch integrates target `main` and repeats the affected checks,
 the Tools project's specs among them, before it lands. A research batch
 that lands first (WO-029 or WO-030) adds keys to `studyRxjs/en.json` or

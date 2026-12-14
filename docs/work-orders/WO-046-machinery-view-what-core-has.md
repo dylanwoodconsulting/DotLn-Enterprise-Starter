@@ -30,7 +30,7 @@ D12). Opaque identifier, not a priority. Amended by the 2026-11-14 pass
 D7): the pin moved from core's v0.122.1 to its v1.0.0, and every fact the
 Observed gap, the Design and the criteria state about core was read again
 there; the reading rule and criterion 4's named capacities are unchanged.
-The [v1.4.0 planning pass](../planning/passes/standard-pass-v1-4-0-2026-11-19.md#the-machinery-view) records the current input inventory and capacity checks.
+The [v1.4.0 planning pass](../planning/passes/standard-pass-v1-4-0-2026-11-19.md#the-machinery-view) records the input inventory and capacity checks at the pin.
 Amended by the 2026-12-13 pass
 ([planning document](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md)):
 the design rounds take the record-based criterion (WO-024-D027), the draft
@@ -371,7 +371,7 @@ carry-in is step 13. The order's facts about the starter and core's records
 of surfaces, residue items, roles and agent definitions, the host versions
 and events, the stop levels and forms criterion 2 names, and the
 capacities criteria 1 and 4 name) are as of starter v1.4.0; this launchpad
-now carries starter v1.13.2 (`UPSTREAM.md`). The planning pass that brings
+now carries starter v1.14.0 (`UPSTREAM.md`). The planning pass that brings
 this order within two orders of the head of the sequence re-reads those
 places against the starter then installed and re-pins them, and an
 executor that starts this order before that pass, while its Observed gap

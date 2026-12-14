@@ -95,9 +95,9 @@ part of it the operator likes, and they want more improvements to it (the
 operator on 2026-11-09, journal row 2026-11-10T02:37:58Z, digest
 `4a4715d6…`; D16). WO-036 supplied the field geometry and route tools and WO-037 the
 shooting. What the scene gains next is its own workstream,
-[WS-003](WS-003-scene-toolbox.md): its first member WO-047 is released as
-`DotLn Angular v0.15.0`, and its second, WO-048, leads the sequence
-beside WO-040. WO-008, the last member of the purpose’s critical path, follows.
+[WS-003](WS-003-scene-toolbox.md): its first two members, WO-047 and WO-048,
+are released as `DotLn Angular v0.15.0` and `v0.16.0`, and its third,
+WO-049, the core the scene's later orders are layered on, leads the sequence beside WO-040. WO-008, the last member of the purpose’s critical path, follows.
 Its authentication prerequisite merged on 2026-10-24. The road then continues
 to the machinery view of what core has,
 WO-046; the twin's first lane, WO-017; the later replay of a recorded
@@ -108,8 +108,8 @@ finds it. The order header names the activation base.
 Two road orders do not share a pair because each brings comparison rounds
 the operator attends (rule 25), not because their files collide: `nx.json`
 last changed with WO-006 and `tsconfig.base.json` with WO-015, and a new
-library's lines there merge mechanically. The one pair today is WO-048 beside WO-040, and the two share no file: WO-048
-works in the scene and types catalog rows of AI for Games, WO-040 in the studies
+library's lines there merge mechanically. The one pair today is WO-049 beside WO-040, and the two share no file: WO-049
+works in the scene, its engine and the app's build settings, WO-040 in the studies
 and their messages. Either order can open its verified
 draft first. After one sibling merges, the remaining branch integrates target
 `main`, reconciles shared files and repeats the affected checks before landing.
@@ -122,9 +122,9 @@ batch adds records, one visual family and its evidence and edits no
 workspace configuration; a standards pass reads code that has landed and
 changes no output; WO-044 changes the Tools feature's pages and nothing in
 the scene or the machinery view; WO-035 changes the text path of the Tools
-feature and of the scene, whose provider, facade and rail, inspector and
-log mappers come to take translated text, and nothing in the machinery
-view. The research
+feature and of the scene, whose provider, source of tools, facade and rail,
+inspector, log and course mappers come to take translated text, and nothing
+in the machinery view. The research
 track's batches (WS-002) run apart from both lanes on spare Codex capacity.
 
 **The typed edges of the open members:**
@@ -136,7 +136,7 @@ track's batches (WS-002) run apart from both lanes on spare Codex capacity.
 | WO-016 | WO-013 (the machinery route; merged) and WO-046 (the page at `/machinery`, the machinery data-access library, the snapshot schema and the miner) |
 | WO-045 | WO-036 (the merged pathfinding module and avoidance policy) and WO-040 (it reshapes the two avoidance studies this order edits) |
 | WO-044 | WO-019 (the reading surface; merged); WO-024 by reference (two more works' studies its lists must show) |
-| WO-035 | WS-002's WO-028 (the study message system; merged) and WO-044 (the studied page it routes through the translator); WO-023 and WO-024 by reference (the scopes it finds) |
+| WO-035 | WS-002's WO-028 (the study message system; merged), WO-044 (the studied page it routes through the translator) and WS-003's WO-049 (the scene's course page, and the one source of tools in which it registers a work's scope; this edge too lives in the order's block and this table); WO-023 and WO-024 by reference (the scopes it finds) |
 | WO-017 | WO-008 (the gated `/twin` route) |
 | WO-018 | WO-014 and WO-019 (both merged) and WO-035 (the registration of the mined text and the title resolver the toy page names a resolved tool through) |
 | WO-043 | WO-018 (the shelf and the toy record) and WO-035 (the mined text's path to the screen) |
@@ -859,9 +859,10 @@ sequence's order, then the later members with their reopening conditions
 | WO-037 shooting and bullets | three units marking a crossing piece, two animation aims, a wall that stops the volley, counted hits and a knockout that re-forms the squad | merged in DotLn-Angular #20 and released as `DotLn Angular v0.13.0`. [Evidence](../evidence/WO-037/README.md) |
 | WO-024 levels, loops and teams | ten Gödel, Escher, Bach and ten Team Topologies concepts, each stepped as a map of named things and the relationships between them, four with a small mechanism the reader can change | merged in DotLn-Angular #21 and released as `DotLn Angular v0.14.0`. [Evidence](../evidence/WO-024/README.md) |
 | WO-047 damage you can read ([WS-003](WS-003-scene-toolbox.md)) | floating damage and critical hits in three placements, health bars, persistent switches, current fire settings and a shelf with Numbers and Gauntlet beside The Twenty | merged in DotLn-Angular #22 and released as `DotLn Angular v0.15.0`. [Evidence](../evidence/WO-047/README.md) |
-| WO-048 lives of their own ([WS-003](WS-003-scene-toolbox.md)) | Camp on the shelf: twelve pieces with four needs that walk to a cookfire, two bunks, a bench and a dartboard, wait their turn and choose by one of three rules from the catalog; props placed on the field; need marks and errand lines that switch, and pieces drawn as characters or arrows; one piece's four levels beside the field; two rules compared by how discontented they leave the camp | final-reviewed; DotLn-Angular #23 awaits the operator's merge. [Evidence](../evidence/WO-048/README.md) |
+| WO-048 lives of their own ([WS-003](WS-003-scene-toolbox.md)) | Camp on the shelf: twelve pieces with four needs that walk to a cookfire, two bunks, a bench and a dartboard, wait their turn and choose by one of three rules from the catalog; props placed on the field; need marks and errand lines that switch, and pieces drawn as characters or arrows; one piece's four levels beside the field; two rules compared by how discontented they leave the camp | merged in DotLn-Angular #23 and released as `DotLn Angular v0.16.0`. [Evidence](../evidence/WO-048/README.md) |
+| WO-049 a figure to beat ([WS-003](WS-003-scene-toolbox.md)) | the app opening on a course with a figure to beat: a ladder of six courses with marks, a deck of cards whose knobs move the figure and redraw the whole attempt's paths while they are dragged, a curve under the knob in hand, a playhead that holds or scrubs time, a best raced as a ghost, courses rolled from a seed; The Twenty and the demos one link away | filed beside WO-040 |
 | WO-008 authentication and permissions | sign-in through the mocked provider, an account page that says in prose who is signed in and what they may do, a denied page that names the missing permission, a session that refreshes once and ends cleanly | filed |
-| WO-040 standards pass III | nothing new on screen but nineteen flow state sentences that read as English; both movement batches reading as one example | filed beside WO-048 |
+| WO-040 standards pass III | nothing new on screen but nineteen flow state sentences that read as English; both movement batches reading as one example | filed beside WO-049 |
 | WO-045 the grid family and the A* study | the A* search stepped cell by cell with its heuristic switched off and on; the inspector's link from a tool to its study; the two avoidance studies showing what the scene runs | filed after WO-040 |
 | WO-044 find the studies | every studied concept on one page by work and chapter; each work a link on the Tools home; studied counts in the contents; a mark on a nearby link that leads to another study | filed |
 | WO-035 every string on screen through the message system | nothing changed on screen; the catalog's mined text arriving through the message system, a missing message a visible failure | filed |

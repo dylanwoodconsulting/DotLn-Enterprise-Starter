@@ -473,8 +473,29 @@ an audience beyond the operator (2026-11-05, journal row
 - **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
   digest `e60b1385…`): the scene's actors should come to behave like
   people: they chat, and they deal with one another and with their
-  surroundings the way the characters of The Sims do (two planned items of
-  WS-003's first phase).
+  surroundings the way the characters of The Sims do (WS-003's planned
+  items of actor depth, talk and care among them).
+- **Hours with the knobs** (2026-12-14, journal row 2026-12-14T07:32:27Z,
+  digest `c258c096…`): as the scenes stand, the operator cannot picture
+  spending more than 30 to 60 seconds with their knobs, and the number they
+  want is five to six hours (WS-003's outcome and rule 11).
+- **The questions behind the work apply in full** (the same row): the
+  questions the operator kept running behind WO-048's work are to be
+  applied to the scene's updates as well, and by their judgment that order
+  took about a tenth of the advice. They ask whether a thing is cool;
+  whether it can be added to or updated later; what unplanned interactions
+  could occur; whether procedural generation can apply; what emergent
+  behaviour is possible; how it integrates with future and past updates;
+  whether it is cool and not hollow and worth the time spent with it;
+  whether it is antifragile on more than one level; and whether the code is
+  beautiful (ignored captures `docs/intake/notes/wo048-execution-muse.md`,
+  SHA-256 `a38cf419…`, and `wo048-execution-code.md`, SHA-256 `45d68ec8…`;
+  WS-003 rule 12).
+- **An engaging core first** (2026-12-14, journal row 2026-12-14T07:33:14Z,
+  digest `308a7d85…`): the scene starts from a core, a foundation, that is
+  engaging by itself, and features are layered on top of it afterwards;
+  World of Warcraft is the example the operator gave (WS-003 rule 10;
+  WO-049 is the core).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).
