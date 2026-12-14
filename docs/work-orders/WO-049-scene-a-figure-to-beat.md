@@ -199,13 +199,13 @@ will differ a little from these.
   below about 0.9 and is lowest, 8.65, at 2.5. Arrive's weight has none at
   0 and none from about 1.6 up, with 11.62 at 0.63. Collision avoidance's
   weight gives 49.08 at 0, with 44 touches, 10.99 at 1.25 and 16.75 at 5.
-  Arrive's slow radius has none below about 10 and is lowest, 7.29, near
+  Arrive's slow radius has none up to about 7 and is lowest, 7.29, near
   35.
 - On a course with one door eight units wide, the figure across each knob
   of the house's own cards has a cliff and a valley. Separation's weight
   has no figure below about 0.9 and falls from 19.34 there to 11.05 at 2.5.
   Collision avoidance's weight gives 46.20 at 0, 13.91 at 1.25 and 21.15 at
-  5. Arrive's slow radius has no figure below about 7 and is lowest, 12.83,
+  5. Arrive's slow radius has no figure up to about 7 and is lowest, 12.83,
   near 25. Its time to target has no figure below about 0.2, is lowest,
   14.04, near 0.4, and reaches 30.63 at 2.
 - A seeded random search of 120 set-ups for each family of tools found
@@ -231,9 +231,11 @@ will differ a little from these.
   31.65; from eight seconds or earlier the group never arrives; from
   eighteen it is 52.44, worse than no release.
 - Under fire a set-up decides who is left. With six launchers at a damage
-  of 24 and two shots a second, the house loses 7.8 of twelve runners on
-  average for a figure of 52.16, a blend with path smoothing loses 2.5 for
-  21.43, and a line formation at a spacing of 2 loses 1.3 for 15.52.
+  of 24 and two shots a second, as means over six starts, the house loses
+  7.8 of twelve runners for a figure of 52.16, a blend with path smoothing
+  loses 2.5 for 21.43, and a line formation at a spacing of 2 loses 1.3 for
+  15.52. At a damage of 12, or at one shot a second, the house loses fewer
+  than two.
 - Forty courses rolled from seeds, each one to three walls with one or two
   doors four to ten units wide, all leave the house able to finish. A tuned
   set-up beats the house on all forty, at a median 55% of its figure, and
@@ -430,7 +432,7 @@ will differ a little from these.
   | Two doors | the same block and wall with two doors eight wide, at y 14 to 22 and 58 to 66 | Obstacle and wall avoidance, Priority steering, Weighted blending | house 17.48; tuned 12.12; with a path tool 8.62 |
   | The slalom | a wall at x 40 from the north edge to y 52 and one at x 72 from y 28 to the south edge, the point at (104, 40) | Seek, Wander, Velocity matching, Flocking | house 23.72; tuned 14.55; with a path tool 11.82 |
   | Two needles | walls at x 44 and x 80, each with a door three wide at y 38.5 to 41.5, the point at (108, 40), a limit of 3,000 ticks | Two-level formation steering, Fixed formations | house none; the house's cards with a column 41.66; the same with A\* again from ten seconds 31.65 |
-  | Under fire | twelve runners in a block at the west, six launchers of the course's own north and south of the way, two screens, the point at (104, 40) | nothing new: every tool above | house 52.16 with 7.8 down; a line at a spacing of 2, 15.52 with 1.3 down |
+  | Under fire | twelve runners in a block three wide from (8, 30) at a spacing of 4; six launchers of the course's own at x 36, 60 and 84, on y 6 and on y 74; two screens, walls from (40, 22) to (64, 22) and from (56, 58) to (80, 58); the point at (104, 40) | nothing new: every tool above | house 52.16 with 7.8 down; a line at a spacing of 2, 15.52 with 1.3 down |
 
   A hand holds the tools of the courses before it and its own, and the
   executor takes out of a hand a tool that criterion 4's row finds dead on
@@ -455,13 +457,16 @@ will differ a little from these.
   player who beats a third mark has beaten it.
 
   The launchers of Under fire are pieces of the course that are not runners;
-  each fires at one runner by the course's own steps, with Aiming and
-  shooting's parameters set inside the catalog's ranges. The executor sets
-  the damage between 17 and 24 at two shots a second so that criterion 4's
-  row for that course holds. On any course the executor may move a wall, a
-  door or the point to hold criterion 4's rows, and records what moved and
-  why: the table says what each course is for, and its coordinates are where
-  the executor starts.
+  each fires at one runner by the course's own steps, and a shot hits
+  whichever piece it meets. Aiming and shooting's parameters are set inside
+  the catalog's ranges; the pass's were runners 1, 3, 5, 7, 9 and 11 as the
+  six targets, a bullet speed of 54, a range of 110, a hit radius of 0.4, a
+  critical chance of 15 and a multiplier of 2. The executor sets the damage
+  between 17 and 24 at two shots a second so that criterion 4's row for that
+  course holds. On any course the executor may move a wall, a door or the
+  point to hold criterion 4's rows, and records what moved and why: the
+  table says what each course is for, and its coordinates are where the
+  executor starts.
 - **Courses rolled from a seed.** `roll.ts` in the engine library is a pure
   function from a seed to a course of the same shape: one to three walls
   across the field, each with one or two doors four to ten units wide,

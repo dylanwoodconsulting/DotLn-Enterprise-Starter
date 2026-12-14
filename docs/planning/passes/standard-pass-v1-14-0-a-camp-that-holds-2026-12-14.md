@@ -78,10 +78,10 @@ The pass then measured a loop before it chose one. Ten read-only probe scripts r
 | Knob | What the figure does across its range |
 | --- | --- |
 | Separation, weight 0 to 5 | none below about 0.9; 14.00 at 0.94; lowest, 8.65, at 2.5; 10.55 at 5 |
-| Separation, threshold 0.5 to 10 | none below about 2.9; 18.02 there; near 8.3 to 9 from 5.8 up |
+| Separation, threshold 0.5 to 10 | none up to about 2.3; 18.02 at 2.9; between 8.3 and 9.2 from 5.8 up |
 | Collision avoidance, weight 0 to 5 | 49.08 at 0, with 44 touches; lowest, 10.99, at 1.25; 16.75 at 5 |
 | Arrive, weight 0 to 5 | none at 0; 11.62 at 0.63; none from about 1.6 up |
-| Arrive, slow radius 1 to 50 | none below about 10; lowest, 7.29, near 35 |
+| Arrive, slow radius 1 to 50 | none up to about 7; 13.72 at 10; lowest, 7.29, near 35 |
 | Arrive, target radius 0 to 10 | none at 0; 15.47 at 0.63; lowest, 7.62, at 7.5 |
 | Arrive, time to target 0.05 to 2 | none below about 0.2; lowest, 10.38, at 0.29; 23.21 at 2 |
 
@@ -99,11 +99,11 @@ On a course with a door eight units wide the same knobs have the same kinds of s
 | two doors | 17.48 | 12.12 | 8.62 | none arrives |
 | a dog-leg | 21.05 | 15.39 | 12.57 | none arrives |
 
-**No set-up is best everywhere.** Each course's tuned set-up, judged on four courses, is the best of the four on its own. With a path tool the search's bests are not optima: the one found for open ground beats the door's own on the door (8.11 against 8.24) and misses the slalom's by 15% (13.65 against 11.82).
+**No set-up is best everywhere.** The four tuned set-ups, each judged on all four courses, are each the best on their own course, but for two doors' own, which the door's beats there (11.81 against 12.12). With a path tool the search's bests are not optima: the one found for open ground beats the door's own on the door (8.11 against 8.24) and two doors' own there (8.41 against 8.62), and is 15% behind the slalom's on the slalom (13.65 against 11.82).
 
 **When a card starts is a knob.** On two needles, two walls each with a door three wide, the house has no figure and neither has the house with a wedge. With a column the figure is 41.66. With A\* given again from ten seconds, which takes the pieces out of the column once it is through the first needle, it is 31.65: the group is there at 13.8 seconds against 19.5. From eight seconds or earlier the group never arrives, from eighteen the figure is 52.44, and from twenty on the card changes nothing.
 
-**Under fire a set-up decides who is left.** Twelve runners cross between six launchers and two screens. At a damage of 24 and two shots a second the house loses 7.8 of the twelve on average, for 52.16; with a wander it loses 4.0, with path smoothing 2.5, in a column 4.3 and in a line at a spacing of 2 it loses 1.3, for 15.52. At a damage of 12, or at one shot a second, most set-ups lose nobody.
+**Under fire a set-up decides who is left.** Twelve runners cross between six launchers, three north of the way and three south, past two walls that screen part of it; each launcher fires at one runner, and a shot hits whichever piece it meets. These figures are means over six starts. At a damage of 24 and two shots a second the house loses 7.8 of the twelve, for 52.16; with a wander it loses 4.0, with path smoothing 2.5, in a column 4.3 and in a line at a spacing of 2 it loses 1.3, for 15.52. At a damage of 12, or at one shot a second, the house loses fewer than two and the best set-ups nobody, which leaves little to decide; at a damage of 34 the house does not arrive on one start of the six.
 
 **Ground nobody drew still leaves room.** Forty courses rolled from seeds, one to three walls with one or two doors four to ten wide, all leave the house able to finish on each of three starts. A tuned set-up beats it on all forty, at a median 55% of its figure (37% to 71%), and which of two tuned set-ups is the better changes from roll to roll.
 
