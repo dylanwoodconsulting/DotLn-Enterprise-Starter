@@ -74,7 +74,7 @@ The two released orders deepened what stands on the field. Neither changed what 
 
 Each layer is designed against the core's seams: a course is an entry of one file under a schema, a goal is an entry of one table that says when an attempt is over and what its figure is made of, a card's knobs come from the catalog's row, and an attempt is computed by one function behind a port. All layers change the scene's files, so they run one at a time: a pass files the next as one design when WO-049 is released, the one the operator's play picks. The items of actor depth that were designed against WO-048's errand, props and layers ([design kept](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md#design-kept-for-the-planned-items)) are read again by the pass that files one, against the core and against a camp that holds.
 
-WO-047 took 3 h 9 min of implementation against a first estimate of 10 to 16 hours, and WO-048 took 2 h 29 min against 3 to 6 hours. The planner's estimate for WO-049 is 5 h 0 min to 9 h 0 min of executor work, for about 75 files against the forty or so of each of those two, and for a layer 3 to 6 hours, from those two and no measure; the items of actor depth and the game are not estimated.
+WO-047 took 3 h 9 min of implementation against a first estimate of 10 to 16 hours, and WO-048 took 2 h 29 min against 3 to 6 hours. The planner's estimate for WO-049 is 5 h 0 min to 9 h 0 min of executor work, for about 77 files against the forty or so of each of those two, and for a layer 3 to 6 hours, from those two and no measure; the items of actor depth and the game are not estimated.
 
 ### What is unknown
 
@@ -103,7 +103,7 @@ WO-047 took 3 h 9 min of implementation against a first estimate of 10 to 16 hou
 
 WO-047 depended on WO-036 and WO-037, and WO-048 on WO-047 and WO-036; both are released. WO-049 depends on WO-048, merged: the scene as `DotLn Angular v0.16.0` released it, which it builds beside and leaves as it is. It adds three modules to the engine and changes no file a run passes through, so every composition and pin that release shipped replays as it did. No member of WS-001 or WS-002 waits for a member of this workstream.
 
-WO-049 moves where the app's root and `/scene` land, to the ladder's next course, and The Twenty to `/scene?scene=the-twenty`; the demos and `?tool=` keep their addresses.
+WO-049 moves where the app's root and `/scene` land, to the ladder's course last open, and The Twenty to `/scene?scene=the-twenty`; the demos and `?tool=` keep their addresses.
 
 Three filed orders of WS-001 edit files it changes, and each runs after it in [the sequence](../planning/sequence.md): WO-045 adds the inspector's study link, two engine exports and the search's trace, WO-035 routes the scene's rail, inspector and log text and a course's deck through the translator, and names WO-049 as a hard dependency, and WO-018 lists The Twenty as a built toy whose link leads to the scene's front page at `/scene`. Each integrates the target's `main` by its own first step, and each was read against the scene as WO-048 left it by the 2026-12-14 pass. WO-040 and the research batches of WS-002 touch the studies and their catalogs and nothing in the scene, so they run beside WO-049.
 

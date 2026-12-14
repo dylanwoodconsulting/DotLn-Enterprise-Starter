@@ -102,6 +102,7 @@ None.
 - Effort: executor xhigh; verifier xhigh; reviewer xhigh.
 - Track: delivery
 - Review ladder: paired
+- Inherited ledger duty: discharge with this order's decisions file when recorded and its row in [the decisions index](../lineage/decisions-index.md); no lifecycle ledger append.
 - Authority: [docs/work-orders/WO-049-scene-a-figure-to-beat.md](WO-049-scene-a-figure-to-beat.md)
 
 ### WO-040

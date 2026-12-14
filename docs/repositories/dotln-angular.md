@@ -505,11 +505,15 @@ The route, draft at verified, is:
    `docs/final-reviews/WO-NNN/RELEASE-NOTES.md`, the five sections the kit renders
    on the target's Release, before the records are filed.
 3. After `final-review-result pass`, the reviewer records the pass, commits the
-   order's records (the decisions, the evidence directory, the two reports and,
-   since starter v1.14.0, the `VER-NNN.json` and `FINAL-NNN.json` records beside
-   them) on the order branch, then runs `npm run resume -- target-records`, which
-   moves the order's decisions, reports and records into the target's
-   `docs/dotln/` as one records-only commit. Since starter v0.122.0 the filing
+   order's records on the order branch (the decisions, the evidence directory
+   and every verification and final-review report the order has filed, a failed
+   verification's with the rest, each since starter v1.14.0 with the
+   `PhaseResult` record beside it, `VER-NNN.json` or `FINAL-NNN.json`), then
+   runs `npm run resume -- target-records`, which moves the order's decisions,
+   reports and records into the target's `docs/dotln/` as one records-only
+   commit: the filing reads every report the order's events record
+   (`targetRecordSources` in `scripts/lib/target-worktrees.mjs`), so one left
+   uncommitted stops it. Since starter v0.122.0 the filing
    refuses a source, or a file a source links, that is uncommitted at the
    launchpad's `HEAD`, and every filed Markdown record ends with a footer naming
    the launchpad commit at which its relative links resolve, while a

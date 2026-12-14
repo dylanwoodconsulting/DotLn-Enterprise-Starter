@@ -232,7 +232,16 @@ while the mined rows still are one.
   null (one with an id reads the other row's title message); and a typed
   row's `faces.observable` entries, `faces.toyMetric` entries and each
   parameter's `name` and `unit`, whose English is today's `readable()` form
-  so nothing on screen changes. Where the reading or the inspector names a
+  so nothing on screen changes. A parameter that names its values in its
+  `unit`, as Separation's falloff does (`1 linear; 2 inverse square`), has
+  each value's name as a message of its own, keyed by the value. The
+  numbers stay data and `paramChoices` in `tool-mapper.ts` still reads them
+  from the row, so a translated unit can never lose a choice, and a name
+  the scene's own table of choices lacks shows in the reader's language on
+  the inspector and on a card of a course's deck (at `220a248` it is the
+  row's English word, `#choiceLabel` in `scene.facade.ts`).
+
+  Where the reading or the inspector names a
   face or a parameter through a board-word table of messages, as both do
   for the five `combat.*` rows, and the inspector for the four `mind.*`
   rows, at `220a248` (`tools.boardWords.*` in `reading-mapper.ts`;
@@ -569,8 +578,10 @@ once each.
    translated title inside the notice; the surfaces between them show every field of the
    Design's list (title, definition, the four place parts, provenance note,
    hook clause, untyped reason, unlinked relation title, a typed row's
-   observables, metrics, parameter names and units, and the work titles,
-   scene labels, row types, kinds and statuses). For values interpolated into
+   observables, metrics, parameter names and units, the names of a
+   parameter's values, shown for Separation's falloff on the inspector and
+   on a card of a course's deck, and the work titles, scene labels, row
+   types, kinds and statuses). For values interpolated into
    another message, assert each field’s distinct test translation at its
    rendered location. In the reading’s place line this includes the row type
    and every populated breadcrumb. The case passes at the candidate and fails at the integrated base, both arms' exit codes in
@@ -611,6 +622,11 @@ once each.
      response has the title, the loaded scope left as it was, Try again
      requests that scope again and the card names the tool
      (`npx nx test scene`).
+   - In the served build, a browser context that has opened no page of the
+     app, with `/scene?course=open-ground` as its first address, shows each
+     card of the deck and each tool of the hand by its title, with no raw
+     key on the page and no request for a catalog scope in the default
+     language (`npx nx e2e dotln-e2e`).
    - `MessageCatalog`'s spec shows the translator raising on a missing key
      under the production configuration. In the same session, navigate from
      the failed work to a healthy work and then to the Scene. Their texts
