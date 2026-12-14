@@ -434,6 +434,10 @@ screenshots; the documents.
    list them and set under its chapter's heading, each link's `href` the
    reading address `/tools/catalog/<id>`; and that following one opens that
    reading with its study. No step of the case types a query.
+   - The page's failure is shown. In the studied page's spec, the routed
+     page over the tools test kit (`npx nx test tools`), with the catalog's
+     load failing `/tools/studied` shows its failure with Try again, no
+     group and no raw key, and Try again loads again and shows the groups.
 3. **The list comes from the study records.** `studied.facade.spec.ts`
    gives `StudiedFacade` a catalog test kit whose records include a study of
    the fixture's Gödel, Escher, Bach row (`sample:3`, in a work the kit
@@ -449,9 +453,11 @@ screenshots; the documents.
    that following AI for Games' link opens the catalog page at
    `/tools/catalog` with AI for Games chosen on the shelf (`aria-current`),
    its contents shown and its studied concepts listed in the reading area;
-   that the browser's Back then returns to `/tools`; that a second work's
-   link, followed with AI for Games the stored choice, opens the catalog page
-   with that second work chosen and its contents shown; that
+   that the browser's Back then returns to `/tools`; that the address the
+   link leaves carries no `work` parameter, so that with a second work then
+   chosen on the shelf a reload shows that second work chosen; that a
+   second work's link, followed with AI for Games the stored choice, opens
+   the catalog page with that second work chosen and its contents shown; that
    `/tools/catalog?work=` with a slug the catalog does not have changes
    nothing: opened with empty storage it shows no work chosen, and opened
    after AI for Games was chosen it keeps that choice; and that `/tools` still

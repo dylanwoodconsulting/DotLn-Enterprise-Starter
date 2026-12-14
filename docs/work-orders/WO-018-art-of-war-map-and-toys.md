@@ -588,6 +588,11 @@ once each.
    Twenty's page and on the toy shelf's titles and questions; the toy
    page's spec shows the test language's prefix on a resolved tool's title
    (`npx nx test tools`), so no row title reaches the page as data.
+   - A load that fails is a visible failure too. With the toys chunk's
+     load failing, and again with the `toys` scope's, the toy shelf and
+     The Twenty's page each show their failure with its retry, no toy's
+     text and no raw key; the retry loads again and the page reads whole
+     (`npx nx test tools`).
 7. **The pages.** `npx nx e2e dotln-e2e` exits 0 with step 10's cases, axe at
    the board spec's threshold and no horizontal overflow at 360, 768,
    1440, about 2080 by 1460 and 3840 by 1620; `npx nx e2e-visual dotln-e2e`

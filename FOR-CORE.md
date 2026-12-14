@@ -443,3 +443,31 @@ verification met. Expected: the paragraph is left out for such a criterion,
 or says which verification met it, as the status line does. Route used: the
 reviewer read the status line and the verification's judgment and judged the
 criterion on its own session.
+
+## 2026-12-14 — planning pass standard-pass-v1-14-0-a-camp-that-holds — the refutation prompt is rendered over a stale cost table with no word to the parent, and a refresh after the receipt ends the receipt's standing
+
+```json
+{ "kit": "v1.14.0", "stopsNextOrder": false, "answered": null }
+```
+
+The execution guide has a planning pass refresh the planning cost table after
+its subject revision with `npm run meta -- --plan-cost`. This pass committed
+its subject and ran `npm run plan -- refute` without that refresh. The command
+rendered the prompt and printed the parent's steps, which name the worker's
+launch and the receipt and say nothing of the table. Inside the prompt the
+goal review's `costEvidenceStatus` was `stale`, a word only the refuter reads.
+The refuter judged against a table one closed order behind, with no row for
+the order the pass had filed, and recorded that as a known issue.
+
+The miss cannot be repaired afterwards. With the receipt filed,
+`npm run meta -- --plan-cost` followed by `npm run plan -- check` printed
+`planning pass needs a receipt matching the current subject: observed evidence
+or goal standard changed`, because the refreshed rows are new evidence. A pass
+that forgets the refresh therefore chooses between a second judgment and a
+stale table on `main`.
+
+Expected: `plan refute`, which already computes the table's status for the
+prompt, tells the parent when it is stale and names the refresh command before
+the prompt is used; or `plan check`, asked before a receipt exists, names it.
+Route used: the refreshed table was discarded, the committed one stands until
+the next pass refreshes it, and the pass document records the miss.

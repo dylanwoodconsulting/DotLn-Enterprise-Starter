@@ -615,6 +615,14 @@ once each.
      next response is given the title: that work's Try again requests that
      scope again and brings back its group and its rows, and the link then
      names the concept (`npx nx test tools`).
+   - Under the test language with one rail tool's title removed from its
+     catalog scope, free play at `/scene?scene=the-twenty` shows the rail's
+     failed state with its retry, and neither a raw key nor the tool's
+     English title; with that tool's definition removed in place of its
+     title it shows the same state, and neither a raw key nor the row's
+     English definition. Once the scope's next response has the text, the
+     loaded scope left as it was, the retry requests that scope again and
+     the rail names the tool (`npx nx test scene`).
    - Under the test language with one hand tool's title removed from its
      catalog scope, `/scene?course=open-ground` opened with no other page of
      the app opened before it shows the deck's failure with Try again, and

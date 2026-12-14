@@ -645,7 +645,11 @@ then the target gate plain and review once each.
    redirect to `/denied`), permission revoked on refresh (the directive's
    element gone on the next render), and a page reload during a session (a
    fresh start is `anonymous` with no token at rest, and the `/account`
-   guard redirects to `/login` with `returnTo`);
+   guard redirects to `/login` with `returnTo`); and, beyond the Design's
+   matrix, the provider's discovery document failing or timing out (handled
+   as the exchange's timeout is, with the same failure shown: the session
+   ends `anonymous`, no redirect has started, and a second sign-in asks for
+   the document again);
    `npx nx run-many -t test -p auth core state` exits 0.
 4. `core` exports `routePermissions` covering every `BasePaths` member
    (a spec asserts the record's keys equal the enum's values, that

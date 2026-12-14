@@ -517,9 +517,11 @@ once each.
 **Acceptance criteria (all required)**
 
 1. **Use (WS-001 rule 24).** The verifier performs the Objective's session
-   in the served production build: choose A* in the scene, follow "read the
-   study", step the search to its path, set the heuristic to zero and step
-   again, return to the scene, open Collision avoidance's study and its
+   in the served production build: choose A* in the rail of the scene's
+   free play at `/scene?scene=the-twenty`, where the rail and the inspector
+   are once WO-049 has merged, follow "read the study", step the search to
+   its path, set the heuristic to zero and step again, return to free
+   play, open Collision avoidance's study and its
    head-on comparison, open Obstacle and wall avoidance's study with the
    straight-ahead delivery, step its moments and read its clearance
    comparison. The VER report carries a `## Walkthrough` section with the

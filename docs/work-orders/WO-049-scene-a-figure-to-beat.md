@@ -49,10 +49,12 @@ rounds and the fixed cycle, the planner's estimate from WO-048's 2 h 29 min
 and WO-047's 3 h 9 min of implementation for about forty files each and no
 measure; unknown until run. Recurring work added to the target's gate:
 three engine spec files and the ladder's two, which together run about
-1,000 attempts, some forty seconds in one thread (the planner measured 38
-milliseconds an attempt of twenty pieces in one thread on its own host,
-outside any test runner), the course
-facade's, the runner's and the composites' cases, about fourteen e2e cases
+3,000 attempts, some 2,300 of them the rows on dead cards and knobs, a
+minute or two in one thread (the planner's probes ran twenty-four to
+fifty-six attempts of twenty pieces a second in one thread on its own host,
+outside any test runner; a course added later adds its hand's cards and
+knobs to those rows, at most 570 attempts), the course
+facade's, the runner's and the composites' cases, about fifteen e2e cases
 and about seven baselines; the gate's time before is 0 h 2 min for the
 plain selection and 0 h 2 min for the review selection as WO-048-D014
 recorded them with a warm task cache, and after is unknown until run: the
@@ -1458,6 +1460,19 @@ once each.
      holds its own samples and no other, whenever the first's arrive. After
      a change to another knob or card no sample of the earlier set-up is
      drawn, and the knob's own drag asks for no sample again.
+   - A worker that fails leaves the page working. Where a worker cannot be
+     started, or sends an `error` event, the pool
+     (`workers/worker-attempt-runner.ts`) ends for the visit: the requests
+     it held are asked again of the inline runner and later requests go
+     there, so every request is still answered, with the same answers, and
+     no error leaves the runner. The cases in
+     `workers/attempt-runner.spec.ts` give the pool a worker whose
+     construction throws, and one that sends an `error` event while it
+     holds requests. A worker that is only slow is waited for: while one
+     holds a request and has sent no error, nothing is asked of the inline
+     runner. In the served build, with `Worker` replaced before the app
+     starts by a constructor that throws (Playwright's `addInitScript`),
+     `/scene` shows the house's figure and its paths.
    - In the served build the figure on the page is the one a worker sent.
      With a course open, Playwright's `page.workers()` lists at least one.
      With the replies of every worker the page has held inside the worker,
@@ -1498,8 +1513,10 @@ once each.
    build fails, the figure changing while the workers' replies are held;
    and with the figure computed on the page's thread while the worker
    sends the drawing, that row fails again, the seconds on the board never
-   over 1,000; and with the provider choosing its runner by `isDevMode()`,
-   the row on every build fails on the line its `grep` prints.
+   over 1,000; with the provider choosing its runner by `isDevMode()`,
+   the row on every build fails on the line its `grep` prints; and with a
+   failed worker's requests left unanswered, the row on a worker that
+   fails fails on the request it held.
 6. **The set-up is edited in place, and the page's code names no tool.**
    Shown by `npx nx test scene`, with the cases in
    `facades/course.facade.spec.ts`, `mappers/mappers.spec.ts`,
