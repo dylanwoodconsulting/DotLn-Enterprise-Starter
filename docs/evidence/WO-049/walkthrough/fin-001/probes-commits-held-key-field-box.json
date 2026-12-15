@@ -1,0 +1,331 @@
+{
+ "rows": [
+  {
+   "step": "Q1 slow",
+   "slow": [
+    {
+     "value": 3.15,
+     "figure": "9.07",
+     "best": "Best9.07"
+    },
+    {
+     "value": 3.1,
+     "figure": "9.31",
+     "best": "Best9.07"
+    },
+    {
+     "value": 3.05,
+     "figure": "10.32",
+     "best": "Best9.07"
+    },
+    {
+     "value": 3,
+     "figure": "9.54",
+     "best": "Best9.07"
+    },
+    {
+     "value": 2.95,
+     "figure": "9.10",
+     "best": "Best9.07"
+    },
+    {
+     "value": 2.9,
+     "figure": "8.31",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.85,
+     "figure": "8.99",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.8,
+     "figure": "9.75",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.75,
+     "figure": "8.94",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.7,
+     "figure": "8.97",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.65,
+     "figure": "9.18",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.6,
+     "figure": "9.44",
+     "best": "Best8.31"
+    },
+    {
+     "value": 2.55,
+     "figure": "9.36",
+     "best": "Best8.31"
+    }
+   ],
+   "stored": 8.306666666666667
+  },
+  {
+   "step": "Q1 quick",
+   "before": {
+    "figure": "9.07",
+    "best": "Best9.07"
+   },
+   "value": 2.55,
+   "figure": "9.36",
+   "best": "Best8.31",
+   "lowestOfTheSlowRun": "8.31",
+   "stored": 8.306666666666667
+  },
+  {
+   "step": "Q2 field box at 2080 by 1460",
+   "withFigure": {
+    "canvas": [
+     37,
+     450,
+     1402,
+     929
+    ],
+    "board": [
+     36,
+     311,
+     1404,
+     121
+    ],
+    "failures": null,
+    "transport": [
+     36,
+     1396,
+     1404,
+     48
+    ]
+   },
+   "withoutFigure": {
+    "canvas": [
+     37,
+     458,
+     1402,
+     921
+    ],
+    "board": [
+     36,
+     311,
+     1404,
+     130
+    ],
+    "failures": [
+     36,
+     418,
+     1404,
+     23
+    ],
+    "transport": [
+     36,
+     1396,
+     1404,
+     48
+    ]
+   }
+  },
+  {
+   "step": "Q2 field box at 3840 by 1620",
+   "withFigure": {
+    "canvas": [
+     49,
+     484,
+     3134,
+     1055
+    ],
+    "board": [
+     48,
+     330,
+     3136,
+     136
+    ],
+    "failures": null,
+    "transport": [
+     48,
+     1556,
+     3136,
+     48
+    ]
+   },
+   "withoutFigure": {
+    "canvas": [
+     49,
+     493,
+     3134,
+     1045
+    ],
+    "board": [
+     48,
+     330,
+     3136,
+     146
+    ],
+    "failures": [
+     48,
+     451,
+     3136,
+     25
+    ],
+    "transport": [
+     48,
+     1556,
+     3136,
+     48
+    ]
+   }
+  },
+  {
+   "step": "Q3 held key",
+   "pressedMs": 190,
+   "peakPending": 89,
+   "restAfterMs": 636,
+   "value": "2",
+   "figure": "16.64",
+   "detail": "2.46 vs best",
+   "undo": true
+  },
+  {
+   "step": "Q4 free play then courses",
+   "camp": {
+    "url": "/scene?scene=camp",
+    "frame": "Frame 209",
+    "transport": [
+     "pause",
+     "step",
+     "restart",
+     "fork",
+     "compare",
+     "save"
+    ]
+   },
+   "course": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "tick": "Tick 36"
+   },
+   "later": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89"
+   },
+   "workers": 6
+  },
+  {
+   "step": "Q4 Camp again",
+   "frame": "Frame 43",
+   "transport": [
+    "pause",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ]
+  },
+  {
+   "step": "Q5 two-doors",
+   "title": "Two doors",
+   "figure": "16.45",
+   "targets": [
+    "House16.45",
+    "Best16.45",
+    "Next mark< 16.45"
+   ],
+   "intro": "Two doors\n\nLook for the last runner through each opening. The slower group sets the time.\n\nChange how much the crowd gives way at the first turn.",
+   "hand": [
+    "+ A*",
+    "+ Arrive",
+    "+ Separation",
+    "+ Collision avoidance",
+    "+ Path following",
+    "+ Predictive path following",
+    "+ Path smoothing",
+    "+ Obstacle and wall avoidance",
+    "+ Priority steering",
+    "+ Weighted blending"
+   ],
+   "curve": "Lowest 12.34 at 2.5Gaps 3",
+   "table": [
+    "0 No figure",
+    "0.3 No figure",
+    "0.65 No figure",
+    "0.9519.98",
+    "1.2514.80",
+    "1.5513.99",
+    "1.913.18",
+    "2.212.42",
+    "2.512.34",
+    "2.812.59",
+    "3.1512.61",
+    "3.4512.58",
+    "3.7512.63",
+    "4.0512.74",
+    "4.413.15",
+    "4.712.68",
+    "514.11"
+   ]
+  },
+  {
+   "step": "Q5 the-slalom",
+   "title": "The slalom",
+   "figure": "21.00",
+   "targets": [
+    "House21.00",
+    "Best21.00",
+    "Next mark< 21.00"
+   ],
+   "intro": "The slalom\n\nThe turns pull the group apart. Look for runners cutting back to find a route.\n\nAdd Seek after the second turn. Move its start earlier and watch the bends.",
+   "hand": [
+    "+ A*",
+    "+ Arrive",
+    "+ Separation",
+    "+ Collision avoidance",
+    "+ Path following",
+    "+ Predictive path following",
+    "+ Path smoothing",
+    "+ Obstacle and wall avoidance",
+    "+ Priority steering",
+    "+ Weighted blending",
+    "+ Seek",
+    "+ Wander",
+    "+ Velocity matching",
+    "+ Flocking"
+   ],
+   "curve": "Lowest 14.74 at 2.8Gaps 3",
+   "table": [
+    "0 No figure",
+    "0.3 No figure",
+    "0.65 No figure",
+    "0.9521.21",
+    "1.2518.12",
+    "1.5516.81",
+    "1.915.82",
+    "2.215.47",
+    "2.515.08",
+    "2.814.74",
+    "3.1515.65",
+    "3.4515.91",
+    "3.7516.07",
+    "4.0517.00",
+    "4.416.90",
+    "4.717.11",
+    "516.09"
+   ]
+  },
+  {
+   "step": "problems",
+   "problems": []
+  }
+ ],
+ "problems": []
+}

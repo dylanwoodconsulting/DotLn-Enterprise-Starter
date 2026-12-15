@@ -1,0 +1,885 @@
+[
+  {
+    "id": "2a",
+    "change": "Change collisionHorizon in steering.ts from 1.5 to 0.15.",
+    "clean": [
+      {
+        "command": "git diff --exit-code 220a2487acb6271741aee7bc47a426885d3bb6de -- libs/shared/scene-engine ':(exclude)libs/shared/scene-engine/src/lib/attempt.ts' ':(exclude)libs/shared/scene-engine/src/lib/attempt.spec.ts' ':(exclude)libs/shared/scene-engine/src/lib/course.ts' ':(exclude)libs/shared/scene-engine/src/lib/course.spec.ts' ':(exclude)libs/shared/scene-engine/src/lib/roll.ts' ':(exclude)libs/shared/scene-engine/src/lib/roll.spec.ts' ':(exclude)libs/shared/scene-engine/src/public_api.ts'",
+        "exit": 0,
+        "output": "",
+        "verdict": "passes"
+      },
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts known-outcome.spec.ts",
+        "exit": 0,
+        "output": "Tests  15 passed (15)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "git diff --exit-code 220a2487acb6271741aee7bc47a426885d3bb6de -- libs/shared/scene-engine ':(exclude)libs/shared/scene-engine/src/lib/attempt.ts' ':(exclude)libs/shared/scene-engine/src/lib/attempt.spec.ts' ':(exclude)libs/shared/scene-engine/src/lib/course.ts' ':(exclude)libs/shared/scene-engine/src/lib/course.spec.ts' ':(exclude)libs/shared/scene-engine/src/lib/roll.ts' ':(exclude)libs/shared/scene-engine/src/lib/roll.spec.ts' ':(exclude)libs/shared/scene-engine/src/public_api.ts'",
+        "exit": 1,
+        "output": "-const collisionHorizon = 1.5;\n+const collisionHorizon = 0.15;",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts known-outcome.spec.ts",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/known-outcome.spec.ts (15 tests | 1 failed) 699ms\n× replays the shipped composition twice to the pinned frames and contacts 43ms\nFAIL  |scene-engine| src/lib/known-outcome.spec.ts > the camp demo bundled on the shelf > replays the shipped composition twice to the pinned frames and contacts\nAssertionError: expected { …(10) } to deeply equal { …(10) }\n- Expected\n+ Received\n-       \"tick\": 279,\n+       \"tick\": 280,\n+     },\n+     {\n+       \"shape\": 2,\n+       \"tick\": 363,\n+       \"unitId\": \"unit-05\",\n-       \"tick\": 375,",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "2b",
+    "change": "Add an untracked src/extra.ts.",
+    "clean": [
+      {
+        "command": "git ls-files --others --exclude-standard -- libs/shared/scene-engine",
+        "exit": 0,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "git ls-files --others --exclude-standard -- libs/shared/scene-engine",
+        "exit": 0,
+        "output": "libs/shared/scene-engine/src/extra.ts",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "3a",
+    "change": "Count every tick of contact.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 0,
+        "output": "Tests  10 passed (10)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/attempt.spec.ts (10 tests | 1 failed) 1145ms\n× two pieces sent through each other cost one touch plus elapsed seconds 10ms\nFAIL  |scene-engine| src/lib/attempt.spec.ts > two pieces sent through each other cost one touch plus elapsed seconds\nAssertionError: expected { key: 'touches', amount: 10, cost: 2 } to deeply equal { key: 'touches', amount: 1, cost: 2 }\n- Expected\n+ Received\n-   \"amount\": 1,\n+   \"amount\": 10,\nTest Files  1 failed (1)\nTests  1 failed | 9 passed (10)",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "3b",
+    "change": "Count from the stopwatch start.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 0,
+        "output": "Tests  10 passed (10)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/attempt.spec.ts (10 tests | 1 failed) 1124ms\n× charges a late card from tick zero even when the stopwatch restarts 8ms\nFAIL  |scene-engine| src/lib/attempt.spec.ts > charges a late card from tick zero even when the stopwatch restarts\nAssertionError: expected 7.933333333333334 to be close to 12.933333333333334, received difference is 5, but expected 0.005\nTest Files  1 failed (1)\nTests  1 failed | 9 passed (10)",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "3c",
+    "change": "Stop as soon as the stopwatch stops.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 0,
+        "output": "Tests  10 passed (10)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts attempt.spec.ts",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/attempt.spec.ts (10 tests | 2 failed) 1072ms\n× does not mistake a stopped stopwatch for a finish with runners blocked short of a door 67ms\n× waits past the stopwatch for the last fixed follower to be formed 10ms\nFAIL  |scene-engine| src/lib/attempt.spec.ts > does not mistake a stopped stopwatch for a finish with runners blocked short of a door\nAssertionError: expected 689 to be 3000 // Object.is equality\n- Expected\n+ Received\n- 3000\n+ 689\nFAIL  |scene-engine| src/lib/attempt.spec.ts > waits past the stopwatch for the last fixed follower to be formed\nAssertionError: expected 261 to be Infinity // Object.is equality\n- Expected\n+ Received\n- Infinity",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "4a",
+    "change": "Append Dijkstra to The door hand.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs the-door aifg-a:(212|222)$' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 355 skipped (356)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs the-door aifg-a:(212|222)$' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/courses/ladder-liveness.spec.ts (67 tests | 1 failed | 65 skipped) 2262ms\n× live card and knobs the-door aifg-a:212 791ms\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs the-door aifg-a:212\nAssertionError: Dead card aifg-a:212 in [{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow\n- Expected\n+ Received\n- true\n+ false\nTest Files  1 failed | 13 skipped (14)\nTests  1 failed | 1 passed | 355 skipped (357)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "4b",
+    "change": "Remove all three path tools from the late-card table.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs two-needles aifg-a:(127|129|254)$' --output-style=static",
+        "exit": 0,
+        "output": "Tests  3 passed | 405 skipped (408)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs two-needles aifg-a:(127|129|254)$' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/courses/ladder-liveness.spec.ts (66 tests | 3 failed | 63 skipped) 7995ms\n× live card and knobs two-needles aifg-a:127 3222ms\n× live card and knobs two-needles aifg-a:129 3397ms\n× live card and knobs two-needles aifg-a:254 1345ms\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs two-needles aifg-a:127\nAssertionError: Dead card aifg-a:127 on two-needles in aifg-a:112@0{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25} aifg-a:131@0{\"separation-weight\":1,\"threshold\":3,\"falloff\":2} aifg-a:134@0{\"avoidance-weight\":2} aifg-a:127@0{\"waypoint-radius\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs two-needles aifg-a:129\nAssertionError: Dead card aifg-a:129 on two-needles in aifg-a:112@0{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25} aifg-a:131@0{\"separation-weight\":1,\"threshold\":3,\"falloff\":2} aifg-a:134@0{\"avoidance-weight\":2} aifg-a:129@0{\"waypoint-radius\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs two-needles aifg-a:254\nAssertionError: Dead card aifg-a:254 on two-needles in aifg-a:112@0{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25} aifg-a:131@0{\"separation-weight\":1,\"threshold\":3,\"falloff\":2} aifg-a:134@0{\"avoidance-weight\":2} aifg-a:254@0{\"max-skip\":8},ai\nTest Files  1 failed | 15 skipped (16)\nTests  3 failed | 405 skipped (408)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "4c",
+    "change": "Delete avoidance-weight from the card parameters passed to the engine.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs open-ground aifg-a:134' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 355 skipped (356)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='live card and knobs open-ground aifg-a:134' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/courses/ladder-liveness.spec.ts (66 tests | 1 failed | 65 skipped) 419ms\n× live card and knobs open-ground aifg-a:134 384ms\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs open-ground aifg-a:134\nAssertionError: Dead knob aifg-a:134 avoidance-weight in [{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arriv\n- Expected\n+ Received\n- true\n+ false\nFAIL  |scene| src/lib/courses/ladder-liveness.spec.ts > live card and knobs open-ground aifg-a:134\nAssertionError: Dead card aifg-a:134 in [{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow\n- Expected\n+ Received\n- true\n+ false",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "4d",
+    "change": "Give an Open ground proof a Path following card.",
+    "clean": [
+      {
+        "command": "npm run check:fixtures",
+        "exit": 0,
+        "output": "PASS scene-courses.json: scene-courses-v1",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "npm run check:fixtures",
+        "exit": 1,
+        "output": "FAIL scene fixture validation: open-ground card aifg-a:127 outside the hand",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5a",
+    "change": "Wait for change before asking for input's set-up",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='asks for a judgment on input' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 391 skipped (392)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='asks for a judgment on input' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 108ms\n× asks for a judgment on input before any change 71ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course judgments > asks for a judgment on input before any change\nAssertionError: expected +0 to be 2 // Object.is equality\n- Expected\n+ Received\n- 2\n+ 0\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 391 skipped (392)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5b",
+    "change": "Let any late drawing replace the board, even after a newer drawing won",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='pairs A and B' --output-style=static",
+        "exit": 0,
+        "output": "Tests  2 passed | 390 skipped (392)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='pairs A and B' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 32 skipped) 156ms\n× pairs A and B in either order, A after B true 59ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course judgments > pairs A and B in either order, A after B true\nAssertionError: expected [ { x: 1, y: 1 } ] to deeply equal [ { x: 1, y: 2 } ]\n- Expected\n+ Received\n-     \"y\": 2,\n+     \"y\": 1,\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 1 passed | 390 skipped (392)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5c",
+    "change": "Start the pool but give the app the inline runner instead.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'seconds shown'",
+        "exit": 0,
+        "output": "✓  1 [chromium] › apps/dotln-e2e/src/scene-courses.spec.ts:42:5 › the seconds shown during a pointer drag come from the workers (857ms)\n1 passed (11.3s)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'seconds shown'",
+        "exit": 1,
+        "output": "Error: expect(locator).toHaveText(expected) failed\nExpected: \"12.89\"\nReceived: \"8.89\"\n14 × locator resolved to <div data-figure=\"\" aria-live=\"polite\" _ngcontent-ng-c967421383=\"\">…</div>\ndist/.playwright/apps/dotln-e2e/test-output/scene-courses-the-seconds--a4c65--drag-come-from-the-workers-chromium/test-failed-1.png\n1 failed",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5d",
+    "change": "Keep worker drawings but recompute the figure on the main thread.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'seconds shown'",
+        "exit": 0,
+        "output": "✓  1 [chromium] › apps/dotln-e2e/src/scene-courses.spec.ts:42:5 › the seconds shown during a pointer drag come from the workers (715ms)\n1 passed (4.0s)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'seconds shown'",
+        "exit": 1,
+        "output": "Error: expect(received).toBeGreaterThan(expected)\nExpected: > 1000\nReceived:   8.89\ndist/.playwright/apps/dotln-e2e/test-output/scene-courses-the-seconds--a4c65--drag-come-from-the-workers-chromium/test-failed-1.png\n1 failed",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5e",
+    "change": "Select the runner by isDevMode()",
+    "clean": [
+      {
+        "command": "grep -rnE \"environment|DOTLN_MOCKS_ENABLED|isDevMode|ngDevMode\" --exclude='*.spec.ts' libs/features/scene/src/lib/providers/provide-scene-feature.ts libs/features/scene/src/lib/workers",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "grep -rnE \"environment|DOTLN_MOCKS_ENABLED|isDevMode|ngDevMode\" --exclude='*.spec.ts' libs/features/scene/src/lib/providers/provide-scene-feature.ts libs/features/scene/src/lib/workers",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/providers/provide-scene-feature.ts:1:import {isDevMode} from '@angular/core';\nlibs/features/scene/src/lib/providers/provide-scene-feature.ts:60:      if (isDevMode() || typeof Worker==='undefined')return inlineAttemptRunner;",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "5f",
+    "change": "Skip replay of a failed pool’s requests",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='slow workers' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='slow workers' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/workers/attempt-runner.spec.ts (4 tests | 1 failed | 3 skipped) 6ms\n× waits for slow workers and replays every held request on a worker error 5ms\nFAIL  |scene| src/lib/workers/attempt-runner.spec.ts > waits for slow workers and replays every held request on a worker error\nAssertionError: expected [] to have a length of 1 but got +0\n- Expected\n+ Received\n- 1\n+ 0\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "6a",
+    "change": "Append every input to history",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='whole drag as one' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 391 skipped (392)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='whole drag as one' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 101ms\n× takes a whole drag as one history entry and restores a ten-entry edit in both directions 71ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course history > takes a whole drag as one history entry and restores a ten-entry edit in both directions\nAssertionError: expected 10 to be 9 // Object.is equality\n- Expected\n+ Received\n- 9\n+ 10\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "6b",
+    "change": "Limit the provider to the first six entries of the document.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='plays a seventh' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 404 skipped (405)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='plays a seventh' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/containers/course-page/course-page.spec.ts (3 tests | 1 failed | 2 skipped) 4140ms\n× lists and plays a seventh course added only to the file and messages 4140ms\nFAIL  |scene| src/lib/containers/course-page/course-page.spec.ts > lists and plays a seventh course added only to the file and messages\nAssertionError: expected …(6) to have a length of 7 but got 6\n- Expected\n+ Received\n- 7\n+ 6\nTest Files  1 failed | 15 skipped (16)\nTests  1 failed | 404 skipped (405)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "7a",
+    "change": "Paint only the first position with tick zero",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='draws the paths of a whole' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='draws the paths of a whole' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/wrappers/scene-canvas/canvas-scene-renderer.spec.ts (4 tests | 1 failed | 3 skipped) 43ms\n× draws the paths of a whole attempt with the frame at tick 0, marking contacts and falls 42ms\nFAIL  |scene| src/lib/wrappers/scene-canvas/canvas-scene-renderer.spec.ts > draws the paths of a whole attempt with the frame at tick 0, marking contacts and falls\nAssertionError: expected \"vi.fn()\" to be called with arguments: [ 10, 5 ]\n-   10,\n-   5,\n+   43,\n+   22,\n-   10,\n-   5,\n+   43,\n+   14,\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "7b",
+    "change": "Show the latest arriving frame instead of matching the held tick",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='draws only tick 150' --output-style=static",
+        "exit": 0,
+        "output": "Tests  2 passed | 391 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='draws only tick 150' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 2 failed | 32 skipped) 156ms\n× draws only tick 150 when 200, 100, 150 arrive 70ms\n× draws only tick 150 when 150, 200, 100 arrive 56ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course playhead > draws only tick 150 when 200, 100, 150 arrive\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course playhead > draws only tick 150 when 150, 200, 100 arrive\nAssertionError: expected undefined to be defined\nTest Files  1 failed | 14 skipped (15)\nTests  2 failed | 391 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "7c",
+    "change": "Leave play running through a deck edit",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='stops on input while playing' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='stops on input while playing' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 102ms\n× stops on input while playing, holds through change and restarts only after the end 72ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course playhead > stops on input while playing, holds through change and restarts only after the end\nAssertionError: expected { entry: { …(11) }, …(21) } to match object { playing: false, tick: 70, …(1) }\n- Expected\n+ Received\n-   \"playing\": false,\n+   \"playing\": true,\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "8a",
+    "change": "Read unrecognized store versions",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-data-access --testNamePattern='unknown version' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 42 skipped (43)\nNX   Successfully ran target test for project scene-data-access",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-data-access --testNamePattern='unknown version' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene-data-access| src/lib/course-store.spec.ts (4 tests | 1 failed | 3 skipped) 12ms\n× leaves an unknown version unread and opens empty 12ms\nFAIL  |scene-data-access| src/lib/course-store.spec.ts > leaves an unknown version unread and opens empty\nAssertionError: expected 'one' to be null\n- Expected:\n+ Received:\nTest Files  1 failed | 1 skipped (2)\nTests  1 failed | 42 skipped (43)\nNX   Running target test for project scene-data-access failed\n- scene-data-access:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "8b",
+    "change": "Count a saved best before confirming",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='confirms a stored best' --output-style=static",
+        "exit": 0,
+        "output": "Tests  2 passed | 391 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='confirms a stored best' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 2 failed | 32 skipped) 156ms\n× confirms a stored best before counting marks or comparing a commit, new figure 8 71ms\n× confirms a stored best before counting marks or comparing a commit, new figure null 55ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course bests > confirms a stored best before counting marks or comparing a commit, new figure 8\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course bests > confirms a stored best before counting marks or comparing a commit, new figure null\nAssertionError: expected { id: 'open-ground', …(10) } to match object { confirming: true, …(2) }\n- Expected\n+ Received\n-   \"confirmed\": null,\n+   \"confirmed\": 5,\nTest Files  1 failed | 14 skipped (15)\nTests  2 failed | 391 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "8c",
+    "change": "Drop the judgment of an older commit",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='keeps committed A' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='keeps committed A' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 103ms\n× keeps committed A, B and C in order even with C on the deck 71ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course bests > keeps committed A, B and C in order even with C on the deck\nAssertionError: expected [ 10, 8 ] to deeply equal [ 10, 9, 6, 8 ]\n- Expected\n+ Received\n-   9,\n-   6,\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "8d",
+    "change": "Write the deck only after judgment",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='stores the last deck' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='stores the last deck' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 101ms\n× stores the last deck before any reply and judges only that and the saved best on return 72ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course bests > stores the last deck before any reply and judges only that and the saved best on return\nAssertionError: expected [ { at: +0, …(3) }, …(3) ] to deeply equal [ { at: +0, …(3) }, …(3) ]\n- Expected\n+ Received\n-     \"at\": 120,\n+     \"at\": 0,\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "9a",
+    "change": "Use Math.random for a ground draw",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --testNamePattern='draws both ground' --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts -t 'draws both ground'",
+        "exit": 0,
+        "output": "Tests  1 passed | 328 skipped (329)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --testNamePattern='draws both ground' --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts -t 'draws both ground'",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/roll.spec.ts (3 tests | 1 failed | 2 skipped) 4ms\n× draws both ground and starts from the seed alone 3ms\nFAIL  |scene-engine| src/lib/roll.spec.ts > draws both ground and starts from the seed alone\nError: unseeded\nTest Files  1 failed | 15 skipped (16)\nTests  1 failed | 328 skipped (329)",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "9b",
+    "change": "Open the first seed immediately",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='waits for five successful' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='waits for five successful' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 102ms\n× waits for five successful starts of the third roll 71ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course rolls > waits for five successful starts of the third roll\nAssertionError: expected \"navigate\" to not be called at all, but actually been called 1 times\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "9c",
+    "change": "Open after a single successful start",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='waits for five successful' --output-style=static",
+        "exit": 0,
+        "output": "Tests  1 passed | 392 skipped (393)\nNX   Successfully ran target test for project scene",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene --testNamePattern='waits for five successful' --output-style=static",
+        "exit": 1,
+        "output": "❯ |scene| src/lib/facades/course.facade.spec.ts (34 tests | 1 failed | 33 skipped) 101ms\n× waits for five successful starts of the third roll 70ms\nFAIL  |scene| src/lib/facades/course.facade.spec.ts > course rolls > waits for five successful starts of the third roll\nAssertionError: expected \"navigate\" to not be called at all, but actually been called 1 times\nTest Files  1 failed | 14 skipped (15)\nTests  1 failed | 392 skipped (393)\nNX   Running target test for project scene failed\n- scene:test",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "9d",
+    "change": "Compare the raw step list with shape ids",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --testNamePattern='compares the same segments' --output-style=static",
+        "exit": 0,
+        "output": "NX   Successfully ran target test for project scene-engine",
+        "verdict": "passes"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts -t 'compares the same segments'",
+        "exit": 0,
+        "output": "Tests  1 passed | 328 skipped (329)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx nx test scene-engine --testNamePattern='compares the same segments' --output-style=static",
+        "exit": 1,
+        "output": "NX   Running target test for project scene-engine failed\n- scene-engine:test",
+        "verdict": "fault detected"
+      },
+      {
+        "command": "npx vitest run --config libs/shared/scene-engine/vite.config.mts -t 'compares the same segments'",
+        "exit": 1,
+        "output": "❯ |scene-engine| src/lib/roll.spec.ts (3 tests | 1 failed | 2 skipped) 7ms\n× compares the same segments in another order as one ground and finds forty different grounds 6ms\nFAIL  |scene-engine| src/lib/roll.spec.ts > compares the same segments in another order as one ground and finds forty different grounds\nAssertionError: expected '[{\"at\":0,\"kind\":\"objective.set\",\"tool…' to be '[{\"at\":0,\"kind\":\"field.wall\",\"toolId\"…' // Object.is equality\nTest Files  1 failed | 15 skipped (16)\nTests  1 failed | 328 skipped (329)",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "10",
+    "change": "Fix the deck at 660px even on the smallest screen.",
+    "clean": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'all courses fit at 360px'",
+        "exit": 0,
+        "output": "✓  1 [chromium] › apps/dotln-e2e/src/scene-courses.spec.ts:244:7 › all courses fit at 360px (1.8s)\n1 passed (7.3s)",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "env NX_DAEMON=false NX_ISOLATE_PLUGINS=false npx playwright test --config=apps/dotln-e2e/playwright.config.mts scene-courses.spec.ts --reporter=list -g 'all courses fit at 360px'",
+        "exit": 1,
+        "output": "Error: open-ground\nExpected: <= 360\nReceived:    660\ndist/.playwright/apps/dotln-e2e/test-output/scene-courses-all-courses-fit-at-360px-chromium/test-failed-1.png\n1 failed",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "11",
+    "change": "Before removal of the Round 1 console and after its removal. The name and both files must disappear.",
+    "fault": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/console-layout.ts libs/features/scene/src/lib/layouts/course-layout/console-layout.scss",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/console-layout.scss\nlibs/features/scene/src/lib/layouts/course-layout/console-layout.ts\n",
+        "verdict": "present before removal"
+      },
+      {
+        "command": "grep -rn \"ConsoleLayout\" libs/features/scene/src",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/console-layout.ts:16:export class ConsoleLayout {}\n",
+        "verdict": "present before removal"
+      }
+    ],
+    "clean": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/console-layout.ts libs/features/scene/src/lib/layouts/course-layout/console-layout.scss",
+        "exit": 1,
+        "output": "ls: libs/features/scene/src/lib/layouts/course-layout/console-layout.scss: No such file or directory\nls: libs/features/scene/src/lib/layouts/course-layout/console-layout.ts: No such file or directory\n",
+        "verdict": "passes"
+      },
+      {
+        "command": "grep -rn \"ConsoleLayout\" libs/features/scene/src",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "11.2",
+    "change": "Round 2 removal of TopClockLayout",
+    "clean": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.ts libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.scss",
+        "exit": 1,
+        "output": "",
+        "stderr": "ls: libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.scss: No such file or directory\nls: libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.ts: No such file or directory\n",
+        "verdict": "passes"
+      },
+      {
+        "command": "grep -rn \"TopClockLayout\" libs/features/scene/src",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.ts libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.scss",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.scss\nlibs/features/scene/src/lib/layouts/course-layout/top-clock-layout.ts\n",
+        "verdict": "present before removal"
+      },
+      {
+        "command": "grep -rn \"TopClockLayout\" libs/features/scene/src",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/top-clock-layout.ts:18:export class TopClockLayout {}\n",
+        "verdict": "present before removal"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "11.3",
+    "change": "Round 3 removal of RunnerPathsLayout",
+    "clean": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.scss",
+        "exit": 1,
+        "output": "",
+        "stderr": "ls: libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.scss: No such file or directory\nls: libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts: No such file or directory\n",
+        "verdict": "passes"
+      },
+      {
+        "command": "grep -rn \"RunnerPathsLayout\" libs/features/scene/src",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.scss",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.scss\nlibs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts\n",
+        "verdict": "present before removal"
+      },
+      {
+        "command": "grep -rn \"RunnerPathsLayout\" libs/features/scene/src",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts:18:export class RunnerPathsLayout {}\n",
+        "verdict": "present before removal"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "11.3b",
+    "change": "Round 3 removal of SideDeckLayout",
+    "clean": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.ts libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.scss",
+        "exit": 1,
+        "output": "",
+        "stderr": "ls: libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.scss: No such file or directory\nls: libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.ts: No such file or directory\n",
+        "verdict": "passes"
+      },
+      {
+        "command": "grep -rn \"SideDeckLayout\" libs/features/scene/src",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.ts libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.scss",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.scss\nlibs/features/scene/src/lib/layouts/course-layout/side-deck-layout.ts\n",
+        "verdict": "present before removal"
+      },
+      {
+        "command": "grep -rn \"SideDeckLayout\" libs/features/scene/src",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/side-deck-layout.ts:18:export class SideDeckLayout {}\n",
+        "verdict": "present before removal"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "11.4",
+    "change": "Round 4 removal of CharactersLayout",
+    "clean": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/characters-layout.ts libs/features/scene/src/lib/layouts/course-layout/characters-layout.scss",
+        "exit": 1,
+        "output": "",
+        "stderr": "ls: libs/features/scene/src/lib/layouts/course-layout/characters-layout.scss: No such file or directory\nls: libs/features/scene/src/lib/layouts/course-layout/characters-layout.ts: No such file or directory\n",
+        "verdict": "passes"
+      },
+      {
+        "command": "grep -rn \"CharactersLayout\" libs/features/scene/src",
+        "exit": 1,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "ls libs/features/scene/src/lib/layouts/course-layout/characters-layout.ts libs/features/scene/src/lib/layouts/course-layout/characters-layout.scss",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/characters-layout.scss\nlibs/features/scene/src/lib/layouts/course-layout/characters-layout.ts\n",
+        "verdict": "present before removal"
+      },
+      {
+        "command": "grep -rn \"CharactersLayout\" libs/features/scene/src",
+        "exit": 0,
+        "output": "libs/features/scene/src/lib/layouts/course-layout/characters-layout.ts:18:export class CharactersLayout {}\n",
+        "verdict": "present before removal"
+      }
+    ],
+    "detected": true
+  },
+  {
+    "id": "12",
+    "change": "Add a temporary dependency entry without installing it.",
+    "clean": [
+      {
+        "command": "git diff 220a2487acb6271741aee7bc47a426885d3bb6de -- package.json",
+        "exit": 0,
+        "output": "",
+        "verdict": "passes"
+      }
+    ],
+    "fault": [
+      {
+        "command": "git diff 220a2487acb6271741aee7bc47a426885d3bb6de -- package.json",
+        "exit": 0,
+        "output": "+    \"control-only\": \"0.0.0\",",
+        "verdict": "fault detected"
+      }
+    ],
+    "detected": true
+  }
+]

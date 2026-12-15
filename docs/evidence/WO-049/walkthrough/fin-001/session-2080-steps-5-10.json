@@ -1,0 +1,1635 @@
+{
+ "rows": [
+  {
+   "step": "0 open ground best",
+   "title": "Open ground",
+   "figure": "9.07",
+   "detail": "0.76 vs best",
+   "targets": [
+    "House12.89",
+    "Best8.31",
+    "Next mark≤ 8.20"
+   ],
+   "parts": [
+    "Seconds9.07",
+    "Touches0",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 18.20",
+    "Start 29.50",
+    "Start 39.42",
+    "Start 49.53",
+    "Start 58.70"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=3.15, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ]
+  },
+  {
+   "step": "5 door: opened",
+   "title": "The door",
+   "figure": "16.64",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House16.64",
+    "Best16.64",
+    "Next mark< 16.64"
+   ],
+   "parts": [
+    "Seconds14.64",
+    "Touches2",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 120.95",
+    "Start 219.02",
+    "Start 314.93",
+    "Start 412.97",
+    "Start 515.33"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ],
+   "url": "/scene?course=the-door",
+   "intro": "The door\n\nWatch the queue form at the gap. A fast approach can cost you at the exit.\n\nTry Path smoothing. Compare the bends and the time to clear the door."
+  },
+  {
+   "step": "5 door: hand",
+   "hand": [
+    "+ A*",
+    "+ Arrive",
+    "+ Separation",
+    "+ Collision avoidance",
+    "+ Path following",
+    "+ Predictive path following",
+    "+ Path smoothing"
+   ]
+  },
+  {
+   "step": "5 door: with Path smoothing",
+   "title": "The door",
+   "figure": "13.41",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House16.64",
+    "Best13.41",
+    "Next mark≤ 10.30"
+   ],
+   "parts": [
+    "Seconds12.81",
+    "Touches0.6",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 117.20",
+    "Start 29.42",
+    "Start 312.77",
+    "Start 415.65",
+    "Start 512.00"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Path smoothing [max-skip=8, start=0]"
+   ]
+  },
+  {
+   "step": "5 door: smoothing taken out",
+   "title": "The door",
+   "figure": "16.64",
+   "detail": "3.23 vs best",
+   "targets": [
+    "House16.64",
+    "Best13.41",
+    "Next mark≤ 10.30"
+   ],
+   "parts": [
+    "Seconds14.64",
+    "Touches2",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 120.95",
+    "Start 219.02",
+    "Start 314.93",
+    "Start 412.97",
+    "Start 515.33"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ],
+   "undo": true,
+   "redo": false
+  },
+  {
+   "step": "5 door: undone",
+   "title": "The door",
+   "figure": "13.41",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House16.64",
+    "Best13.41",
+    "Next mark≤ 10.30"
+   ],
+   "parts": [
+    "Seconds12.81",
+    "Touches0.6",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 117.20",
+    "Start 29.42",
+    "Start 312.77",
+    "Start 415.65",
+    "Start 512.00"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Path smoothing [max-skip=8, start=0]"
+   ],
+   "undo": true,
+   "redo": true
+  },
+  {
+   "step": "5 door: ladder",
+   "ladder": [
+    {
+     "id": "open-ground",
+     "current": null,
+     "name": "Open ground",
+     "marks": [
+      "Mark 1 · 12.89 · earned",
+      "Mark 2 · 8.20 · open",
+      "Mark 3 · 7.60 · open"
+     ],
+     "standing": "8.31"
+    },
+    {
+     "id": "the-door",
+     "current": "page",
+     "name": "The door",
+     "marks": [
+      "Mark 1 · 16.64 · earned",
+      "Mark 2 · 10.30 · open",
+      "Mark 3 · 9.20 · open"
+     ],
+     "standing": "13.41"
+    }
+   ]
+  },
+  {
+   "step": "6 needles: the house",
+   "title": "Two needles",
+   "figure": "No figure",
+   "detail": "",
+   "targets": [
+    "HouseNo house figure",
+    "Best—",
+    "Next markFinish"
+   ],
+   "parts": [
+    "Seconds50",
+    "Touches0",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 1 —",
+    "Start 2 —",
+    "Start 3 —",
+    "Start 4 —",
+    "Start 5 —"
+   ],
+   "failures": [
+    "Start 1 20 blocked",
+    "Start 2 20 blocked",
+    "Start 3 20 blocked",
+    "Start 4 20 blocked",
+    "Start 5 20 blocked"
+   ],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ],
+   "intro": "Two needles\n\nThe openings are too narrow for the route grid. A blocked runner costs you the finish.\n\nRemove A* or lead a column through. Try releasing it with Seek.",
+   "layout": {
+    "viewport": {
+     "w": 2080,
+     "h": 1460,
+     "scrollY": 0,
+     "docH": 1588,
+     "docW": 2080
+    },
+    "ladder": {
+     "x": 36,
+     "y": 140,
+     "w": 1880,
+     "h": 73
+    },
+    "intro": {
+     "x": 0,
+     "y": 213,
+     "w": 2080,
+     "h": 88
+    },
+    "board": {
+     "x": 36,
+     "y": 311,
+     "w": 1404,
+     "h": 127
+    },
+    "canvas": {
+     "x": 37,
+     "y": 455,
+     "w": 1402,
+     "h": 923
+    },
+    "transport": {
+     "x": 36,
+     "y": 1396,
+     "w": 1404,
+     "h": 48
+    },
+    "deck": {
+     "x": 1477,
+     "y": 302,
+     "w": 603,
+     "h": 1158
+    },
+    "below": {
+     "x": 0,
+     "y": 1460,
+     "w": 2080,
+     "h": 69
+    }
+   }
+  },
+  {
+   "step": "6 needles: A* taken out",
+   "title": "Two needles",
+   "figure": "41.01",
+   "detail": "0.00 vs best",
+   "targets": [
+    "HouseNo house figure",
+    "Best41.01",
+    "Next mark≤ 40.20"
+   ],
+   "parts": [
+    "Seconds25.61",
+    "Touches15.4",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 132.32",
+    "Start 245.85",
+    "Start 340.88",
+    "Start 442.73",
+    "Start 543.27"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ]
+  },
+  {
+   "step": "6 needles: ladder after a first figure",
+   "ladder": {
+    "id": "two-needles",
+    "current": "page",
+    "name": "Two needles",
+    "marks": [
+     "Mark 1 · Finish · earned",
+     "Mark 2 · 40.20 · open",
+     "Mark 3 · 26.30 · open"
+    ],
+    "standing": "41.01"
+   }
+  },
+  {
+   "step": "6 needles: A* put back",
+   "title": "Two needles",
+   "figure": "No figure",
+   "detail": "",
+   "targets": [
+    "HouseNo house figure",
+    "Best41.01",
+    "Next mark≤ 40.20"
+   ],
+   "parts": [
+    "Seconds50",
+    "Touches0",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 1 —",
+    "Start 2 —",
+    "Start 3 —",
+    "Start 4 —",
+    "Start 5 —"
+   ],
+   "failures": [
+    "Start 1 20 blocked",
+    "Start 2 20 blocked",
+    "Start 3 20 blocked",
+    "Start 4 20 blocked",
+    "Start 5 20 blocked"
+   ],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ]
+  },
+  {
+   "step": "6 needles: hand",
+   "hand": [
+    "+ A*",
+    "+ Arrive",
+    "+ Separation",
+    "+ Collision avoidance",
+    "+ Path following",
+    "+ Predictive path following",
+    "+ Path smoothing",
+    "+ Obstacle and wall avoidance",
+    "+ Priority steering",
+    "+ Weighted blending",
+    "+ Seek",
+    "+ Wander",
+    "+ Velocity matching",
+    "+ Flocking",
+    "+ Two-level formation steering"
+   ]
+  },
+  {
+   "step": "6 needles: formation added",
+   "title": "Two needles",
+   "figure": "No figure",
+   "detail": "",
+   "targets": [
+    "HouseNo house figure",
+    "Best41.01",
+    "Next mark≤ 40.20"
+   ],
+   "parts": [
+    "Seconds50",
+    "Touches13.4",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 1 —",
+    "Start 2 —",
+    "Start 3 —",
+    "Start 4 —",
+    "Start 5 —"
+   ],
+   "failures": [
+    "Start 1 13 stalled7 in formation",
+    "Start 2 13 stalled7 in formation",
+    "Start 3 13 stalled7 in formation",
+    "Start 4 13 stalled7 in formation",
+    "Start 5 13 stalled7 in formation"
+   ],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=0, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]"
+   ]
+  },
+  {
+   "step": "6 needles: patterns",
+   "patterns": [
+    "Wedge",
+    "Line",
+    "Column"
+   ]
+  },
+  {
+   "step": "6 needles: column",
+   "title": "Two needles",
+   "figure": "40.03",
+   "detail": "0.00 vs best",
+   "targets": [
+    "HouseNo house figure",
+    "Best40.03",
+    "Next mark≤ 26.30"
+   ],
+   "parts": [
+    "Seconds17.23",
+    "Touches22.8",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 142.27",
+    "Start 237.25",
+    "Start 342.22",
+    "Start 440.22",
+    "Start 538.20"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=2, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]"
+   ]
+  },
+  {
+   "step": "6 needles: ladder after the column",
+   "ladder": {
+    "id": "two-needles",
+    "current": "page",
+    "name": "Two needles",
+    "marks": [
+     "Mark 1 · Finish · earned",
+     "Mark 2 · 40.20 · earned",
+     "Mark 3 · 26.30 · open"
+    ],
+    "standing": "40.03"
+   }
+  },
+  {
+   "step": "6 needles: Seek at once",
+   "title": "Two needles",
+   "figure": "109.62",
+   "detail": "69.59 vs best",
+   "targets": [
+    "HouseNo house figure",
+    "Best40.03",
+    "Next mark≤ 26.30"
+   ],
+   "parts": [
+    "Seconds14.02",
+    "Touches95.6",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 1119.22",
+    "Start 2111.48",
+    "Start 3107.93",
+    "Start 4105.10",
+    "Start 5104.38"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=2, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]",
+    "Seek [seek-weight=1, start=0]"
+   ]
+  },
+  {
+   "step": "0.5",
+   "min": "0",
+   "max": "50",
+   "value": "0"
+  },
+  {
+   "step": "6 needles: the start moved along by half seconds",
+   "walk": [
+    {
+     "start": "0.5",
+     "figure": "122.84",
+     "ms": 634
+    },
+    {
+     "start": "1",
+     "figure": "125.23",
+     "ms": 625
+    },
+    {
+     "start": "1.5",
+     "figure": "116.29",
+     "ms": 633
+    },
+    {
+     "start": "2",
+     "figure": "112.44",
+     "ms": 633
+    },
+    {
+     "start": "2.5",
+     "figure": "76.33",
+     "ms": 633
+    },
+    {
+     "start": "3",
+     "figure": "69.91",
+     "ms": 633
+    },
+    {
+     "start": "3.5",
+     "figure": "46.27",
+     "ms": 624
+    },
+    {
+     "start": "4",
+     "figure": "39.81",
+     "ms": 637
+    },
+    {
+     "start": "4.5",
+     "figure": "37.91",
+     "ms": 632
+    },
+    {
+     "start": "5",
+     "figure": "36.84",
+     "ms": 632
+    },
+    {
+     "start": "5.5",
+     "figure": "36.76",
+     "ms": 633
+    },
+    {
+     "start": "6",
+     "figure": "38.09",
+     "ms": 632
+    },
+    {
+     "start": "6.5",
+     "figure": "39.63",
+     "ms": 630
+    },
+    {
+     "start": "7",
+     "figure": "37.16",
+     "ms": 625
+    },
+    {
+     "start": "7.5",
+     "figure": "38.68",
+     "ms": 632
+    },
+    {
+     "start": "8",
+     "figure": "37.80",
+     "ms": 635
+    }
+   ]
+  },
+  {
+   "step": "6 needles: Seek at eight seconds",
+   "title": "Two needles",
+   "figure": "37.80",
+   "detail": "1.04 vs best",
+   "targets": [
+    "HouseNo house figure",
+    "Best36.76",
+    "Next mark≤ 26.30"
+   ],
+   "parts": [
+    "Seconds11.2",
+    "Touches26.6",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 142.18",
+    "Start 234.23",
+    "Start 338.20",
+    "Start 438.22",
+    "Start 536.18"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=2, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]",
+    "Seek [seek-weight=1, start=8]"
+   ]
+  },
+  {
+   "step": "6 needles: curve under the start",
+   "curve": {
+    "samples": "17",
+    "reading": "Lowest 39.63 at 6.5Gaps 0",
+    "dot": "16",
+    "row": "start",
+    "table": [
+     "0109.62",
+     "369.91",
+     "6.539.63",
+     "9.542.83",
+     "12.541.02",
+     "15.541.09",
+     "1940.03",
+     "2240.03",
+     "2540.03",
+     "2840.03",
+     "31.540.03",
+     "34.540.03",
+     "37.540.03",
+     "40.540.03",
+     "4440.03",
+     "4740.03",
+     "5040.03"
+    ]
+   }
+  },
+  {
+   "step": "6 needles: layout with six cards",
+   "viewport": {
+    "w": 2080,
+    "h": 1460,
+    "scrollY": 85,
+    "docH": 1644,
+    "docW": 2080
+   },
+   "ladder": {
+    "x": 36,
+    "y": 55,
+    "w": 1880,
+    "h": 73
+   },
+   "intro": {
+    "x": 0,
+    "y": 128,
+    "w": 2080,
+    "h": 88
+   },
+   "board": {
+    "x": 36,
+    "y": 226,
+    "w": 1404,
+    "h": 121
+   },
+   "canvas": {
+    "x": 37,
+    "y": 365,
+    "w": 1402,
+    "h": 929
+   },
+   "transport": {
+    "x": 36,
+    "y": 1311,
+    "w": 1404,
+    "h": 48
+   },
+   "deck": {
+    "x": 1477,
+    "y": 217,
+    "w": 603,
+    "h": 1158
+   },
+   "below": {
+    "x": 0,
+    "y": 1375,
+    "w": 2080,
+    "h": 69
+   }
+  },
+  {
+   "step": "6 needles: ladder at the end",
+   "ladder": {
+    "id": "two-needles",
+    "current": "page",
+    "name": "Two needles",
+    "marks": [
+     "Mark 1 · Finish · earned",
+     "Mark 2 · 40.20 · earned",
+     "Mark 3 · 26.30 · open"
+    ],
+    "standing": "36.76"
+   }
+  },
+  {
+   "step": "7 fire: the house",
+   "title": "Under fire",
+   "figure": "40.68",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House40.68",
+    "Best40.68",
+    "Next mark< 40.68"
+   ],
+   "parts": [
+    "Seconds11.28",
+    "Touches0.4",
+    "Down5.8× 5"
+   ],
+   "chips": [
+    "Start 158.45",
+    "Start 241.83",
+    "Start 331.27",
+    "Start 429.57",
+    "Start 542.28"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ],
+   "intro": "Under fire\n\nWatch where the first runner falls. Each runner down costs five seconds.\n\nTry a line with a faster anchor and compare how many reach the point."
+  },
+  {
+   "step": "7 fire: watched",
+   "shots": [
+    {
+     "tick": "Tick 90",
+     "file": "d2080/10-fire-house-playing.png"
+    },
+    {
+     "tick": "Tick 170",
+     "file": "d2080/11-fire-house-playing.png"
+    },
+    {
+     "tick": "Tick 271",
+     "file": "d2080/12-fire-house-playing.png"
+    },
+    {
+     "tick": "Tick 369",
+     "file": "d2080/13-fire-house-playing.png"
+    }
+   ]
+  },
+  {
+   "step": "7 fire: runners at the end, house",
+   "rows": [
+    "unit-01 Health 0 of 100 Frame 687 · 24 damage 0 down",
+    "unit-02 Health 4 of 100 Frame 714 · Critical hit · 48 damage Frame 744 · 24 damage 0 arrived",
+    "unit-03 Health 0 of 100 Frame 572 · Critical hit · 48 damage Frame 602 · 24 damage 1 down",
+    "unit-04 Health 0 of 100 Frame 645 · 24 damage 0 down",
+    "unit-05 Health 0 of 100 0 down",
+    "unit-06 0 arrived",
+    "unit-07 Health 52 of 100 0 arrived",
+    "unit-08 Health 0 of 100 Frame 654 · Critical hit · 48 damage 0 down",
+    "unit-09 Health 0 of 100 Frame 569 · 24 damage 0 down",
+    "unit-10 Health 0 of 100 0 down",
+    "unit-11 Health 0 of 100 Frame 583 · 24 damage Frame 601 · 24 damage Frame 612 · 24 damage 0 down",
+    "unit-12 Health 0 of 100 Frame 583 · 24 damage Frame 593 · 24 damage Frame 623 · 24 damage 1 down"
+   ],
+   "down": 9
+  },
+  {
+   "step": "7 fire: hand",
+   "hand": [
+    "+ A*",
+    "+ Arrive",
+    "+ Separation",
+    "+ Collision avoidance",
+    "+ Path following",
+    "+ Predictive path following",
+    "+ Path smoothing",
+    "+ Obstacle and wall avoidance",
+    "+ Priority steering",
+    "+ Weighted blending",
+    "+ Seek",
+    "+ Wander",
+    "+ Velocity matching",
+    "+ Flocking",
+    "+ Two-level formation steering",
+    "+ Fixed formations"
+   ]
+  },
+  {
+   "step": "7 fire: patterns",
+   "patterns": [
+    "Wedge",
+    "Line",
+    "Column"
+   ],
+   "checked": "Wedge"
+  },
+  {
+   "step": "7 fire: formation at the catalog defaults",
+   "title": "Under fire",
+   "figure": "68.74",
+   "detail": "28.06 vs best",
+   "targets": [
+    "House40.68",
+    "Best40.68",
+    "Next mark< 40.68"
+   ],
+   "parts": [
+    "Seconds18.94",
+    "Touches5.8",
+    "Down8.8× 5"
+   ],
+   "chips": [
+    "Start 163.05",
+    "Start 278.45",
+    "Start 370.05",
+    "Start 467.03",
+    "Start 565.10"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=0, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]"
+   ]
+  },
+  {
+   "step": "7 fire: a line",
+   "title": "Under fire",
+   "figure": "78.78",
+   "detail": "38.10 vs best",
+   "targets": [
+    "House40.68",
+    "Best40.68",
+    "Next mark< 40.68"
+   ],
+   "parts": [
+    "Seconds19.98",
+    "Touches12.8",
+    "Down9.2× 5"
+   ],
+   "chips": [
+    "Start 176.92",
+    "Start 285.67",
+    "Start 387.25",
+    "Start 485.18",
+    "Start 558.88"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=1, slot-spacing=2, anchor-speed=2, anchor-lag-limit=5, start=0]"
+   ]
+  },
+  {
+   "step": "0.05",
+   "min": "0",
+   "max": "5",
+   "value": "2"
+  },
+  {
+   "step": "7 fire: curve under the anchor speed",
+   "curve": {
+    "samples": "17",
+    "reading": "Lowest 25.34 at 5Gaps 5",
+    "dot": "40",
+    "row": "anchor-speed",
+    "table": [
+     "0 No figure",
+     "0.3 No figure",
+     "0.65 No figure",
+     "0.95 No figure",
+     "1.2585.54",
+     "1.5581.99",
+     "1.970.36",
+     "2.267.53",
+     "2.566.24",
+     "2.857.57",
+     "3.1551.53",
+     "3.4555.88",
+     "3.7549.11",
+     "4.05 No figure",
+     "4.446.58",
+     "4.749.89",
+     "525.34"
+    ]
+   }
+  },
+  {
+   "step": "7 fire: a line with the anchor at the curve low",
+   "title": "Under fire",
+   "figure": "25.34",
+   "detail": "1.03 vs best",
+   "targets": [
+    "House40.68",
+    "Best24.31",
+    "Next mark≤ 13.10"
+   ],
+   "parts": [
+    "Seconds9.54",
+    "Touches5.8",
+    "Down2× 5"
+   ],
+   "chips": [
+    "Start 117.32",
+    "Start 272.50",
+    "Start 316.30",
+    "Start 411.28",
+    "Start 59.28"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]",
+    "Two-level formation steering [pattern=1, slot-spacing=2, anchor-speed=5, anchor-lag-limit=5, start=0]"
+   ]
+  },
+  {
+   "step": "7 fire: runners at the end, line",
+   "down": 1,
+   "statuses": [
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "in formation",
+    "0 down"
+   ]
+  },
+  {
+   "step": "7 fire: ladder",
+   "ladder": {
+    "id": "under-fire",
+    "current": "page",
+    "name": "Under fire",
+    "marks": [
+     "Mark 1 · 40.68 · earned",
+     "Mark 2 · 38.00 · earned",
+     "Mark 3 · 13.10 · open"
+    ],
+    "standing": "24.31"
+   }
+  },
+  {
+   "step": "8 reload",
+   "early": {
+    "ladder": [
+     "Confirming 8.31",
+     "Confirming 13.41",
+     "—",
+     "—",
+     "Confirming 36.76",
+     "Confirming 24.31"
+    ],
+    "best": [
+     "House40.68",
+     "BestConfirming 24.31",
+     "Next mark< 40.68"
+    ]
+   },
+   "sameLadder": true,
+   "sameBoard": true,
+   "before": {
+    "ladder": [
+     {
+      "id": "open-ground",
+      "current": null,
+      "name": "Open ground",
+      "marks": [
+       "Mark 1 · 12.89 · earned",
+       "Mark 2 · 8.20 · open",
+       "Mark 3 · 7.60 · open"
+      ],
+      "standing": "8.31"
+     },
+     {
+      "id": "the-door",
+      "current": null,
+      "name": "The door",
+      "marks": [
+       "Mark 1 · 16.64 · earned",
+       "Mark 2 · 10.30 · open",
+       "Mark 3 · 9.20 · open"
+      ],
+      "standing": "13.41"
+     },
+     {
+      "id": "two-doors",
+      "current": null,
+      "name": "Two doors",
+      "marks": [
+       "Mark 1 · 16.45 · open",
+       "Mark 2 · 11.40 · open",
+       "Mark 3 · 9.90 · open"
+      ],
+      "standing": "—"
+     },
+     {
+      "id": "the-slalom",
+      "current": null,
+      "name": "The slalom",
+      "marks": [
+       "Mark 1 · 21.00 · open",
+       "Mark 2 · 14.10 · open",
+       "Mark 3 · 13.60 · open"
+      ],
+      "standing": "—"
+     },
+     {
+      "id": "two-needles",
+      "current": null,
+      "name": "Two needles",
+      "marks": [
+       "Mark 1 · Finish · earned",
+       "Mark 2 · 40.20 · earned",
+       "Mark 3 · 26.30 · open"
+      ],
+      "standing": "36.76"
+     },
+     {
+      "id": "under-fire",
+      "current": "page",
+      "name": "Under fire",
+      "marks": [
+       "Mark 1 · 40.68 · earned",
+       "Mark 2 · 38.00 · earned",
+       "Mark 3 · 13.10 · open"
+      ],
+      "standing": "24.31"
+     }
+    ],
+    "board": {
+     "title": "Under fire",
+     "figure": "25.34",
+     "detail": "1.03 vs best",
+     "targets": [
+      "House40.68",
+      "Best24.31",
+      "Next mark≤ 13.10"
+     ],
+     "parts": [
+      "Seconds9.54",
+      "Touches5.8",
+      "Down2× 5"
+     ],
+     "chips": [
+      "Start 117.32",
+      "Start 272.50",
+      "Start 316.30",
+      "Start 411.28",
+      "Start 59.28"
+     ],
+     "failures": [],
+     "notice": "",
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]",
+      "Two-level formation steering [pattern=1, slot-spacing=2, anchor-speed=5, anchor-lag-limit=5, start=0]"
+     ]
+    }
+   },
+   "after": {
+    "ladder": [
+     {
+      "id": "open-ground",
+      "current": null,
+      "name": "Open ground",
+      "marks": [
+       "Mark 1 · 12.89 · earned",
+       "Mark 2 · 8.20 · open",
+       "Mark 3 · 7.60 · open"
+      ],
+      "standing": "8.31"
+     },
+     {
+      "id": "the-door",
+      "current": null,
+      "name": "The door",
+      "marks": [
+       "Mark 1 · 16.64 · earned",
+       "Mark 2 · 10.30 · open",
+       "Mark 3 · 9.20 · open"
+      ],
+      "standing": "13.41"
+     },
+     {
+      "id": "two-doors",
+      "current": null,
+      "name": "Two doors",
+      "marks": [
+       "Mark 1 · 16.45 · open",
+       "Mark 2 · 11.40 · open",
+       "Mark 3 · 9.90 · open"
+      ],
+      "standing": "—"
+     },
+     {
+      "id": "the-slalom",
+      "current": null,
+      "name": "The slalom",
+      "marks": [
+       "Mark 1 · 21.00 · open",
+       "Mark 2 · 14.10 · open",
+       "Mark 3 · 13.60 · open"
+      ],
+      "standing": "—"
+     },
+     {
+      "id": "two-needles",
+      "current": null,
+      "name": "Two needles",
+      "marks": [
+       "Mark 1 · Finish · earned",
+       "Mark 2 · 40.20 · earned",
+       "Mark 3 · 26.30 · open"
+      ],
+      "standing": "36.76"
+     },
+     {
+      "id": "under-fire",
+      "current": "page",
+      "name": "Under fire",
+      "marks": [
+       "Mark 1 · 40.68 · earned",
+       "Mark 2 · 38.00 · earned",
+       "Mark 3 · 13.10 · open"
+      ],
+      "standing": "24.31"
+     }
+    ],
+    "board": {
+     "title": "Under fire",
+     "figure": "25.34",
+     "detail": "1.03 vs best",
+     "targets": [
+      "House40.68",
+      "Best24.31",
+      "Next mark≤ 13.10"
+     ],
+     "parts": [
+      "Seconds9.54",
+      "Touches5.8",
+      "Down2× 5"
+     ],
+     "chips": [
+      "Start 117.32",
+      "Start 272.50",
+      "Start 316.30",
+      "Start 411.28",
+      "Start 59.28"
+     ],
+     "failures": [],
+     "notice": "",
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]",
+      "Two-level formation steering [pattern=1, slot-spacing=2, anchor-speed=5, anchor-lag-limit=5, start=0]"
+     ]
+    }
+   }
+  },
+  {
+   "step": "9 roll: first",
+   "url": "/scene?roll=1418412123",
+   "board": {
+    "title": "Roll 1418412123",
+    "figure": "22.43",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House22.43",
+     "Best22.43",
+     "Next mark< 22.43"
+    ],
+    "parts": [
+     "Seconds18.43",
+     "Touches4",
+     "Down0× 5"
+    ],
+    "chips": [
+     "Start 124.18",
+     "Start 224.47",
+     "Start 322.90",
+     "Start 422.83",
+     "Start 517.77"
+    ],
+    "failures": [],
+    "notice": "",
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "canvas": "c826ce880edd",
+   "intro": "Roll 1418412123\n\nFollow the longest detour on ground 1418412123.\n\nBeat the house on roll 1418412123, then roll again."
+  },
+  {
+   "step": "9 roll: again",
+   "url": "/scene?roll=162292865",
+   "board": {
+    "title": "Roll 162292865",
+    "figure": "19.59",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House19.59",
+     "Best19.59",
+     "Next mark< 19.59"
+    ],
+    "parts": [
+     "Seconds16.79",
+     "Touches2.8",
+     "Down0× 5"
+    ],
+    "chips": [
+     "Start 124.02",
+     "Start 221.70",
+     "Start 316.70",
+     "Start 417.85",
+     "Start 517.67"
+    ],
+    "failures": [],
+    "notice": "",
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "canvas": "0d5b7703816d"
+  },
+  {
+   "step": "9 roll: a tuned set-up on the second roll",
+   "title": "Roll 162292865",
+   "figure": "14.98",
+   "detail": "1.68 vs best",
+   "targets": [
+    "House19.59",
+    "Best13.31",
+    "Next markAll earned"
+   ],
+   "parts": [
+    "Seconds14.78",
+    "Touches0.2",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 115.35",
+    "Start 215.97",
+    "Start 314.85",
+    "Start 415.28",
+    "Start 513.47"
+   ],
+   "failures": [],
+   "notice": "",
+   "deck": [
+    "A* [heuristic=3, start=0]",
+    "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+    "Separation [separation-weight=3, threshold=3, falloff=2, start=0]",
+    "Collision avoidance [avoidance-weight=2, start=0]"
+   ]
+  },
+  {
+   "step": "9 roll: second roll after reload",
+   "url": "/scene?roll=162292865",
+   "board": {
+    "title": "Roll 162292865",
+    "figure": "14.98",
+    "detail": "1.68 vs best",
+    "targets": [
+     "House19.59",
+     "Best13.31",
+     "Next markAll earned"
+    ],
+    "parts": [
+     "Seconds14.78",
+     "Touches0.2",
+     "Down0× 5"
+    ],
+    "chips": [
+     "Start 115.35",
+     "Start 215.97",
+     "Start 314.85",
+     "Start 415.28",
+     "Start 513.47"
+    ],
+    "failures": [],
+    "notice": "",
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=3, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   }
+  },
+  {
+   "step": "9 roll: first address reopened",
+   "sameCanvas": true,
+   "sameHouse": true,
+   "sameChips": true,
+   "reopened": {
+    "url": "/scene?roll=1418412123",
+    "board": {
+     "title": "Roll 1418412123",
+     "figure": "22.43",
+     "detail": "0.00 vs best",
+     "targets": [
+      "House22.43",
+      "Best22.43",
+      "Next mark< 22.43"
+     ],
+     "parts": [
+      "Seconds18.43",
+      "Touches4",
+      "Down0× 5"
+     ],
+     "chips": [
+      "Start 124.18",
+      "Start 224.47",
+      "Start 322.90",
+      "Start 422.83",
+      "Start 517.77"
+     ],
+     "failures": [],
+     "notice": "",
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]"
+     ]
+    },
+    "canvas": "c826ce880edd"
+   }
+  },
+  {
+   "step": "9 roll: ladder while on a roll",
+   "ladder": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "step": "10 free: shelf on the course page",
+   "links": [
+    "The Twenty",
+    "Numbers",
+    "Gauntlet",
+    "Camp"
+   ],
+   "says": [
+    "Twenty pieces hold their places until you give them a task.",
+    "Three streams meet a tight cluster. Gold numbers mark critical hits.",
+    "Streaks end on walls while a squad finds the gap.",
+    "Twelve pieces juggle food, rest, company and fun. Watch the cookfire fill."
+   ]
+  },
+  {
+   "step": "10 free: The Twenty",
+   "url": "/scene?scene=the-twenty",
+   "h": [
+    "Scene",
+    "Machinery",
+    "Tools",
+    "The soldier scene",
+    "Tools",
+    "Composition"
+   ],
+   "units": 20,
+   "tools": 37,
+   "metrics": 12,
+   "transport": [
+    "play",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ]
+  },
+  {
+   "step": "10 free: transport before Apply",
+   "beforeApply": [
+    "play",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ]
+  },
+  {
+   "step": "10 free: The Twenty flocking",
+   "chosen": 0,
+   "transport": [
+    "pause",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ],
+   "figures": [
+    "cohesionRadius: 41.8",
+    "collisions: 0",
+    "headingVariance: 0.98",
+    "timeToObjective: unknown",
+    "stalledUnits: 0",
+    "pathLength: unknown",
+    "replans: 0",
+    "blockedUnits: 0",
+    "shots: 0",
+    "hits: 0",
+    "accuracy: unknown",
+    "downUnits: 0"
+   ]
+  },
+  {
+   "step": "10 free: demo Numbers",
+   "url": "/scene?scene=numbers",
+   "units": 23,
+   "transport": [
+    "pause",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ],
+   "headings": [
+    "Scene",
+    "Machinery",
+    "Tools",
+    "The soldier scene",
+    "Tools",
+    "Move"
+   ],
+   "canvasChanged": true
+  },
+  {
+   "step": "10 free: demo Gauntlet",
+   "url": "/scene?scene=gauntlet",
+   "units": 53,
+   "transport": [
+    "pause",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ],
+   "headings": [
+    "Scene",
+    "Machinery",
+    "Tools",
+    "The soldier scene",
+    "Tools",
+    "Move"
+   ],
+   "canvasChanged": true
+  },
+  {
+   "step": "10 free: demo Camp",
+   "url": "/scene?scene=camp",
+   "units": 12,
+   "transport": [
+    "pause",
+    "step",
+    "restart",
+    "fork",
+    "compare",
+    "save"
+   ],
+   "headings": [
+    "Scene",
+    "Machinery",
+    "Tools",
+    "The soldier scene",
+    "Tools",
+    "Move"
+   ],
+   "canvasChanged": true
+  },
+  {
+   "step": "10 free: back on the courses",
+   "url": "/scene",
+   "title": "Under fire",
+   "figure": "25.34",
+   "ladder": [
+    {
+     "id": "open-ground",
+     "current": null,
+     "name": "Open ground",
+     "marks": [
+      "Mark 1 · 12.89 · earned",
+      "Mark 2 · 8.20 · open",
+      "Mark 3 · 7.60 · open"
+     ],
+     "standing": "8.31"
+    },
+    {
+     "id": "the-door",
+     "current": null,
+     "name": "The door",
+     "marks": [
+      "Mark 1 · 16.64 · earned",
+      "Mark 2 · 10.30 · open",
+      "Mark 3 · 9.20 · open"
+     ],
+     "standing": "13.41"
+    },
+    {
+     "id": "two-doors",
+     "current": null,
+     "name": "Two doors",
+     "marks": [
+      "Mark 1 · 16.45 · open",
+      "Mark 2 · 11.40 · open",
+      "Mark 3 · 9.90 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "the-slalom",
+     "current": null,
+     "name": "The slalom",
+     "marks": [
+      "Mark 1 · 21.00 · open",
+      "Mark 2 · 14.10 · open",
+      "Mark 3 · 13.60 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "two-needles",
+     "current": null,
+     "name": "Two needles",
+     "marks": [
+      "Mark 1 · Finish · earned",
+      "Mark 2 · 40.20 · earned",
+      "Mark 3 · 26.30 · open"
+     ],
+     "standing": "36.76"
+    },
+    {
+     "id": "under-fire",
+     "current": "page",
+     "name": "Under fire",
+     "marks": [
+      "Mark 1 · 40.68 · earned",
+      "Mark 2 · 38.00 · earned",
+      "Mark 3 · 13.10 · open"
+     ],
+     "standing": "24.31"
+    }
+   ]
+  },
+  {
+   "step": "stored",
+   "dotln-angular.scene.courses": 6272
+  },
+  {
+   "step": "problems",
+   "problems": []
+  }
+ ],
+ "problems": []
+}

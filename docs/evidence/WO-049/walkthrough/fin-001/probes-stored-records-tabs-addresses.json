@@ -1,0 +1,1345 @@
+{
+ "rows": [
+  {
+   "step": "P1 unknown version",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": true,
+   "storedNow": "{\"version\":99,\"last\":\"the-door\",\"ladder\":[{\"id\":\"the-door\",\"deck\":[],\"best\":null}],\"rolls\":[]}"
+  },
+  {
+   "step": "  then a commit",
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "10.42",
+    "detail": "0.80 vs best",
+    "targets": [
+     "House12.89",
+     "Best9.62",
+     "Next mark≤ 8.20"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 110.23",
+     "Start 210.08",
+     "Start 310.25",
+     "Start 48.97",
+     "Start 512.58"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1.5, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "storedUnchanged": true
+  },
+  {
+   "step": "  then a reload",
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "storedUnchanged": true
+  },
+  {
+   "step": "P2 malformed",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": true,
+   "storedNow": "{\"version\":1,\"last\":"
+  },
+  {
+   "step": "  then a commit",
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "10.42",
+    "detail": "0.80 vs best",
+    "targets": [
+     "House12.89",
+     "Best9.62",
+     "Next mark≤ 8.20"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 110.23",
+     "Start 210.08",
+     "Start 310.25",
+     "Start 48.97",
+     "Start 512.58"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1.5, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "storedUnchanged": true
+  },
+  {
+   "step": "  then a reload",
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "storedUnchanged": true
+  },
+  {
+   "step": "P3a best figure forged low with a real deck",
+   "early": {
+    "ladder": "Confirming 1.23",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "BestConfirming 1.23",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "4.58 vs best",
+    "targets": [
+     "House12.89",
+     "Best8.31",
+     "Next mark≤ 8.20"
+    ],
+    "notice": "Your best was kept under an earlier version. The new result is shown.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · earned",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "8.31"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3b best forged on the house deck",
+   "early": {
+    "ladder": "Confirming 5.00",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "BestConfirming 5.00",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Your best was kept under an earlier version. The new result is shown.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3c best with a value off its step",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "The saved best no longer fits this course and was cleared.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3d best out of range",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "The saved best no longer fits this course and was cleared.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3e deck with a tool the hand lacks",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "The saved deck no longer fits this course. The house deck is in play.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3f deck starting past the limit",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "The saved deck no longer fits this course. The house deck is in play.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3g best figure as text",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "Saved course data could not be read. Progress is available for this visit only.",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": true,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3h last names no course",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P3i script in an id",
+   "early": {
+    "ladder": "—",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "best": [
+     "House12.89",
+     "Best—",
+     "Next mark< 12.89"
+    ]
+   },
+   "board": {
+    "url": "/scene",
+    "title": "Open ground",
+    "figure": "12.89",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House12.89",
+     "Best12.89",
+     "Next mark< 12.89"
+    ],
+    "notice": "",
+    "chips": [
+     "Start 112.15",
+     "Start 29.97",
+     "Start 314.72",
+     "Start 412.55",
+     "Start 515.07"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   },
+   "storedUnchanged": false,
+   "storedNow": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":1,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-targ…"
+  },
+  {
+   "step": "P5 two tabs",
+   "afterA": {
+    "board": {
+     "url": "/scene",
+     "title": "Open ground",
+     "figure": "8.31",
+     "detail": "0.00 vs best",
+     "targets": [
+      "House12.89",
+      "Best8.31",
+      "Next mark≤ 8.20"
+     ],
+     "notice": "",
+     "chips": [
+      "Start 18.78",
+      "Start 27.67",
+      "Start 39.67",
+      "Start 47.40",
+      "Start 58.02"
+     ],
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=2.9, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]"
+     ]
+    },
+    "stored": 8.306666666666667
+   },
+   "afterB": {
+    "board": {
+     "url": "/scene",
+     "title": "Open ground",
+     "figure": "10.42",
+     "detail": "0.80 vs best",
+     "targets": [
+      "House12.89",
+      "Best9.62",
+      "Next mark≤ 8.20"
+     ],
+     "notice": "Progress is available for this visit only.",
+     "chips": [
+      "Start 110.23",
+      "Start 210.08",
+      "Start 310.25",
+      "Start 48.97",
+      "Start 512.58"
+     ],
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=1.5, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]"
+     ]
+    },
+    "stored": 8.306666666666667,
+    "deck": {
+     "separation-weight": 2.9,
+     "threshold": 3,
+     "falloff": 2
+    }
+   },
+   "tabBReloaded": {
+    "board": {
+     "url": "/scene",
+     "title": "Open ground",
+     "figure": "8.31",
+     "detail": "0.00 vs best",
+     "targets": [
+      "House12.89",
+      "Best8.31",
+      "Next mark≤ 8.20"
+     ],
+     "notice": "",
+     "chips": [
+      "Start 18.78",
+      "Start 27.67",
+      "Start 39.67",
+      "Start 47.40",
+      "Start 58.02"
+     ],
+     "deck": [
+      "A* [heuristic=3, start=0]",
+      "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+      "Separation [separation-weight=2.9, threshold=3, falloff=2, start=0]",
+      "Collision avoidance [avoidance-weight=2, start=0]"
+     ]
+    },
+    "ladder": {
+     "id": "open-ground",
+     "current": "page",
+     "name": "Open ground",
+     "marks": [
+      "Mark 1 · 12.89 · earned",
+      "Mark 2 · 8.20 · open",
+      "Mark 3 · 7.60 · open"
+     ],
+     "standing": "8.31"
+    }
+   }
+  },
+  {
+   "step": "P6 /scene?course=missing",
+   "page": "course",
+   "url": "/scene?course=missing",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?course=two-doors&roll=5",
+   "page": "course",
+   "url": "/scene?course=two-doors&roll=5",
+   "title": "Roll 5",
+   "figure": "34.90",
+   "house": "House34.90",
+   "notice": "",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 133.43",
+    "Start 236.85",
+    "Start 331.90",
+    "Start 422.87",
+    "Start 549.47"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=5",
+   "page": "course",
+   "url": "/scene?roll=5",
+   "title": "Roll 5",
+   "figure": "34.90",
+   "house": "House34.90",
+   "notice": "",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 133.43",
+    "Start 236.85",
+    "Start 331.90",
+    "Start 422.87",
+    "Start 549.47"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=abc",
+   "page": "course",
+   "url": "/scene?roll=abc",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=-3",
+   "page": "course",
+   "url": "/scene?roll=-3",
+   "title": "Roll -3",
+   "figure": "36.32",
+   "house": "House36.32",
+   "notice": "",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 135.97",
+    "Start 237.02",
+    "Start 339.78",
+    "Start 434.37",
+    "Start 534.47"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=1.5",
+   "page": "course",
+   "url": "/scene?roll=1.5",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=99999999999999999999",
+   "page": "course",
+   "url": "/scene?roll=99999999999999999999",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?roll=",
+   "page": "course",
+   "url": "/scene?roll=",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?course=",
+   "page": "course",
+   "url": "/scene?course=",
+   "title": "Open ground",
+   "figure": "12.89",
+   "house": "House12.89",
+   "notice": "That course is unavailable. Showing the first course.",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?course=two-doors&course=the-door",
+   "page": "course",
+   "url": "/scene?course=two-doors&course=the-door",
+   "title": "Two doors",
+   "figure": "16.45",
+   "house": "House16.45",
+   "notice": "",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 116.10",
+    "Start 213.90",
+    "Start 318.38",
+    "Start 415.18",
+    "Start 518.70"
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?scene=nowhere",
+   "page": "free play",
+   "url": "/scene?scene=nowhere",
+   "units": 20,
+   "inspector": [],
+   "alerts": [
+    "Scene nowhere could not be found. The Twenty is open."
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?tool=aifg-a:145",
+   "page": "free play",
+   "url": "/scene?tool=aifg-a:145",
+   "units": 20,
+   "inspector": [
+    "Flocking"
+   ],
+   "alerts": [],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?tool=nothing",
+   "page": "free play",
+   "url": "/scene?tool=nothing",
+   "units": 20,
+   "inspector": [],
+   "alerts": [
+    "No tool in the catalog has the id nothing, so no tool is chosen."
+   ],
+   "problems": []
+  },
+  {
+   "step": "P6 /scene?scene=camp&course=the-door",
+   "page": "free play",
+   "url": "/scene?scene=camp&course=the-door",
+   "units": 12,
+   "inspector": [],
+   "alerts": [],
+   "problems": []
+  },
+  {
+   "step": "P7 history",
+   "trail": [
+    {
+     "what": "open",
+     "url": "/scene",
+     "title": "Open ground",
+     "current": [
+      "open-ground"
+     ]
+    },
+    {
+     "what": "ladder: the door",
+     "url": "/scene?course=the-door",
+     "title": "The door",
+     "current": [
+      "the-door"
+     ]
+    },
+    {
+     "what": "ladder: two doors",
+     "url": "/scene?course=two-doors",
+     "title": "Two doors",
+     "current": [
+      "two-doors"
+     ]
+    },
+    {
+     "what": "roll",
+     "url": "/scene?roll=2117965334",
+     "title": "Roll 2117965334",
+     "current": []
+    },
+    {
+     "what": "free play: Gauntlet",
+     "url": "/scene?scene=gauntlet",
+     "title": "free play",
+     "current": null
+    },
+    {
+     "what": "back 1",
+     "url": "/scene?roll=2117965334",
+     "title": "Roll 2117965334",
+     "current": []
+    },
+    {
+     "what": "back 2",
+     "url": "/scene?course=two-doors",
+     "title": "Two doors",
+     "current": [
+      "two-doors"
+     ]
+    },
+    {
+     "what": "back 3",
+     "url": "/scene?course=the-door",
+     "title": "The door",
+     "current": [
+      "the-door"
+     ]
+    },
+    {
+     "what": "back 4",
+     "url": "/scene",
+     "title": "The door",
+     "current": [
+      "the-door"
+     ]
+    },
+    {
+     "what": "forward 1",
+     "url": "/scene?course=the-door",
+     "title": "The door",
+     "current": [
+      "the-door"
+     ]
+    },
+    {
+     "what": "forward 2",
+     "url": "/scene?course=two-doors",
+     "title": "Two doors",
+     "current": [
+      "two-doors"
+     ]
+    },
+    {
+     "what": "forward 3",
+     "url": "/scene?roll=2117965334",
+     "title": "Roll 2117965334",
+     "current": []
+    },
+    {
+     "what": "forward 4",
+     "url": "/scene?scene=gauntlet",
+     "title": "free play",
+     "current": null
+    }
+   ],
+   "length": 6
+  },
+  {
+   "step": "P9 reduced motion",
+   "ticks": [
+    "Tick 0",
+    "Tick 0",
+    "Tick 0",
+    "Tick 0",
+    "Tick 0",
+    "Tick 0",
+    "Tick 0",
+    "Tick 0"
+   ],
+   "play": "Play",
+   "figure": "12.89",
+   "canvasLabel": "Runner paths for start 1, tick 0"
+  },
+  {
+   "step": "P9 reduced motion: Play pressed",
+   "tick": "Tick 72"
+  },
+  {
+   "step": "P10 quick ladder clicks end on The slalom",
+   "board": {
+    "url": "/scene?course=the-slalom",
+    "title": "The slalom",
+    "figure": "21.00",
+    "detail": "0.00 vs best",
+    "targets": [
+     "House21.00",
+     "Best21.00",
+     "Next mark< 21.00"
+    ],
+    "notice": "",
+    "chips": [
+     "Start 119.73",
+     "Start 221.75",
+     "Start 319.97",
+     "Start 423.13",
+     "Start 520.43"
+    ],
+    "deck": [
+     "A* [heuristic=3, start=0]",
+     "Arrive [arrive-weight=1, slow-radius=10, target-radius=1, time-to-target=0.25, start=0]",
+     "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+     "Collision avoidance [avoidance-weight=2, start=0]"
+    ]
+   },
+   "ladder": [
+    "open-ground:12.89",
+    "the-door:16.64",
+    "two-doors:16.45",
+    "the-slalom:21.00*",
+    "two-needles:—",
+    "under-fire:40.68"
+   ]
+  },
+  {
+   "step": "P10 every course of the ladder",
+   "all": [
+    {
+     "id": "open-ground",
+     "title": "Open ground",
+     "figure": "12.89",
+     "house": "House12.89",
+     "best": "Best12.89",
+     "next": "Next mark< 12.89",
+     "parts": [
+      "Seconds11.49",
+      "Touches1.4",
+      "Down0× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 11.15 s · tick 669"
+    },
+    {
+     "id": "the-door",
+     "title": "The door",
+     "figure": "16.64",
+     "house": "House16.64",
+     "best": "Best16.64",
+     "next": "Next mark< 16.64",
+     "parts": [
+      "Seconds14.64",
+      "Touches2",
+      "Down0× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 17.95 s · tick 1077"
+    },
+    {
+     "id": "two-doors",
+     "title": "Two doors",
+     "figure": "16.45",
+     "house": "House16.45",
+     "best": "Best16.45",
+     "next": "Next mark< 16.45",
+     "parts": [
+      "Seconds15.45",
+      "Touches1",
+      "Down0× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 14.10 s · tick 846"
+    },
+    {
+     "id": "the-slalom",
+     "title": "The slalom",
+     "figure": "21.00",
+     "house": "House21.00",
+     "best": "Best21.00",
+     "next": "Next mark< 21.00",
+     "parts": [
+      "Seconds18",
+      "Touches3",
+      "Down0× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 17.73 s · tick 1064"
+    },
+    {
+     "id": "two-needles",
+     "title": "Two needles",
+     "figure": "No figure",
+     "house": "HouseNo house figure",
+     "best": "Best—",
+     "next": "Next markFinish",
+     "parts": [
+      "Seconds50",
+      "Touches0",
+      "Down0× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 50.00 s · tick 3000"
+    },
+    {
+     "id": "under-fire",
+     "title": "Under fire",
+     "figure": "40.68",
+     "house": "House40.68",
+     "best": "Best40.68",
+     "next": "Next mark< 40.68",
+     "parts": [
+      "Seconds11.28",
+      "Touches0.4",
+      "Down5.8× 5"
+     ],
+     "cards": [
+      "A*",
+      "Arrive",
+      "Separation",
+      "Collision avoidance"
+     ],
+     "end": "End 12.45 s · tick 747"
+    }
+   ]
+  },
+  {
+   "step": "P10 Escape during a held drag",
+   "before": "Separation [separation-weight=1, threshold=3, falloff=2, start=0]",
+   "held": {
+    "figure": "10.32",
+    "deck": "Separation [separation-weight=3.05, threshold=3, falloff=2, start=0]"
+   },
+   "escaped": {
+    "figure": "10.32",
+    "deck": "Separation [separation-weight=3.05, threshold=3, falloff=2, start=0]"
+   },
+   "released": {
+    "figure": "10.32",
+    "deck": "Separation [separation-weight=3.05, threshold=3, falloff=2, start=0]",
+    "targets": [
+     "House12.89",
+     "Best10.32",
+     "Next mark≤ 8.20"
+    ]
+   }
+  },
+  {
+   "step": "problems",
+   "problems": []
+  }
+ ],
+ "problems": []
+}

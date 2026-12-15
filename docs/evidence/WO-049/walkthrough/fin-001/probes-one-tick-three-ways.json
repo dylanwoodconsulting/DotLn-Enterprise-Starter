@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "step": "after the opening play",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 1, tick 669"
+  },
+  {
+   "step": "after the playhead went to the start and back",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 1, tick 669"
+  },
+  {
+   "step": "after the same again",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 1, tick 669"
+  },
+  {
+   "step": "second start",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 2, tick 669"
+  },
+  {
+   "step": "first start again",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 1, tick 669"
+  },
+  {
+   "step": "first start again, a second time",
+   "width": 1402,
+   "height": 929,
+   "label": "Runner paths for start 1, tick 669"
+  },
+  {
+   "step": "played against scrubbed",
+   "differing": 18,
+   "over24": 1,
+   "box": [
+    664,
+    431,
+    741,
+    501
+   ]
+  },
+  {
+   "step": "scrubbed against scrubbed twice",
+   "differing": 0,
+   "over24": 0,
+   "box": null
+  },
+  {
+   "step": "scrubbed against returned",
+   "differing": 95,
+   "over24": 25,
+   "box": [
+    691,
+    454,
+    710,
+    474
+   ]
+  },
+  {
+   "step": "returned against returned twice",
+   "differing": 0,
+   "over24": 0,
+   "box": null
+  },
+  {
+   "step": "played against returned",
+   "differing": 113,
+   "over24": 26,
+   "box": [
+    664,
+    431,
+    741,
+    501
+   ]
+  },
+  {
+   "step": "second against returned",
+   "differing": 42743,
+   "over24": 36117,
+   "box": [
+    160,
+    126,
+    1238,
+    828
+   ]
+  },
+  {
+   "step": "problems",
+   "problems": [
+    {
+     "label": "page",
+     "kind": "console.warning",
+     "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    },
+    {
+     "label": "page",
+     "kind": "console.warning",
+     "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "label": "page",
+   "kind": "console.warning",
+   "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  },
+  {
+   "label": "page",
+   "kind": "console.warning",
+   "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+  }
+ ]
+}

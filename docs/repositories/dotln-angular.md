@@ -310,11 +310,21 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 ### The soldier scene
 
 `docs/dev-reference/architecture/scene.md` holds the scene's rules. The map below
-reads the scene at the last reviewed source, WO-048's merge.
+reads the scene as WO-049's reviewed change leaves it, DotLn-Angular #24 over the last
+reviewed source, which awaits the operator's merge: the free play WO-048's merge
+released and the course page beside it ([evidence](../evidence/WO-049/README.md)). The
+[course decisions](../evidence/WO-049/decisions.md) describe the scoring and worker
+design. The last reviewed source above remains the release reference until that merge.
 
 | Responsibility | Source |
 | --- | --- |
 | Pure engine, tagged `type:util` so every later scene reuses it | `libs/shared/scene-engine/src/lib/` |
+| Courses at `/scene`, ladder addresses and rolls, free play at `/scene?scene=the-twenty`, the demo addresses and `?tool=` | `libs/features/scene/src/lib/scene.routes.ts`, `containers/course-page/`, `layouts/course-layout/` and `facades/scene-tools.ts` for both pages |
+| Six courses, the roll template, hands, marks and proof decks | `libs/features/scene/src/testing/fixtures/scene-courses.json` and `scene-courses-v1.schema.json`, `tools/scripts/check-scene-fixtures.mjs`, `libs/features/scene/src/lib/courses/` |
+| Scattered starts, ordered cards, goals, attempt and figure, rolled walls and openings | `course.ts`, `attempt.ts` and `roll.ts` in `libs/shared/scene-engine/src/lib/` |
+| The live deck, curve, playhead, worker replies and ghost | `facades/course.facade.ts`, `facades/attempt-ledger.ts`, `models/attempt-runner.ts`, `workers/`, `mappers/course-mapper.ts`, `composites/knob-deck/`, `composites/figure-board/` and `wrappers/scene-canvas/paths-painter.ts` under `libs/features/scene/src/lib/` |
+| Course decks and rechecked bests, with room for twenty rolls | `libs/features/scene-data-access/src/lib/course-store.ts` and `stored-course.ts` |
+| Courses in the browser, including worker failure and five visual baselines | `apps/dotln-e2e/src/scene-courses.spec.ts` and `scene.visual.spec.ts` |
 | Reading a catalog tool through its parameter names, with no code per tool | `libs/shared/scene-engine/src/lib/interpreter.ts` |
 | A live run and its replay, kept the same | `libs/shared/scene-engine/src/lib/run.ts` |
 | Pinned frame hashes for a run | `libs/features/scene/src/testing/fixtures/trial-known-outcome.json`, and for routes round a wall with and without the gap sealed, `walls-known-outcome.json` beside it. With the volley and all three demos there are six outcomes. `WRITE_SCENE_FIXTURES=1 npx nx test scene-engine --skip-nx-cache` rewrites them, followed by the formatter, and only when a change to the simulation is intended |

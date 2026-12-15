@@ -1,0 +1,109 @@
+{
+ "rows": [
+  {
+   "step": "worker script request aborted",
+   "url": "/scene",
+   "title": "Open ground",
+   "figure": "12.89",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "notice": "",
+   "canvasBlank": false,
+   "canvas": "9830c76c8c76",
+   "freePlay": 1,
+   "workers": 0,
+   "afterTenSteps": {
+    "value": "1.5",
+    "figure": "10.42",
+    "coverage": "5 / 5 starts"
+   },
+   "pageErrors": [],
+   "failure": null
+  },
+  {
+   "step": "worker script answered 404",
+   "url": "/scene",
+   "title": "Open ground",
+   "figure": "12.89",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "notice": "",
+   "canvasBlank": false,
+   "canvas": "9830c76c8c76",
+   "freePlay": 1,
+   "workers": 0,
+   "afterTenSteps": {
+    "value": "1.5",
+    "figure": "10.42",
+    "coverage": "5 / 5 starts"
+   },
+   "pageErrors": [],
+   "failure": null
+  },
+  {
+   "step": "worker script that throws",
+   "url": "/scene",
+   "title": "Open ground",
+   "figure": "12.89",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "notice": "",
+   "canvasBlank": false,
+   "canvas": "5cc9399841cc",
+   "freePlay": 1,
+   "workers": 0,
+   "afterTenSteps": {
+    "value": "1.5",
+    "figure": "10.42",
+    "coverage": "5 / 5 starts"
+   },
+   "pageErrors": [],
+   "failure": null
+  },
+  {
+   "step": "Worker constructor that throws",
+   "url": "/scene",
+   "title": "Open ground",
+   "figure": "12.89",
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "notice": "",
+   "canvasBlank": false,
+   "canvas": "68adbdad7ac0",
+   "freePlay": 1,
+   "workers": 0,
+   "afterTenSteps": {
+    "value": "1.5",
+    "figure": "10.42",
+    "coverage": "5 / 5 starts"
+   },
+   "pageErrors": [],
+   "failure": null
+  }
+ ],
+ "problems": []
+}

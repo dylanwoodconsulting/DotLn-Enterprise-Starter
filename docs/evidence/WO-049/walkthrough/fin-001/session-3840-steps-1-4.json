@@ -1,0 +1,1326 @@
+{
+ "rows": [
+  {
+   "step": "1 open: samples while the opening attempt plays",
+   "first": [
+    {
+     "at": 162,
+     "url": "/scene",
+     "tick": "Tick 0",
+     "play": "Pause",
+     "figure": "Timing…",
+     "coverage": "0 / 5 starts",
+     "pending": "2"
+    },
+    {
+     "at": 371,
+     "url": "/scene",
+     "tick": "Tick 12",
+     "play": "Pause",
+     "figure": "12.89",
+     "coverage": "5 / 5 starts",
+     "pending": "0"
+    },
+    {
+     "at": 576,
+     "url": "/scene",
+     "tick": "Tick 25",
+     "play": "Pause",
+     "figure": "12.89",
+     "coverage": "5 / 5 starts",
+     "pending": "0"
+    },
+    {
+     "at": 779,
+     "url": "/scene",
+     "tick": "Tick 37",
+     "play": "Pause",
+     "figure": "12.89",
+     "coverage": "5 / 5 starts",
+     "pending": "0"
+    },
+    {
+     "at": 983,
+     "url": "/scene",
+     "tick": "Tick 49",
+     "play": "Pause",
+     "figure": "12.89",
+     "coverage": "5 / 5 starts",
+     "pending": "0"
+    },
+    {
+     "at": 1185,
+     "url": "/scene",
+     "tick": "Tick 61",
+     "play": "Pause",
+     "figure": "12.89",
+     "coverage": "5 / 5 starts",
+     "pending": "0"
+    }
+   ],
+   "played": true,
+   "count": 55,
+   "last": {
+    "at": 11452,
+    "url": "/scene",
+    "tick": "Tick 669",
+    "play": "Play",
+    "figure": "12.89",
+    "coverage": "5 / 5 starts",
+    "pending": "0"
+   }
+  },
+  {
+   "step": "1 open: board when settled",
+   "url": "/scene",
+   "title": "Open ground",
+   "figure": "12.89",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House12.89",
+    "Best12.89",
+    "Next mark< 12.89"
+   ],
+   "parts": [
+    "Seconds11.49",
+    "Touches1.4",
+    "Down0× 5"
+   ],
+   "coverage": "5 / 5 starts",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "pressed": [
+    "1"
+   ],
+   "failures": [],
+   "notice": "",
+   "pending": "0",
+   "tick": "Tick 669",
+   "time": "11.15 s",
+   "end": "End 11.15 s · tick 669",
+   "play": "Play",
+   "race": "Race best",
+   "racePressed": "true",
+   "canvasLabel": "Runner paths for start 1, tick 669",
+   "deck": [
+    {
+     "title": "A*",
+     "knobs": [
+      {
+       "name": "heuristic",
+       "label": "Heuristic",
+       "value": "3"
+      },
+      {
+       "name": "start",
+       "label": "Start (s)",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "title": "Arrive",
+     "knobs": [
+      {
+       "name": "arrive-weight",
+       "label": "Arrive weight",
+       "value": "1"
+      },
+      {
+       "name": "slow-radius",
+       "label": "Slow radius",
+       "value": "10"
+      },
+      {
+       "name": "target-radius",
+       "label": "Target radius",
+       "value": "1"
+      },
+      {
+       "name": "time-to-target",
+       "label": "Time to target",
+       "value": "0.25"
+      },
+      {
+       "name": "start",
+       "label": "Start (s)",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "title": "Separation",
+     "knobs": [
+      {
+       "name": "separation-weight",
+       "label": "Separation weight",
+       "value": "1"
+      },
+      {
+       "name": "threshold",
+       "label": "Threshold",
+       "value": "3"
+      },
+      {
+       "name": "falloff",
+       "label": "Falloff",
+       "value": "2"
+      },
+      {
+       "name": "start",
+       "label": "Start (s)",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "title": "Collision avoidance",
+     "knobs": [
+      {
+       "name": "avoidance-weight",
+       "label": "Avoidance weight",
+       "value": "2"
+      },
+      {
+       "name": "start",
+       "label": "Start (s)",
+       "value": "0"
+      }
+     ]
+    }
+   ],
+   "curve": null,
+   "undo": false,
+   "redo": false
+  },
+  {
+   "step": "1 open: ladder",
+   "ladder": [
+    {
+     "id": "open-ground",
+     "current": "page",
+     "name": "Open ground",
+     "marks": [
+      "Mark 1 · 12.89 · open",
+      "Mark 2 · 8.20 · open",
+      "Mark 3 · 7.60 · open"
+     ],
+     "standing": "12.89"
+    },
+    {
+     "id": "the-door",
+     "current": null,
+     "name": "The door",
+     "marks": [
+      "Mark 1 · 16.64 · open",
+      "Mark 2 · 10.30 · open",
+      "Mark 3 · 9.20 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "two-doors",
+     "current": null,
+     "name": "Two doors",
+     "marks": [
+      "Mark 1 · 16.45 · open",
+      "Mark 2 · 11.40 · open",
+      "Mark 3 · 9.90 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "the-slalom",
+     "current": null,
+     "name": "The slalom",
+     "marks": [
+      "Mark 1 · 21.00 · open",
+      "Mark 2 · 14.10 · open",
+      "Mark 3 · 13.60 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "two-needles",
+     "current": null,
+     "name": "Two needles",
+     "marks": [
+      "Mark 1 · Finish · open",
+      "Mark 2 · 40.20 · open",
+      "Mark 3 · 26.30 · open"
+     ],
+     "standing": "—"
+    },
+    {
+     "id": "under-fire",
+     "current": null,
+     "name": "Under fire",
+     "marks": [
+      "Mark 1 · 40.68 · open",
+      "Mark 2 · 38.00 · open",
+      "Mark 3 · 13.10 · open"
+     ],
+     "standing": "—"
+    }
+   ]
+  },
+  {
+   "step": "1 open: layout",
+   "viewport": {
+    "w": 3840,
+    "h": 1620,
+    "scrollY": 0,
+    "docH": 1748,
+    "docW": 3840
+   },
+   "ladder": {
+    "x": 48,
+    "y": 140,
+    "w": 3605,
+    "h": 79
+   },
+   "intro": {
+    "x": 0,
+    "y": 219,
+    "w": 3840,
+    "h": 102
+   },
+   "board": {
+    "x": 48,
+    "y": 330,
+    "w": 3136,
+    "h": 136
+   },
+   "canvas": {
+    "x": 49,
+    "y": 484,
+    "w": 3134,
+    "h": 1055
+   },
+   "transport": {
+    "x": 48,
+    "y": 1556,
+    "w": 3136,
+    "h": 48
+   },
+   "deck": {
+    "x": 3232,
+    "y": 321,
+    "w": 608,
+    "h": 1299
+   },
+   "below": {
+    "x": 0,
+    "y": 1620,
+    "w": 3840,
+    "h": 69
+   }
+  },
+  {
+   "step": "1 open: workers",
+   "workers": [
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js"
+   ]
+  },
+  {
+   "step": "1 open: hardware",
+   "cores": 16,
+   "dpr": 1
+  },
+  {
+   "step": "1 open: intro",
+   "intro": "Open ground\n\nWatch twenty paths converge. Every new touch adds a second.\n\nTurn up Separation, then see how quickly the group can slow down.",
+   "key": "Path\nTouch\nDown"
+  },
+  {
+   "step": "1 open: focus ring on the playhead",
+   "focused": true,
+   "visible": true,
+   "outline": "none 3px offset 2px",
+   "input": [
+    288,
+    1556,
+    2757,
+    28
+   ],
+   "label": [
+    288,
+    1584,
+    2757,
+    20
+   ]
+  },
+  {
+   "step": 0.05,
+   "box": {
+    "x": 3451.828125,
+    "y": 848.9375,
+    "width": 273.78125,
+    "height": 28.796875
+   },
+   "min": 0,
+   "max": 5,
+   "value": 1
+  },
+  {
+   "step": "2 drag: before",
+   "figure": "12.89",
+   "canvas": "869f99debbc9",
+   "curve": null
+  },
+  {
+   "step": "2 drag: held, before release",
+   "trail": [
+    {
+     "value": "0.95",
+     "output": "0.95",
+     "figure": "14.00",
+     "detail": "1.11 vs best",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 115.58",
+      "Start 213.78",
+      "Start 310.30",
+      "Start 412.90",
+      "Start 517.42"
+     ],
+     "samples": "16",
+     "reading": "16 / 17 samplesGaps 3",
+     "dot": "19",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      484,
+      3134,
+      1055
+     ],
+     "failures": [],
+     "canvas": "2340ed68077e"
+    },
+    {
+     "value": "0.85",
+     "output": "0.85",
+     "figure": "25.80",
+     "detail": "12.91 vs best",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 131.20",
+      "Start 229.10",
+      "Start 320.78",
+      "Start 417.28",
+      "Start 530.65"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "17",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      484,
+      3134,
+      1055
+     ],
+     "failures": [],
+     "canvas": "6a179f99a194"
+    },
+    {
+     "value": "0.8",
+     "output": "0.8",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 115.13",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 427.63",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "16",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 2 18 moving2 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 5 19 moving1 arrived"
+     ],
+     "canvas": "6307ab16bf91"
+    },
+    {
+     "value": "0.7",
+     "output": "0.7",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 242.25",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "14",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 19 moving1 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 18 moving2 arrived",
+      "Start 5 19 moving1 arrived"
+     ],
+     "canvas": "094f6e969f3e"
+    },
+    {
+     "value": "0.65",
+     "output": "0.65",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "13",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 19 moving1 arrived",
+      "Start 5 19 moving1 arrived"
+     ],
+     "canvas": "567279220f57"
+    },
+    {
+     "value": "0.55",
+     "output": "0.55",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "11.000000000000002",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 18 moving2 arrived",
+      "Start 5 19 moving1 arrived"
+     ],
+     "canvas": "0af1e0ba273f"
+    },
+    {
+     "value": "0.5",
+     "output": "0.5",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "10",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 19 moving1 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 18 moving2 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "0be9b7cf7337"
+    },
+    {
+     "value": "0.45",
+     "output": "0.45",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "9",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 19 moving1 arrived",
+      "Start 4 19 moving1 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "35965b0ea2cc"
+    },
+    {
+     "value": "0.35",
+     "output": "0.35",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "7",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 19 moving1 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "46a084adcc8b"
+    },
+    {
+     "value": "0.3",
+     "output": "0.3",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "6",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 17 moving3 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 19 moving1 arrived",
+      "Start 4 18 moving2 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "d39e2224d150"
+    },
+    {
+     "value": "0.2",
+     "output": "0.2",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "4",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 19 moving1 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 17 moving3 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "863133b5ae1f"
+    },
+    {
+     "value": "0.15",
+     "output": "0.15",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "3",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 16 moving4 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 19 moving1 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "76ad3f698d08"
+    },
+    {
+     "value": "0.05",
+     "output": "0.05",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "1",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 17 moving3 arrived",
+      "Start 3 18 moving2 arrived",
+      "Start 4 18 moving2 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "cdc86f3ff263"
+    },
+    {
+     "value": "0",
+     "output": "0",
+     "figure": "No figure",
+     "detail": "",
+     "coverage": "5 / 5 starts",
+     "chips": [
+      "Start 1 —",
+      "Start 2 —",
+      "Start 3 —",
+      "Start 4 —",
+      "Start 5 —"
+     ],
+     "samples": "17",
+     "reading": "Lowest 9.07 at 3.15Gaps 3",
+     "dot": "0",
+     "pending": "0",
+     "canvasInView": true,
+     "canvasBox": [
+      49,
+      493,
+      3134,
+      1045
+     ],
+     "failures": [
+      "Start 1 18 moving2 arrived",
+      "Start 2 18 moving2 arrived",
+      "Start 3 17 moving3 arrived",
+      "Start 4 17 moving3 arrived",
+      "Start 5 18 moving2 arrived"
+     ],
+     "canvas": "3bc3483a1cda"
+    }
+   ]
+  },
+  {
+   "step": "2 drag: curve while held",
+   "curve": {
+    "samples": "17",
+    "reading": "Lowest 9.07 at 3.15Gaps 3",
+    "dot": "0",
+    "row": "separation-weight",
+    "table": [
+     "0 No figure",
+     "0.3 No figure",
+     "0.65 No figure",
+     "0.9514.00",
+     "1.2510.73",
+     "1.5510.12",
+     "1.99.69",
+     "2.29.10",
+     "2.510.21",
+     "2.89.75",
+     "3.159.07",
+     "3.459.68",
+     "3.759.47",
+     "4.0511.11",
+     "4.410.58",
+     "4.710.99",
+     "510.53"
+    ]
+   }
+  },
+  {
+   "step": "2 drag: quick sweep up, held",
+   "inputs": 40,
+   "figureChanges": 38,
+   "spanMs": 2016,
+   "waitToNextFigureChangeMs": {
+    "median": 34.1,
+    "p95": 384.1,
+    "max": 433.9,
+    "none": 0
+   },
+   "figuresSeen": [
+    "15.98",
+    "12.89",
+    "11.48",
+    "13.18",
+    "10.48",
+    "10.55",
+    "10.66",
+    "10.42",
+    "10.67",
+    "8.89",
+    "8.55",
+    "10.04",
+    "9.69",
+    "9.60",
+    "8.09",
+    "8.63",
+    "9.10",
+    "9.96",
+    "9.32",
+    "10.21",
+    "7.65",
+    "9.44",
+    "8.97",
+    "9.75",
+    "8.31",
+    "9.54",
+    "7.27",
+    "9.31",
+    "9.13",
+    "8.96",
+    "9.37",
+    "10.22",
+    "10.60",
+    "7.96",
+    "9.39",
+    "10.64"
+   ]
+  },
+  {
+   "step": "2 drag: figure after the release",
+   "at60ms": {
+    "figure": "No figure",
+    "chips": [
+     "Start 125.55",
+     "Start 229.58",
+     "Start 3 —",
+     "Start 4 —",
+     "Start 5 —"
+    ],
+    "pending": "0"
+   },
+   "since": [
+    {
+     "k": "change",
+     "v": "0.75",
+     "ms": 0
+    },
+    {
+     "k": "figure",
+     "v": "Timing…",
+     "ms": 6.6
+    },
+    {
+     "k": "figure",
+     "v": "No figure",
+     "ms": 36
+    }
+   ]
+  },
+  {
+   "step": "2 drag: let go low",
+   "heldFigure": "No figure",
+   "heldDetail": "",
+   "figure": "No figure",
+   "detail": "",
+   "targets": [
+    "House12.89",
+    "Best12.89",
+    "Next mark< 12.89"
+   ],
+   "parts": [
+    "Seconds32.63",
+    "Touches3.4",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 125.55",
+    "Start 229.58",
+    "Start 3 —",
+    "Start 4 —",
+    "Start 5 —"
+   ],
+   "knob": {
+    "title": "Separation",
+    "knobs": [
+     {
+      "name": "separation-weight",
+      "label": "Separation weight",
+      "value": "0.75"
+     },
+     {
+      "name": "threshold",
+      "label": "Threshold",
+      "value": "3"
+     },
+     {
+      "name": "falloff",
+      "label": "Falloff",
+      "value": "2"
+     },
+     {
+      "name": "start",
+      "label": "Start (s)",
+      "value": "0"
+     }
+    ]
+   },
+   "curve": {
+    "samples": "17",
+    "reading": "Lowest 9.07 at 3.15Gaps 3",
+    "table": [
+     "0 No figure",
+     "0.3 No figure",
+     "0.65 No figure",
+     "0.9514.00",
+     "1.2510.73",
+     "1.5510.12",
+     "1.99.69",
+     "2.29.10",
+     "2.510.21",
+     "2.89.75",
+     "3.159.07",
+     "3.459.68",
+     "3.759.47",
+     "4.0511.11",
+     "4.410.58",
+     "4.710.99",
+     "510.53"
+    ]
+   },
+   "undo": true
+  },
+  {
+   "step": "2 drag: workers after",
+   "workers": [
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js",
+    "/worker-L6GLRRI6.js"
+   ]
+  },
+  {
+   "step": "2 drag: ladder",
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · open",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "12.89"
+   }
+  },
+  {
+   "step": 1,
+   "box": {
+    "x": 287.984375,
+    "y": 1555.546875,
+    "width": 2756.640625,
+    "height": 28
+   },
+   "min": 0,
+   "max": 933,
+   "value": 70
+  },
+  {
+   "step": "3 hold: playhead held",
+   "tick": "Tick 240",
+   "time": "4.00 s",
+   "canvasLabel": "Runner paths for start 1, tick 240",
+   "play": "Play"
+  },
+  {
+   "step": "3 hold: knob turned while the playhead stands",
+   "trail": [
+    {
+     "knob": "1",
+     "figure": "12.89",
+     "detail": "0.00 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "d9d556a75233",
+     "dot": "20",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "1.5",
+     "figure": "10.42",
+     "detail": "-2.47 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "84b1e7455b17",
+     "dot": "30",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "2",
+     "figure": "9.60",
+     "detail": "-3.29 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "8ad97c05dc8f",
+     "dot": "40",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "2.5",
+     "figure": "10.21",
+     "detail": "-2.68 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "e94e8443e341",
+     "dot": "50",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "3",
+     "figure": "9.54",
+     "detail": "-3.35 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "677a0e318021",
+     "dot": "60",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "3.5",
+     "figure": "9.37",
+     "detail": "-3.52 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "b4bad8f177eb",
+     "dot": "70",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "4",
+     "figure": "10.64",
+     "detail": "-2.25 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "6f6f7852c6ec",
+     "dot": "80",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    },
+    {
+     "knob": "3.15",
+     "figure": "9.07",
+     "detail": "-3.82 vs best",
+     "tick": "Tick 240",
+     "canvasLabel": "Runner paths for start 1, tick 240",
+     "canvas": "334bda6748b0",
+     "dot": "63",
+     "reading": "Lowest 9.07 at 3.15Gaps 3"
+    }
+   ]
+  },
+  {
+   "step": "3 hold: 60 ms after letting go",
+   "figure": "9.07",
+   "targets": [
+    "House12.89",
+    "Best9.07",
+    "Next mark≤ 8.20"
+   ],
+   "detail": "0.00 vs best",
+   "pending": "0"
+  },
+  {
+   "step": "3 hold: let go",
+   "knob": [
+    {
+     "name": "separation-weight",
+     "label": "Separation weight",
+     "value": "3.15"
+    },
+    {
+     "name": "threshold",
+     "label": "Threshold",
+     "value": "3"
+    },
+    {
+     "name": "falloff",
+     "label": "Falloff",
+     "value": "2"
+    },
+    {
+     "name": "start",
+     "label": "Start (s)",
+     "value": "0"
+    }
+   ],
+   "figure": "9.07",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House12.89",
+    "Best9.07",
+    "Next mark≤ 8.20"
+   ],
+   "curve": "Lowest 9.07 at 3.15Gaps 3",
+   "tick": "Tick 240"
+  },
+  {
+   "step": "3 hold: on the curve low",
+   "want": 3.15,
+   "knob": [
+    {
+     "name": "separation-weight",
+     "label": "Separation weight",
+     "value": "3.15"
+    },
+    {
+     "name": "threshold",
+     "label": "Threshold",
+     "value": "3"
+    },
+    {
+     "name": "falloff",
+     "label": "Falloff",
+     "value": "2"
+    },
+    {
+     "name": "start",
+     "label": "Start (s)",
+     "value": "0"
+    }
+   ],
+   "figure": "9.07",
+   "detail": "0.00 vs best",
+   "targets": [
+    "House12.89",
+    "Best9.07",
+    "Next mark≤ 8.20"
+   ],
+   "parts": [
+    "Seconds9.07",
+    "Touches0",
+    "Down0× 5"
+   ],
+   "chips": [
+    "Start 18.20",
+    "Start 29.50",
+    "Start 39.42",
+    "Start 49.53",
+    "Start 58.70"
+   ],
+   "tick": "Tick 240"
+  },
+  {
+   "step": "3 hold: ladder after a figure under the house",
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · earned",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "9.07"
+   }
+  },
+  {
+   "step": "4 ghost: transport",
+   "race": "Race best",
+   "racePressed": "true",
+   "tick": "Tick 240",
+   "play": "Play"
+  },
+  {
+   "step": "4 ghost: ladder before moving off the best",
+   "ladder": {
+    "id": "open-ground",
+    "current": "page",
+    "name": "Open ground",
+    "marks": [
+     "Mark 1 · 12.89 · earned",
+     "Mark 2 · 8.20 · open",
+     "Mark 3 · 7.60 · open"
+    ],
+    "standing": "9.07"
+   },
+   "board": [
+    "House12.89",
+    "Best9.07",
+    "Next mark≤ 8.20"
+   ]
+  },
+  {
+   "step": "4 ghost: best equals set-up, race on against off",
+   "on": "e1447360c9bd",
+   "off": "8b5d3a33d43d"
+  },
+  {
+   "step": "4 ghost: a set-up beside the best",
+   "knob": {
+    "name": "separation-weight",
+    "label": "Separation weight",
+    "value": "2.55"
+   },
+   "figure": "9.36",
+   "detail": "1.05 vs best",
+   "targets": [
+    "House12.89",
+    "Best8.31",
+    "Next mark≤ 8.20"
+   ],
+   "race": "Race best",
+   "racePressed": "true"
+  },
+  {
+   "step": "4 ghost: race toggled at the held tick",
+   "on": "106fa1918c45",
+   "off": "c3188c2efe2e",
+   "onAgain": "106fa1918c45",
+   "pressedWhenOff": "false"
+  },
+  {
+   "step": "4 ghost: played",
+   "mid": {
+    "tick": "Tick 326",
+    "play": "Pause"
+   },
+   "done": {
+    "tick": "Tick 484",
+    "play": "Play",
+    "end": "End 8.07 s · tick 484"
+   }
+  },
+  {
+   "step": "4 ghost: stored",
+   "dotln-angular.scene.courses": "{\"version\":1,\"last\":\"open-ground\",\"ladder\":[{\"id\":\"open-ground\",\"deck\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":2.55,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"best\":{\"cards\":[{\"at\":0,\"toolId\":\"aifg-a:222\",\"kind\":\"path.find\",\"params\":{\"heuristic\":3}},{\"at\":0,\"toolId\":\"aifg-a:112\",\"kind\":\"steer.blend\",\"params\":{\"arrive-weight\":1,\"slow-radius\":10,\"target-radius\":1,\"time-to-target\":0.25}},{\"at\":0,\"toolId\":\"aifg-a:131\",\"kind\":\"steer.blend\",\"params\":{\"separation-weight\":2.9,\"threshold\":3,\"falloff\":2}},{\"at\":0,\"toolId\":\"aifg-a:134\",\"kind\":\"steer.blend\",\"params\":{\"avoidance-weight\":2}}],\"figure\":8.306666666666667}}],\"rolls\":[]}"
+  },
+  {
+   "step": "problems",
+   "problems": []
+  }
+ ],
+ "problems": []
+}

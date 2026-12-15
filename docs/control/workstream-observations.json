@@ -6,8 +6,8 @@
       "members": [
         {
           "workOrderId": "WO-003",
-          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
-          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "base": "d946a5504cae69d24212207a56e32fb85f38b8bf",
+          "targetCommit": "d946a5504cae69d24212207a56e32fb85f38b8bf",
           "integration": "current",
           "stale": "no"
         },
@@ -20,8 +20,8 @@
         },
         {
           "workOrderId": "WO-011",
-          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
-          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "base": "d946a5504cae69d24212207a56e32fb85f38b8bf",
+          "targetCommit": "d946a5504cae69d24212207a56e32fb85f38b8bf",
           "integration": "current",
           "stale": "no"
         },
@@ -34,8 +34,8 @@
         },
         {
           "workOrderId": "WO-012",
-          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
-          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "base": "d946a5504cae69d24212207a56e32fb85f38b8bf",
+          "targetCommit": "d946a5504cae69d24212207a56e32fb85f38b8bf",
           "integration": "current",
           "stale": "no"
         },
@@ -111,8 +111,8 @@
         },
         {
           "workOrderId": "WO-025",
-          "base": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
-          "targetCommit": "c58b0322976caf21e2bd1d4f24f9a804cc868dce",
+          "base": "d946a5504cae69d24212207a56e32fb85f38b8bf",
+          "targetCommit": "d946a5504cae69d24212207a56e32fb85f38b8bf",
           "integration": "current",
           "stale": "no"
         },
@@ -296,10 +296,10 @@
         },
         {
           "workOrderId": "WO-049",
-          "base": "unknown",
+          "base": "220a2487acb6271741aee7bc47a426885d3bb6de",
           "targetCommit": "220a2487acb6271741aee7bc47a426885d3bb6de",
-          "integration": "unknown",
-          "stale": "unknown"
+          "integration": "current",
+          "stale": "no"
         }
       ]
     }
