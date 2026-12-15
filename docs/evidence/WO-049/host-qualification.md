@@ -46,3 +46,13 @@ node scripts/worktree.mjs publish WO-049 --target-worktree --draft --branch feat
 ```
 
 The publishing role records the actual command and both decisions. Verification, the draft, hosted workflow outcomes, final review, records commits and release remain separate from this implementation.
+
+**Ready · 15 December 2026.** The reviewing session ran the ready form once, from the launchpad root, in the helper's spelling with no directory change, pipe or redirect. It followed `final-review-result pass`, recorded at 00:45 UTC, the instance records commit `eaf13b7` and `target-records`, which filed the records commit `d28aa0b` over the reviewed commit `e53eebb`. Neither the hook nor the host declined it.
+
+```sh
+node scripts/worktree.mjs publish WO-049 --target-worktree --branch feat/scene-a-figure-to-beat --title ":sparkles: Open the soldier scene on courses with a figure to beat and a deck that answers while it is dragged" --body-file docs/final-reviews/WO-049/TARGET-PR.md
+```
+
+It printed `Pushed feat/scene-a-figure-to-beat at d28aa0bb296c31a7b7750c5e0b36be5a5195d547 over draft 8072f0c5ac9ea10137bf07ac0b939161b06bea61 and marked pull request #24 on github.com/DylanBWood/DotLn-Angular ready.` Before it ran, the kit's outward lint passed the title, the stored body, the release notes and the five commit messages with no finding and no review item, so no terms confirmation was asked for. The published body is the stored body followed by the helper's table of 102 changed paths and its target checks section, which names the reviewed commit and the eight passing commands.
+
+Read back at 01:13 UTC, pull request 24 was open and no longer a draft, at head `d28aa0b` with six commits, the five reviewed and the records commit, and carried the new title. The title changed, so the title workflow ran on the published head and passed (run 49432785698). CI ran there too (run 49432782553, 00:50 to 01:13 UTC, 0 h 23 min): `checks` and `visual` both passed, and the run's one annotation is the host's notice that its macOS arm64 runners may queue longer. With those in, the pull request read mergeable and clean, with no review, comment or thread.
