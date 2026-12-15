@@ -583,6 +583,69 @@
       "reason": "missing file",
       "count": 1,
       "note": "WO-048's decisions.md, VER-001.md and FINAL-001.md moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-14, records commit 68e56b82); the launchpad record keeps its original link; declared by WO-048's final review (FINAL-001, 2026-12-14) before the records publish, so the records branch and main stay green."
+    },
+    {
+      "file": "docs/evidence/WO-049/README.md",
+      "href": "decisions.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/README.md",
+      "href": "decisions.md#wo-049-d020",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/README.md",
+      "href": "decisions.md#wo-049-d022",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/design/comparisons.md",
+      "href": "../decisions.md#wo-049-d005",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/design/comparisons.md",
+      "href": "../decisions.md#wo-049-d009",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/design/comparisons.md",
+      "href": "../decisions.md#wo-049-d010",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/design/comparisons.md",
+      "href": "../decisions.md#wo-049-d013",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/handoff.md",
+      "href": "decisions.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-049/host-qualification.md",
+      "href": "decisions.md#wo-049-d020",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
     }
   ],
   "homePaths": {

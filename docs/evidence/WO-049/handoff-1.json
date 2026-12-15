@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "phase-result-v1",
+  "kind": "implementation",
+  "workOrderId": "WO-049",
+  "id": "handoff-1",
+  "verdict": "ready",
+  "subject": {
+    "tree": "40209f7779520136c3858b4bea511309c5e49404",
+    "codeIdentity": "4d258eb419970f49bfd2f1c4799abea06df9d76686577b7e137f8c4da47b7f27"
+  },
+  "actor": {
+    "harness": "codex-cli",
+    "harnessVersion": "0.177.4",
+    "model": "gpt-6.3-astra",
+    "effort": "max",
+    "source": "codex-session-readback"
+  },
+  "cost": {
+    "entry": 50565,
+    "handoff": 110409859,
+    "source": "codex-transcript-counter"
+  },
+  "criteria": [
+    {
+      "id": "1",
+      "judgment": "unmet",
+      "evidence": [
+        "Independent use still belongs to verification. The criterion requires a dated walkthrough and the verifier's assessment in the VER report. The executor completed the session at five widths, from 360 to 3840, and inspected 120 captures in walkthrough.md.",
+        "Open ground improved from 12.89 to 9.07 with Separation weight 3.15. The curve showed three gaps. At tick 240 the paths changed before release and the best stayed put until commit. Six workers answered. The door earned one mark, Two needles two and Under fire three."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "2",
+      "judgment": "met",
+      "evidence": [
+        "The engine and fixture path checks found changes only at the allowed files. The engine export diff contains additions alone. The older scene specs and twelve protected browser images are unchanged.",
+        "The legacy engine, storage and free-play checks ran with the new courses. The Twenty, Numbers, Gauntlet and Camp all opened from Free play. See controls.json entries 2a and 2b."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "3",
+      "judgment": "met",
+      "evidence": [
+        "The course, attempt and goal cases cover seeded starts, ordered cards through the limit tick, arrival of every standing runner, failed starts, tick-zero pricing, contact edges, losses, the mean and a supplied goal. Each result includes the parts used by the page. See controls 3a to 3c.",
+        "The two highest safe integer seeds produce different offsets. The document check rejects starts that share a generator state."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "4",
+      "judgment": "met",
+      "evidence": [
+        "Course checks validate the document, catalog choices, defaults, starts, English labels, proof marks and joint reachability over five seeds. The liveness cases exercise 66 course and card combinations and 167 parameter checks. See D003 and controls 4a to 4d.",
+        "On Two needles all twenty runners were blocked on every house start. Removing A* gave 41.01. The column gave 40.03. Starting Seek immediately gave 109.62 and delaying it to eight seconds gave 37.80."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "5",
+      "judgment": "met",
+      "evidence": [
+        "The runner, ledger and facade cases cover superseding inputs, held replies, separate memo limits, three lanes, sampled curves, worker fallback, replay parts and one write per animation frame. The browser withheld worker replies, then changed their seconds and saw that change on the board before pointer release.",
+        "The runner scans found no application override, mode-dependent selection or simulation in the page. See controls 5a to 5f and perf.md.",
+        "The last combined review added checks for retaining a late drawing at tick 150 during replay replacement, a second late reply for another tick and twenty distinct paths with the worker constructor disabled."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "6",
+      "judgment": "met",
+      "evidence": [
+        "The deck tests edit, reorder, repeat and restore cards. One drag makes one history entry. The route and checker tests add the same seventh course and three messages using the feature's own provider. The name scan found no course or tool id in the listed page paths. See controls 6a and 6b."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "7",
+      "judgment": "met",
+      "evidence": [
+        "Tests cover full paths at tick zero, fixed and out-of-order ticks, incremental playback, motion preferences, pause on edit, replay reuse and the same-seed ghost arriving either side of the drawing. The early ghost and the seed chips remain available during the wait. See controls 7a to 7c and walkthrough steps 3 to 6."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "8",
+      "judgment": "met",
+      "evidence": [
+        "Store, facade and browser checks cover version handling, stale records, unconfirmed marks, out-of-order commits, immediate saves, reopening after navigation and explicit scene links. Reload reproduced the recorded marks. A stale tab and an unreadable record preserve newer stored bytes. See controls 8a to 8d.",
+        "An invalid cost step after a valid preview leaves the last committed deck and best intact and adds no history entry. Simultaneous cross-tab save transactions are outside this claim."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "9",
+      "judgment": "met",
+      "evidence": [
+        "Roll cases cover deterministic ground, geometry equivalence, seeded candidate selection, five successful starts, the eight-candidate limit, a directly opened failed house and eviction at twenty. Every fresh visit in the five-width walkthrough reproduced its rolled house. See controls 9a to 9d."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "10",
+      "judgment": "met",
+      "evidence": [
+        "The browser suite checks every ladder course and a roll at five widths, the visible focused card at three desktop sizes, accessibility with a curve, and keyboard control with sequential Tab travel. The runner table follows recent hits on a scrub. The visual suite compares the five new images listed in README.md. See control 10."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "11",
+      "judgment": "met",
+      "evidence": [
+        "The operator chose A for the side deck, A for a playhead below the field and B for paths that match each runner. Round 4 was presented at 2026-12-14 17:32:08 UTC. It remains open under FUP-d93b633a3fb693ca. The current view uses arrows and keeps the saved Layers setting.",
+        "See design/comparisons.md, decisions D005, D009, D010 and D013 and the removal checks 11, 11.2, 11.3, 11.3b and 11.4. The temporary Round 3 removal was reversed after the pick. The current tree contains RunnerPathsLayout alone."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "12",
+      "judgment": "met",
+      "evidence": [
+        "All eleven target preflight commands and the launchpad document check ran before both target gates. The plain and review rows cover their commands without a tracked-byte mutation. The dependency diff is empty. Controls 2a to 10 detected all 29 planted failures, and control 12 detected the temporary dependency. See controls.json and host-qualification.md."
+      ],
+      "receipts": []
+    }
+  ],
+  "selfReview": {
+    "found": 48,
+    "fixed": 44,
+    "recorded": 4,
+    "rounds": 3,
+    "unreviewedLines": 179,
+    "reason": "Rounds 1, 2 and 3 found 28, 15 and 5 distinct items, fixed 27, 12 and 5 and recorded 1, 3 and 0. Reports are docs/control/local/reviews/WO-049/round-1-{criteria,design,consistency,combined}.md, the same four for round-2 and round-3-combined.md. The third round ended the ladder. I checked the final five fixes and their tests, 160 added lines and 19 deleted across ten target files since 823ed1d507cf38c1644ce5f46f5ac64e86919bf7. The focused checks, complete preflight and both target selections passed. See D008, D012, D015 and D016."
+  },
+  "report": "docs/evidence/WO-049/handoff.md"
+}

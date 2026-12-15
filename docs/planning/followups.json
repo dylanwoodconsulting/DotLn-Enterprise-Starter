@@ -9021,6 +9021,270 @@
           "at": "2026-12-14T08:09:32.577Z"
         }
       ]
+    },
+    {
+      "id": "FUP-dc6998a465b1f388",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d005",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "137cd68b3601184a8d9ecefc1b441e1c8147d53be0b1860c9ac2bcd83b1bc2be",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d005",
+          "title": "WO-049-D005: Return to the WO-049 course page design comparison with the operator. Round 1 is unanswered. Present the side deck and console from docs/evidence/WO-049/design/comparisons.md and…",
+          "summary": "{ \"id\": \"WO-049-D005\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: next\", \"decision\": \"Prepare A, SideDeckLayout, for handoff under the unanswered-pair rule. The operator received Round 1 on 2026-12-14 at 16:07:20 UTC. No pick, delay, decline or closing word was received. Retain both comparisons and remove B, ConsoleLayout.\", \"evidence\": [ \"design/brief.md and design/comparisons.md keep A then B at 2080 × 1460 and 360 × 900, with 3840 × 1620 checks. A gives the field more height and holds the score beside the controls. On narrow screens the final strip gives direct access to every course.\", \"Only B used libs/features/scene/src/lib/layouts/course-layout/console-layout.ts and libs/features/scen",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "settled",
+          "reason": "The operator chose the side deck in Round 1, then chose the playhead below the field in Round 2. See WO-049-D005 and WO-049-D009. Round 3 has its own record in WO-049-D010.",
+          "reopenWhen": "The operator explicitly reopens this design decision.",
+          "targets": [],
+          "at": "2026-12-14T17:10:07.177Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-a84c28e135431f8e",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d007",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "3d45a6cd3eca5396e187dd7f005634c0d2a3004ec3a86679c5586093f285a30b",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d007",
+          "title": "WO-049-D007: Plan a WS-003 battle between two armies. Let a player follow an individual through a glancing contact or injury, see what changes in the way that character acts later and recognize…",
+          "summary": "{ \"id\": \"WO-049-D007\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: next\", \"decision\": \"Carry a visible battle between two opposing armies and progressively richer individual behaviour into WS-003. Treat these as future play requests. Keep this order focused on the courses and deck.\", \"evidence\": [ \"The operator asked to see two armies in action in the future. Ignored intake capture SHA-256 37b6c321401e63d78e5f53a8154705419d6dc25cd91c90649a9ac96df6bb71de.\", \"WS-003 already places Sides and bouts after the core. This order explicitly excludes sides and a battle with a result. A two-army example leaves open whether the eventual model supports more sides.\", \"The operator also wants increasing det",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001): a direction for a later WS-003 order, two opposing sides and individuals whose behaviour deepens, recorded during execution and outside this order's courses and deck. WS-003 plans it as the Sides and bouts layer; this order changes nothing of it.",
+          "reopenWhen": "A planning pass scopes the Sides and bouts layer, or the operator asks for it sooner.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.568Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-264d70be6eb992a0",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d010",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "7a836fca54135ef60aae4b3ac6c7f06fb6cec04c8551bda7cd4397667c5f8ca4",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d010",
+          "title": "WO-049-D010: Resume WO-049 design comparisons from Round 3, shared green versus paths in runner colours. Keep the side deck and the playhead below the field. Carry the remaining rounds separately.",
+          "summary": "{ \"id\": \"WO-049-D010\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: next\", \"decision\": \"The last operator picks keep the side deck and playhead below the field. The third pair changes only path colour. Keep the shared green paths while Round 3 is open.\", \"evidence\": [ \"The third comparison was presented A then B at 2026-12-14 17:01:17 UTC. See design/comparisons.md for Open ground at tick 80, across three widths. The recommendation was B. There has been no pick for Round 3 at this writing.\", \"B used libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.ts and libs/features/scene/src/lib/layouts/course-layout/runner-paths-layout.scss. Only this trial passed the runner colour map",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "settled",
+          "reason": "The operator selected matched paths in Round 3, recorded in WO-049-D010. The fourth pair has its own record in WO-049-D013.",
+          "reopenWhen": "The operator explicitly reopens this design decision.",
+          "targets": [],
+          "at": "2026-12-14T17:36:01.472Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-78a8bfaaac18264c",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d012",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "a8717613562009a236f5eecdd384bab50e99c2e62b9d405662a2128caa6ebe55",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d012",
+          "title": "WO-049-D012: Assess concurrent saves across tabs before promising atomic updates. Track the remaining test and documentation details from WO-049-D012, including arbitrary seed ids in the chip example…",
+          "summary": "{ \"id\": \"WO-049-D012\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: next\", \"decision\": \"Recheck the four briefs on one tree. Fix the twelve distinct criterion failures and record the three narrower observations. The last combined pass will cover the changes since this tree, including the operator’s pick of runner colours.\", \"evidence\": [ \"The four rechecks read 85c0eb479b9c426721da50c83845efb09d562773 against 220a2487acb6271741aee7bc47a426885d3bb6de. All used the default Codex reviewer at selected effort max. The criteria, design, consistency and combined reviewers reported 6, 2, 6 and 6 findings. The last two covered 10 and 9 consumers. Initials match D008.\", \"The reviewers credited 33 of 42 ",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001): read in the store and reproduced with two tabs. A tab whose stored value another tab has changed declines its own write, says that progress is kept for this visit only, and stops saving until it is reloaded, so the other tab's record stands and nothing stored is lost. Keeping both tabs' bests means merging by course, which is a design change to the store and outside the order's criteria. The two smaller details the row names, the chip example's seed ids and the data-access overview's link to the course store, stay with it.",
+          "reopenWhen": "A player loses a best to a second tab, or an order changes the course store or with-persisted-state, or a planning pass allocates it.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.564Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-d93b633a3fb693ca",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d013",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "f9737b12362108e1d1fbc06be7a672b0269f18385142299ef5dd2f9c70643f57",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d013",
+          "title": "WO-049-D013: Resume the WO-049 design rounds on Round 4, arrows versus characters on first visit. Keep the side deck, playhead beneath the field and matched paths. Run these rounds on their own.",
+          "summary": "{ \"id\": \"WO-049-D013\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: next\", \"decision\": \"Keep the matched paths and arrows in RunnerPathsLayout as long as Round 4 stays open. This preserves all three operator picks. The player can already choose characters from Layers.\", \"evidence\": [ \"Round 4 was presented A then B at 2026-12-14 17:32:08 UTC with the same course, tick 50 and three sizes in design/comparisons.md. The recommendation was B. The pending question is the default for a player with no saved choice.\", \"B alone used libs/features/scene/src/lib/layouts/course-layout/characters-layout.ts and libs/features/scene/src/lib/layouts/course-layout/characters-layout.scss. Its computed layer defau",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001): the fourth design round, arrows against characters on a first visit, was presented on 2026-12-14 and has no answer. Criterion 11 is met with the pair recorded as open and the first three picks kept. The page opens with arrows, and a player can choose characters in Layers.",
+          "reopenWhen": "The operator answers the fourth pair or resumes the rounds.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.566Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-61c9f3bb781006a5",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d018",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "7d75bbadd06b48a75e453785a5ad3f42a46fdb52c51c288d632629b03c890c67",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d018",
+          "title": "WO-049-D018: Narrow a roll's seed to its 32-bit state before the first generator step in rolledCourse, as startOf does, and add a case for Number.MAX_SAFE_INTEGER and the seed below it. Seeds below…",
+          "summary": "{ \"id\": \"WO-049-D018\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: verify\", \"decision\": \"Board as a follow-up: for the highest safe seeds a rolled course's ground does not follow the seed's 32-bit state, so two adjacent seeds there open the same course.\", \"evidence\": [ \"In the production build /scene?roll=9007199254740990 and /scene?roll=9007199254740991 opened the same course: house 20.81, the same five start figures and the same canvas at tick 0. Seeds 2147483646 and 2147483647 opened different courses.\", \"rolledCourse in libs/shared/scene-engine/src/lib/roll.ts hands the seed to nextRandom unnarrowed, and nextRandom adds 0x6d2b79f5 before it coerces to 32 bits. Above 2^53 the sum rounds, s",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001), standing as VER-001 routed it: the two highest safe seeds roll one course. Criterion 9 asks that one seed give one course on every visit, which holds, and Roll draws its seeds below 2^31, where each seed has its own ground. The fix changes the engine's roll module and its case, which is no adjacent cleanup at review.",
+          "reopenWhen": "A row or design rule comes to require distinct courses for distinct seeds, or Roll's seed source draws seeds at or above 2^31, or an order next changes roll.ts.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.560Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-c48c2936def3c104",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d019",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "f43677ac00abb890d6a6b0ed5f96188f43bf4366bcbb57cd7dfd1f49d1c6cc46",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d019",
+          "title": "WO-049-D019: Separate the activity counts of the board's failure line with text a screen reader reads, such as a separator inside the message or a space between the items, and assert the line's text…",
+          "summary": "{ \"id\": \"WO-049-D019\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: verify\", \"decision\": \"Board as a follow-up: the board's line on a failed start runs its activity counts together in the page's text, though the screen spaces them.\", \"evidence\": [ \"On Two needles with a wedge, the line's text reads Start 1 13 stalled7 in formation, where the screen shows a space before 7. figure-board.html renders each count as a b element inside a @for block, the rendered page holds no text between them, and figure-board.scss spaces them only with a left margin.\", \"A screen reader reads the text and not the margin. A line with one count, such as 20 blocked, reads correctly. Criterion 10's list of the text for",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001), standing as VER-001 routed it and reproduced: the line of failed starts runs its counts together in the page's text, as in Start 2 18 moving2 arrived, though the screen spaces them. Criterion 10's keyboard and axe rows pass. The review's one bounded edit went to the playhead's focus ring (WO-049-D020).",
+          "reopenWhen": "An accessibility check or the operator meets the run-together text, or criterion 10's successor names the failure line, or an order next changes the figure board.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.563Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-08e1d1fac07e3703",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d022",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "2d6ea9411d07134c5b16d81a7fc412e75826564794061180721d8b5037976157",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d022",
+          "title": "WO-049-D022: Keep the course field's box the same size whether or not the board shows its line of failed starts, by reserving the line's height or laying it over the board, and assert the canvas box…",
+          "summary": "{ \"id\": \"WO-049-D022\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Board as a follow-up: the field is drawn about one percent smaller while the board shows its line of failed starts, and returns when the line leaves. It is judged no failing UI issue at the operator's sizes, and the operator can overrule that.\", \"evidence\": [ \"Dragging Separation weight on Open ground from a figure into the range with none, at 2080 by 1460, the board grows from 121 to 130 px and the canvas goes from 929 to 921 px tall with its top edge 8 px lower. At 3840 by 1620 the board goes from 136 to 146 px and the canvas from 1055 to 1045. The field, the figure and the focused card stay in vi",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001, finding F2): while the board shows its line of failed starts the field is redrawn 8 to 10 px shorter, at both of the operator's sizes. Judged no failing UI issue there: nothing clips, overlaps or leaves the view, and it happens once at each crossing, as WO-047-D015 judged a larger loss of field height. The review's one bounded edit went to the playhead's focus ring (WO-049-D020), and reserving the line's height changes the board at every size, with the five course images to read again.",
+          "reopenWhen": "The operator judges the shift a failing issue, or an order changes the figure board or the course layout, or a planning pass allocates it.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.547Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-3229abd03c691bbb",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d023",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "8fe89709e9254a955cce7ea81d27ed64814d05109f678927dd3dcda5ae6c5d90",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d023",
+          "title": "WO-049-D023: Give the course page a way to start over when its stored value cannot be read: a control beside the notice that clears dotln-angular.scene.courses once the player confirms, with a store…",
+          "summary": "{ \"id\": \"WO-049-D023\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Board as a follow-up: a stored value the page cannot read is never replaced, so progress stays unsaved on every later visit until the player clears the site's storage by hand, and the page offers no way to start over.\", \"evidence\": [ \"With dotln-angular.scene.courses set to malformed JSON, to an unknown version, or to a record whose best figure is text, the course opens on the house's set-up with the words Saved course data could not be read. Progress is available for this visit only. A best earned then is shown and not stored, and the stored value is byte for byte as planted after a commit and afte",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001, finding F3): criterion 8 asks that a stored value the page cannot read be left unread, which holds, and no stored record is lost. A way to start over is new behaviour with a confirmation to design, outside the order's criteria.",
+          "reopenWhen": "A player meets the notice on a second visit, or the stored shape gains a second version, or a planning pass allocates it.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.551Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-0a019278ab53a6d2",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d024",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "2e8aeac65312097f37f2d2fa15acd6c597b414ce45ea32928113300c6ce8b6cf",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d024",
+          "title": "WO-049-D024: In the next coding-standards pass over the scene feature, move the shared button, select and focus rules of the four course stylesheets to one place, make the ladder's entries links with…",
+          "summary": "{ \"id\": \"WO-049-D024\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Board for the next coding-standards pass (WS-001 rule 31) five small departures in files the change adds or touches. None changes what the page does.\", \"evidence\": [ \"The first 24 lines of attempt-transport.scss, course-ladder.scss and figure-board.scss are one block of rules for buttons, selects and focus, and knob-deck.scss carries a near copy.\", \"course-ladder.scss sets text-decoration: none on .course, which is a button. Each ladder entry is a button inside a nav, with aria-current and div children, and it changes the address: a link is the element for that.\", \"scene-canvas.ts writes its tabinde",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001, finding F4): five small departures from the repository's standards that change nothing the page does. WS-001 rule 31 gives such findings to a coding-standards pass, and making the ladder's entries links means reading every course image again.",
+          "reopenWhen": "The next coding-standards pass over libs/features/scene opens.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.554Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-363c927996ce1290",
+      "key": "decision:docs/evidence/WO-049/decisions.md#wo-049-d025",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "f4f36d78f2bc7a095a782225df8f891977bef50e26fe844d6897ee3b53f576d5",
+          "ref": "docs/evidence/WO-049/decisions.md#wo-049-d025",
+          "title": "WO-049-D025: At the next planning pass, record the target gate's uncached time by command at the released ladder, with the course page's share of the unit and browser suites, set a ceiling or a split…",
+          "summary": "{ \"id\": \"WO-049-D025\", \"date\": \"2026-12-14\", \"dispatch\": \"resume: final review\", \"decision\": \"Judge the planning receipt's three known issues on this order at final review. The runner's failure path holds and its condition did not occur. The gate-time condition occurred as worded and is boarded for the next planning pass, with this review's measured rows. The base is recorded as the receipt asked; the cost table has no row for this order because no phase of it ran the command that makes one.\", \"evidence\": [ \"Receipt docs/planning/refutations/2026-12-14-planning-b632d2abc45ffbff-033.json names three known issues on WO-049, on criteria 5, 12 and 1, each with the condition that reopens it.\", \"C",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "WO-049 final review (FINAL-001): the planning receipt's gate-time condition occurred as worded. The order sets no ceiling and no criterion asks for one. The uncached time and a ceiling are a planning pass's to record, and WO-049-D025 holds this review's gate rows as a first measure.",
+          "reopenWhen": "The next planning pass opens, or an order adds a seventh course.",
+          "targets": [],
+          "at": "2026-12-15T00:27:38.556Z"
+        }
+      ]
     }
   ]
 }

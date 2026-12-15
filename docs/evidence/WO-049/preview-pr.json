@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "workOrder": "WO-049",
+  "repository": "DylanBWood/DotLn-Angular",
+  "number": 24,
+  "url": "https://github.com/DylanBWood/DotLn-Angular/pull/24",
+  "baseBranch": "main",
+  "headBranch": "feat/scene-a-figure-to-beat",
+  "draft": {
+    "publication": "draft",
+    "publisher": {
+      "command": "node scripts/worktree.mjs publish WO-049 --target-worktree --draft --branch feat/scene-a-figure-to-beat --title \":sparkles: Open the scene on courses with a figure to beat, a deck of knobs that answers while it is dragged, a best to race and courses rolled from a seed\" --body-file docs/evidence/WO-049/draft-body.md",
+      "session": "the verifying Claude Code session, from the launchpad root at 21:26 UTC on 2026-12-14, after verification-result pass (VerificationCompleted for VER-001 recorded at 2026-12-14T21:26:00.419Z)",
+      "output": "Pushed draft feat/scene-a-figure-to-beat at 8072f0c5ac9ea10137bf07ac0b939161b06bea61 and opened draft pull request #24 on github.com/DylanBWood/DotLn-Angular; HEAD and the index are unchanged.",
+      "attempts": "one: the helper ran in the briefing's spelling, with no cd prefix, pipe or redirect, and was not refused",
+      "bodyChecks": "before publishing, the body was read against the launchpad's GitHub body profile (no soft-wrapped prose, no relative link), the launchpad identifier pattern and the local-terms list; each found nothing"
+    },
+    "readBack": {
+      "command": "gh pr view 24 --repo DylanBWood/DotLn-Angular --json number,url,isDraft,state,headRefName,baseRefName,headRefOid,title",
+      "observedAt": "2026-12-14T21:26Z",
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+      "title": ":sparkles: Open the scene on courses with a figure to beat, a deck of knobs that answers while it is dragged, a best to race and courses rolled from a seed"
+    },
+    "headSha": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+    "parent": "220a2487acb6271741aee7bc47a426885d3bb6de",
+    "tree": "b0db18397e213377c928d39121da9264101ff111",
+    "titleAsPublished": ":sparkles: Open the scene on courses with a figure to beat, a deck of knobs that answers while it is dragged, a best to race and courses rolled from a seed",
+    "body": "docs/evidence/WO-049/draft-body.md",
+    "verification": {
+      "id": "VER-001",
+      "path": "docs/verifications/WO-049/VER-001.md",
+      "verdict": "pass",
+      "treeHash": "b0db18397e213377c928d39121da9264101ff111"
+    },
+    "targetGate": "target-gate:dfe76e8e-ff6b-4b80-83dc-a6b8143ef828"
+  },
+  "finalReview": {
+    "readBack": {
+      "command": "gh pr view 24 --repo DylanBWood/DotLn-Angular --json number,state,isDraft,headRefOid,mergeable,mergeStateStatus,title,updatedAt,reviews,comments,statusCheckRollup",
+      "observedAt": "2026-12-15T00:29:19Z",
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "updatedAt": "2026-12-14T21:26:37Z",
+      "reviews": 0,
+      "comments": 0,
+      "reviewThreads": 0,
+      "titleEvents": 1,
+      "titleUnchanged": true
+    },
+    "workflowRuns": [
+      {
+        "workflow": "CI",
+        "runId": 49396921060,
+        "event": "pull_request",
+        "headSha": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "checks",
+            "conclusion": "success"
+          },
+          {
+            "name": "visual",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "workflow": "Pull request title",
+        "runId": 49396921143,
+        "event": "pull_request",
+        "headSha": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "title",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "note": "Read before the final publish. These runs judge the verified tree b0db18397e213377c928d39121da9264101ff111 at the draft's head; the final publish replaces that head with the reviewed commits, and the forge's runs on the new head judge the reviewed tree.",
+    "reviewedTree": "e09475168b3cad7e4fbd120f97e9ce982229412b",
+    "targetGate": "target-gate:b43debf2-bda0-4b98-aa65-7df1ceca7eed"
+  },
+  "ready": {
+    "publication": "ready",
+    "publisher": {
+      "command": "node scripts/worktree.mjs publish WO-049 --target-worktree --branch feat/scene-a-figure-to-beat --title \":sparkles: Open the soldier scene on courses with a figure to beat and a deck that answers while it is dragged\" --body-file docs/final-reviews/WO-049/TARGET-PR.md",
+      "session": "the reviewing Claude Code session, from the launchpad root at 00:50 UTC on 2026-12-15, after final-review-result pass (FinalReviewCompleted for FINAL-001 recorded at 2026-12-15T00:45:31.736Z) and target-records (TargetRecordsCommitted recorded at 2026-12-15T00:46:40.078Z)",
+      "output": "Pushed feat/scene-a-figure-to-beat at d28aa0bb296c31a7b7750c5e0b36be5a5195d547 over draft 8072f0c5ac9ea10137bf07ac0b939161b06bea61 and marked pull request #24 on github.com/DylanBWood/DotLn-Angular ready.",
+      "attempts": "one: the helper ran in the briefing's spelling, with no cd prefix, pipe or redirect, and was not refused",
+      "bodyChecks": "before publishing, the kit's outward lint passed the title, the stored body, the release notes and the five commit messages as a target's artifacts, with no finding and no review item"
+    },
+    "readBack": {
+      "command": "gh pr view 24 --repo DylanBWood/DotLn-Angular --json state,isDraft,headRefOid,mergeable,mergeStateStatus,updatedAt,title,comments,reviews,commits,changedFiles,additions,deletions,statusCheckRollup,reviewDecision",
+      "observedAt": "2026-12-15T01:13:30Z",
+      "state": "OPEN",
+      "isDraft": false,
+      "headRefOid": "d28aa0bb296c31a7b7750c5e0b36be5a5195d547",
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "updatedAt": "2026-12-15T00:50:22Z",
+      "reviews": 0,
+      "comments": 0,
+      "commits": 6,
+      "changedFiles": 102,
+      "additions": 16194,
+      "deletions": 75,
+      "reviewDecision": "",
+      "reviewComments": 0,
+      "reviewCommentsCommand": "gh api repos/DylanBWood/DotLn-Angular/pulls/24/comments --jq length",
+      "checks": [
+        {
+          "name": "checks",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "title",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "visual",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    "headSha": "d28aa0bb296c31a7b7750c5e0b36be5a5195d547",
+    "reviewedCommit": "e53eebb5309a10a738079c5178d81daf0269d191",
+    "reviewedTree": "e09475168b3cad7e4fbd120f97e9ce982229412b",
+    "recordsCommit": "d28aa0bb296c31a7b7750c5e0b36be5a5195d547",
+    "recordsTree": "79c5fe7cad8d8243658d7cb04930c388a5e927bb",
+    "replacedDraftHead": "8072f0c5ac9ea10137bf07ac0b939161b06bea61",
+    "parent": "220a2487acb6271741aee7bc47a426885d3bb6de",
+    "titleAsPublished": ":sparkles: Open the soldier scene on courses with a figure to beat and a deck that answers while it is dragged",
+    "body": "docs/final-reviews/WO-049/TARGET-PR.md",
+    "finalReview": {
+      "id": "FINAL-001",
+      "path": "dotln-angular@d28aa0bb296c31a7b7750c5e0b36be5a5195d547:docs/dotln/final-reviews/WO-049/FINAL-001.md",
+      "verdict": "pass"
+    },
+    "targetGate": "target-gate:b43debf2-bda0-4b98-aa65-7df1ceca7eed",
+    "workflowRuns": [
+      {
+        "workflow": "CI",
+        "runId": 49432782553,
+        "event": "pull_request",
+        "headSha": "d28aa0bb296c31a7b7750c5e0b36be5a5195d547",
+        "conclusion": "success",
+        "createdAt": "2026-12-15T00:50:24Z",
+        "updatedAt": "2026-12-15T01:13:07Z",
+        "jobs": [
+          {
+            "name": "checks",
+            "conclusion": "success",
+            "startedAt": "2026-12-15T00:50:26Z",
+            "completedAt": "2026-12-15T01:13:06Z"
+          },
+          {
+            "name": "visual",
+            "conclusion": "success",
+            "startedAt": "2026-12-15T00:50:28Z",
+            "completedAt": "2026-12-15T00:54:52Z"
+          }
+        ]
+      },
+      {
+        "workflow": "Pull request title",
+        "runId": 49432785698,
+        "event": "pull_request",
+        "headSha": "d28aa0bb296c31a7b7750c5e0b36be5a5195d547",
+        "conclusion": "success",
+        "createdAt": "2026-12-15T00:50:25Z",
+        "updatedAt": "2026-12-15T00:50:35Z",
+        "jobs": [
+          {
+            "name": "title",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+ "rows": [
+  {
+   "step": "chip: before",
+   "pressed": [
+    "1"
+   ],
+   "tick": "Tick 669",
+   "end": "End 11.15 s · tick 669",
+   "play": "Play",
+   "figure": "12.89",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "label": "Runner paths for start 1, tick 669",
+   "canvas": "8246eb6f6683"
+  },
+  {
+   "step": "chip: playhead to the start and back to the end",
+   "home": "Tick 0",
+   "pressed": [
+    "1"
+   ],
+   "tick": "Tick 669",
+   "end": "End 11.15 s · tick 669",
+   "play": "Play",
+   "figure": "12.89",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "label": "Runner paths for start 1, tick 669",
+   "canvas": "3a205879a654"
+  },
+  {
+   "step": "chip: 150 ms after choosing the second start",
+   "pressed": [
+    "2"
+   ],
+   "tick": "Tick 669",
+   "end": "End 9.97 s · tick 598",
+   "play": "Play",
+   "figure": "12.89",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "label": "Runner paths for start 2, tick 669"
+  },
+  {
+   "step": "chip: second start at rest",
+   "pressed": [
+    "2"
+   ],
+   "tick": "Tick 669",
+   "end": "End 9.97 s · tick 598",
+   "play": "Play",
+   "figure": "12.89",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "label": "Runner paths for start 2, tick 669",
+   "canvas": "1908548825d2"
+  },
+  {
+   "step": "chip: first start again",
+   "pressed": [
+    "1"
+   ],
+   "tick": "Tick 669",
+   "end": "End 11.15 s · tick 669",
+   "play": "Play",
+   "figure": "12.89",
+   "chips": [
+    "Start 112.15",
+    "Start 29.97",
+    "Start 314.72",
+    "Start 412.55",
+    "Start 515.07"
+   ],
+   "label": "Runner paths for start 1, tick 669",
+   "canvas": "439a662132a4"
+  },
+  {
+   "step": "edit while playing",
+   "playing": {
+    "tick": "Tick 42",
+    "play": "Pause",
+    "figure": "12.89"
+   },
+   "held": {
+    "tick": "Tick 43",
+    "play": "Play",
+    "figure": "9.07",
+    "knob": "3.15",
+    "canvas": "7c541e026239"
+   },
+   "heldLater": {
+    "tick": "Tick 43",
+    "play": "Play",
+    "figure": "9.07"
+   },
+   "released": {
+    "tick": "Tick 43",
+    "play": "Play",
+    "figure": "9.07",
+    "canvas": "7c541e026239"
+   }
+  },
+  {
+   "step": "problems",
+   "problems": []
+  }
+ ],
+ "problems": []
+}

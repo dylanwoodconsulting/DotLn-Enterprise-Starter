@@ -471,3 +471,32 @@ prompt, tells the parent when it is stale and names the refresh command before
 the prompt is used; or `plan check`, asked before a receipt exists, names it.
 Route used: the refreshed table was discarded, the committed one stands until
 the next pass refreshes it, and the pass document records the miss.
+
+## 2026-12-15 — WO-049 — the records step moves an order's records out of the instance and says nothing of the links it leaves pointing at them
+
+```json
+{ "kit": "v1.14.0", "stopsNextOrder": false, "answered": null }
+```
+
+For a target order whose registration files its records in the target,
+`target-records` commits the order's decisions, verification and final review
+there and removes them from the instance. Its closing line names the indexes
+to refresh and the removals to commit: `Run npm run meta and npm run plan --
+followups --sync to refresh moved-decision indexes, then commit the instance's
+control segment, indexes and record removals before publishing both branches.`
+The generated pages follow from those commands. The hand-written ones do not.
+The order's remaining evidence, the standing documents the order changed and
+the stored body of the records pull request still linked the removed files,
+and `node scripts/docs-check.mjs` then reported each as `missing file` under
+the docs-links stop: nineteen lines for this order. The move map in
+`docs/control/document-moves.json` resolves a path moved inside the repository
+and has no form for one filed in a target, although the decisions index
+already prints such a record's place.
+
+Expected: the step's closing line names the links it left, or the document
+check resolves a link to a record that the control log says was filed in a
+target. Route used: the reviewer ran the document check after the step,
+rewrote the links in the standing documents and the pull-request body to the
+filed copies at the records commit, and declared the nine links the order's
+evidence keeps as historical exceptions in `docs/control/doc-baseline.json`
+by hand, as the reviews of two earlier target orders had.
