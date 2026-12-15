@@ -1,0 +1,171 @@
+{
+ "at": "2026-12-15T15:20:04.950Z",
+ "editsFoundInTheCatalogs": 19,
+ "studiesWithAnEdit": [
+  "command-message",
+  "content-based-router",
+  "control-bus",
+  "correlation-identifier",
+  "message-expiration",
+  "message-store",
+  "recipient-list"
+ ],
+ "studiesWithADifference": [
+  "command-message",
+  "content-based-router",
+  "control-bus",
+  "correlation-identifier",
+  "message-expiration",
+  "message-store",
+  "recipient-list"
+ ],
+ "tally": {
+  "views": 153,
+  "frames": 1719,
+  "labels": 43650
+ },
+ "perSize": {
+  "360x900": {
+   "views": 51,
+   "frames": 573,
+   "labels": 14550,
+   "differing": 56
+  },
+  "1440x900": {
+   "views": 51,
+   "frames": 573,
+   "labels": 14550,
+   "differing": 56
+  },
+  "2080x1460": {
+   "views": 51,
+   "frames": 573,
+   "labels": 14550,
+   "differing": 56
+  }
+ },
+ "pageErrors": [],
+ "distinctDifferences": 258,
+ "explained": {
+  "markup": 678,
+  "styles": 231,
+  "boxes": 231
+ },
+ "unexplained": [],
+ "edits": [
+  {
+   "slug": "command-message",
+   "key": "command-message.model.example.steps.6.states.store",
+   "before": "For 7: {{results}} result",
+   "after": "has {{results}} for command 7"
+  },
+  {
+   "slug": "command-message",
+   "key": "command-message.model.example.steps.7.states.store",
+   "before": "For 7: {{results}} results",
+   "after": "has {{results}} for command 7"
+  },
+  {
+   "slug": "content-based-router",
+   "key": "content-based-router.model.flow.states.0.verifier",
+   "before": "To file: {{remaining}} findings",
+   "after": "must file {{remaining}} findings"
+  },
+  {
+   "slug": "content-based-router",
+   "key": "content-based-router.model.flow.states.1.verifier",
+   "before": "To file: {{remaining}}",
+   "after": "must file {{remaining}}"
+  },
+  {
+   "slug": "content-based-router",
+   "key": "content-based-router.model.flow.states.3.verifier",
+   "before": "To file: {{remaining}}",
+   "after": "must file {{remaining}}"
+  },
+  {
+   "slug": "content-based-router",
+   "key": "content-based-router.model.flow.states.5.verifier",
+   "before": "To file: {{remaining}}",
+   "after": "must file {{remaining}}"
+  },
+  {
+   "slug": "content-based-router",
+   "key": "content-based-router.model.flow.states.7.verifier",
+   "before": "To file: {{remaining}}",
+   "after": "must file {{remaining}}"
+  },
+  {
+   "slug": "control-bus",
+   "key": "control-bus.model.example.steps.0.states.queue",
+   "before": "Records: {{count}}",
+   "after": "holds {{count}} record"
+  },
+  {
+   "slug": "control-bus",
+   "key": "control-bus.model.example.steps.2.states.queue",
+   "before": "Records: {{count}}",
+   "after": "holds {{count}} record"
+  },
+  {
+   "slug": "control-bus",
+   "key": "control-bus.model.example.steps.9.states.queue",
+   "before": "Records: {{count}}",
+   "after": "holds {{count}} records"
+  },
+  {
+   "slug": "correlation-identifier",
+   "key": "correlation-identifier.model.flow.states.0.kernel",
+   "before": "To send: {{pending}}",
+   "after": "has {{pending}} left"
+  },
+  {
+   "slug": "correlation-identifier",
+   "key": "correlation-identifier.model.flow.states.1.kernel",
+   "before": "To send: {{pending}}",
+   "after": "has {{pending}} left"
+  },
+  {
+   "slug": "correlation-identifier",
+   "key": "correlation-identifier.model.flow.states.2.kernel",
+   "before": "To send: {{pending}}",
+   "after": "has {{pending}} left"
+  },
+  {
+   "slug": "message-expiration",
+   "key": "message-expiration.model.flow.states.0.operator",
+   "before": "To send: {{requests}} requests",
+   "after": "has {{requests}} requests left"
+  },
+  {
+   "slug": "message-store",
+   "key": "message-store.model.example.steps.0.states.log",
+   "before": "Entries: {{count}}",
+   "after": "has {{count}} row"
+  },
+  {
+   "slug": "message-store",
+   "key": "message-store.model.example.steps.1.states.log",
+   "before": "Entries: {{count}}",
+   "after": "has {{count}} rows"
+  },
+  {
+   "slug": "recipient-list",
+   "key": "recipient-list.model.flow.states.3.record",
+   "before": "Entries: {{entries}}",
+   "after": "has {{entries}} entry"
+  },
+  {
+   "slug": "recipient-list",
+   "key": "recipient-list.model.flow.states.5.record",
+   "before": "Entries: {{entries}}",
+   "after": "has {{entries}} entries"
+  },
+  {
+   "slug": "recipient-list",
+   "key": "recipient-list.model.flow.states.8.record",
+   "before": "Entries: {{entries}}",
+   "after": "has {{entries}} entries"
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "command-message",
+    "key": "example.steps.6.states.store",
+    "before": "For 7: {{results}} result",
+    "after": "has {{results}} for command 7",
+    "node": "Event store",
+    "count": 1,
+    "steps": [
+      7
+    ],
+    "acrossBefore": [
+      "For 7: 1",
+      "result"
+    ],
+    "acrossAfter": [
+      "has 1 for",
+      "command 7"
+    ]
+  },
+  {
+    "slug": "command-message",
+    "key": "example.steps.7.states.store",
+    "before": "For 7: {{results}} results",
+    "after": "has {{results}} for command 7",
+    "node": "Event store",
+    "count": 2,
+    "steps": [
+      8
+    ],
+    "acrossBefore": [
+      "For 7: 2",
+      "results"
+    ],
+    "acrossAfter": [
+      "has 2 for",
+      "command 7"
+    ]
+  },
+  {
+    "slug": "content-based-router",
+    "key": "flow.states.0.verifier",
+    "before": "To file: {{remaining}} findings",
+    "after": "must file {{remaining}} findings",
+    "node": "Verifier",
+    "count": 5,
+    "steps": [
+      0
+    ],
+    "acrossBefore": [
+      "To file: 5",
+      "findings"
+    ],
+    "acrossAfter": [
+      "must file 5",
+      "findings"
+    ]
+  },
+  {
+    "slug": "content-based-router",
+    "key": "flow.states.1.verifier",
+    "before": "To file: {{remaining}}",
+    "after": "must file {{remaining}}",
+    "node": "Verifier",
+    "count": 4,
+    "steps": [
+      1,
+      2
+    ]
+  },
+  {
+    "slug": "content-based-router",
+    "key": "flow.states.3.verifier",
+    "before": "To file: {{remaining}}",
+    "after": "must file {{remaining}}",
+    "node": "Verifier",
+    "count": 3,
+    "steps": [
+      3,
+      4
+    ]
+  },
+  {
+    "slug": "content-based-router",
+    "key": "flow.states.5.verifier",
+    "before": "To file: {{remaining}}",
+    "after": "must file {{remaining}}",
+    "node": "Verifier",
+    "count": 2,
+    "steps": [
+      5,
+      6
+    ]
+  },
+  {
+    "slug": "content-based-router",
+    "key": "flow.states.7.verifier",
+    "before": "To file: {{remaining}}",
+    "after": "must file {{remaining}}",
+    "node": "Verifier",
+    "count": 1,
+    "steps": [
+      7,
+      8
+    ]
+  },
+  {
+    "slug": "control-bus",
+    "key": "example.steps.0.states.queue",
+    "before": "Records: {{count}}",
+    "after": "holds {{count}} record",
+    "node": "Work queue",
+    "count": 1,
+    "steps": [
+      1
+    ]
+  },
+  {
+    "slug": "control-bus",
+    "key": "example.steps.2.states.queue",
+    "before": "Records: {{count}}",
+    "after": "holds {{count}} record",
+    "node": "Work queue",
+    "count": 1,
+    "steps": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "slug": "control-bus",
+    "key": "example.steps.9.states.queue",
+    "before": "Records: {{count}}",
+    "after": "holds {{count}} records",
+    "node": "Work queue",
+    "count": 2,
+    "steps": [
+      10,
+      11,
+      12
+    ]
+  },
+  {
+    "slug": "correlation-identifier",
+    "key": "flow.states.0.kernel",
+    "before": "To send: {{pending}}",
+    "after": "has {{pending}} left",
+    "node": "Kernel",
+    "count": 3,
+    "steps": [
+      0
+    ]
+  },
+  {
+    "slug": "correlation-identifier",
+    "key": "flow.states.1.kernel",
+    "before": "To send: {{pending}}",
+    "after": "has {{pending}} left",
+    "node": "Kernel",
+    "count": 2,
+    "steps": [
+      1
+    ]
+  },
+  {
+    "slug": "correlation-identifier",
+    "key": "flow.states.2.kernel",
+    "before": "To send: {{pending}}",
+    "after": "has {{pending}} left",
+    "node": "Kernel",
+    "count": 1,
+    "steps": [
+      2
+    ]
+  },
+  {
+    "slug": "message-expiration",
+    "key": "flow.states.0.operator",
+    "before": "To send: {{requests}} requests",
+    "after": "has {{requests}} requests left",
+    "node": "Operator",
+    "count": 3,
+    "steps": [
+      0
+    ],
+    "acrossBefore": [
+      "To send: 3",
+      "requests"
+    ],
+    "acrossAfter": [
+      "has 3 requests",
+      "left"
+    ]
+  },
+  {
+    "slug": "message-store",
+    "key": "example.steps.0.states.log",
+    "before": "Entries: {{count}}",
+    "after": "has {{count}} row",
+    "node": "Control log",
+    "count": 1,
+    "steps": [
+      1
+    ]
+  },
+  {
+    "slug": "message-store",
+    "key": "example.steps.1.states.log",
+    "before": "Entries: {{count}}",
+    "after": "has {{count}} rows",
+    "node": "Control log",
+    "count": 2,
+    "steps": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "slug": "recipient-list",
+    "key": "flow.states.3.record",
+    "before": "Entries: {{entries}}",
+    "after": "has {{entries}} entry",
+    "node": "Close record",
+    "count": 1,
+    "steps": [
+      3,
+      4
+    ]
+  },
+  {
+    "slug": "recipient-list",
+    "key": "flow.states.5.record",
+    "before": "Entries: {{entries}}",
+    "after": "has {{entries}} entries",
+    "node": "Close record",
+    "count": 2,
+    "steps": [
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "slug": "recipient-list",
+    "key": "flow.states.8.record",
+    "before": "Entries: {{entries}}",
+    "after": "has {{entries}} entries",
+    "node": "Close record",
+    "count": 3,
+    "steps": [
+      8
+    ]
+  }
+]

@@ -9285,6 +9285,126 @@
           "at": "2026-12-15T00:27:38.556Z"
         }
       ]
+    },
+    {
+      "id": "FUP-003fcfa99f4792fb",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d010",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "54ee06c9bf015c56708897fa0e7e6080e30efe1254d5250660a9dd9d96444814",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d010",
+          "title": "WO-040-D010: In apps/dotln/public/i18n/studyEip/en.json and its testing copy, let three states name what they count: Message Store's log as entries at every step, Correlation Identifier's kernel as…",
+          "summary": "{ \"id\": \"WO-040-D010\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Accept the nineteen reworded states and board three of them for the next edit of the messaging messages. Each one reads as English after its node's name, which is what the order asks. Three say less than the words around them, or use another word for the same thing.\", \"evidence\": [ \"Message Store's log says \\\"has 2 rows\\\" at steps 2 to 5. The note at step 3 says \\\"only the log's entries remain\\\", and the log itself says \\\"down: 3 lost; 2 entries\\\" at step 6 and \\\"up; 3 entries\\\" after that. Before this order all of them said entries.\", \"Command Message's event store says \\\"has 2 for command 7\\\" where it s",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-83b4f4a930aa1971",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d011",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "ffd6584a1dfaa799378e2600ec35f733b8653829dd47f29be2112365790307d6",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d011",
+          "title": "WO-040-D011: Rename the fifteen placeholders, and the first half of each pair, for what they hold in studyAifg/en.json, its testing copy and the seven presentations. The sentence that holds…",
+          "summary": "{ \"id\": \"WO-040-D011\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Judge criterion 2's count of numbered placeholders met as the order defines it, and board fifteen placeholders in seven second-batch studies that still end in a 2. The order names its two, the valueN pair in movement-in-the-third-dimension, and its audit looks for that form alone. Both are gone. The fifteen are as they were on main, and the first batch has none.\", \"evidence\": [ \"The verifier's own audit (ver-001/signature-audit.mjs) lists every placeholder with a digit in its name in studyAifg/en.json: 17 at the base and 15 in the candidate, all in the second batch. shape-audit.mjs counts names that match",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-b7112cc8c1d3ee6f",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d012",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "cf4cbe35a93169cf99aac88876347e1ced38d6823b7b00ccbd23223d467983a9",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d012",
+          "title": "WO-040-D012: When the next standards pass reads the movement studies, use motionPoints and zonePoints in equilibrium-fallback, priority-steering, pursue and wander, key the five joined names by id,…",
+          "summary": "{ \"id\": \"WO-040-D012\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Leave the same kinds of residue outside this order's named places for the next standards pass. The order names three formation presentations, nine name keys and four number trims, and all of those are done. The neighbours below behave as they do on main.\", \"evidence\": [ \"Four first-batch presentations still collect their drawing's points by hand: equilibrium-fallback.presentation.ts line 434, priority-steering line 452, pursue line 360 and wander line 413. Pursue's is motionPoints and zonePoints written out. The other three also add each arrow's start.\", \"Five name keys still join a word and an id without",
+          "missing": false
+        },
+        {
+          "hash": "2c0d621effcc0b5e1c92c6fe1f1910d3580afd34dcc58192c8e6c3bd58ddd724",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d012",
+          "title": "WO-040-D012: When the next standards pass reads the movement studies, use motionPoints and zonePoints in equilibrium-fallback, priority-steering, pursue and wander, key the five joined names by id,…",
+          "summary": "{ \"id\": \"WO-040-D012\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Leave the same kinds of residue outside this order's named places for the next standards pass. The order names three formation presentations, nine name keys and four number trims, and all of those are done. The places below behave as they do on main.\", \"evidence\": [ \"Four first-batch presentations still collect their drawing's points by hand: equilibrium-fallback.presentation.ts line 434, priority-steering line 452, pursue line 360 and wander line 413. Pursue's is motionPoints and zonePoints written out. The other three also add each arrow's start.\", \"Five name keys still join a word and an id without a c",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-153fac3b8b554662",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d013",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "fcf315efbc660f498d4fd80d4a3b168496c8ccc08ff61979413c4e7cd90f9135",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d013",
+          "title": "WO-040-D013: Before the records are filed with the target, correct the four reasons in docs/evidence/WO-040/README.md or point its table to this decision. The right ones are the two inward speeds in…",
+          "summary": "{ \"id\": \"WO-040-D013\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Take the evidence README's 28 judgments on the longer functions as right and four of its reasons as wrong. The verifier read all 28 functions. Each does one job. The reasons below describe something the function does not do.\", \"evidence\": [ \"separation · compareRuns: the README credits a zero-weight run. The function compares two inward starting speeds under the same rule, example.inwardSpeed and example.fastInwardSpeed.\", \"pursue · comparison: the README says the traces share a target and show a difference in travel. They show how far each forecast misses, for a Reed who keeps straight and for one who re",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "settled",
+          "reason": "WO-040-D016 records the four corrections above the evidence table after checking the source of each comparison and the worked example. All 28 judgments still match the audit.",
+          "reopenWhen": "One of the four functions changes or the audit loses a judgment.",
+          "targets": [],
+          "at": "2026-12-15T17:20:22.187Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-fe6f5fe443ff76c6",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d014",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "af24a61a44baffd2b714f0f12b5f2948e9a01aa6ad881892faf37c90a3f76b68",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d014",
+          "title": "WO-040-D014: Give libs/features/tools/src/lib/wrappers/chart-label-size.ts a small spec: mount a drawing with a stubbed matchMedia, destroy it and expect removeEventListener with the function that…",
+          "summary": "{ \"id\": \"WO-040-D014\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Board one missing test for the new ChartLabelSize wrapper. It removes its resize listener when the drawing goes, and no test would notice if it stopped.\", \"evidence\": [ \"The verifier planted four defects in the label size, one at a time (ver-001/mutate-label-size.json). The component test fails when the drawing ignores the measured size. The browser test fails when the size is not read again after a resize, and when the stylesheet paints a size it does not declare. With the line that removes the listener taken out, all 1,369 Tools tests and all 16 movement-labels cases pass.\", \"The wrapper does remove it ",
+          "missing": false
+        },
+        {
+          "hash": "b7bf882f4cfa2c40a81cba399400f17beacf30fabebc1b3f0cfc3e35fdafd04a",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d014",
+          "title": "WO-040-D014: Give libs/features/tools/src/lib/wrappers/chart-label-size.ts a small spec: mount a drawing with a stubbed matchMedia, destroy it and expect removeEventListener with the function that…",
+          "summary": "{ \"id\": \"WO-040-D014\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Board one missing test for the new ChartLabelSize wrapper. It removes its resize listener when the drawing goes, and no test would notice if it stopped.\", \"evidence\": [ \"The verifier planted four defects in the label size, one at a time (ver-001/mutate-label-size.json). The component test fails when the drawing ignores the measured size. The browser test fails when the size is not read again after a resize, and when the stylesheet paints a size it does not declare. With the line that removes the listener taken out, all 1,369 Tools tests and all 16 movement-labels cases pass.\", \"The wrapper does remove it ",
+          "missing": false
+        },
+        {
+          "hash": "a1b98de307f40632cc82245c80407a88bc080ae5fbd139b04e1085ae1f6bd0e7",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d014",
+          "title": "WO-040-D014: Give libs/features/tools/src/lib/wrappers/chart-label-size.ts a small spec: mount a drawing with a stubbed matchMedia, destroy it and expect removeEventListener with the function that…",
+          "summary": "{ \"id\": \"WO-040-D014\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Board one missing test for the new ChartLabelSize wrapper. It removes its resize listener when the drawing goes, and no test would notice if it stopped.\", \"evidence\": [ \"The verifier planted four defects in the label size, one at a time (ver-001/mutate-label-size.json). The component test fails when the drawing ignores the measured size. The browser test fails when the size is not read again after a resize, and when the stylesheet paints a size it does not declare. With the line that removes the listener taken out, all 1,369 Tools tests and all 16 movement-labels cases pass.\", \"The wrapper does remove it ",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-3c149697b26889e7",
+      "key": "decision:docs/evidence/WO-040/decisions.md#wo-040-d015",
+      "kind": "decision",
+      "revisions": [
+        {
+          "hash": "1f9233353d39781c1bd884308b62ca85c72951c1f79d0a89fa31ebe4eee59150",
+          "ref": "docs/evidence/WO-040/decisions.md#wo-040-d015",
+          "title": "WO-040-D015: Let the flow drawing's gap between columns leave room for the channel's name as well as for its messages, and check the flow studies' drawings for what else moves. In inputs.scss, put…",
+          "summary": "{ \"id\": \"WO-040-D015\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Board two tight spots the walkthrough showed. Both are on main exactly as they are here and this order changes neither, so they do not fail it, although both can be seen at the operator's full size. The operator can overrule this.\", \"evidence\": [ \"Measured in both builds at five sizes (ver-001/tight-spots.json), with every number the same on main.\", \"Content-Based Router's channel name, findings, fills the gap between the Verifier and the Finding router. It has 0.9 pixels on each side from 1440 up and 0.6 at 768. It can be read and overlaps nothing, but it touches both borders (walkthrough/ver-001/content",
+          "missing": false
+        }
+      ],
+      "dispositions": []
     }
   ]
 }

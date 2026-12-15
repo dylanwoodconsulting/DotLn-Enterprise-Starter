@@ -1,0 +1,32 @@
+{
+ "drawnAt": "2026-12-15T17:06:27.511Z",
+ "source": "node:crypto randomInt",
+ "batchAddedIn": "2026-11-05 529fc67",
+ "batch": [
+  "actuator.presentation.ts",
+  "blending-versus-arbitration.presentation.ts",
+  "collision-avoidance.presentation.ts",
+  "coordinated-movement.presentation.ts",
+  "corner-trap.presentation.ts",
+  "flee.presentation.ts",
+  "iterative-targeting.presentation.ts",
+  "jump-points.presentation.ts",
+  "kinematic-arrive.presentation.ts",
+  "kinematic-wander.presentation.ts",
+  "motor-control.presentation.ts",
+  "movement-in-the-third-dimension.presentation.ts",
+  "obstacle-and-wall-avoidance.presentation.ts",
+  "projectile-trajectory.presentation.ts",
+  "satisfaction-radius.presentation.ts",
+  "steering-behaviors.presentation.ts",
+  "steering-output.presentation.ts",
+  "the-firing-solution.presentation.ts",
+  "two-and-a-half-dimensions.presentation.ts",
+  "variable-matching.presentation.ts"
+ ],
+ "picked": [
+  "actuator.presentation.ts",
+  "coordinated-movement.presentation.ts",
+  "iterative-targeting.presentation.ts"
+ ]
+}

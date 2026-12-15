@@ -1,0 +1,34 @@
+{
+ "comparedAt": "2026-12-15T15:20:11.056Z",
+ "studies": 40,
+ "sizes": [
+  "360x900",
+  "1440x900"
+ ],
+ "tally": {
+  "views": 80,
+  "frames": 450,
+  "labels": 8858
+ },
+ "perSize": {
+  "360x900": {
+   "views": 40,
+   "frames": 225,
+   "labels": 4429,
+   "differing": 0
+  },
+  "1440x900": {
+   "views": 40,
+   "frames": 225,
+   "labels": 4429,
+   "differing": 0
+  }
+ },
+ "differingFrames": {
+  "markup": 0,
+  "styles": 0,
+  "boxes": 0
+ },
+ "pageErrors": [],
+ "differences": []
+}

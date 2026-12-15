@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "phase-result-v1",
+  "kind": "implementation",
+  "workOrderId": "WO-040",
+  "id": "handoff-1",
+  "verdict": "ready",
+  "subject": {
+    "tree": "6df2ea45f62f3c9ac976251e2b3fedfa7b90e8ce",
+    "codeIdentity": "4d258eb419970f49bfd2f1c4799abea06df9d76686577b7e137f8c4da47b7f27"
+  },
+  "actor": {
+    "harness": "codex-cli",
+    "harnessVersion": "0.177.4",
+    "model": "gpt-6.3-astra",
+    "effort": "max",
+    "source": "codex-session-readback"
+  },
+  "cost": {
+    "entry": 55543,
+    "handoff": 64339732,
+    "source": "codex-transcript-counter"
+  },
+  "criteria": [
+    {
+      "id": "1",
+      "judgment": "unmet",
+      "evidence": [
+        "Criterion 1 calls for the verifier’s own random reading of three second-batch presentations and dated VER walkthrough. Those remain for verification. The separate executor walkthrough and eight images in walkthrough.md show Control bus at steps 9 and 10 and Kinematic arrive at frames 6 and 7 at both requested sizes."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "2",
+      "judgment": "met",
+      "evidence": [
+        "shape-audit-before.json reproduces 104 second-batch functions over four parameters, including 39 at six or more and one at eight. Eleven reached 70 lines. There were 21 flat keys and two numbered placeholders. The four shared and marble signatures measured 9, 5, 5 and 5.",
+        "shape-audit-after.json shows zero movement, shared or marble-builder functions over four, zero flat movement keys and zero numbered placeholders. The four signatures now measure 3, 2, 3 and 3. README.md covers all 28 long movement functions and the scratch control that raised frameOf from three to four."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "3",
+      "judgment": "met",
+      "evidence": [
+        "inventory.json covers 80 studies. dom-diff.json compares 7,523 production frames at the integrated base and candidate, including all 373 marble cursors. All 357,402 SVG entries matched. Only the nineteen documented messages explain changes to 133 text nodes and 93 accessible labels. The text, coordinate and cursor controls each exited 1 with a single unexpected difference.",
+        "Tools passed 1,369 tests across 151 files. The focused dotln-e2e run passed. The integrated visual baselines were unchanged."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "4",
+      "judgment": "met",
+      "evidence": [
+        "time-placeholders-before.json and time-placeholders-after.json show eleven first-batch sites reduced to zero. The catalog uses all nine names.<id> keys and neither former prefix. All three formation presentations use motionPoints. The four named formatters have zero manual numeric trims. All four translation-copy checks passed."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "5",
+      "judgment": "met",
+      "evidence": [
+        "WO-040-D003 and README.md identify the responsive sizes in _tones.scss. StudyMotion reads the measured value from its SVG with a directive using the injected document. There is no globalThis.matchMedia in motion.ts. The browser spec checks the computed glyph size and placement across resizes. The standalone negative control is in WO-040-D007.",
+        "label-sweep.json and label-edges.json agree across 17,375 frames at 360, 768, 1440, 2080 and 3840 pixels. Neither found clipping or overlaps within the documented tolerances."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "6",
+      "judgment": "met",
+      "evidence": [
+        "states.json and the README.md table enumerate the nineteen English state changes. Each verb phrase follows the existing node label, including “Work queue: holds 1 record”. The Command message and Control bus assertions pass with the queue counts retained. Neither stream catalog has a model message beginning with a placeholder."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "7",
+      "judgment": "met",
+      "evidence": [
+        "The models section of docs/dev-reference/architecture/catalog.md states that both movement batches and the enterprise batch follow the presentation shape. It scopes the nesting result to movement. docs/ai-reference/catalog-rules.md uses measured residue for rule 31 and drops the blanket pass requirement."
+      ],
+      "receipts": []
+    },
+    {
+      "id": "8",
+      "judgment": "met",
+      "evidence": [
+        "The required target preflight preceded all full selections. npm run test:docs passed 15 fresh tasks. node scripts/target-gate.mjs WO-040 passed five commands. The --review run passed all eight, including the browser and tracked visual comparisons. Both selections retained target HEAD 764d205b37d362028e8ee0c27d3f0c6df5e2923d and unchanged tracked bytes. See handoff.md and WO-040-D008."
+      ],
+      "receipts": []
+    }
+  ],
+  "selfReview": {
+    "found": 5,
+    "fixed": 5,
+    "recorded": 0,
+    "rounds": 3,
+    "unreviewedLines": 0,
+    "reason": "The registered default worker returned seven recorded reports in docs/control/local/reviews/WO-040/since-79c5fe7cad8d/. Round 1 had two observations each in round-1-criteria.md, round-1-design.md and round-1-consistency.md. The first two shared the standalone issue, giving five distinct findings, all fixed. In round 2, round-2-criteria.md, round-2-design.md and round-2-consistency.md confirmed the fixes and raised zero new findings. I completed the original standalone coverage after the design recheck showed the first fixture could miss the regression. In round 3, round-3-combined.md checked the three test lines since round two and found zero further problems. The target is unchanged since that review. See WO-040-D006 through D008."
+  },
+  "report": "docs/evidence/WO-040/handoff.md"
+}

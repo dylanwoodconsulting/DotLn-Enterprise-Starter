@@ -1,0 +1,519 @@
+{
+ "schemaVersion": 1,
+ "secondBatchAuthoredOn": "2026-11-04",
+ "first": {
+  "studies": 20,
+  "functions": 927,
+  "byParameters": {
+   "0": 3,
+   "1": 479,
+   "2": 329,
+   "3": 92,
+   "4": 24
+  },
+  "overFour": 0,
+  "seventyOrMore": 23
+ },
+ "second": {
+  "studies": 20,
+  "files": 60,
+  "functions": 730,
+  "byParameters": {
+   "0": 7,
+   "1": 350,
+   "2": 162,
+   "3": 62,
+   "4": 45,
+   "5": 65,
+   "6": 22,
+   "7": 16,
+   "8": 1
+  },
+  "overFour": 104,
+  "sixOrMore": 39,
+  "eightOrMore": 1,
+  "seventyOrMore": 11,
+  "threeOrMoreLoose": [
+   "movement/actuator.presentation.ts:60 frameValues",
+   "movement/actuator.presentation.ts:89 frameDrawing",
+   "movement/actuator.presentation.ts:127 frameOf",
+   "movement/blending-versus-arbitration.presentation.ts:203 comparisonTimeline",
+   "movement/blending-versus-arbitration.presentation.ts:242 comparisonOf",
+   "movement/blending-versus-arbitration.presentation.ts:278 timelineOf",
+   "movement/collision-avoidance.presentation.ts:217 comparisonTimeline",
+   "movement/collision-avoidance.presentation.ts:290 timelineOf",
+   "movement/collision-avoidance.presentation.ts:339 momentsOf",
+   "movement/coordinated-movement.presentation.ts:213 comparisonTimeline",
+   "movement/coordinated-movement.presentation.ts:253 comparisonOf",
+   "movement/corner-trap.presentation.ts:258 timelineOf",
+   "movement/iterative-targeting.presentation.ts:280 errorChart",
+   "movement/jump-points.presentation.ts:431 momentsOf",
+   "movement/jump-points.simulation.ts:137 jumpFlightPoint",
+   "movement/kinematic-arrive.presentation.ts:268 momentsOf",
+   "movement/kinematic-wander.presentation.ts:178 comparisonTimeline",
+   "movement/motor-control.presentation.ts:121 frameOf",
+   "movement/movement-in-the-third-dimension.presentation.ts:94 frameValues",
+   "movement/movement-in-the-third-dimension.presentation.ts:203 comparisonTimeline",
+   "movement/movement-in-the-third-dimension.presentation.ts:241 comparisonOf",
+   "movement/projectile-trajectory.presentation.ts:206 raisedPlaneTimeline",
+   "movement/projectile-trajectory.presentation.ts:340 motionOf",
+   "movement/projectile-trajectory.presentation.ts:362 momentsOf",
+   "movement/steering-behaviors.presentation.ts:90 frameValues",
+   "movement/steering-behaviors.presentation.ts:191 comparisonTimeline",
+   "movement/variable-matching.presentation.ts:286 motionOf"
+  ]
+ },
+ "movementHelpers": {
+  "functions": 17,
+  "overFour": 0
+ },
+ "builders": {
+  "functions": 345,
+  "overFour": [
+   "flow.ts frameOf 9",
+   "flow.ts studyOf 5",
+   "flow.ts marbleFrames 5",
+   "rxjs/marbles.ts eventsOf 5"
+  ],
+  "frameOf": [
+   9
+  ],
+  "studyOf": [
+   5
+  ],
+  "marbleFrames": [
+   5
+  ],
+  "eventsOf": [
+   5
+  ]
+ },
+ "everyOtherStudyOverFour": [
+  "flow.ts frameOf 9",
+  "flow.ts studyOf 5",
+  "flow.ts marbleFrames 5",
+  "rxjs/marbles.ts eventsOf 5"
+ ],
+ "spelledDifferently": {
+  "restParameters": [],
+  "tupleParameters": [
+   "flow.ts:227 (anonymous) (4 lines)",
+   "flow.ts:232 (anonymous) (1 lines)",
+   "flow.ts:298 (anonymous) (1 lines)",
+   "flow.ts:382 (anonymous) (1 lines)",
+   "movement/align.presentation.ts:467 (anonymous) (4 lines)",
+   "movement/blending-versus-arbitration.presentation.ts:187 (anonymous) (1 lines)",
+   "movement/collision-avoidance.presentation.ts:112 (anonymous) (1 lines)",
+   "movement/coordinated-movement.presentation.ts:125 (anonymous) (1 lines)",
+   "movement/corner-trap.presentation.ts:81 (anonymous) (1 lines)",
+   "movement/equilibrium-fallback.presentation.ts:111 (anonymous) (1 lines)",
+   "movement/face.presentation.ts:468 (anonymous) (4 lines)",
+   "movement/formation-pattern-interface.presentation.ts:134 (anonymous) (8 lines)",
+   "movement/iterative-targeting.presentation.ts:156 (anonymous) (1 lines)",
+   "movement/jump-points.presentation.ts:186 (anonymous) (1 lines)",
+   "movement/kinematic-wander.presentation.ts:111 (anonymous) (1 lines)",
+   "movement/obstacle-and-wall-avoidance.presentation.ts:165 (anonymous) (1 lines)",
+   "movement/priority-steering.presentation.ts:111 (anonymous) (1 lines)",
+   "movement/steering-behaviors.simulation.ts:140 (anonymous) (1 lines)",
+   "movement/steering-output.simulation.ts:121 (anonymous) (1 lines)",
+   "movement/steering-pipeline.presentation.ts:463 (anonymous) (1 lines)",
+   "movement/two-level-formation-steering.presentation.ts:198 (anonymous) (8 lines)",
+   "rxjs/marbles.ts:97 (anonymous) (1 lines)",
+   "rxjs/marbles.ts:98 (anonymous) (1 lines)",
+   "rxjs/marbles.ts:182 (anonymous) (15 lines)",
+   "rxjs/marbles.ts:199 (anonymous) (16 lines)",
+   "rxjs/marbles.ts:243 (anonymous) (22 lines)"
+  ],
+  "longArrayArguments": [
+   "movement/making-the-creatures.simulation.ts:184 blend"
+  ]
+ },
+ "flatModelKeys": [
+  "actuator.model.caption",
+  "blending-versus-arbitration.model.caption",
+  "collision-avoidance.model.caption",
+  "coordinated-movement.model.caption",
+  "corner-trap.model.caption",
+  "flee.model.caption",
+  "iterative-targeting.model.timeline",
+  "iterative-targeting.model.caption",
+  "jump-points.model.caption",
+  "kinematic-arrive.model.caption",
+  "kinematic-wander.model.caption",
+  "motor-control.model.caption",
+  "movement-in-the-third-dimension.model.caption",
+  "obstacle-and-wall-avoidance.model.caption",
+  "projectile-trajectory.model.caption",
+  "satisfaction-radius.model.caption",
+  "steering-behaviors.model.caption",
+  "steering-output.model.caption",
+  "the-firing-solution.model.caption",
+  "two-and-a-half-dimensions.model.caption",
+  "variable-matching.model.caption"
+ ],
+ "numberedPlaceholders": [
+  {
+   "at": "jump-points.model.workedStep.steps.verticalVelocity",
+   "name": "verticalVelocity2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "jump-points.model.comparison.findings.mainRunChangedRun",
+   "name": "decision2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-arrive.model.comparison.findings.mainRunChangedRun",
+   "name": "summary2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-wander.model.frame.worked.steps.facingGivesVelocitySpeed",
+   "name": "velocity2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-wander.model.frame.worked.steps.positionPosition",
+   "name": "position2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-wander.model.frame.worked.steps.positionPosition",
+   "name": "velocity2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-wander.model.frame.worked.steps.positionPosition",
+   "name": "updateNextPosition2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "kinematic-wander.model.comparison.findings.largestChangesPerUpdate",
+   "name": "kinematicReversals2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "movement-in-the-third-dimension.model.volumeText.descriptions.value",
+   "name": "value2",
+   "batch": 2,
+   "valueN": true
+  },
+  {
+   "at": "movement-in-the-third-dimension.model.volumeText.descriptions.value",
+   "name": "value3",
+   "batch": 2,
+   "valueN": true
+  },
+  {
+   "at": "movement-in-the-third-dimension.model.frame.worked.steps.nextYawPitchIndependent",
+   "name": "degrees2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "satisfaction-radius.model.comparison.findings.mainRunChangedRun",
+   "name": "summary2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "two-and-a-half-dimensions.model.frame.worked.steps.engineSeekReadsPlan",
+   "name": "acceleration2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "two-and-a-half-dimensions.model.frame.worked.steps.planVelocityAccelerationCapped",
+   "name": "candidateVelocity2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "two-and-a-half-dimensions.model.frame.worked.steps.useNextPlanPosition",
+   "name": "next2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "two-and-a-half-dimensions.model.comparison.findings.rampRunProducesPeak",
+   "name": "peak2",
+   "batch": 2,
+   "valueN": false
+  },
+  {
+   "at": "variable-matching.model.reversedComparison.intro",
+   "name": "correctionDirection2",
+   "batch": 2,
+   "valueN": false
+  }
+ ],
+ "long": [
+  {
+   "study": "align",
+   "file": "movement/align.presentation.ts",
+   "name": "lateBraking",
+   "lines": 79,
+   "batch": 1
+  },
+  {
+   "study": "making-the-creatures",
+   "file": "movement/making-the-creatures.presentation.ts",
+   "name": "frameOf",
+   "lines": 78,
+   "batch": 1
+  },
+  {
+   "study": "corner-trap",
+   "file": "movement/corner-trap.presentation.ts",
+   "name": "frameDrawing",
+   "lines": 77,
+   "batch": 2
+  },
+  {
+   "study": "the-firing-solution",
+   "file": "movement/the-firing-solution.presentation.ts",
+   "name": "workedStep",
+   "lines": 77,
+   "batch": 2
+  },
+  {
+   "study": "two-level-formation-steering",
+   "file": "movement/two-level-formation-steering.presentation.ts",
+   "name": "escortWorkedLines",
+   "lines": 77,
+   "batch": 1
+  },
+  {
+   "study": "face",
+   "file": "movement/face.presentation.ts",
+   "name": "present",
+   "lines": 76,
+   "batch": 1
+  },
+  {
+   "study": "formation-pattern-interface",
+   "file": "movement/formation-pattern-interface.presentation.ts",
+   "name": "frameWorkedLines",
+   "lines": 76,
+   "batch": 1
+  },
+  {
+   "study": "priority-steering",
+   "file": "movement/priority-steering.presentation.ts",
+   "name": "present",
+   "lines": 76,
+   "batch": 1
+  },
+  {
+   "study": "separation",
+   "file": "movement/separation.presentation.ts",
+   "name": "compareRuns",
+   "lines": 76,
+   "batch": 1
+  },
+  {
+   "study": "align",
+   "file": "movement/align.presentation.ts",
+   "name": "frameOf",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "face",
+   "file": "movement/face.presentation.ts",
+   "name": "slowMotor",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "making-the-creatures",
+   "file": "movement/making-the-creatures.presentation.ts",
+   "name": "describeFrame",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "slot-assignment",
+   "file": "movement/slot-assignment.presentation.ts",
+   "name": "compareRuns",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "wander",
+   "file": "movement/wander.presentation.ts",
+   "name": "present",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "weighted-blending",
+   "file": "movement/weighted-blending.presentation.ts",
+   "name": "frameWorkedLines",
+   "lines": 75,
+   "batch": 1
+  },
+  {
+   "study": "group-movement",
+   "file": "movement/group-movement.presentation.ts",
+   "name": "workedLines",
+   "lines": 74,
+   "batch": 1
+  },
+  {
+   "study": "making-the-creatures",
+   "file": "movement/making-the-creatures.presentation.ts",
+   "name": "worked",
+   "lines": 74,
+   "batch": 1
+  },
+  {
+   "study": "pursue",
+   "file": "movement/pursue.presentation.ts",
+   "name": "present",
+   "lines": 74,
+   "batch": 1
+  },
+  {
+   "study": "flocking",
+   "file": "movement/flocking.presentation.ts",
+   "name": "workedLines",
+   "lines": 73,
+   "batch": 1
+  },
+  {
+   "study": "pursue",
+   "file": "movement/pursue.presentation.ts",
+   "name": "frameOf",
+   "lines": 73,
+   "batch": 1
+  },
+  {
+   "study": "seek",
+   "file": "movement/seek.presentation.ts",
+   "name": "present",
+   "lines": 73,
+   "batch": 1
+  },
+  {
+   "study": "the-firing-solution",
+   "file": "movement/the-firing-solution.presentation.ts",
+   "name": "outOfRange",
+   "lines": 73,
+   "batch": 2
+  },
+  {
+   "study": "iterative-targeting",
+   "file": "movement/iterative-targeting.presentation.ts",
+   "name": "frameWorkedStep",
+   "lines": 72,
+   "batch": 2
+  },
+  {
+   "study": "kinematic-wander",
+   "file": "movement/kinematic-wander.presentation.ts",
+   "name": "frameWorkedStep",
+   "lines": 72,
+   "batch": 2
+  },
+  {
+   "study": "steering-behaviors",
+   "file": "movement/steering-behaviors.presentation.ts",
+   "name": "frameWorkedStep",
+   "lines": 72,
+   "batch": 2
+  },
+  {
+   "study": "the-firing-solution",
+   "file": "movement/the-firing-solution.presentation.ts",
+   "name": "frameDrawing",
+   "lines": 72,
+   "batch": 2
+  },
+  {
+   "study": "flocking",
+   "file": "movement/flocking.presentation.ts",
+   "name": "describeFrame",
+   "lines": 71,
+   "batch": 1
+  },
+  {
+   "study": "jump-points",
+   "file": "movement/jump-points.presentation.ts",
+   "name": "frameDrawing",
+   "lines": 71,
+   "batch": 2
+  },
+  {
+   "study": "coordinated-movement",
+   "file": "movement/coordinated-movement.presentation.ts",
+   "name": "frameWorkedStep",
+   "lines": 70,
+   "batch": 2
+  },
+  {
+   "study": "obstacle-and-wall-avoidance",
+   "file": "movement/obstacle-and-wall-avoidance.presentation.ts",
+   "name": "frameWorkedStep",
+   "lines": 70,
+   "batch": 2
+  },
+  {
+   "study": "pursue",
+   "file": "movement/pursue.presentation.ts",
+   "name": "comparison",
+   "lines": 70,
+   "batch": 1
+  },
+  {
+   "study": "two-level-formation-steering",
+   "file": "movement/two-level-formation-steering.presentation.ts",
+   "name": "present",
+   "lines": 70,
+   "batch": 1
+  },
+  {
+   "study": "variable-matching",
+   "file": "movement/variable-matching.presentation.ts",
+   "name": "reversedComparison",
+   "lines": 70,
+   "batch": 2
+  },
+  {
+   "study": "velocity-matching",
+   "file": "movement/velocity-matching.presentation.ts",
+   "name": "frameOf",
+   "lines": 70,
+   "batch": 1
+  }
+ ],
+ "judgments": {
+  "rows": 28,
+  "longWithoutAJudgment": [
+   "iterative-targeting/frameWorkedStep",
+   "kinematic-wander/frameWorkedStep",
+   "jump-points/frameDrawing",
+   "coordinated-movement/frameWorkedStep",
+   "obstacle-and-wall-avoidance/frameWorkedStep",
+   "two-level-formation-steering/present",
+   "variable-matching/reversedComparison"
+  ],
+  "judgedButShorter": [
+   "blending-versus-arbitration/frameDrawing 76"
+  ],
+  "differentCount": [
+   "corner-trap/frameDrawing: 77 here, 73 in the README",
+   "the-firing-solution/workedStep: 77 here, 73 in the README",
+   "steering-behaviors/frameWorkedStep: 72 here, 70 in the README",
+   "the-firing-solution/frameDrawing: 72 here, 71 in the README"
+  ]
+ }
+}

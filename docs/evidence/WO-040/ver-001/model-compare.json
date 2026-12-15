@@ -1,0 +1,1481 @@
+{
+ "schemaVersion": 1,
+ "samples": 60,
+ "summary": {
+  "recordsEqual": true,
+  "studies": 116,
+  "byWork": {
+   "aifg": {
+    "studies": 40,
+    "cases": 2702,
+    "refusedOnBothSides": 418,
+    "frames": 190722,
+    "casesWithADifference": 0
+   },
+   "eip": {
+    "studies": 20,
+    "cases": 20,
+    "refusedOnBothSides": 0,
+    "frames": 200,
+    "casesWithADifference": 7
+   },
+   "geb": {
+    "studies": 10,
+    "cases": 19,
+    "refusedOnBothSides": 0,
+    "frames": 0,
+    "casesWithADifference": 0
+   },
+   "poeaa": {
+    "studies": 16,
+    "cases": 124,
+    "refusedOnBothSides": 0,
+    "frames": 0,
+    "casesWithADifference": 0
+   },
+   "rxjs": {
+    "studies": 20,
+    "cases": 20,
+    "refusedOnBothSides": 0,
+    "frames": 0,
+    "casesWithADifference": 0
+   },
+   "tt": {
+    "studies": 10,
+    "cases": 21,
+    "refusedOnBothSides": 0,
+    "frames": 0,
+    "casesWithADifference": 0
+   }
+  },
+  "studiesWithADifference": [
+   "eip/command-message",
+   "eip/content-based-router",
+   "eip/control-bus",
+   "eip/correlation-identifier",
+   "eip/message-expiration",
+   "eip/message-store",
+   "eip/recipient-list"
+  ],
+  "distinctChanges": 53
+ },
+ "changes": [
+  {
+   "slug": "command-message",
+   "field": ".flow.frames[].states.store",
+   "base": "For 7: 1 result",
+   "candidate": "has 1 for command 7",
+   "count": 1
+  },
+  {
+   "slug": "command-message",
+   "field": ".flow.frames[].values.states",
+   "base": "Kernel: sent 7 again; Dispatch: empty; Session A: verifying order 41; Session B: done with 7; Event store: For 7: 1 result",
+   "candidate": "Kernel: sent 7 again; Dispatch: empty; Session A: verifying order 41; Session B: done with 7; Event store: has 1 for command 7",
+   "count": 1
+  },
+  {
+   "slug": "command-message",
+   "field": ".flow.frames[].states.store",
+   "base": "For 7: 2 results",
+   "candidate": "has 2 for command 7",
+   "count": 1
+  },
+  {
+   "slug": "command-message",
+   "field": ".flow.frames[].values.states",
+   "base": "Kernel: sent 7 again; Dispatch: empty; Session A: done with 7; Session B: done with 7; Event store: For 7: 2 results",
+   "candidate": "Kernel: sent 7 again; Dispatch: empty; Session A: done with 7; Session B: done with 7; Event store: has 2 for command 7",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].states.verifier",
+   "base": "To file: 5 findings",
+   "candidate": "must file 5 findings",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 5 findings; Finding router: blocking, then operator, else follow-up; Executor: blocking: none yet; Operator: operator: none yet; Board: follow-up: none yet",
+   "candidate": "Verifier: must file 5 findings; Finding router: blocking, then operator, else follow-up; Executor: blocking: none yet; Operator: operator: none yet; Board: follow-up: none yet",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].states.verifier",
+   "base": "To file: 4",
+   "candidate": "must file 4",
+   "count": 2
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 4; Finding router: F1: unmet criterion, so blocking; Executor: blocking: none yet; Operator: operator: none yet; Board: follow-up: none yet",
+   "candidate": "Verifier: must file 4; Finding router: F1: unmet criterion, so blocking; Executor: blocking: none yet; Operator: operator: none yet; Board: follow-up: none yet",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 4; Finding router: waiting; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: none yet",
+   "candidate": "Verifier: must file 4; Finding router: waiting; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: none yet",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].states.verifier",
+   "base": "To file: 3",
+   "candidate": "must file 3",
+   "count": 2
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 3; Finding router: F2: no rule fits, so follow-up; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: none yet",
+   "candidate": "Verifier: must file 3; Finding router: F2: no rule fits, so follow-up; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: none yet",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 3; Finding router: waiting; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: F2",
+   "candidate": "Verifier: must file 3; Finding router: waiting; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: F2",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].states.verifier",
+   "base": "To file: 2",
+   "candidate": "must file 2",
+   "count": 2
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 2; Finding router: F3: a decision, so operator; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: F2",
+   "candidate": "Verifier: must file 2; Finding router: F3: a decision, so operator; Executor: blocking: F1; Operator: operator: none yet; Board: follow-up: F2",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 2; Finding router: waiting; Executor: blocking: F1; Operator: operator: F3; Board: follow-up: F2",
+   "candidate": "Verifier: must file 2; Finding router: waiting; Executor: blocking: F1; Operator: operator: F3; Board: follow-up: F2",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].states.verifier",
+   "base": "To file: 1",
+   "candidate": "must file 1",
+   "count": 2
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 1; Finding router: F4: a regression, so blocking; Executor: blocking: F1; Operator: operator: F3; Board: follow-up: F2",
+   "candidate": "Verifier: must file 1; Finding router: F4: a regression, so blocking; Executor: blocking: F1; Operator: operator: F3; Board: follow-up: F2",
+   "count": 1
+  },
+  {
+   "slug": "content-based-router",
+   "field": ".flow.frames[].values.states",
+   "base": "Verifier: To file: 1; Finding router: waiting; Executor: blocking: F1, F4; Operator: operator: F3; Board: follow-up: F2",
+   "candidate": "Verifier: must file 1; Finding router: waiting; Executor: blocking: F1, F4; Operator: operator: F3; Board: follow-up: F2",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].states.queue",
+   "base": "Records: 1",
+   "candidate": "holds 1 record",
+   "count": 8
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: watching; Executor: works on order 32; Work queue: Records: 1; Verifier: waiting",
+   "candidate": "Operator: watching; Executor: works on order 32; Work queue: holds 1 record; Verifier: waiting",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: watching; Executor: works on order 33; Work queue: Records: 1; Verifier: checking 31",
+   "candidate": "Operator: watching; Executor: works on order 33; Work queue: holds 1 record; Verifier: checking 31",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: awaits answers; Executor: works on order 33; Work queue: Records: 1; Verifier: checking 31",
+   "candidate": "Operator: awaits answers; Executor: works on order 33; Work queue: holds 1 record; Verifier: checking 31",
+   "count": 3
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: has both answers; Executor: works on order 33; Work queue: Records: 1; Verifier: checking 31",
+   "candidate": "Operator: has both answers; Executor: works on order 33; Work queue: holds 1 record; Verifier: checking 31",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: sent the pause; Executor: works on order 33; Work queue: Records: 1; Verifier: checking 31",
+   "candidate": "Operator: sent the pause; Executor: works on order 33; Work queue: holds 1 record; Verifier: checking 31",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: sent the pause; Executor: works on order 33; Work queue: Records: 1; Verifier: paused",
+   "candidate": "Operator: sent the pause; Executor: works on order 33; Work queue: holds 1 record; Verifier: paused",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].states.queue",
+   "base": "Records: 2",
+   "candidate": "holds 2 records",
+   "count": 3
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: sent the pause; Executor: works on order 34; Work queue: Records: 2; Verifier: paused",
+   "candidate": "Operator: sent the pause; Executor: works on order 34; Work queue: holds 2 records; Verifier: paused",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: sent the go-ahead; Executor: works on order 34; Work queue: Records: 2; Verifier: paused",
+   "candidate": "Operator: sent the go-ahead; Executor: works on order 34; Work queue: holds 2 records; Verifier: paused",
+   "count": 1
+  },
+  {
+   "slug": "control-bus",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: sent the go-ahead; Executor: works on order 34; Work queue: Records: 2; Verifier: checking 31 again",
+   "candidate": "Operator: sent the go-ahead; Executor: works on order 34; Work queue: holds 2 records; Verifier: checking 31 again",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].states.kernel",
+   "base": "To send: 3",
+   "candidate": "has 3 left",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].values.states",
+   "base": "Kernel: To send: 3; Worker 1: idle; Worker 2: idle; Worker 3: idle; Results: shared by all; Await 1: not open; Await 2: not open; Await 3: not open",
+   "candidate": "Kernel: has 3 left; Worker 1: idle; Worker 2: idle; Worker 3: idle; Results: shared by all; Await 1: not open; Await 2: not open; Await 3: not open",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].states.kernel",
+   "base": "To send: 2",
+   "candidate": "has 2 left",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].values.states",
+   "base": "Kernel: To send: 2; Worker 1: running cmd_1; Worker 2: idle; Worker 3: idle; Results: shared by all; Await 1: waits for cmd_1; Await 2: not open; Await 3: not open",
+   "candidate": "Kernel: has 2 left; Worker 1: running cmd_1; Worker 2: idle; Worker 3: idle; Results: shared by all; Await 1: waits for cmd_1; Await 2: not open; Await 3: not open",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].states.kernel",
+   "base": "To send: 1",
+   "candidate": "has 1 left",
+   "count": 1
+  },
+  {
+   "slug": "correlation-identifier",
+   "field": ".flow.frames[].values.states",
+   "base": "Kernel: To send: 1; Worker 1: running cmd_1; Worker 2: running cmd_2; Worker 3: idle; Results: shared by all; Await 1: waits for cmd_1; Await 2: waits for cmd_2; Await 3: not open",
+   "candidate": "Kernel: has 1 left; Worker 1: running cmd_1; Worker 2: running cmd_2; Worker 3: idle; Results: shared by all; Await 1: waits for cmd_1; Await 2: waits for cmd_2; Await 3: not open",
+   "count": 1
+  },
+  {
+   "slug": "message-expiration",
+   "field": ".flow.frames[].states.operator",
+   "base": "To send: 3 requests",
+   "candidate": "has 3 requests left",
+   "count": 1
+  },
+  {
+   "slug": "message-expiration",
+   "field": ".flow.frames[].values.states",
+   "base": "Operator: To send: 3 requests; Request queue: empty; Verifier: free; Dead letter: empty",
+   "candidate": "Operator: has 3 requests left; Request queue: empty; Verifier: free; Dead letter: empty",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].states.log",
+   "base": "Entries: 1",
+   "candidate": "has 1 row",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].values.states",
+   "base": "Executor: works on order 32; Verifier: checking 31; Reviewer: idle; Control log: Entries: 1; Audit: no questions yet",
+   "candidate": "Executor: works on order 32; Verifier: checking 31; Reviewer: idle; Control log: has 1 row; Audit: no questions yet",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].states.log",
+   "base": "Entries: 2",
+   "candidate": "has 2 rows",
+   "count": 4
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].values.states",
+   "base": "Executor: works on order 32; Verifier: waiting; Reviewer: reviewing 31; Control log: Entries: 2; Audit: no questions yet",
+   "candidate": "Executor: works on order 32; Verifier: waiting; Reviewer: reviewing 31; Control log: has 2 rows; Audit: no questions yet",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].values.states",
+   "base": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: Entries: 2; Audit: no questions yet",
+   "candidate": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: has 2 rows; Audit: no questions yet",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].values.states",
+   "base": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: Entries: 2; Audit: asked about 31",
+   "candidate": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: has 2 rows; Audit: asked about 31",
+   "count": 1
+  },
+  {
+   "slug": "message-store",
+   "field": ".flow.frames[].values.states",
+   "base": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: Entries: 2; Audit: found 31 complete",
+   "candidate": "Executor: works on order 32; Verifier: waiting; Reviewer: done with 31; Control log: has 2 rows; Audit: found 31 complete",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].states.record",
+   "base": "Entries: 1",
+   "candidate": "has 1 entry",
+   "count": 2
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: WO-240: v0.95.0; Declared siblings: A and B; Recipient list: siblings: A, B; Close record: Entries: 1; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "candidate": "Release close: WO-240: v0.95.0; Declared siblings: A and B; Recipient list: siblings: A, B; Close record: has 1 entry; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: WO-241: no release; Declared siblings: A and B; Recipient list: WO-241 to nobody; Close record: Entries: 1; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "candidate": "Release close: WO-241: no release; Declared siblings: A and B; Recipient list: WO-241 to nobody; Close record: has 1 entry; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].states.record",
+   "base": "Entries: 2",
+   "candidate": "has 2 entries",
+   "count": 3
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: WO-241: no release; Declared siblings: A and B; Recipient list: siblings: A, B; Close record: Entries: 2; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "candidate": "Release close: WO-241: no release; Declared siblings: A and B; Recipient list: siblings: A, B; Close record: has 2 entries; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: not set up",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: WO-241: no release; Declared siblings: A, B and C; Recipient list: siblings: A, B, C; Close record: Entries: 2; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: no release",
+   "candidate": "Release close: WO-241: no release; Declared siblings: A, B and C; Recipient list: siblings: A, B, C; Close record: has 2 entries; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: no release",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: WO-242: v0.96.0; Declared siblings: A, B and C; Recipient list: WO-242 to A, B, C; Close record: Entries: 2; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: no release",
+   "candidate": "Release close: WO-242: v0.96.0; Declared siblings: A, B and C; Recipient list: WO-242 to A, B, C; Close record: has 2 entries; Sibling A: v0.95.0; Sibling B: v0.95.0; Sibling C: no release",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].states.record",
+   "base": "Entries: 3",
+   "candidate": "has 3 entries",
+   "count": 1
+  },
+  {
+   "slug": "recipient-list",
+   "field": ".flow.frames[].values.states",
+   "base": "Release close: all 3 closed; Declared siblings: A, B and C; Recipient list: siblings: A, B, C; Close record: Entries: 3; Sibling A: v0.96.0; Sibling B: v0.96.0; Sibling C: v0.96.0, first",
+   "candidate": "Release close: all 3 closed; Declared siblings: A, B and C; Recipient list: siblings: A, B, C; Close record: has 3 entries; Sibling A: v0.96.0; Sibling B: v0.96.0; Sibling C: v0.96.0, first",
+   "count": 1
+  }
+ ],
+ "studies": [
+  {
+   "work": "aifg",
+   "slug": "actuator",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 3561,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "align",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 11140,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "arrive",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 16466,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "blending-versus-arbitration",
+   "family": "motion",
+   "cases": 61,
+   "refused": 0,
+   "frames": 1301,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "collision-avoidance",
+   "family": "motion",
+   "cases": 64,
+   "refused": 60,
+   "frames": 164,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "coordinated-movement",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 10930,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "corner-trap",
+   "family": "motion",
+   "cases": 61,
+   "refused": 0,
+   "frames": 558,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "equilibrium-fallback",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 5764,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "face",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 11012,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "fixed-formations",
+   "family": "motion",
+   "cases": 69,
+   "refused": 3,
+   "frames": 3394,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "flee",
+   "family": "motion",
+   "cases": 69,
+   "refused": 54,
+   "frames": 624,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "flocking",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 13946,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "formation-pattern-interface",
+   "family": "motion",
+   "cases": 69,
+   "refused": 30,
+   "frames": 4902,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "group-movement",
+   "family": "motion",
+   "cases": 64,
+   "refused": 60,
+   "frames": 924,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "iterative-targeting",
+   "family": "motion",
+   "cases": 69,
+   "refused": 6,
+   "frames": 330,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "jump-points",
+   "family": "motion",
+   "cases": 69,
+   "refused": 7,
+   "frames": 864,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "kinematic-arrive",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 2176,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "kinematic-wander",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 8359,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "making-the-creatures",
+   "family": "motion",
+   "cases": 69,
+   "refused": 51,
+   "frames": 2925,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "motor-control",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 6880,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "movement-in-the-third-dimension",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 1692,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "obstacle-and-wall-avoidance",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 5526,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "priority-steering",
+   "family": "motion",
+   "cases": 72,
+   "refused": 0,
+   "frames": 8964,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "projectile-trajectory",
+   "family": "motion",
+   "cases": 64,
+   "refused": 0,
+   "frames": 1657,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "pursue",
+   "family": "motion",
+   "cases": 64,
+   "refused": 0,
+   "frames": 4963,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "satisfaction-radius",
+   "family": "motion",
+   "cases": 64,
+   "refused": 0,
+   "frames": 1867,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "scalable-formations",
+   "family": "motion",
+   "cases": 72,
+   "refused": 0,
+   "frames": 3867,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "seek",
+   "family": "motion",
+   "cases": 64,
+   "refused": 0,
+   "frames": 14302,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "separation",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 4109,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "slot-assignment",
+   "family": "motion",
+   "cases": 64,
+   "refused": 12,
+   "frames": 208,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "steering-behaviors",
+   "family": "motion",
+   "cases": 64,
+   "refused": 0,
+   "frames": 5074,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "steering-output",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 1156,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "steering-pipeline",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 15038,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "the-firing-solution",
+   "family": "motion",
+   "cases": 61,
+   "refused": 0,
+   "frames": 4486,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "two-and-a-half-dimensions",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 1742,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "two-level-formation-steering",
+   "family": "motion",
+   "cases": 69,
+   "refused": 60,
+   "frames": 1089,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "variable-matching",
+   "family": "motion",
+   "cases": 69,
+   "refused": 8,
+   "frames": 1567,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "velocity-matching",
+   "family": "motion",
+   "cases": 69,
+   "refused": 7,
+   "frames": 2005,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "wander",
+   "family": "motion",
+   "cases": 69,
+   "refused": 60,
+   "frames": 909,
+   "differing": 0
+  },
+  {
+   "work": "aifg",
+   "slug": "weighted-blending",
+   "family": "motion",
+   "cases": 69,
+   "refused": 0,
+   "frames": 4281,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "aggregator",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "canonical-data-model",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 8,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "channel-adapter",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "command-message",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "competing-consumers",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 13,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "content-based-router",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 11,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "control-bus",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 13,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "correlation-identifier",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 11,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "event-message",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "guaranteed-delivery",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "message-dispatcher",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 10,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "message-expiration",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 11,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "message-store",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 10,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "message-translator",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 5,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "process-manager",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 13,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "publish-subscribe-channel",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "recipient-list",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 1
+  },
+  {
+   "work": "eip",
+   "slug": "request-reply",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 13,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "resequencer",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 10,
+   "differing": 0
+  },
+  {
+   "work": "eip",
+   "slug": "transactional-client",
+   "family": "flow",
+   "cases": 1,
+   "refused": 0,
+   "frames": 9,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "active-symbols",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "chunking",
+   "family": "relations",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "consistency",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "decision-procedure",
+   "family": "relations",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "godel-numbering",
+   "family": "relations",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "isomorphism",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "jumping-out-of-the-system",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "levels-of-description",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "sentence-g",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "geb",
+   "slug": "strange-loop",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "data-mapper",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "data-transfer-object",
+   "family": "states",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "foreign-key-mapping",
+   "family": "states",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "gateway",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "identity-field",
+   "family": "states",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "identity-map",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "lazy-load",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "optimistic-offline-lock",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "pessimistic-offline-lock",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "plugin",
+   "family": "states",
+   "cases": 4,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "record-set",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "registry",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "remote-facade",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "service-layer",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "service-stub",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "poeaa",
+   "slug": "unit-of-work",
+   "family": "states",
+   "cases": 9,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "behavior-subject",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "catch-error",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "combine-latest",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "concat-map",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "exhaust-map",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "finalize",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "materialize",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "merge-map",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "observe-on",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "repeat",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "replay-subject",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "retry",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "scan",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "share-replay",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "share",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "start-with",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "subject",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "switch-map",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "take-until",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "rxjs",
+   "slug": "timeout",
+   "family": "marbles",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "collaboration-mode",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "conways-law",
+   "family": "relations",
+   "cases": 12,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "effective-team-size",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "facilitating-mode",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "homomorphic-force",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "organizational-sensing",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "platform-as-a-product",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "reverse-conway-manoeuvre",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "team-scoped-flow",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  },
+  {
+   "work": "tt",
+   "slug": "x-as-a-service-mode",
+   "family": "relations",
+   "cases": 1,
+   "refused": 0,
+   "frames": 0,
+   "differing": 0
+  }
+ ]
+}
