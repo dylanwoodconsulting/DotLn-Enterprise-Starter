@@ -313,7 +313,7 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 reads the scene as WO-049's reviewed change leaves it, DotLn-Angular #24 over the last
 reviewed source, which awaits the operator's merge: the free play WO-048's merge
 released and the course page beside it ([evidence](../evidence/WO-049/README.md)). The
-[course decisions](../evidence/WO-049/decisions.md) describe the scoring and worker
+[course decisions](https://github.com/DylanBWood/DotLn-Angular/blob/d28aa0bb296c31a7b7750c5e0b36be5a5195d547/docs/dotln/evidence/WO-049/decisions.md) describe the scoring and worker
 design. The last reviewed source above remains the release reference until that merge.
 
 | Responsibility | Source |
