@@ -646,6 +646,48 @@
       "reason": "missing file",
       "count": 1,
       "note": "WO-049's decisions.md, VER-001.md and FINAL-001.md, with the two phase records, moved into DotLn-Angular's docs/dotln/ by target-records (TargetRecordsCommitted, 2026-12-15, records commit d28aa0bb); the launchpad record keeps its original link; declared by WO-049's final review (FINAL-001, 2026-12-15) before the records publish, so the document check reports nothing for them."
+    },
+    {
+      "file": "docs/evidence/WO-040/README.md",
+      "href": "decisions.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/evidence/WO-040/decisions.md. The dated evidence retains the original link."
+    },
+    {
+      "file": "docs/evidence/WO-040/README.md",
+      "href": "decisions.md#wo-040-d013",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/evidence/WO-040/decisions.md#wo-040-d013. The dated evidence retains the original link."
+    },
+    {
+      "file": "docs/evidence/WO-040/handoff.md",
+      "href": "decisions.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/evidence/WO-040/decisions.md. The dated evidence retains the original link."
+    },
+    {
+      "file": "docs/evidence/WO-040/ver-001/README.md",
+      "href": "../../../verifications/WO-040/VER-001.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/verifications/WO-040/VER-001.md. The dated evidence retains the original link."
+    },
+    {
+      "file": "docs/final-reviews/WO-040/RELEASE-NOTES.md",
+      "href": "../../verifications/WO-040/VER-001.md#walkthrough",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/verifications/WO-040/VER-001.md#walkthrough. The release renderer maps this relative link to the tagged target."
+    },
+    {
+      "file": "docs/final-reviews/WO-040/RELEASE-NOTES.md",
+      "href": "FINAL-001.md",
+      "reason": "missing file",
+      "count": 1,
+      "note": "WO-040 final review, 2026-12-15. The source link resolves at launchpad commit e5fc6314a29c. TargetRecordsCommitted filed its destination at DotLn-Angular fb3eac56ab33 in docs/dotln/final-reviews/WO-040/FINAL-001.md. The release renderer maps this relative link to the tagged target."
     }
   ],
   "homePaths": {

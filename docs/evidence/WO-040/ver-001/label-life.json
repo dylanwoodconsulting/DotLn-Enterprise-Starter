@@ -1,0 +1,117 @@
+{
+ "at": "2026-12-15T15:26:21.355Z",
+ "summary": {
+  "load": {
+   "base": {
+    "360": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 714,
+     "moved": 0,
+     "replaced": 0
+    },
+    "2080": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 720,
+     "moved": 0,
+     "replaced": 0
+    }
+   },
+   "candidate": {
+    "360": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 718,
+     "moved": 0,
+     "replaced": 0
+    },
+    "2080": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 718,
+     "moved": 0,
+     "replaced": 0
+    }
+   }
+  },
+  "resize": {
+   "studies": 40,
+   "equalToBase": 40,
+   "returnToTheirPlace": 40,
+   "studiesWhoseLabelsChangeWhenNarrow": 35
+  },
+  "narrowListeners": {
+   "base": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "candidate": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "pageErrors": []
+ },
+ "moved": {
+  "base": {
+   "360": {
+    "moved": [],
+    "replaced": []
+   },
+   "2080": {
+    "moved": [],
+    "replaced": []
+   }
+  },
+  "candidate": {
+   "360": {
+    "moved": [],
+    "replaced": []
+   },
+   "2080": {
+    "moved": [],
+    "replaced": []
+   }
+  }
+ },
+ "resizeDifferences": []
+}

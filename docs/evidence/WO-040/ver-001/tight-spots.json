@@ -1,0 +1,3207 @@
+{
+ "at": "2026-12-15T15:53:01.443Z",
+ "sameInBothBuilds": true,
+ "channelNames": 40,
+ "underTwoPixels": [
+  {
+   "size": "768x900",
+   "slug": "content-based-router",
+   "name": "findings",
+   "width": 40.1,
+   "room": 0.6
+  },
+  {
+   "size": "1440x900",
+   "slug": "content-based-router",
+   "name": "findings",
+   "width": 57,
+   "room": 0.9
+  },
+  {
+   "size": "2080x1460",
+   "slug": "content-based-router",
+   "name": "findings",
+   "width": 57,
+   "room": 0.9
+  },
+  {
+   "size": "3840x1620",
+   "slug": "content-based-router",
+   "name": "findings",
+   "width": 57,
+   "room": 0.9
+  }
+ ],
+ "focusRings": 185,
+ "ringsOverTheirLabel": 185,
+ "covered": [
+  4
+ ],
+ "lineHeights": [
+  19.2
+ ],
+ "rows": {
+  "base": {
+   "names": [
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 35.7,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 35.7,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 31.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 31.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 43.2,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 39.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 36.9,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 25.6,
+     "room": null
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 33.2,
+     "room": 4.1
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 33.2,
+     "room": 4.1
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 28.9,
+     "room": 6
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 28.9,
+     "room": 6.9
+    },
+    {
+     "size": "768x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 40.1,
+     "room": 0.6
+    },
+    {
+     "size": "768x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 36.3,
+     "room": 2.4
+    },
+    {
+     "size": "768x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 34.3,
+     "room": 3.3
+    },
+    {
+     "size": "768x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 23.8,
+     "room": 12.7
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "1440x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "1440x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "1440x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "1440x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "2080x1460",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "2080x1460",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "2080x1460",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "2080x1460",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "3840x1620",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "3840x1620",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "3840x1620",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "3840x1620",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    }
+   ],
+   "rings": [
+    {
+     "size": "360x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    }
+   ]
+  },
+  "candidate": {
+   "names": [
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 35.7,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 35.7,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 31.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 31.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 43.2,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 39.1,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 36.9,
+     "room": null
+    },
+    {
+     "size": "360x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 25.6,
+     "room": null
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 33.2,
+     "room": 4.1
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 33.2,
+     "room": 4.1
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 28.9,
+     "room": 6
+    },
+    {
+     "size": "768x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 28.9,
+     "room": 6.9
+    },
+    {
+     "size": "768x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 40.1,
+     "room": 0.6
+    },
+    {
+     "size": "768x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 36.3,
+     "room": 2.4
+    },
+    {
+     "size": "768x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 34.3,
+     "room": 3.3
+    },
+    {
+     "size": "768x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 23.8,
+     "room": 12.7
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "1440x900",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "1440x900",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "1440x900",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "1440x900",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "1440x900",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "2080x1460",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "2080x1460",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "2080x1460",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "2080x1460",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "2080x1460",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "events",
+     "width": 47.1,
+     "room": 5.8
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 8.6
+    },
+    {
+     "size": "3840x1620",
+     "slug": "channel-adapter",
+     "name": "HTTP",
+     "width": 41,
+     "room": 9.9
+    },
+    {
+     "size": "3840x1620",
+     "slug": "content-based-router",
+     "name": "findings",
+     "width": 57,
+     "room": 0.9
+    },
+    {
+     "size": "3840x1620",
+     "slug": "message-translator",
+     "name": "tool-v0",
+     "width": 51.6,
+     "room": 3.5
+    },
+    {
+     "size": "3840x1620",
+     "slug": "message-translator",
+     "name": "tool-v1",
+     "width": 48.8,
+     "room": 4.6
+    },
+    {
+     "size": "3840x1620",
+     "slug": "resequencer",
+     "name": "FIFO",
+     "width": 33.8,
+     "room": 18.1
+    }
+   ],
+   "rings": [
+    {
+     "size": "360x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "360x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "768x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "1440x900",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "2080x1460",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "actuator",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "align",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "collision-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "coordinated-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "equilibrium-fallback",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "face",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "fixed-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "flee",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "flocking",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "formation-pattern-interface",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "group-movement",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "iterative-targeting",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "jump-points",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "kinematic-arrive",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "kinematic-wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "making-the-creatures",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "motor-control",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "movement-in-the-third-dimension",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "obstacle-and-wall-avoidance",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "priority-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "projectile-trajectory",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "pursue",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "satisfaction-radius",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "scalable-formations",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "seek",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "separation",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "slot-assignment",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-behaviors",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-output",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "steering-pipeline",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "two-and-a-half-dimensions",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "two-level-formation-steering",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "variable-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "velocity-matching",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "wander",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    },
+    {
+     "size": "3840x1620",
+     "slug": "weighted-blending",
+     "outline": "solid",
+     "line": 19.2,
+     "covered": 4
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+  "comparedAt": "2026-12-15T04:54:40.134Z",
+  "sources": [
+    {
+      "name": "dom-before.json.gz",
+      "bytes": 142884412,
+      "sha256": "578886631681907e728e67c7cf3cb5825ef2bb841bf5c233f47cf4741dbaff50",
+      "capturedAt": "2026-12-15T04:50:02.100Z",
+      "studies": 80,
+      "frames": 7523,
+      "errors": []
+    },
+    {
+      "name": "dom-after.json.gz",
+      "bytes": 142884838,
+      "sha256": "46b6c401124804f24d8af601e9853ac16387365480a3f18fec136578a17c3447",
+      "capturedAt": "2026-12-15T04:54:38.318Z",
+      "studies": 80,
+      "frames": 7523,
+      "errors": []
+    }
+  ],
+  "views": 131,
+  "compared": {
+    "nodes": 909307,
+    "labels": 29368,
+    "geometry": 357402
+  },
+  "changed": {
+    "nodes": 133,
+    "labels": 93,
+    "geometry": 0
+  },
+  "outside": {
+    "nodes": 0,
+    "labels": 0,
+    "geometry": 0
+  },
+  "allowed": [
+    {
+      "frame": "command-message/flow/7",
+      "key": "example.steps.6.states.store",
+      "count": 1
+    },
+    {
+      "frame": "command-message/flow/8",
+      "key": "example.steps.7.states.store",
+      "count": 2
+    },
+    {
+      "frame": "content-based-router/flow/0",
+      "key": "flow.states.0.verifier",
+      "count": 5
+    },
+    {
+      "frame": "content-based-router/flow/1",
+      "key": "flow.states.1.verifier",
+      "count": 4
+    },
+    {
+      "frame": "content-based-router/flow/2",
+      "key": "flow.states.1.verifier",
+      "count": 4
+    },
+    {
+      "frame": "content-based-router/flow/3",
+      "key": "flow.states.3.verifier",
+      "count": 3
+    },
+    {
+      "frame": "content-based-router/flow/4",
+      "key": "flow.states.3.verifier",
+      "count": 3
+    },
+    {
+      "frame": "content-based-router/flow/5",
+      "key": "flow.states.5.verifier",
+      "count": 2
+    },
+    {
+      "frame": "content-based-router/flow/6",
+      "key": "flow.states.5.verifier",
+      "count": 2
+    },
+    {
+      "frame": "content-based-router/flow/7",
+      "key": "flow.states.7.verifier",
+      "count": 1
+    },
+    {
+      "frame": "content-based-router/flow/8",
+      "key": "flow.states.7.verifier",
+      "count": 1
+    },
+    {
+      "frame": "content-based-router/marbles/0",
+      "key": "flow.states.0.verifier",
+      "count": 5
+    },
+    {
+      "frame": "content-based-router/marbles/1",
+      "key": "flow.states.1.verifier",
+      "count": 4
+    },
+    {
+      "frame": "content-based-router/marbles/2",
+      "key": "flow.states.1.verifier",
+      "count": 4
+    },
+    {
+      "frame": "content-based-router/marbles/3",
+      "key": "flow.states.3.verifier",
+      "count": 3
+    },
+    {
+      "frame": "content-based-router/marbles/4",
+      "key": "flow.states.3.verifier",
+      "count": 3
+    },
+    {
+      "frame": "content-based-router/marbles/5",
+      "key": "flow.states.5.verifier",
+      "count": 2
+    },
+    {
+      "frame": "content-based-router/marbles/6",
+      "key": "flow.states.5.verifier",
+      "count": 2
+    },
+    {
+      "frame": "content-based-router/marbles/7",
+      "key": "flow.states.7.verifier",
+      "count": 1
+    },
+    {
+      "frame": "content-based-router/marbles/8",
+      "key": "flow.states.7.verifier",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/1",
+      "key": "example.steps.0.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/3",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/4",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/5",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/6",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/7",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/8",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/9",
+      "key": "example.steps.2.states.queue",
+      "count": 1
+    },
+    {
+      "frame": "control-bus/flow/10",
+      "key": "example.steps.9.states.queue",
+      "count": 2
+    },
+    {
+      "frame": "control-bus/flow/11",
+      "key": "example.steps.9.states.queue",
+      "count": 2
+    },
+    {
+      "frame": "control-bus/flow/12",
+      "key": "example.steps.9.states.queue",
+      "count": 2
+    },
+    {
+      "frame": "correlation-identifier/flow/0",
+      "key": "flow.states.0.kernel",
+      "count": 3
+    },
+    {
+      "frame": "correlation-identifier/flow/1",
+      "key": "flow.states.1.kernel",
+      "count": 2
+    },
+    {
+      "frame": "correlation-identifier/flow/2",
+      "key": "flow.states.2.kernel",
+      "count": 1
+    },
+    {
+      "frame": "correlation-identifier/marbles/0",
+      "key": "flow.states.0.kernel",
+      "count": 3
+    },
+    {
+      "frame": "correlation-identifier/marbles/1",
+      "key": "flow.states.1.kernel",
+      "count": 2
+    },
+    {
+      "frame": "correlation-identifier/marbles/2",
+      "key": "flow.states.2.kernel",
+      "count": 1
+    },
+    {
+      "frame": "message-expiration/flow/0",
+      "key": "flow.states.0.operator",
+      "count": 3
+    },
+    {
+      "frame": "message-expiration/marbles/0",
+      "key": "flow.states.0.operator",
+      "count": 3
+    },
+    {
+      "frame": "message-store/flow/1",
+      "key": "example.steps.0.states.log",
+      "count": 1
+    },
+    {
+      "frame": "message-store/flow/2",
+      "key": "example.steps.1.states.log",
+      "count": 2
+    },
+    {
+      "frame": "message-store/flow/3",
+      "key": "example.steps.1.states.log",
+      "count": 2
+    },
+    {
+      "frame": "message-store/flow/4",
+      "key": "example.steps.1.states.log",
+      "count": 2
+    },
+    {
+      "frame": "message-store/flow/5",
+      "key": "example.steps.1.states.log",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/flow/3",
+      "key": "flow.states.3.record",
+      "count": 1
+    },
+    {
+      "frame": "recipient-list/flow/4",
+      "key": "flow.states.3.record",
+      "count": 1
+    },
+    {
+      "frame": "recipient-list/flow/5",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/flow/6",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/flow/7",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/flow/8",
+      "key": "flow.states.8.record",
+      "count": 3
+    },
+    {
+      "frame": "recipient-list/marbles/3",
+      "key": "flow.states.3.record",
+      "count": 1
+    },
+    {
+      "frame": "recipient-list/marbles/4",
+      "key": "flow.states.3.record",
+      "count": 1
+    },
+    {
+      "frame": "recipient-list/marbles/5",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/marbles/6",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/marbles/7",
+      "key": "flow.states.5.record",
+      "count": 2
+    },
+    {
+      "frame": "recipient-list/marbles/8",
+      "key": "flow.states.8.record",
+      "count": 3
+    }
+  ],
+  "differences": []
+}

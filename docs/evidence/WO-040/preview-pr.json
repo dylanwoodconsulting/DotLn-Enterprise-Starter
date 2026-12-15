@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "workOrder": "WO-040",
+  "repository": "DylanBWood/DotLn-Angular",
+  "number": 25,
+  "url": "https://github.com/DylanBWood/DotLn-Angular/pull/25",
+  "baseBranch": "main",
+  "headBranch": "refactor/movement-second-batch-presentations",
+  "draft": {
+    "publication": "draft",
+    "publisher": {
+      "command": "node scripts/worktree.mjs publish WO-040 --target-worktree --draft --branch refactor/movement-second-batch-presentations --title \":recycle: Reshape the second movement batch's presentations and clear the first batch's residue\" --body-file docs/evidence/WO-040/draft-body.md",
+      "session": "the verifying Claude Code session, from the launchpad root at 16:09 UTC on 2026-12-15, after verification-result pass (VerificationCompleted for VER-001 recorded at 2026-12-15T16:08:48.054Z)",
+      "output": "Pushed draft refactor/movement-second-batch-presentations at bbba084ae62a457f0a10887efecdcee0d485ac7a and opened draft pull request #25 on github.com/DylanBWood/DotLn-Angular; HEAD and the index are unchanged.",
+      "attempts": "one: the helper ran in the briefing's spelling, with no cd prefix, pipe or redirect, and was not refused",
+      "bodyChecks": "before publishing, the body was read against the launchpad's GitHub body profile (no soft-wrapped prose, no relative link), the launchpad identifier pattern and the local-terms list; each found nothing"
+    },
+    "readBack": {
+      "command": "gh pr view 25 --repo DylanBWood/DotLn-Angular --json number,url,isDraft,state,headRefName,baseRefName,headRefOid,title",
+      "observedAt": "2026-12-15T16:09Z",
+      "state": "OPEN",
+      "isDraft": true,
+      "headRefOid": "bbba084ae62a457f0a10887efecdcee0d485ac7a",
+      "title": ":recycle: Reshape the second movement batch's presentations and clear the first batch's residue"
+    },
+    "headSha": "bbba084ae62a457f0a10887efecdcee0d485ac7a",
+    "parent": "764d205b37d362028e8ee0c27d3f0c6df5e2923d",
+    "tree": "74ac5f0200a0bfb7382560b77cc0cc0fa7d838c8",
+    "titleAsPublished": ":recycle: Reshape the second movement batch's presentations and clear the first batch's residue",
+    "body": "docs/evidence/WO-040/draft-body.md",
+    "verification": {
+      "id": "VER-001",
+      "path": "docs/verifications/WO-040/VER-001.md",
+      "verdict": "pass",
+      "treeHash": "74ac5f0200a0bfb7382560b77cc0cc0fa7d838c8"
+    },
+    "targetGate": "target-gate:7a1787ae-cbd1-4867-ab72-29d02d9baad8"
+  },
+  "finalReview": {
+    "observedAt": "2026-12-15T17:10Z",
+    "source": "GitHub pull request metadata, discussion, review threads, workflow runs for the draft commit and their jobs",
+    "head": "bbba084ae62a457f0a10887efecdcee0d485ac7a",
+    "base": "764d205b37d362028e8ee0c27d3f0c6df5e2923d",
+    "state": "open",
+    "draft": true,
+    "comments": [],
+    "threads": [],
+    "disposition": "No submitted review, comment or thread required a response. Recheck the reviewed head after publication.",
+    "workflows": [
+      { "name": "CI", "run": 49585509893, "checks": "success", "visual": "success" },
+      { "name": "Pull request title", "run": 49585510089, "title": "success" }
+    ]
+  }
+}

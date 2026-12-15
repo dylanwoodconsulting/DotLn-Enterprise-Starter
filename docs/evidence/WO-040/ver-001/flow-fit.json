@@ -1,0 +1,199 @@
+{
+ "at": "2026-12-15T15:18:19.919Z",
+ "changedStudies": [
+  "command-message",
+  "content-based-router",
+  "control-bus",
+  "correlation-identifier",
+  "message-expiration",
+  "message-store",
+  "recipient-list"
+ ],
+ "summary": [
+  {
+   "side": "base",
+   "viewport": "360x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1311,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "base",
+   "viewport": "768x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "base",
+   "viewport": "1440x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "base",
+   "viewport": "2080x1460",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "base",
+   "viewport": "3840x1620",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "candidate",
+   "viewport": "360x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1311,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "candidate",
+   "viewport": "768x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "candidate",
+   "viewport": "1440x900",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "candidate",
+   "viewport": "2080x1460",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  },
+  {
+   "side": "candidate",
+   "viewport": "3840x1620",
+   "studies": 20,
+   "frames": 200,
+   "stateLines": 1363,
+   "outside": 0,
+   "overbox": 0,
+   "over": 0,
+   "inTheSevenChangedStudies": {
+    "outside": 0,
+    "overbox": 0,
+    "over": 0
+   }
+  }
+ ],
+ "onlyInCandidate": [],
+ "controls": [
+  {
+   "viewport": "360x900",
+   "overbox": 1,
+   "over": 2,
+   "outside": 1
+  },
+  {
+   "viewport": "768x900",
+   "overbox": 1,
+   "over": 1,
+   "outside": 1
+  },
+  {
+   "viewport": "1440x900",
+   "overbox": 1,
+   "over": 1,
+   "outside": 1
+  },
+  {
+   "viewport": "2080x1460",
+   "overbox": 1,
+   "over": 1,
+   "outside": 1
+  },
+  {
+   "viewport": "3840x1620",
+   "overbox": 1,
+   "over": 1,
+   "outside": 1
+  }
+ ],
+ "errors": [],
+ "faults": []
+}

@@ -1,0 +1,89 @@
+{
+ "at": "2026-12-15T15:59:06.814Z",
+ "rows": [
+  {
+   "name": "none: the candidate as it stands",
+   "componentSpec": {
+    "exitCode": 0,
+    "seconds": 29,
+    "failed": [],
+    "tests": "Tests  1369 passed (1369)"
+   },
+   "browserSpec": {
+    "exitCode": 0,
+    "seconds": 34,
+    "failed": [],
+    "passed": "16 passed"
+   }
+  },
+  {
+   "name": "the drawing ignores the measured size",
+   "componentSpec": {
+    "exitCode": 1,
+    "seconds": 28,
+    "failed": [
+     "|tools| src/lib/composites/study-visuals/motion/motion.spec.ts > places names at the SVG font size when the drawing is mounted on its own"
+    ],
+    "tests": "Tests  1 failed | 1368 passed (1369)"
+   },
+   "browserSpec": {
+    "exitCode": 1,
+    "seconds": 54,
+    "failed": [
+     "src/movement-labels.spec.ts:147:5 › a wide drawing keeps a fitting trolley name at its authored offset",
+     "src/movement-labels.spec.ts:175:5 › motion labels follow the chart type size across the narrow breakpoint"
+    ],
+    "passed": "14 passed"
+   }
+  },
+  {
+   "name": "the size is never read again after a resize",
+   "componentSpec": {
+    "exitCode": 0,
+    "seconds": 29,
+    "failed": [],
+    "tests": "Tests  1369 passed (1369)"
+   },
+   "browserSpec": {
+    "exitCode": 1,
+    "seconds": 49,
+    "failed": [
+     "src/movement-labels.spec.ts:175:5 › motion labels follow the chart type size across the narrow breakpoint"
+    ],
+    "passed": "15 passed"
+   }
+  },
+  {
+   "name": "the stylesheet paints a size it does not declare",
+   "componentSpec": {
+    "exitCode": 0,
+    "seconds": 29,
+    "failed": [],
+    "tests": "Tests  1369 passed (1369)"
+   },
+   "browserSpec": {
+    "exitCode": 1,
+    "seconds": 51,
+    "failed": [
+     "src/movement-labels.spec.ts:175:5 › motion labels follow the chart type size across the narrow breakpoint"
+    ],
+    "passed": "15 passed"
+   }
+  },
+  {
+   "name": "the resize listener is never removed",
+   "componentSpec": {
+    "exitCode": 0,
+    "seconds": 28,
+    "failed": [],
+    "tests": "Tests  1369 passed (1369)"
+   },
+   "browserSpec": {
+    "exitCode": 0,
+    "seconds": 34,
+    "failed": [],
+    "passed": "16 passed"
+   }
+  }
+ ]
+}

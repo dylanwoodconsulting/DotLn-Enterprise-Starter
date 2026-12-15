@@ -1,0 +1,773 @@
+[
+  {
+    "id": "aifg-a:157",
+    "slug": "actuator",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/actuator.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:116",
+    "slug": "align",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/align.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:112",
+    "slug": "arrive",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/arrive.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:143",
+    "slug": "blending-versus-arbitration",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/blending-versus-arbitration.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:134",
+    "slug": "collision-avoidance",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/collision-avoidance.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:173",
+    "slug": "coordinated-movement",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/coordinated-movement.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:139",
+    "slug": "corner-trap",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/corner-trap.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:151",
+    "slug": "equilibrium-fallback",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/equilibrium-fallback.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:123",
+    "slug": "face",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/face.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:174",
+    "slug": "fixed-formations",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/fixed-formations.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:111",
+    "slug": "flee",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/flee.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:145",
+    "slug": "flocking",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/flocking.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:181",
+    "slug": "formation-pattern-interface",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/formation-pattern-interface.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-b:354",
+    "slug": "group-movement",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/group-movement.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:166",
+    "slug": "iterative-targeting",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/iterative-targeting.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:169",
+    "slug": "jump-points",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/jump-points.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:101",
+    "slug": "kinematic-arrive",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/kinematic-arrive.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:103",
+    "slug": "kinematic-wander",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/kinematic-wander.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-b:373",
+    "slug": "making-the-creatures",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/making-the-creatures.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:192",
+    "slug": "motor-control",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/motor-control.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:196",
+    "slug": "movement-in-the-third-dimension",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/movement-in-the-third-dimension.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:137",
+    "slug": "obstacle-and-wall-avoidance",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/obstacle-and-wall-avoidance.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:149",
+    "slug": "priority-steering",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/priority-steering.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:162",
+    "slug": "projectile-trajectory",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/projectile-trajectory.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:120",
+    "slug": "pursue",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/pursue.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:102",
+    "slug": "satisfaction-radius",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/satisfaction-radius.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:175",
+    "slug": "scalable-formations",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/scalable-formations.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:110",
+    "slug": "seek",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/seek.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:131",
+    "slug": "separation",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/separation.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:186",
+    "slug": "slot-assignment",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/slot-assignment.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:105",
+    "slug": "steering-behaviors",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/steering-behaviors.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:94",
+    "slug": "steering-output",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/steering-output.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:153",
+    "slug": "steering-pipeline",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/steering-pipeline.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:163",
+    "slug": "the-firing-solution",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/the-firing-solution.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:90",
+    "slug": "two-and-a-half-dimensions",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/two-and-a-half-dimensions.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:177",
+    "slug": "two-level-formation-steering",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/two-level-formation-steering.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:108",
+    "slug": "variable-matching",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/variable-matching.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:118",
+    "slug": "velocity-matching",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/velocity-matching.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:125",
+    "slug": "wander",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/wander.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "aifg-a:144",
+    "slug": "weighted-blending",
+    "group": "movement",
+    "module": "libs/features/tools/src/lib/studies/movement/weighted-blending.model.ts",
+    "views": [
+      "motion",
+      "timeline"
+    ]
+  },
+  {
+    "id": "eip:110",
+    "slug": "aggregator",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/aggregator.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:146",
+    "slug": "canonical-data-model",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/canonical-data-model.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:73",
+    "slug": "channel-adapter",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/channel-adapter.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:78",
+    "slug": "command-message",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/command-message.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:211",
+    "slug": "competing-consumers",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/competing-consumers.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:99",
+    "slug": "content-based-router",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/content-based-router.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:184",
+    "slug": "control-bus",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/control-bus.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:87",
+    "slug": "correlation-identifier",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/correlation-identifier.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:80",
+    "slug": "event-message",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/event-message.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:71",
+    "slug": "guaranteed-delivery",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/guaranteed-delivery.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:175",
+    "slug": "message-dispatcher",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/message-dispatcher.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:91",
+    "slug": "message-expiration",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/message-expiration.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:192",
+    "slug": "message-store",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/message-store.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:60",
+    "slug": "message-translator",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/message-translator.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:131",
+    "slug": "process-manager",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/process-manager.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:65",
+    "slug": "publish-subscribe-channel",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/publish-subscribe-channel.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:105",
+    "slug": "recipient-list",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/recipient-list.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:83",
+    "slug": "request-reply",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/request-reply.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "eip:120",
+    "slug": "resequencer",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/resequencer.ts",
+    "views": [
+      "flow",
+      "marbles"
+    ]
+  },
+  {
+    "id": "eip:170",
+    "slug": "transactional-client",
+    "group": "eip",
+    "module": "libs/features/tools/src/lib/studies/eip/transactional-client.ts",
+    "views": [
+      "flow"
+    ]
+  },
+  {
+    "id": "rxc:62",
+    "slug": "behavior-subject",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/behavior-subject.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:220",
+    "slug": "catch-error",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/catch-error.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:134",
+    "slug": "combine-latest",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/combine-latest.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:147",
+    "slug": "concat-map",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/concat-map.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:149",
+    "slug": "exhaust-map",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/exhaust-map.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:237",
+    "slug": "finalize",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/finalize.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:229",
+    "slug": "materialize",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/materialize.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:150",
+    "slug": "merge-map",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/merge-map.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:230",
+    "slug": "observe-on",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/observe-on.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:238",
+    "slug": "repeat",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/repeat.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:63",
+    "slug": "replay-subject",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/replay-subject.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:221",
+    "slug": "retry",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/retry.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:161",
+    "slug": "scan",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/scan.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:216",
+    "slug": "share-replay",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/share-replay.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:215",
+    "slug": "share",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/share.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:199",
+    "slug": "start-with",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/start-with.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:5",
+    "slug": "subject",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/subject.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:152",
+    "slug": "switch-map",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/switch-map.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:192",
+    "slug": "take-until",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/take-until.ts",
+    "views": [
+      "marbles"
+    ]
+  },
+  {
+    "id": "rxc:234",
+    "slug": "timeout",
+    "group": "rxjs",
+    "module": "libs/features/tools/src/lib/studies/rxjs/timeout.ts",
+    "views": [
+      "marbles"
+    ]
+  }
+]

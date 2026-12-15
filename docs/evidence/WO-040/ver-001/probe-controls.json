@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-15T15:24:49.793Z",
+ "rows": [
+  {
+   "control": "the size is read in a later task, so names are placed twice",
+   "probe": "label-life.mjs load",
+   "found": {
+    "360": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 699,
+     "moved": 0,
+     "replaced": 0
+    },
+    "2080": {
+     "studies": 40,
+     "labelled": 35,
+     "painted": 719,
+     "moved": 6,
+     "replaced": 6
+    }
+   }
+  },
+  {
+   "control": "the drawing ignores the measured size",
+   "probe": "rendered-compare.mjs aifg 1440x900",
+   "found": {
+    "differingFrames": {
+     "markup": 538,
+     "styles": 0,
+     "boxes": 538
+    },
+    "studies": 15
+   }
+  },
+  {
+   "control": "the stylesheet paints a size it does not declare",
+   "probe": "rendered-compare.mjs aifg 360x900",
+   "found": {
+    "differingFrames": {
+     "markup": 0,
+     "styles": 6950,
+     "boxes": 6950
+    },
+    "studies": 40
+   }
+  }
+ ]
+}

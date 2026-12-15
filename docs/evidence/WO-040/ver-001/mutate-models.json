@@ -1,0 +1,82 @@
+{
+ "at": "2026-12-15T15:51:53.175Z",
+ "rows": [
+  {
+   "name": "a marble window closed at its end",
+   "studiesWithADifference": [
+    "eip/competing-consumers",
+    "eip/message-dispatcher",
+    "eip/message-expiration",
+    "eip/process-manager",
+    "rxjs/catch-error",
+    "rxjs/concat-map",
+    "rxjs/exhaust-map",
+    "rxjs/materialize",
+    "rxjs/merge-map",
+    "rxjs/observe-on",
+    "rxjs/repeat",
+    "rxjs/replay-subject",
+    "rxjs/retry",
+    "rxjs/subject",
+    "rxjs/switch-map",
+    "rxjs/take-until"
+   ],
+   "distinctChanges": 96,
+   "first": {
+    "slug": "competing-consumers",
+    "field": ".flow.frames[].values.now",
+    "base": "work(order 32) completes; work(order 34) is opened; session2$ emits d (order 34)",
+    "candidate": "work(order 34) is opened; session2$ emits d (order 34)",
+    "count": 1
+   }
+  },
+  {
+   "name": "zones left out of the escort drawing's bounds",
+   "studiesWithADifference": [
+    "aifg/two-level-formation-steering"
+   ],
+   "distinctChanges": 17,
+   "first": {
+    "slug": "two-level-formation-steering",
+    "field": ".motion.frames[].bodies[].label",
+    "base": "Starboard",
+    "candidate": null,
+    "count": 60
+   }
+  },
+  {
+   "name": "upper and lower swapped in the corner run",
+   "studiesWithADifference": [
+    "aifg/corner-trap"
+   ],
+   "distinctChanges": 62,
+   "first": {
+    "slug": "corner-trap",
+    "field": ".timeline.series[].values[]",
+    "base": 4,
+    "candidate": -4,
+    "count": 33
+   }
+  },
+  {
+   "name": "a placeholder renamed in the catalog only",
+   "studiesWithADifference": [
+    "aifg/actuator"
+   ],
+   "distinctChanges": 1,
+   "first": {
+    "slug": "actuator",
+    "field": "(error)",
+    "base": null,
+    "candidate": "missing parameter studyAifg.actuator.model.frame.worked.title.secondsTimeStep",
+    "count": 69
+   }
+  },
+  {
+   "name": "not a defect: arrow starts left out of the steering bounds",
+   "studiesWithADifference": [],
+   "distinctChanges": 0,
+   "first": null
+  }
+ ]
+}

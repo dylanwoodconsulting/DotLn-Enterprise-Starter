@@ -1,0 +1,69 @@
+{
+ "comparedAt": "2026-12-15T15:14:47.155Z",
+ "studies": 40,
+ "sizes": [
+  "360x900",
+  "600x900",
+  "601x900",
+  "768x900",
+  "1440x900",
+  "2080x1460",
+  "3840x1620"
+ ],
+ "tally": {
+  "views": 560,
+  "frames": 48650,
+  "labels": 802739
+ },
+ "perSize": {
+  "360x900": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "600x900": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "601x900": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "768x900": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "1440x900": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "2080x1460": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  },
+  "3840x1620": {
+   "views": 80,
+   "frames": 6950,
+   "labels": 114677,
+   "differing": 0
+  }
+ },
+ "differingFrames": {
+  "markup": 0,
+  "styles": 0,
+  "boxes": 0
+ },
+ "pageErrors": [],
+ "differences": []
+}
