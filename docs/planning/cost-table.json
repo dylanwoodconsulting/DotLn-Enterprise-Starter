@@ -1,83 +1,78 @@
 {
   "schemaVersion": 1,
-  "subjectSourceHash": "sha256:8395653556f19067d20c744ad521fe53b4a1dfffe6231930f0dfb6981af97ea3",
+  "subjectSourceHash": "sha256:a924701e2ab6576ef648f4a0d9641c1e10392e1aab4cee7374e52f1c96788075",
   "acceptances": [],
-  "observedAt": "2026-12-13T07:30:23.231Z",
-  "subjectRevision": "b4680e328d0ba67976016cb9eeb0eaf6c1b74531",
+  "observedAt": "2026-12-22T18:12:20.499Z",
+  "subjectRevision": "ea7006c14f36a35b620e42d0f09b0a8f44cbf2a9",
   "rows": [
     {
-      "workOrder": "WO-048",
-      "observedAt": "2026-12-13T07:30:23.231Z",
-      "metrics": null
-    },
-    {
-      "workOrder": "WO-040",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "workOrder": "WO-050",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-008",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-045",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-044",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-035",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-046",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-017",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-016",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-018",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-043",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-029",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-030",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-031",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     },
     {
       "workOrder": "WO-032",
-      "observedAt": "2026-12-13T07:30:23.231Z",
+      "observedAt": "2026-12-22T18:12:20.499Z",
       "metrics": null
     }
   ],
@@ -88,27 +83,27 @@
       "metric": "readAmplification",
       "series": [
         {
-          "workOrder": "WO-039",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-036",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-037",
-          "value": null,
-          "delta": null
-        },
-        {
           "workOrder": "WO-024",
           "value": null,
           "delta": null
         },
         {
           "workOrder": "WO-047",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-048",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-049",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-040",
           "value": null,
           "delta": null
         }
@@ -118,27 +113,27 @@
           "metric": "readAmplification",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -148,27 +143,27 @@
           "metric": "stopRefusals",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -178,27 +173,27 @@
           "metric": "reAnnouncements",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -214,29 +209,29 @@
       "metric": "machineryShare",
       "series": [
         {
-          "workOrder": "WO-039",
-          "value": 0.22548610328173496,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-036",
-          "value": 0.075113018525492,
-          "delta": -0.15037308475624295
-        },
-        {
-          "workOrder": "WO-037",
-          "value": 0.26898627654818646,
-          "delta": 0.19387325802269445
-        },
-        {
           "workOrder": "WO-024",
           "value": 0.0426589807753627,
-          "delta": -0.22632729577282376
+          "delta": null
         },
         {
           "workOrder": "WO-047",
           "value": 0.2887419239602131,
           "delta": 0.24608294318485038
+        },
+        {
+          "workOrder": "WO-048",
+          "value": 0.4511320933211838,
+          "delta": 0.16239016936097073
+        },
+        {
+          "workOrder": "WO-049",
+          "value": 0.5557943388322745,
+          "delta": 0.10466224551109066
+        },
+        {
+          "workOrder": "WO-040",
+          "value": 0.5984225858057146,
+          "delta": 0.04262824697344014
         }
       ],
       "indicators": [
@@ -244,29 +239,29 @@
           "metric": "machineryShare",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": 0.22548610328173496,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": 0.075113018525492,
-              "delta": -0.15037308475624295
-            },
-            {
-              "workOrder": "WO-037",
-              "value": 0.26898627654818646,
-              "delta": 0.19387325802269445
-            },
-            {
               "workOrder": "WO-024",
               "value": 0.0426589807753627,
-              "delta": -0.22632729577282376
+              "delta": null
             },
             {
               "workOrder": "WO-047",
               "value": 0.2887419239602131,
               "delta": 0.24608294318485038
+            },
+            {
+              "workOrder": "WO-048",
+              "value": 0.4511320933211838,
+              "delta": 0.16239016936097073
+            },
+            {
+              "workOrder": "WO-049",
+              "value": 0.5557943388322745,
+              "delta": 0.10466224551109066
+            },
+            {
+              "workOrder": "WO-040",
+              "value": 0.5984225858057146,
+              "delta": 0.04262824697344014
             }
           ]
         },
@@ -274,21 +269,6 @@
           "metric": "elapsedPerCodeByte",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
@@ -297,41 +277,34 @@
               "workOrder": "WO-047",
               "value": null,
               "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
+              "value": null,
+              "delta": null
             }
           ]
         }
       ],
-      "worsening": [],
-      "reopenCandidate": false
+      "worsening": [
+        "machineryShare"
+      ],
+      "reopenCandidate": true
     },
     {
       "id": "shifting-the-burden-to-the-intervenor",
       "signal": "Operator corrections and directions, manual closeout steps and emergency planning passes",
       "corrections": [
-        {
-          "workOrder": "WO-039",
-          "total": null,
-          "byPhase": null,
-          "byUnit": null,
-          "byPhaseAndUnit": null,
-          "source": "unavailable"
-        },
-        {
-          "workOrder": "WO-036",
-          "total": null,
-          "byPhase": null,
-          "byUnit": null,
-          "byPhaseAndUnit": null,
-          "source": "unavailable"
-        },
-        {
-          "workOrder": "WO-037",
-          "total": null,
-          "byPhase": null,
-          "byUnit": null,
-          "byPhaseAndUnit": null,
-          "source": "unavailable"
-        },
         {
           "workOrder": "WO-024",
           "total": null,
@@ -342,6 +315,30 @@
         },
         {
           "workOrder": "WO-047",
+          "total": null,
+          "byPhase": null,
+          "byUnit": null,
+          "byPhaseAndUnit": null,
+          "source": "unavailable"
+        },
+        {
+          "workOrder": "WO-048",
+          "total": null,
+          "byPhase": null,
+          "byUnit": null,
+          "byPhaseAndUnit": null,
+          "source": "unavailable"
+        },
+        {
+          "workOrder": "WO-049",
+          "total": null,
+          "byPhase": null,
+          "byUnit": null,
+          "byPhaseAndUnit": null,
+          "source": "unavailable"
+        },
+        {
+          "workOrder": "WO-040",
           "total": null,
           "byPhase": null,
           "byUnit": null,
@@ -351,78 +348,6 @@
       ],
       "directions": [
         {
-          "workOrder": "WO-039",
-          "total": 0,
-          "byKind": {
-            "scopeExpand": 0,
-            "operatorOverride": 0,
-            "analysis": 0,
-            "conversationOnly": 0,
-            "qualityPass": 0,
-            "operatorLabel": 0,
-            "resumeCorrection": 0,
-            "resumeDirection": 0,
-            "resumeScopeExpansion": 0,
-            "resumeOverride": 0,
-            "resumeTakeover": 0,
-            "resumeAnswer": 0,
-            "OperatorOverrideRecorded": 0,
-            "RecordCorrected": 0,
-            "CriterionWaived": 0,
-            "OffRampRetracted": 0,
-            "HandoffReopened": 0
-          },
-          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
-        },
-        {
-          "workOrder": "WO-036",
-          "total": 2,
-          "byKind": {
-            "scopeExpand": 0,
-            "operatorOverride": 0,
-            "analysis": 0,
-            "conversationOnly": 0,
-            "qualityPass": 0,
-            "operatorLabel": 0,
-            "resumeCorrection": 0,
-            "resumeDirection": 1,
-            "resumeScopeExpansion": 0,
-            "resumeOverride": 0,
-            "resumeTakeover": 0,
-            "resumeAnswer": 0,
-            "OperatorOverrideRecorded": 1,
-            "RecordCorrected": 0,
-            "CriterionWaived": 0,
-            "OffRampRetracted": 0,
-            "HandoffReopened": 0
-          },
-          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
-        },
-        {
-          "workOrder": "WO-037",
-          "total": 0,
-          "byKind": {
-            "scopeExpand": 0,
-            "operatorOverride": 0,
-            "analysis": 0,
-            "conversationOnly": 0,
-            "qualityPass": 0,
-            "operatorLabel": 0,
-            "resumeCorrection": 0,
-            "resumeDirection": 0,
-            "resumeScopeExpansion": 0,
-            "resumeOverride": 0,
-            "resumeTakeover": 0,
-            "resumeAnswer": 0,
-            "OperatorOverrideRecorded": 0,
-            "RecordCorrected": 0,
-            "CriterionWaived": 0,
-            "OffRampRetracted": 0,
-            "HandoffReopened": 0
-          },
-          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
-        },
-        {
           "workOrder": "WO-024",
           "total": 0,
           "byKind": {
@@ -448,6 +373,78 @@
         },
         {
           "workOrder": "WO-047",
+          "total": 0,
+          "byKind": {
+            "scopeExpand": 0,
+            "operatorOverride": 0,
+            "analysis": 0,
+            "conversationOnly": 0,
+            "qualityPass": 0,
+            "operatorLabel": 0,
+            "resumeCorrection": 0,
+            "resumeDirection": 0,
+            "resumeScopeExpansion": 0,
+            "resumeOverride": 0,
+            "resumeTakeover": 0,
+            "resumeAnswer": 0,
+            "OperatorOverrideRecorded": 0,
+            "RecordCorrected": 0,
+            "CriterionWaived": 0,
+            "OffRampRetracted": 0,
+            "HandoffReopened": 0
+          },
+          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
+        },
+        {
+          "workOrder": "WO-048",
+          "total": 2,
+          "byKind": {
+            "scopeExpand": 0,
+            "operatorOverride": 0,
+            "analysis": 0,
+            "conversationOnly": 0,
+            "qualityPass": 0,
+            "operatorLabel": 0,
+            "resumeCorrection": 1,
+            "resumeDirection": 1,
+            "resumeScopeExpansion": 0,
+            "resumeOverride": 0,
+            "resumeTakeover": 0,
+            "resumeAnswer": 0,
+            "OperatorOverrideRecorded": 0,
+            "RecordCorrected": 0,
+            "CriterionWaived": 0,
+            "OffRampRetracted": 0,
+            "HandoffReopened": 0
+          },
+          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
+        },
+        {
+          "workOrder": "WO-049",
+          "total": 0,
+          "byKind": {
+            "scopeExpand": 0,
+            "operatorOverride": 0,
+            "analysis": 0,
+            "conversationOnly": 0,
+            "qualityPass": 0,
+            "operatorLabel": 0,
+            "resumeCorrection": 0,
+            "resumeDirection": 0,
+            "resumeScopeExpansion": 0,
+            "resumeOverride": 0,
+            "resumeTakeover": 0,
+            "resumeAnswer": 0,
+            "OperatorOverrideRecorded": 0,
+            "RecordCorrected": 0,
+            "CriterionWaived": 0,
+            "OffRampRetracted": 0,
+            "HandoffReopened": 0
+          },
+          "source": "committed decision dispatches (control prefixes, legacy operator labels and the operator step a lifecycle dispatch names) and control events"
+        },
+        {
+          "workOrder": "WO-040",
           "total": 0,
           "byKind": {
             "scopeExpand": 0,
@@ -474,27 +471,27 @@
       "metric": "operatorCorrections",
       "series": [
         {
-          "workOrder": "WO-039",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-036",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-037",
-          "value": null,
-          "delta": null
-        },
-        {
           "workOrder": "WO-024",
           "value": null,
           "delta": null
         },
         {
           "workOrder": "WO-047",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-048",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-049",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-040",
           "value": null,
           "delta": null
         }
@@ -504,27 +501,27 @@
           "metric": "operatorCorrections",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -534,27 +531,27 @@
           "metric": "operatorDirections",
           "series": [
             {
-              "workOrder": "WO-039",
+              "workOrder": "WO-024",
               "value": 0,
               "delta": null
             },
             {
-              "workOrder": "WO-036",
-              "value": 2,
-              "delta": 2
-            },
-            {
-              "workOrder": "WO-037",
-              "value": 0,
-              "delta": -2
-            },
-            {
-              "workOrder": "WO-024",
+              "workOrder": "WO-047",
               "value": 0,
               "delta": 0
             },
             {
-              "workOrder": "WO-047",
+              "workOrder": "WO-048",
+              "value": 2,
+              "delta": 2
+            },
+            {
+              "workOrder": "WO-049",
+              "value": 0,
+              "delta": -2
+            },
+            {
+              "workOrder": "WO-040",
               "value": 0,
               "delta": 0
             }
@@ -564,27 +561,27 @@
           "metric": "manualCloseoutSteps",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -594,27 +591,27 @@
           "metric": "emergencyPasses",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -624,6 +621,16 @@
       "worsening": [],
       "reopenCandidate": false,
       "planningCaptures": [
+        {
+          "pass": "planning-675ceb29ec81768c",
+          "date": "2026-12-22",
+          "captures": 1
+        },
+        {
+          "pass": "planning-b632d2abc45ffbff",
+          "date": "2026-12-14",
+          "captures": 4
+        },
         {
           "pass": "planning-6da15fa1a62179e1",
           "date": "2026-12-13",
@@ -777,27 +784,27 @@
       "metric": "coldStartBytes",
       "series": [
         {
-          "workOrder": "WO-039",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-036",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-037",
-          "value": null,
-          "delta": null
-        },
-        {
           "workOrder": "WO-024",
           "value": null,
           "delta": null
         },
         {
           "workOrder": "WO-047",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-048",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-049",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-040",
           "value": null,
           "delta": null
         }
@@ -807,27 +814,27 @@
           "metric": "coldStartBytes",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -837,27 +844,27 @@
           "metric": "subjectCharacters",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": 137,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -867,27 +874,27 @@
           "metric": "gateStepCount",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -903,21 +910,21 @@
             "role": "executor",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-executor/SKILL.md",
-            "skillBytes": 44149,
-            "bytes": 51901,
-            "fixedReadBytes": 2858,
+            "skillBytes": 44507,
+            "bytes": 52259,
+            "fixedReadBytes": 2817,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               }
             ],
             "fixedReadCause": null,
             "previousBytes": 50980,
             "previousCause": null,
-            "delta": 921,
+            "delta": 1279,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -935,27 +942,27 @@
             "role": "verifier",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-verifier/SKILL.md",
-            "skillBytes": 34739,
-            "bytes": 42491,
-            "fixedReadBytes": 28060,
+            "skillBytes": 34325,
+            "bytes": 42077,
+            "fixedReadBytes": 31589,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               },
               {
                 "selector": "docs/product/07-execution-guide.md#Verification review and attack",
-                "startLine": 4035,
-                "endLine": 4380,
-                "bytes": 25202
+                "startLine": 4233,
+                "endLine": 4642,
+                "bytes": 28772
               }
             ],
             "fixedReadCause": null,
             "previousBytes": 41770,
             "previousCause": null,
-            "delta": 721,
+            "delta": 307,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -973,33 +980,33 @@
             "role": "reviewer",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-reviewer/SKILL.md",
-            "skillBytes": 39170,
-            "bytes": 46922,
-            "fixedReadBytes": 38173,
+            "skillBytes": 38413,
+            "bytes": 46165,
+            "fixedReadBytes": 38993,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               },
               {
                 "selector": "docs/product/08-publication-compiler.md#PRs and commits",
                 "startLine": 246,
-                "endLine": 398,
-                "bytes": 10113
+                "endLine": 365,
+                "bytes": 7404
               },
               {
                 "selector": "docs/product/07-execution-guide.md#Verification review and attack",
-                "startLine": 4035,
-                "endLine": 4380,
-                "bytes": 25202
+                "startLine": 4233,
+                "endLine": 4642,
+                "bytes": 28772
               }
             ],
             "fixedReadCause": null,
             "previousBytes": 45321,
             "previousCause": null,
-            "delta": 1601,
+            "delta": 844,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -1017,14 +1024,14 @@
             "role": "release-close",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-release-close/SKILL.md",
-            "skillBytes": 19655,
-            "bytes": 27407,
+            "skillBytes": 19952,
+            "bytes": 27704,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
             "previousBytes": 26578,
             "previousCause": null,
-            "delta": 829,
+            "delta": 1126,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -1042,27 +1049,27 @@
             "role": "planner",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-planner/SKILL.md",
-            "skillBytes": 27689,
-            "bytes": 35441,
-            "fixedReadBytes": 81295,
+            "skillBytes": 28165,
+            "bytes": 35917,
+            "fixedReadBytes": 86800,
             "fixedReads": [
               {
                 "selector": "docs/product/07-execution-guide.md#Operator-opened planning pass",
-                "startLine": 1903,
-                "endLine": 3020,
-                "bytes": 80352
+                "startLine": 1949,
+                "endLine": 3162,
+                "bytes": 85861
               },
               {
                 "selector": "docs/planning/sequence.md",
                 "startLine": 1,
-                "endLine": 29,
-                "bytes": 943
+                "endLine": 28,
+                "bytes": 939
               }
             ],
             "fixedReadCause": null,
             "previousBytes": 34679,
             "previousCause": null,
-            "delta": 762,
+            "delta": 1238,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -1080,14 +1087,14 @@
             "role": "refuter",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-refuter/SKILL.md",
-            "skillBytes": 21752,
-            "bytes": 29504,
+            "skillBytes": 22049,
+            "bytes": 29801,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
             "previousBytes": 28675,
             "previousCause": null,
-            "delta": 829,
+            "delta": 1126,
             "ceiling": null,
             "lastAcceptance": {
               "date": null,
@@ -1105,14 +1112,14 @@
             "role": "router",
             "skillsRoot": ".claude/skills",
             "path": ".claude/skills/dotln-router/SKILL.md",
-            "skillBytes": 12500,
-            "bytes": 20252,
+            "skillBytes": 12565,
+            "bytes": 20317,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
             "previousBytes": 19546,
             "previousCause": null,
-            "delta": 706,
+            "delta": 771,
             "ceiling": 21220,
             "lastAcceptance": {
               "date": null,
@@ -1130,15 +1137,15 @@
             "role": "executor",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-executor/SKILL.md",
-            "skillBytes": 44149,
-            "bytes": 51901,
-            "fixedReadBytes": 2858,
+            "skillBytes": 44507,
+            "bytes": 52259,
+            "fixedReadBytes": 2817,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               }
             ],
             "fixedReadCause": null,
@@ -1162,21 +1169,21 @@
             "role": "verifier",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-verifier/SKILL.md",
-            "skillBytes": 34739,
-            "bytes": 42491,
-            "fixedReadBytes": 28060,
+            "skillBytes": 34325,
+            "bytes": 42077,
+            "fixedReadBytes": 31589,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               },
               {
                 "selector": "docs/product/07-execution-guide.md#Verification review and attack",
-                "startLine": 4035,
-                "endLine": 4380,
-                "bytes": 25202
+                "startLine": 4233,
+                "endLine": 4642,
+                "bytes": 28772
               }
             ],
             "fixedReadCause": null,
@@ -1200,27 +1207,27 @@
             "role": "reviewer",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-reviewer/SKILL.md",
-            "skillBytes": 39170,
-            "bytes": 46922,
-            "fixedReadBytes": 38173,
+            "skillBytes": 38413,
+            "bytes": 46165,
+            "fixedReadBytes": 38993,
             "fixedReads": [
               {
                 "selector": "package.json",
                 "startLine": 1,
-                "endLine": 61,
-                "bytes": 2858
+                "endLine": 60,
+                "bytes": 2817
               },
               {
                 "selector": "docs/product/08-publication-compiler.md#PRs and commits",
                 "startLine": 246,
-                "endLine": 398,
-                "bytes": 10113
+                "endLine": 365,
+                "bytes": 7404
               },
               {
                 "selector": "docs/product/07-execution-guide.md#Verification review and attack",
-                "startLine": 4035,
-                "endLine": 4380,
-                "bytes": 25202
+                "startLine": 4233,
+                "endLine": 4642,
+                "bytes": 28772
               }
             ],
             "fixedReadCause": null,
@@ -1244,8 +1251,8 @@
             "role": "release-close",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-release-close/SKILL.md",
-            "skillBytes": 19655,
-            "bytes": 27407,
+            "skillBytes": 19952,
+            "bytes": 27704,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
@@ -1269,21 +1276,21 @@
             "role": "planner",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-planner/SKILL.md",
-            "skillBytes": 27689,
-            "bytes": 35441,
-            "fixedReadBytes": 81295,
+            "skillBytes": 28165,
+            "bytes": 35917,
+            "fixedReadBytes": 86800,
             "fixedReads": [
               {
                 "selector": "docs/product/07-execution-guide.md#Operator-opened planning pass",
-                "startLine": 1903,
-                "endLine": 3020,
-                "bytes": 80352
+                "startLine": 1949,
+                "endLine": 3162,
+                "bytes": 85861
               },
               {
                 "selector": "docs/planning/sequence.md",
                 "startLine": 1,
-                "endLine": 29,
-                "bytes": 943
+                "endLine": 28,
+                "bytes": 939
               }
             ],
             "fixedReadCause": null,
@@ -1307,8 +1314,8 @@
             "role": "refuter",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-refuter/SKILL.md",
-            "skillBytes": 21752,
-            "bytes": 29504,
+            "skillBytes": 22049,
+            "bytes": 29801,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
@@ -1332,8 +1339,8 @@
             "role": "router",
             "skillsRoot": ".agents/skills",
             "path": ".agents/skills/dotln-router/SKILL.md",
-            "skillBytes": 12500,
-            "bytes": 20252,
+            "skillBytes": 12565,
+            "bytes": 20317,
             "fixedReadBytes": 0,
             "fixedReads": [],
             "fixedReadCause": null,
@@ -1362,27 +1369,27 @@
       "metric": "guardRefusals",
       "series": [
         {
-          "workOrder": "WO-039",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-036",
-          "value": null,
-          "delta": null
-        },
-        {
-          "workOrder": "WO-037",
-          "value": null,
-          "delta": null
-        },
-        {
           "workOrder": "WO-024",
           "value": null,
           "delta": null
         },
         {
           "workOrder": "WO-047",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-048",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-049",
+          "value": null,
+          "delta": null
+        },
+        {
+          "workOrder": "WO-040",
           "value": null,
           "delta": null
         }
@@ -1392,27 +1399,27 @@
           "metric": "guardRefusals",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -1422,27 +1429,27 @@
           "metric": "bypassTools",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -1452,27 +1459,27 @@
           "metric": "adHocScripts",
           "series": [
             {
-              "workOrder": "WO-039",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-036",
-              "value": null,
-              "delta": null
-            },
-            {
-              "workOrder": "WO-037",
-              "value": null,
-              "delta": null
-            },
-            {
               "workOrder": "WO-024",
               "value": null,
               "delta": null
             },
             {
               "workOrder": "WO-047",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-048",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-049",
+              "value": null,
+              "delta": null
+            },
+            {
+              "workOrder": "WO-040",
               "value": null,
               "delta": null
             }
@@ -1485,20 +1492,8 @@
   ],
   "firstVerifications": {
     "counted": 8,
-    "failed": 2,
+    "failed": 1,
     "orders": [
-      {
-        "workOrder": "WO-027",
-        "firstVerification": "fail"
-      },
-      {
-        "workOrder": "WO-034",
-        "firstVerification": "pass"
-      },
-      {
-        "workOrder": "WO-023",
-        "firstVerification": "pass"
-      },
       {
         "workOrder": "WO-039",
         "firstVerification": "pass"
@@ -1517,6 +1512,18 @@
       },
       {
         "workOrder": "WO-047",
+        "firstVerification": "pass"
+      },
+      {
+        "workOrder": "WO-048",
+        "firstVerification": "pass"
+      },
+      {
+        "workOrder": "WO-049",
+        "firstVerification": "pass"
+      },
+      {
+        "workOrder": "WO-040",
         "firstVerification": "pass"
       }
     ],
