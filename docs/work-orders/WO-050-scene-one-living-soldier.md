@@ -379,7 +379,8 @@ still at it, because every lesson has a hole in it.
 
 7. What the operator makes out of pieces is a piece, and stays. Supported
    input: the page's facade over the shipped library and a store of its own over
-   a browser storage of its own, with the draw among equals fixed. Command: `npx nx test scene -t "soldier made"`.
+   a browser storage of its own, with the draw among equals fixed. Command:
+   `npx nx test scene -t "soldier made"`.
 
    | Given (one input) | Then (one observable) |
    | --- | --- |
@@ -458,6 +459,7 @@ still at it, because every lesson has a hole in it.
     | `git diff --exit-code <base> -- F`, then `git ls-files --others --exclude-standard -- F` | each prints nothing |
     | `git diff --exit-code <base> -- 'V/scene*.png' ':(exclude)V/scene-soldier-*'` | prints nothing |
     | `npm run check:fixtures` | every file under `apps/dotln/public/scene/soldier/` but `origins.json` itself has its source, version, licence and digest there, the digest is that of the file, and each piece and answer names only what exists |
+    | `npm run test:docs` | it passes |
 
     Control: with a file added to the soldier's folder and left out of
     `origins.json`, and with a listed file changed, row 6 fails and names it;
