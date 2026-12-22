@@ -44,6 +44,14 @@ an audience beyond the operator (2026-11-05, journal row
 - **Full picture first:** the session reads the records, the repository and the
   tools before stating a finding; a partial read is never narrated as a
   conclusion.
+- **A reference carries a shape** (2026-12-22, journal row
+  2026-12-22T17:08:24Z, digest `2bf35e29…`; first given for all their words in
+  core on 2026-09-02, core's capture SHA-256 `f6957f79…`): when the operator
+  names a film, a book, a game or a scene, they are passing on the shape of an
+  experience. A session says that experience in plain words, starts from it
+  and works back to the technology. The reference's setting, names, props and
+  story are not asked for. Its mechanics, scale and order are proposals to
+  weigh, unless the operator has settled them separately.
 - **Research before asking:** the product the UI serves is described in the
   platform's records; a pass reads them through research workers, splitting a
   large corpus across several agents, rather than asking the operator to
@@ -296,10 +304,12 @@ an audience beyond the operator (2026-11-05, journal row
   error that no later verifier repeats (2026-12-14, capture
   `a30a69be7956e815b8ec043979a1a715d25ea98d8045d3abef6b194c4989114c`;
   [WO-048-D018](https://github.com/DylanBWood/DotLn-Angular/blob/68e56b8259b13e4fddf3ec7406aae53b427ada6d/docs/dotln/evidence/WO-048/decisions.md#wo-048-d018)). The helper
-  runs in exactly the spelling `.claude/settings.json` allows,
-  `node scripts/worktree.mjs publish …` from the launchpad root, with no
-  `cd` prefix, pipe or redirect. A wrapped command falls outside the allow
-  rule, and the host's auto-mode check refuses it. That refusal comes from
+  runs as the kit prints it, `node scripts/worktree.mjs publish WO-NNN` from
+  the launchpad root with nothing added, and reads the draft's body from
+  `docs/evidence/WO-NNN/draft-body.md` (starter v1.17.0). A command wrapped
+  in a `cd`, a pipe or a redirect falls outside the allow rule. Since that
+  release the hook hands the host the bare command for such a publish, and
+  where the host's auto-mode check still refuses one, the refusal comes from
   the command's spelling, never from a missing authorization
   ([WO-048-D017](https://github.com/DylanBWood/DotLn-Angular/blob/68e56b8259b13e4fddf3ec7406aae53b427ada6d/docs/dotln/evidence/WO-048/decisions.md#wo-048-d017)).
 - **Releases:** this launchpad's releases are named `Launchpad vX.Y.Z`;
@@ -338,7 +348,10 @@ an audience beyond the operator (2026-11-05, journal row
   merge, in which a file this instance and the starter both changed keeps
   this instance's bytes unless `--take` names it, and it refuses a second
   starter revision on one branch, so an open update pull request that a
-  newer release overtakes is replaced, the 2026-11-14 pass, D1); a
+  newer release overtakes is replaced, the 2026-11-14 pass, D1; since
+  starter v1.17.0 the publish takes its title and body from
+  `docs/control/local/plan/update-body.md`, whose opening heading is the
+  title, and no flag but those of the operator's request); a
   repair a release's Read before upgrading names is made on the update branch
   so it merges green; where the plan gate binds a closed order's bytes,
   `amend-order --withdraw` is used with the reason recorded and the original
@@ -473,12 +486,13 @@ an audience beyond the operator (2026-11-05, journal row
 - **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
   digest `e60b1385…`): the scene's actors should come to behave like
   people: they chat, and they deal with one another and with their
-  surroundings the way the characters of The Sims do (WS-003's planned
-  items of actor depth, talk and care among them).
-- **Hours with the knobs** (2026-12-14, journal row 2026-12-14T07:32:27Z,
-  digest `c258c096…`): as the scenes stand, the operator cannot picture
-  spending more than 30 to 60 seconds with their knobs, and the number they
-  want is five to six hours (WS-003's outcome and rule 11).
+  surroundings the way the characters of The Sims do (WS-003 layers 2 and
+  4).
+- **Hours of play** (2026-12-14, journal row 2026-12-14T07:32:27Z,
+  digest `c258c096…`): the operator could picture 30 to 60 seconds with the
+  scenes of that day, and the number they want is five to six hours. The
+  measure is how long the scene holds them, whatever they do in it (WS-003
+  rule 11).
 - **The questions behind the work apply in full** (the same row): the
   questions the operator kept running behind WO-048's work are to be
   applied to the scene's updates as well, and by their judgment that order
@@ -492,10 +506,22 @@ an audience beyond the operator (2026-11-05, journal row
   SHA-256 `a38cf419…`, and `wo048-execution-code.md`, SHA-256 `45d68ec8…`;
   WS-003 rule 12).
 - **An engaging core first** (2026-12-14, journal row 2026-12-14T07:33:14Z,
-  digest `308a7d85…`): the scene starts from a core, a foundation, that is
-  engaging by itself, and features are layered on top of it afterwards;
-  World of Warcraft is the example the operator gave (WS-003 rule 10;
-  WO-049 is the core).
+  digest `308a7d85…`): the scene starts from a base that is engaging by
+  itself, and features are layered on it afterwards. World of Warcraft is the
+  example, and the operator had said why in core on 2026-09-01 (core's
+  capture SHA-256 `839ce00a…`): its animation, its immediate response and its
+  feedback make one basic spell worth casting for hours (WS-003 rule 10).
+- **The killer app** (2026-12-22, journal row 2026-12-22T15:24:38Z, digest
+  `6f05d8a4…`): the soldier scene is the app's killer app. The operator has
+  pictured it for twenty years: what stands still is made to live. Soldiers
+  think and act for themselves, sometimes work as a team in ways nobody
+  scripted, and take command as in a real-time-strategy game. An idea they
+  gave with it is a base held against a swarm whose bodies pile up.
+- **One soldier first** (the same row): the base to perfect is what passes
+  between a person and one soldier. The operator wants close to endless
+  interactions, made of different body parts, expressions, animations and
+  sequences, where sequences join like lego blocks and are not only generated
+  (WS-003 rules 10 and 14).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).

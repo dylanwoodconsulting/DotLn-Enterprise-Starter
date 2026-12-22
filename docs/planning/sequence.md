@@ -6,8 +6,7 @@ Two entries between blank lines are a lane pair; the entries after the last
 pair run one at a time.
 
 <!-- dotln-work-order-sequence:start -->
-- WO-049 — A figure to beat: courses, a deck that answers while a knob is dragged, a best to race
-- WO-040 — Standards pass III: the second movement batch's code and the first batch's residue
+- WO-050 — One living soldier: the scene opens in 3D on somebody with somewhere to be, who comes to expect the operator and can be taught
 
 - WO-008 — Authentication and permissions
 

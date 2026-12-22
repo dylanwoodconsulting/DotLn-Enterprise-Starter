@@ -247,8 +247,8 @@ visual changes, documents, `docs/evidence/WO-046/`.
 16. Launchpad write-back: the profile's §Find the implementation; WS-001's
     delivery states by the final review. Check: `npm run test:docs`. Then
     the publish, review and records steps as the profile's route states
-    them (§Publish a change), branch `feat/machinery-core-view`, title
-    `:sparkles: Show what DotLn core has in the machinery view`.
+    them (§Publish a change), branch `feat/machinery-view-what-core-has`,
+    title `:sparkles: Show what DotLn core has in the machinery view`.
 
 **Preflight:** in the target worktree `npx nx format:check`,
 `npx nx run-many -t lint test build`, `npm run lint:components`,
@@ -264,10 +264,12 @@ target gate plain and review once each.
    served production build: the loadout and hosts; the verifier role;
    `verify-app-before-done` followed to `finish.mjs` and its capacity per
    host; the mechanisms sharing `finish.mjs`; the three gap lists; a
-   mechanism text-only on Codex with core's residue reason. The VER report's
-   `## Walkthrough` has dated steps and screenshots at 360, 768, 1440, about
-   2080 by 1460 and 3840 by 1620 under `docs/evidence/WO-046/walkthrough/`,
-   and says in the verifier's words what core has and one gap they would
+   mechanism text-only on Codex with core's residue reason. The verifier files
+   the dated steps and the names of the screenshots at 360, 768, 1440, about
+   2080 by 1460 and 3840 by 1620 under `docs/evidence/WO-046/walkthrough/` in
+   `docs/evidence/WO-046/walkthrough.md` under a `## Walkthrough` heading
+   after the executor's record, names that file in the verification's row for
+   this criterion, and says there in the verifier's words what core has and one gap they would
    improve, read from the page alone. Met only when every step completed and
    that statement is present; a UI issue at the two largest sizes fails it,
    elsewhere it is a boarded follow-up (rule 29).
@@ -371,7 +373,7 @@ carry-in is step 13. The order's facts about the starter and core's records
 of surfaces, residue items, roles and agent definitions, the host versions
 and events, the stop levels and forms criterion 2 names, and the
 capacities criteria 1 and 4 name) are as of starter v1.4.0; this launchpad
-now carries starter v1.14.0 (`UPSTREAM.md`). The planning pass that brings
+now carries starter v1.18.1 (`UPSTREAM.md`). The planning pass that brings
 this order within two orders of the head of the sequence re-reads those
 places against the starter then installed and re-pins them, and an
 executor that starts this order before that pass, while its Observed gap
@@ -381,11 +383,15 @@ starter carries core WO-221's `--draft` form. Verification's named step
 (WO-024-D031): once `verification-result pass` is recorded, the verifier's
 session writes the draft's body from the Objective, with no launchpad
 identifier in it, which the publish helper refuses in a target's pull
-request, to `docs/evidence/WO-046/draft-body.md`, opens the draft from the
-launchpad root with `node scripts/worktree.mjs publish WO-046 --target-worktree
---draft --branch feat/machinery-core-view --title ":sparkles: Show what
-DotLn core has in the machinery view" --body-file
-docs/evidence/WO-046/draft-body.md` and files
+request, to `docs/evidence/WO-046/draft-body.md`, which opens with the
+level-one heading
+`# :sparkles: Show what DotLn core has in the machinery view`, the pull
+request's title, and holds the pull request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), opens the
+draft from the launchpad root with
+`node scripts/worktree.mjs publish WO-046`, whose branch,
+`feat/machinery-view-what-core-has`, follows from that heading's gitmoji
+and this order's file name, and files
 `docs/evidence/WO-046/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft and its workflow runs are a
 final-review obligation and never a criterion. The target release headers

@@ -159,8 +159,11 @@ copies is the reshaped one.
 - **Where the app embodies it, as WO-023's rule.** Each study's
   implementations begin with the app's own place where the pattern or its
   cousin lives (the SignalStores, `withPersistedState`, the data-access
-  gateways, the catalog loader), named by repository path and stated as the
-  author's reading of the code, never as a claim the pattern was designed
+  gateways, the catalog loader and, for the locking patterns,
+  `CourseStore`'s `protectExternalChanges`, the opt-in check that declines
+  a write when another tab changed the stored value), named by repository
+  path and stated as the author's reading of the code, never as a claim the
+  pattern was designed
   in, or, for a pattern the app does not embody at the integrated base, the
   finding that it does not, stated in those words; then two public
   implementations introduced on their own terms.
@@ -271,7 +274,8 @@ link check), `walkthrough.md` and its screenshots.
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
     publish, review and records steps as the profile's route states them (§Publish a change), with the
-    branch `feat/poeaa-concept-studies-2`, the title `:sparkles: Add the
+    branch `feat/concept-research-poeaa`, which the publish derives from the
+    title's gitmoji and this order's file name, the title `:sparkles: Add the
     second batch of enterprise application pattern studies`,
     `docs/evidence/WO-031/` and `docs/final-reviews/WO-031/`.
 
@@ -291,12 +295,17 @@ each.
    Repository and step its states, expand the pseudocode, the executable
    model and the limits; open Value Object and Money; open Coarse-Grained
    Lock beside Optimistic Offline Lock; open Client Session State and Server
-   Session State. The VER report carries a `## Walkthrough` section with the
-   dated steps and the screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
+   Session State. The verifier files the dated steps and the names of the
+   screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
    `docs/evidence/WO-031/walkthrough/` (`ls docs/evidence/WO-031/walkthrough
-   | wc -l` prints at least 15), and states in the verifier's own words what
-   a repository hides, why money is not a number, and what a coarse-grained
-   lock gives up, as read from the studies alone. The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step
+   | wc -l` prints at least 15) in `docs/evidence/WO-031/walkthrough.md`
+   under a `## Walkthrough` heading after the executor's record, states there
+   in the verifier's own words what a repository hides, why money is not a
+   number, and what a coarse-grained lock gives up, as read from the studies
+   alone, and names that file in the verification's row for this criterion;
+   the verification report keeps the kit's parts
+   (`docs/product/15-what-each-document-says.md`, Verification and final
+   review). The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step
    completed and that statement is present.
 2. `npm run studies:check` exits 0 over `libs/shared/catalog/src/studies/poeaa/`
    with exactly the forty ids of WO-023's twenty (or its recorded
@@ -372,18 +381,25 @@ each.
   the PoEAA model directory, the summary, one coverage row, one paragraph
   and one e2e case, surfaces disjoint from every sequenced order's once
   WO-023 has merged except the shared
-  registry `study-models.ts`, the summary and the e2e counts, which the
-  integration reconciles; it may run in its own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
+  registry `study-models.ts`, the summary, the e2e counts, the catalog's
+  three visual baselines (`catalog-{360,768,1440}.png`), and this work's
+  message catalog with its copy in `study-en.json`, which WO-045 and WO-035
+  also write, all of which the integration reconciles, rerunning
+  `tools/i18n-copies.test.mjs` and the study message check after a merge of
+  either; it may run in its own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
 - The draft pull request is opened at the verification pass as every target
   order's is (core WO-221's `--draft` form; its workflow runs are a
   final-review obligation read from `docs/evidence/WO-031/preview-pr.json`,
   never a criterion). Opening it is a named step of the verification
   (WO-024-D031): once `verification-result pass` is recorded, the verifier's
-  session runs the profile's draft command from the launchpad root with the
-  branch and title step 10 names and a body, with no launchpad identifier
-  in it, which the publish helper refuses in a target's pull request,
-  written under
-  `docs/evidence/WO-031/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
+  session writes `docs/evidence/WO-031/draft-body.md`, which opens with the
+  title step 10 names as its level-one heading and holds the pull request
+  form's first five parts (`docs/product/15-what-each-document-says.md`,
+  Pull request), its Now taken from the Objective, with no launchpad
+  identifier in it, which the publish helper refuses in a target's pull
+  request; runs the kit's line `node scripts/worktree.mjs publish WO-031`
+  from the launchpad root, for which the helper derives the branch step 10
+  names; and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored
   on-screen field is a message key in the work's catalog
@@ -392,8 +408,9 @@ each.
   `StudyTranslate` and an entry of a few lines, with nested keys, named
   placeholders and no function split to fit the 80-line ceiling (WS-001
   rules 9, 30 and 31; the shape WO-034's reshaped batch set and the enterprise
-  batch as WO-039 leaves it; WO-028's twenty are WO-040's to reshape and no
-  precedent, rule 30), and the authors' and critics' briefs name those
+  batch as WO-039 leaves it; WO-028's twenty, which WO-040 reshaped
+  (DotLn-Angular #25) without changing this work's files or the `states`
+  builder, follow it too), and the authors' and critics' briefs name those
   rules; a changed record shape is a new schema version, never an edit.
   Before `target-records`, the final reviewer commits the order's records
   on the order branch so the launchpad commit the filed records' footer
@@ -403,6 +420,14 @@ each.
 - WO-008 (authentication and permissions) may read the session-state and
   lock studies as context and owes them nothing. The remaining forty-odd
   PoEAA patterns are the next cuts (WS-002 rule 6).
+- **One carry-in outside the criteria.** The two sentences of WO-023's
+  Optimistic Offline Lock study that say the check belongs in
+  `withPersistedState`,
+  `optimistic-offline-lock.record.implementations.item0.relevance` and
+  `optimistic-offline-lock.record.nearby.item3.why` in
+  `apps/dotln/public/i18n/studyPoeaa/en.json`, are brought up to the opt-in
+  `protectExternalChanges` check WO-049's merge (DotLn-Angular #24) added
+  there, with the testing copy in `study-en.json` kept equal.
 
 **Non-goals:** a new visual family, composite, route or page; design rounds;
 refactoring the app's stores or data access toward a pattern; a database or

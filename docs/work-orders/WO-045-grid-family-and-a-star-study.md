@@ -5,7 +5,7 @@
 **Effort:** executor xhigh; verifier xhigh; reviewer xhigh.
 **Track:** delivery
 **Release classification:** none; a target order records no launchpad release.
-**Repository:** dotln-angular @ 6eef542987ab2183817baba329a64373cb61b157
+**Repository:** dotln-angular @ b8e6fd0498476229bbd2f842d52ea960c77b04dd
 **Target release classification:** minor
 **Target release notes:** reviewed
 **Cost:** adds `libs/features/tools/src/lib/studies/grid.ts` (`gridModel`: a
@@ -36,8 +36,9 @@ its `study-models.ts` entry, its messages in
 messages; the wall study's simulation, model entry, moments, comparison
 chart, spec and messages, two existing helpers re-exported from the engine
 barrel and the Corner trap study's description of the public helper; the scene inspector's study line
-(`inspector-mapper.ts`, `unit-inspector.html`, a `scene.inspector` message
-and its copy `scene-en.json`); e2e cases and the regenerated
+(its own `studiedIds` load in `scene.facade.ts`, `inspector-mapper.ts`,
+`unit-inspector.html`, a `scene.inspector` message and its copy
+`scene-en.json`); e2e cases and the regenerated
 `scene-flocking-*.png` and `catalog-*.png` baselines; the documents (`catalog.md` §The record
 and §The families, `catalog-rules.md`, `scene.md` §The list of tools). About
 35 source files; adds no runtime dependency and no tool script. Removes the
@@ -96,9 +97,9 @@ binds.
 **Depends on:** WO-036 merged (hard: `pathfinding.ts` and `graph.ts`, which
 the builder runs, the wall avoidance and head-on policy the two avoidance
 studies demonstrate, and the inspector this order extends). WO-040 merged
-(hard: it reshapes the Collision avoidance and wall studies' presentation
-modules and specs and edits `studyAifg/en.json` and `study-en.json`, all of
-which this order edits).
+as DotLn-Angular #25 (hard: it reshaped the Collision avoidance and wall
+studies' presentation modules and edited `studyAifg/en.json` and
+`study-en.json`, all of which this order edits).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -111,7 +112,7 @@ which this order edits).
   {
     "workOrderId": "WO-040",
     "relation": "hard",
-    "reason": "it reshapes the Collision avoidance and wall studies' presentation modules and specs and edits the AI for Games study messages, files this order edits"
+    "reason": "it reshaped the Collision avoidance and wall studies' presentation modules and edited the AI for Games study messages, files this order edits"
   }
 ]
 <!-- dotln-dependencies:end -->
@@ -133,15 +134,16 @@ this launchpad; WO-034-D013 and WO-028-D009 in the target's `docs/dotln/`;
 the catalog's AI for Games rows of Chapter 4 (`libs/shared/catalog/src/data/tools-aifg-a.json`).
 
 **Objective:** (the operator's session, WS-001 rule 24) the operator opens
-the scene, chooses A* in the rail's `ways` group, and the inspector's
-definition ends with "read the study"; they follow it to the A* reading,
+the scene's free play at `/scene?scene=the-twenty`, chooses A* in the rail's
+`ways` group, and the inspector's definition ends with "read the study";
+they follow it to the A* reading,
 where a small grid shows a start, a goal and a wall of blocked cells; they
 step the search and watch the frontier grow cell by cell, the closed cells
 filling behind it, the text beside the drawing naming the cell just
 expanded and how many wait on the frontier, until the path appears; they
 set the heuristic to zero and step again, and the frontier spreads evenly
 as Dijkstra's does, expanding more cells for the same path. They go back to
-the scene, choose Collision avoidance, read its study and open its
+free play, choose Collision avoidance, read its study and open its
 comparison: the plain closest-approach rule leaves two bodies sent exactly
 head on overlapping, and the scene's head-on policy parts them. They open
 Obstacle and wall avoidance's study, choose the straight-ahead delivery and
@@ -151,8 +153,8 @@ chooses the next cell and what its heuristic buys, and that the studies show
 the avoidance the scene runs; what they decide is which pathfinding concepts
 the research track studies next, now that the grid can draw them.
 
-**Observed gap (checked 2026-11-19 at `6eef542`, re-read 2026-12-12 at
-`0f03947`, `DotLn Angular v0.15.0`):** `visualFamilies` in
+**Observed gap (checked 2026-11-19 at `6eef542`, re-read 2026-12-22 at
+`b8e6fd0`, `DotLn Angular v0.17.1`):** `visualFamilies` in
 `libs/shared/models/src/lib/concept-study.ts` and the `visual.family` enum
 of `concept-study-v1.schema.json` name six families (`motion`, `timeline`,
 `marbles`, `flow`, `states`, `relations`); each has a composite under
@@ -164,8 +166,8 @@ the literal `'concept-study-v1'`. The catalog holds 120 studies in six works
 (AI for Games 40, EIP 20, Gödel, Escher, Bach 10, PoEAA 20, RxJS 20, Team
 Topologies 10); Chapter 4 Pathfinding has 76 rows and none is studied. Four
 families are fed by one builder each, `marbleModel`
-(`studies/rxjs/marbles.ts`, line 381), `flowModel` (`studies/flow.ts`,
-line 315), `statesModel` (`studies/states.ts`, line 287) and
+(`studies/rxjs/marbles.ts`, line 385), `flowModel` (`studies/flow.ts`,
+line 325), `statesModel` (`studies/states.ts`, line 287) and
 `relationsModel` (`studies/relations.ts`, line 111), so a stream, messaging
 or relationship study is its example as data and a stepped enterprise study
 hands its simulation's snapshots and its presentation's words to
@@ -190,8 +192,9 @@ buttons run Ray first hits, Ray misses again, Smallest clearance and End of
 run, out of time order (`momentsOf` lists the miss before the smallest
 clearance whatever their steps), and the comparison chart plots both
 clearances on the full axis, where the 0.2-unit correction is under 2% of
-its height. The two avoidance studies' presentation modules and model specs,
-`studyAifg/en.json` and `study-en.json` are files WO-040 edits.
+its height. WO-040 (DotLn-Angular #25) edited the two avoidance studies'
+presentation modules, `studyAifg/en.json` and `study-en.json`, and left
+their simulations and model specs as they were.
 
 **Design:**
 
@@ -343,13 +346,13 @@ draws, where the immutable-schema rule wants the old version read, not
 replaced); a fallback inside the Collision avoidance study's model (axis:
 WO-028-D009, the study demonstrates the engine).
 
-Live-run surfaces at the base (the integrated `main` after WO-036, WO-048
-and WO-040, with WO-049 and WO-008, which run before this order): the scene
-with its `ways` group and the inspector, in free play at
-`/scene?scene=the-twenty` once WO-049 has merged; the catalog with its studies, 120
-in six works at `0f03947` with WO-024's `relations` among the six families,
+Live-run surfaces at the base (the integrated `main` after WO-036, WO-048,
+WO-049 and WO-040, with WO-050 and WO-008, which run before this order): the
+scene with its `ways` group and the inspector, in free play at
+`/scene?scene=the-twenty`; the catalog with its studies, 120
+in six works at `b8e6fd0` with WO-024's `relations` among the six families,
 or more where a research batch has landed; the Collision avoidance and wall
-studies as WO-040 leaves them.
+studies as WO-040 left them.
 
 **Deliverables:** the builder and its spec; the search trace's added fields
 in the engine's `types.ts` and `pathfinding.ts`; the `grid` family with its
@@ -363,11 +366,11 @@ baselines;
 **Execution plan:**
 
 1. Base guard read with WO-014-D001, for WO-045: in the target clone, after
-   `git fetch origin`, `git merge-base --is-ancestor 6eef542987ab2183817baba329a64373cb61b157
-   origin/main` and `git merge-base --is-ancestor <WO-040's merge commit>
-   origin/main` each exit 0 (the pass after both merge sets the pin; a
-   `main` without either stops for a planning pass); the target worktree
-   then fast-forwards to the target's `main`, and that integrated commit is
+   `git fetch origin`, `git merge-base --is-ancestor b8e6fd0498476229bbd2f842d52ea960c77b04dd
+   origin/main` exits 0 (the pin is WO-040's merge, DotLn-Angular #25, which
+   contains WO-036's; a `main` without it stops for a planning pass); the
+   target worktree then fast-forwards to the target's `main`, and that
+   integrated commit is
    the baseline of every later comparison until a later integration of
    `main` replaces it; then the route guard and activation as WO-005 step 1;
    read the harness usage and record the subagent remainder for the two
@@ -459,9 +462,13 @@ baselines;
    pinning the straight-ahead run, and their messages. Check: `npx nx test
    tools` exits 0; `grep -c "castWallRay"` over the three modules prints 0
    for each.
-10. Load the catalog’s `studiedIds` in `SceneFacade` with the scene rows
-    and pass the selected tool’s membership through the inspector mapper.
-    Give the facade test kit one listed and one unlisted tool. Render the
+10. Load the catalog’s `studiedIds` in `SceneFacade` as a load of its own,
+    apart from the rows `SceneTools` (`facades/scene-tools.ts`) loads, so
+    that a summary that fails to load leaves the rail and the course page’s
+    deck as they are, and pass the selected tool’s membership through the
+    inspector mapper. Give the facade test kit one listed and one unlisted
+    tool, and a case whose summary fails to load, which shows the rail with
+    no study line. Render the
     link in `composites/unit-inspector/unit-inspector.html`, with its
     message in `apps/dotln/public/i18n/en.json` and its copy `scene-en.json`.
     Check: `npx nx test scene`, `npm run i18n:check` and
@@ -499,8 +506,8 @@ baselines;
     review and records steps as the profile's route states them (§Publish a change), with the draft
     opened by verification's named step (Known issues), its body
     `docs/evidence/WO-045/draft-body.md` and its `preview-pr.json` filed by
-    the verifier's session, the branch `feat/grid-family-a-star`, the title
-    `:sparkles: Add the grid study family and the A* study`,
+    the verifier's session, the branch `feat/grid-family-and-a-star-study`,
+    the title `:sparkles: Add the grid study family and the A* study`,
     `docs/evidence/WO-045/` and `docs/final-reviews/WO-045/`; the final
     reviewer commits the order's records on the order branch before
     `npm run resume -- target-records` (the profile's publish route, step
@@ -524,9 +531,11 @@ once each.
    play, open Collision avoidance's study and its
    head-on comparison, open Obstacle and wall avoidance's study with the
    straight-ahead delivery, step its moments and read its clearance
-   comparison. The VER report carries a `## Walkthrough` section with the
-   dated steps and screenshots at 360, 768, 1440, about 2080 by 1460 and
-   3840 by 1620 under `docs/evidence/WO-045/walkthrough/`, and states in the
+   comparison. The verifier files the dated steps and the names of the
+   screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
+   `docs/evidence/WO-045/walkthrough/` in `docs/evidence/WO-045/walkthrough.md`
+   under a `## Walkthrough` heading after the executor's record, names that
+   file in the verification's row for this criterion, and states there in the
    verifier's own words how A* chose its next cell, what the zero heuristic
    changed, what the head-on comparison showed and where the wall study's
    two clearance traces part, as read from the page alone. Met only when
@@ -653,21 +662,24 @@ once each.
 `design/`, `review.md`, `walkthrough.md` and its screenshots, and
 `docs/evidence/WO-045/host-qualification.md`.
 
-**Known issues and carry-ins:** The provisional base is WO-036's merge. WO-040 still
-blocks activation. Once it merges, use the integrated target containing
-both predecessors. This order runs alone after WO-008, which follows the
-head pair, WO-049 beside WO-040. WO-048, merged as DotLn-Angular #23,
+**Known issues and carry-ins:** The base is WO-040's merge, DotLn-Angular #25
+(`b8e6fd0`), which contains WO-036's. This order runs alone after WO-008,
+which follows WO-050, the head of the sequence. WO-048, merged as DotLn-Angular #23,
 extended the engine's `types.ts` and `public_api.ts`, `scene.facade.ts`
 and the scene's messages, files steps 3, 9 and 10 edit, and the e2e specs
 `scene.spec.ts` and `storybook.spec.ts`, all by addition, and added four
-rail tools with no study (`aifg-a:346`, `349`, `350` and `351`). WO-049
-adds three modules to the engine with their exports in `public_api.ts`,
-changes the lines of `scene.facade.ts` that keep The Twenty's address,
-adds messages, and moves the opening address of `scene.spec.ts`'s cases
-to `/scene?scene=the-twenty`, where the rail and the inspector then are;
-`/scene` alone opens the scene's courses. The course page's deck draws a
-tool's knobs through `tool-mapper.ts` and shows no study line, which stays
-the inspector's in this order. Step 1's integration
+rail tools with no study (`aifg-a:346`, `349`, `350` and `351`). WO-049,
+merged as DotLn-Angular #24, added three modules to the engine with their
+exports in `public_api.ts`, changed the lines of `scene.facade.ts` that
+keep The Twenty's address, moved the load of the scene's rows from
+`SceneFacade` into `SceneTools` (`facades/scene-tools.ts`), which the
+course page shares, added messages, and moved the opening address of
+`scene.spec.ts`'s cases to `/scene?scene=the-twenty`, where the rail and
+the inspector are; `/scene` alone opens the scene's courses, and one living
+soldier once WO-050, which runs before this order, has merged. The course
+page's deck draws a tool's knobs through `deckOf` in `course-mapper.ts`
+and shows no study line, which stays the inspector's in this order. Step 1's
+integration
 carries both, and the inspector's study line shows for none of the four. The
 `concept-study-v2` schema is this order's shared-infrastructure
 change (WS-002 rule 7), bounded to the family enum; a research batch that
@@ -686,12 +698,14 @@ core WO-221's `--draft` form. Verification's named step (WO-024-D031):
 once `verification-result pass` is recorded, the verifier's session writes
 the draft's body from the Objective, with no launchpad identifier in it,
 which the publish helper refuses in a target's pull request, to
-`docs/evidence/WO-045/draft-body.md`, opens the draft from the launchpad
-root with
-`node scripts/worktree.mjs publish WO-045 --target-worktree --draft
---branch feat/grid-family-a-star --title
-":sparkles: Add the grid study family and the A* study" --body-file
-docs/evidence/WO-045/draft-body.md` and files
+`docs/evidence/WO-045/draft-body.md`, which opens with the level-one
+heading `# :sparkles: Add the grid study family and the A* study`, the
+pull request's title, and holds the pull request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), opens the
+draft from the launchpad root with
+`node scripts/worktree.mjs publish WO-045`, whose branch,
+`feat/grid-family-and-a-star-study`, follows from that heading's gitmoji
+and this order's file name, and files
 `docs/evidence/WO-045/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft pull request and its workflow runs
 are a final-review obligation and never a criterion. Before
@@ -706,8 +720,9 @@ pathfinding; migrating any v1 record; changing the engine's search,
 avoidance or head-on policy (WO-036's), where the trace's fields step 3
 adds are in scope and the search's order, its result and every existing
 field keep their meaning; any change to the scene feature beyond the
-inspector's study line, the engine's barrel and trace changing as steps 3
-and 9 state; Babylon.js (candidate C2).
+inspector's study line with its own `studiedIds` load in `SceneFacade`
+(step 10), the engine's barrel and trace changing as steps 3 and 9 state;
+`SceneTools` and the course page; Babylon.js (candidate C2).
 
 **Operator-review assumptions:** the operator accepts a family whose study
 is data passed to one builder, the v2 schema bounded to the family enum,

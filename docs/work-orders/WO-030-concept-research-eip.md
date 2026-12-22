@@ -223,7 +223,8 @@ link check), `walkthrough.md` and its screenshots.
    record", and never as a second label, "Work queue: Records: 1": the
    defect WO-034-D015 in the target's
    `docs/dotln/evidence/WO-034/decisions.md` records in nineteen messages
-   of WO-022's batch, which WO-040 rewords), the authoring date and the
+   of WO-022's batch, which WO-040 reworded in DotLn-Angular #25), the
+   authoring date and the
    launch form of this host;
    dispatch the ten authors; merge the twenty drafts into the work's record
    chunk and register each model in `study-models.ts`. Write
@@ -260,7 +261,8 @@ link check), `walkthrough.md` and its screenshots.
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
     publish, review and records steps as the profile's route states them (§Publish a change), with the
-    branch `feat/eip-concept-studies-2`, the title `:sparkles: Add the
+    branch `feat/concept-research-eip`, which the publish derives from the
+    title's gitmoji and this order's file name, the title `:sparkles: Add the
     second batch of messaging concept studies`, `docs/evidence/WO-030/` and
     `docs/final-reviews/WO-030/`.
 
@@ -279,14 +281,18 @@ each.
    Integration Patterns and read the studied count; open Message Filter and
    step its flow, expand the pseudocode, the executable pipeline and the
    limits; open Scatter-Gather; open Point-to-Point Channel and
-   Publish-Subscribe Channel; open Idempotent Receiver. The VER report
-   carries a `## Walkthrough` section with the dated steps and the
+   Publish-Subscribe Channel; open Idempotent Receiver. The verifier files
+   the dated steps and the names of the
    screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under `docs/evidence/WO-030/walkthrough/`
-   (`ls docs/evidence/WO-030/walkthrough | wc -l` prints at least 15), and
-   states in the verifier's own words what a filter cannot tell a sender,
-   how scatter-gather completes, how the two channel patterns deliver
-   differently, and what an idempotent receiver remembers, as read from the
-   studies alone. The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step completed and that statement is
+   (`ls docs/evidence/WO-030/walkthrough | wc -l` prints at least 15) in
+   `docs/evidence/WO-030/walkthrough.md` under a `## Walkthrough` heading
+   after the executor's record, states there in the verifier's own words
+   what a filter cannot tell a sender, how scatter-gather completes, how the
+   two channel patterns deliver differently, and what an idempotent receiver
+   remembers, as read from the studies alone, and names that file in the
+   verification's row for this criterion; the verification report keeps the
+   kit's parts (`docs/product/15-what-each-document-says.md`, Verification
+   and final review). The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step completed and that statement is
    present.
 2. `npm run studies:check` exits 0 over `libs/shared/catalog/src/studies/eip/`
    with exactly the forty ids of WO-022's twenty and this order's twenty (or
@@ -354,26 +360,33 @@ each.
 - **Beside the road** (WS-002 rule 5): this order edits `studies/eip/`, the
   messaging module directory, the summary, one coverage row and one e2e
   case, surfaces disjoint from every sequenced order's except the shared
-  registry `study-models.ts`, the summary and the e2e counts, which the
-  integration reconciles; it may run in its
+  registry `study-models.ts`, the summary, the e2e counts, the catalog's
+  three visual baselines (`catalog-{360,768,1440}.png`), and this work's
+  message catalog with its copy in `study-en.json`, which WO-045 and WO-035
+  also write, all of which the integration reconciles, rerunning
+  `tools/i18n-copies.test.mjs` and the study message check after a merge of
+  either; it may run in its
   own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
 - The draft pull request is opened at the verification pass as every target
   order's is (core WO-221's `--draft` form; its workflow runs are a
   final-review obligation read from `docs/evidence/WO-030/preview-pr.json`,
   never a criterion). Opening it is a named step of the verification
   (WO-024-D031): once `verification-result pass` is recorded, the verifier's
-  session runs the profile's draft command from the launchpad root with the
-  branch and title step 10 names and a body, with no launchpad identifier
-  in it, which the publish helper refuses in a target's pull request,
-  written under
-  `docs/evidence/WO-030/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
+  session writes `docs/evidence/WO-030/draft-body.md`, which opens with the
+  title step 10 names as its level-one heading and holds the pull request
+  form's first five parts (`docs/product/15-what-each-document-says.md`,
+  Pull request), its Now taken from the Objective, with no launchpad
+  identifier in it, which the publish helper refuses in a target's pull
+  request; runs the kit's line `node scripts/worktree.mjs publish WO-030`
+  from the launchpad root, for which the helper derives the branch step 10
+  names; and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored
   on-screen field is a message key in
   `apps/dotln/public/i18n/studyEip/en.json`, each model is a language-free
   simulation, a presentation taking a `StudyTranslate` and an entry of a few
   lines, with nested keys, named placeholders and no function split to fit
-  the 80-line ceiling (WS-001 rules 9, 30 and 31; the shape WO-034's reshaped batch set; WO-028's twenty are WO-040's to reshape and no precedent, rule 30), and the authors' and critics' briefs name those rules; a changed record shape is a new schema version, never an edit. The base is the Repository line's pin, WO-039's merge, set by the second 2026-11-08 pass (the first 2026-11-08 pass had set WO-023's merge); WO-034's tightened corpus test, its rewording of this work's count-led stream messages and WO-039's one model-study loader are in the base, and WO-040, the standards pass that gives `flow.ts`'s `frameOf` a frame description and rewords nineteen of this work's flow state messages, may land before or after this batch, which integrates the target's `main` in either case. `Target release classification: minor` and
+  the 80-line ceiling (WS-001 rules 9, 30 and 31; the shape WO-034's reshaped batch set; WO-028's twenty, which WO-040 reshaped, follow it too), and the authors' and critics' briefs name those rules; a changed record shape is a new schema version, never an edit. The base is the Repository line's pin, WO-039's merge, set by the second 2026-11-08 pass (the first 2026-11-08 pass had set WO-023's merge); WO-034's tightened corpus test, its rewording of this work's count-led stream messages and WO-039's one model-study loader are in the base, and WO-040, merged as DotLn-Angular #25 (`b8e6fd0`), reshaped WO-028's twenty, gave `flow.ts`'s `frameOf`, `studyOf` and `marbleFrames` a description in place of positional parameters and reworded nineteen of this work's flow state messages, leaving `flowModel` and `flowFromMarbles` as they were; this batch integrates the target's `main`. `Target release classification: minor` and
   `Target release notes: reviewed` are set under WO-012's declared policy.
 - A study's "see it in the machinery view" link remains the candidate after
   WO-016 merges (`FUP-4fde2cb5fc229dc2`), not this order's. The remaining

@@ -2435,6 +2435,16 @@
           "reopenWhen": "WO-015 merges and the operator asks for 3D.",
           "targets": [],
           "at": "2026-10-24T05:40:28.131Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "allocated",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): the operator settled on 2D first and Babylon.js later on 2026-10-24, and what they ask of a soldier on 2026-12-22 cannot be had from the flat field. A test in a browser on their machine drew a freely licensed soldier with a working face. WO-050 brings Babylon.js for the soldier's page, with its notices entry and a lazy chunk; free play in 3D is WS-003's third layer.",
+          "reopenWhen": "WO-050 is withdrawn, or closes without Babylon.js.",
+          "targets": [
+            "WO-050"
+          ],
+          "at": "2026-12-22T17:42:54.485Z"
         }
       ]
     },
@@ -8944,6 +8954,14 @@
           "reopenWhen": "A taken starter release states the rule in the verifier's root or stops a wrapped publish helper with the allowed spelling named, or a verifying session again stops to ask approval for an order's named draft.",
           "targets": [],
           "at": "2026-12-14T07:02:55.146Z"
+        },
+        {
+          "sourceRevision": 2,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): starter v1.17.0, taken by this pass, answers half of it. A publish wrapped in a directory change, a pipe or a redirect is now run as the kit wrote it, with what was removed named, and the draft is one command with no flags; the operator record and the profile's route state both. The verifier's root still carries no sentence that the verifying session opens the draft without asking, so that half stays this instance's rule, and FOR-CORE.md's entry of 2026-12-14 stays unanswered.",
+          "reopenWhen": "A verifying session again stops to ask approval for an order's named draft, or a host declines the kit's one-command publish.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.481Z"
         }
       ]
     },
@@ -9067,6 +9085,14 @@
           "reopenWhen": "A planning pass scopes the Sides and bouts layer, or the operator asks for it sooner.",
           "targets": [],
           "at": "2026-12-15T00:27:38.568Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): WS-003's path is planned again from the operator's own words and carries both halves. A soldier's own reactions begin with WO-050 and gain a place on the body, a glancing blow and a wound that lasts in the layer between two soldiers; two armies are the last layer.",
+          "reopenWhen": "A pass files the layer between two soldiers or the two armies, or the operator asks for either sooner.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.483Z"
         }
       ]
     },
@@ -9283,6 +9309,14 @@
           "reopenWhen": "The next planning pass opens, or an order adds a seventh course.",
           "targets": [],
           "at": "2026-12-15T00:27:38.556Z"
+        },
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): the condition that the next planning pass opens occurred. The pass records what is measured in its Readings: WO-049's review gate took 842,970 ms of command time at the reviewed tree, 613,160 ms without the install, with the browser suite run in full in 289,563 ms (238 cases in nine files, 23 of them the course page's) and the visual suite in 41,313 ms, while lint, test and build replayed part of a warm cache. No wholly uncached time exists, a planning pass runs no target gate, and WO-050 adds one browser spec and no course, so it sets no ceiling. The pass regenerates the planning cost table.",
+          "reopenWhen": "An order adds a seventh course or a row to the ladder's liveness cases, or a phase records a target gate run in which no task was replayed.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.477Z"
         }
       ]
     },
@@ -9299,7 +9333,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): three state sentences of the messaging studies that WO-040 judged readable and boarded. No filed order edits those three messages: WO-030 adds twenty studies to the same file and leaves them. The living soldier stands ahead of a wording pass over the studies.",
+          "reopenWhen": "A reader misreads one of these counts, another order edits these three studies' messages, or a standards pass over the messaging studies is filed.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.464Z"
+        }
+      ]
     },
     {
       "id": "FUP-83b4f4a930aa1971",
@@ -9314,7 +9357,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): fifteen placeholder names in seven second-batch movement studies, as they were on main. It is residue for the next standards pass over the movement studies, which this pass does not file: the residue WO-040 left is five rows of names and one missing spec, and the living soldier stands ahead of it.",
+          "reopenWhen": "One of the seven studies' messages is edited or translated, or a standards pass over the movement studies is filed.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.471Z"
+        }
+      ]
     },
     {
       "id": "FUP-b7112cc8c1d3ee6f",
@@ -9336,7 +9388,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 2,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): residue of the same kinds WO-040 cleared, outside the places it named and behaving as on main. It waits for the next standards pass over the movement studies, which this pass does not file while the living soldier stands ahead of it.",
+          "reopenWhen": "A standards pass over the movement studies is filed, or one of these files is edited for another reason.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.473Z"
+        }
+      ]
     },
     {
       "id": "FUP-153fac3b8b554662",
@@ -9389,7 +9450,16 @@
           "missing": false
         }
       ],
-      "dispositions": []
+      "dispositions": [
+        {
+          "sourceRevision": 3,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): one missing spec for the chart label wrapper's removal of its listener. No filed order edits the wrapper.",
+          "reopenWhen": "The wrapper or its listener is edited, or a standards pass over the studies is filed.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.475Z"
+        }
+      ]
     },
     {
       "id": "FUP-3c149697b26889e7",
@@ -9401,6 +9471,45 @@
           "ref": "docs/evidence/WO-040/decisions.md#wo-040-d015",
           "title": "WO-040-D015: Let the flow drawing's gap between columns leave room for the channel's name as well as for its messages, and check the flow studies' drawings for what else moves. In inputs.scss, put…",
           "summary": "{ \"id\": \"WO-040-D015\", \"date\": \"2026-12-15\", \"dispatch\": \"resume: verify\", \"decision\": \"Board two tight spots the walkthrough showed. Both are on main exactly as they are here and this order changes neither, so they do not fail it, although both can be seen at the operator's full size. The operator can overrule this.\", \"evidence\": [ \"Measured in both builds at five sizes (ver-001/tight-spots.json), with every number the same on main.\", \"Content-Based Router's channel name, findings, fills the gap between the Verifier and the Finding router. It has 0.9 pixels on each side from 1440 up and 0.6 at 768. It can be read and overlaps nothing, but it touches both borders (walkthrough/ver-001/content",
+          "missing": false
+        }
+      ],
+      "dispositions": [
+        {
+          "sourceRevision": 1,
+          "status": "deferred",
+          "reason": "2026-12-22 planning pass (docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md): two tight spots WO-040's walkthrough showed, both on main before it. No filed order edits the flow drawing or the inputs' stylesheet.",
+          "reopenWhen": "The operator asks for either, or an order edits the flow drawing or the inputs' stylesheet.",
+          "targets": [],
+          "at": "2026-12-22T17:42:54.468Z"
+        }
+      ]
+    },
+    {
+      "id": "FUP-d9231cb4204fbde2",
+      "key": "candidate:docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups::382c1418204c6f9864f1ec36abb95640027b4ceb22f21d70b4ec7a49b295e144",
+      "kind": "candidate",
+      "revisions": [
+        {
+          "hash": "f2dcb28314782e9d263ce9d2057335628a8c7eb8bcb48abca5f02e8e06c4c3c5",
+          "ref": "docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups",
+          "title": "The critical-path declaration still puts the study batches first.",
+          "summary": "- **The critical-path declaration still puts the study batches first.** The third paragraph of `docs/planning/passes/critical-path-2026-09-08.md` places them at the front, while the sequence keeps them on a track of their own. The passes of 2026-12-13 and 2026-12-14 each left the sentence to the next one, and receipt 034 binds it again. Reopens when the next planning pass opens, which corrects it before its own refutation.",
+          "missing": false
+        }
+      ],
+      "dispositions": []
+    },
+    {
+      "id": "FUP-1347ee98f0a34e47",
+      "key": "candidate:docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups::7874b1a5f9fe7bcba30abd01c5d9c2ef32dfd08ec6a8e78a3208898a72b5098e",
+      "kind": "candidate",
+      "revisions": [
+        {
+          "hash": "6838675e9139fce7125dbd2f5c0abbb0ae780c8c65aefe58bd976472bc5169e3",
+          "ref": "docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups",
+          "title": "WO-018's Design, step 10 and known issues still send The Twenty's link to the scene's front page.",
+          "summary": "- **WO-018's Design, step 10 and known issues still send The Twenty's link to the scene's front page.** Its criterion 5 holds over them. Reopens when a pass next amends WO-018, or when the order is activated.",
           "missing": false
         }
       ],

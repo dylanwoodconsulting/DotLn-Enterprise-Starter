@@ -6,8 +6,8 @@
       "members": [
         {
           "workOrderId": "WO-003",
-          "base": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
-          "targetCommit": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
+          "base": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
+          "targetCommit": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
           "integration": "current",
           "stale": "no"
         },
@@ -20,8 +20,8 @@
         },
         {
           "workOrderId": "WO-011",
-          "base": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
-          "targetCommit": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
+          "base": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
+          "targetCommit": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
           "integration": "current",
           "stale": "no"
         },
@@ -34,8 +34,8 @@
         },
         {
           "workOrderId": "WO-012",
-          "base": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
-          "targetCommit": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
+          "base": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
+          "targetCommit": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
           "integration": "current",
           "stale": "no"
         },
@@ -111,8 +111,8 @@
         },
         {
           "workOrderId": "WO-025",
-          "base": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
-          "targetCommit": "a77dcc588eedafd9da83cb764d503bbb8a3bb1e0",
+          "base": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
+          "targetCommit": "5e803e0d0bfdb18d5c24df65a1e36d66c8c240d8",
           "integration": "current",
           "stale": "no"
         },
@@ -209,10 +209,10 @@
         },
         {
           "workOrderId": "WO-045",
-          "base": "6eef542987ab2183817baba329a64373cb61b157",
+          "base": "b8e6fd0498476229bbd2f842d52ea960c77b04dd",
           "targetCommit": "b8e6fd0498476229bbd2f842d52ea960c77b04dd",
-          "integration": "behind",
-          "stale": "yes"
+          "integration": "current",
+          "stale": "no"
         },
         {
           "workOrderId": "WO-043",
@@ -300,6 +300,13 @@
           "targetCommit": "b8e6fd0498476229bbd2f842d52ea960c77b04dd",
           "integration": "behind",
           "stale": "yes"
+        },
+        {
+          "workOrderId": "WO-050",
+          "base": "unknown",
+          "targetCommit": "b8e6fd0498476229bbd2f842d52ea960c77b04dd",
+          "integration": "unknown",
+          "stale": "unknown"
         }
       ]
     }

@@ -272,7 +272,9 @@ with `fan-out.md`, `review.md`, `README.md` (the link check),
 10. Launchpad write-back (WS-002's delivery state by the final review; the
     profile's implementation map unchanged unless a path is new); then the
     publish, review and records steps as the profile's route states them (§Publish a change), with the
-    branch `feat/geb-tt-concept-studies-2`, the title `:sparkles: Add the
+    branch `feat/concept-research-geb-and-team-topologies`, which the publish
+    derives from the title's gitmoji and this order's file name, the title
+    `:sparkles: Add the
     second batch of levels, loops and teams concept studies`,
     `docs/evidence/WO-032/` and `docs/final-reviews/WO-032/`.
 
@@ -293,13 +295,18 @@ each.
    and FlooP and follow the Halting problem link; open Tangled hierarchy;
    choose Team Topologies and read the studied count; open Exactly one
    owning team per part of the system, Three core team interaction modes
-   and Communication paths restrict the solution search space. The VER
-   report carries a `## Walkthrough` section with the dated steps and the
+   and Communication paths restrict the solution search space. The verifier
+   files the dated steps and the names of the
    screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under `docs/evidence/WO-032/walkthrough/`
-   (`ls docs/evidence/WO-032/walkthrough | wc -l` prints at least 15), and
-   states in the verifier's own words what ends a recursion, why BlooP
-   always finishes and FlooP may not, and what Conway's law implies for the
-   paths between teams, as read from the studies alone. The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step completed and that statement is present.
+   (`ls docs/evidence/WO-032/walkthrough | wc -l` prints at least 15) in
+   `docs/evidence/WO-032/walkthrough.md` under a `## Walkthrough` heading
+   after the executor's record, states there in the verifier's own words
+   what ends a recursion, why BlooP always finishes and FlooP may not, and
+   what Conway's law implies for the paths between teams, as read from the
+   studies alone, and names that file in the verification's row for this
+   criterion; the verification report keeps the kit's parts
+   (`docs/product/15-what-each-document-says.md`, Verification and final
+   review). The verifier also reads the research for quality (rule 27): a random sample of at least five of the twenty new records with their messages, drawn by a command the VER report records, each read whole and judged for quality and content; the report names the sample and the judgment, and a pattern of low quality fails the order. A UI issue at about 2080 by 1460 or 3840 by 1620 fails here (rule 29). Met only when every step completed and that statement is present.
 2. `npm run studies:check` exits 0 over `libs/shared/catalog/src/studies/geb/`
    and `libs/shared/catalog/src/studies/tt/` with exactly the twenty ids per
    work of WO-024's ten (or its recorded substitution) and this order's ten
@@ -391,18 +398,25 @@ each.
   `studies/tt/`, their model directories, the summary, two coverage rows and
   one e2e case, surfaces disjoint from every sequenced order's except the
   shared
-  registry `study-models.ts`, the summary and the e2e counts, which the
-  integration reconciles; it may run in its own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
+  registry `study-models.ts`, the summary, the e2e counts, the catalog's
+  three visual baselines (`catalog-{360,768,1440}.png`), and this work's
+  message catalog with its copy in `study-en.json`, which WO-045 and WO-035
+  also write, all of which the integration reconciles, rerunning
+  `tools/i18n-copies.test.mjs` and the study message check after a merge of
+  either; it may run in its own worktree beside any of them, and a batch whose target `main` has moved since its base integrates `main` before its handoff and again before its final publish (core WO-233's rule), regenerating `studies-summary.json`, reconciling the work's record chunk and the shared `study-models.ts` registry, and rerunning `studies:check`, `test:tooling`, the affected suites and the e2e count case, and a pull request that stops merging cleanly after a sibling's merge returns to `resume: fix` to integrate it.
 - The draft pull request is opened at the verification pass as every target
   order's is (core WO-221's `--draft` form; its workflow runs are a
   final-review obligation read from `docs/evidence/WO-032/preview-pr.json`,
   never a criterion). Opening it is a named step of the verification
   (WO-024-D031): once `verification-result pass` is recorded, the verifier's
-  session runs the profile's draft command from the launchpad root with the
-  branch and title step 10 names and a body, with no launchpad identifier
-  in it, which the publish helper refuses in a target's pull request,
-  written under
-  `docs/evidence/WO-032/`, and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
+  session writes `docs/evidence/WO-032/draft-body.md`, which opens with the
+  title step 10 names as its level-one heading and holds the pull request
+  form's first five parts (`docs/product/15-what-each-document-says.md`,
+  Pull request), its Now taken from the Objective, with no launchpad
+  identifier in it, which the publish helper refuses in a target's pull
+  request; runs the kit's line `node scripts/worktree.mjs publish WO-032`
+  from the launchpad root, for which the helper derives the branch step 10
+  names; and files `preview-pr.json` before it ends; whether the operator reads twenty records before the
   final review is their choice (the assumption below).
 - The record's shape is `concept-study-v1` (WS-002 rule 7): every authored
   on-screen field is a message key in the works' catalogs
@@ -412,7 +426,7 @@ each.
   composes a language-free simulation with that builder in an entry of a
   few lines, with nested keys,
   named placeholders and no function split to fit the 80-line ceiling
-  (WS-001 rules 9, 30 and 31; the shape WO-034's reshaped batch set and WO-039's reshaped enterprise batch sets for an executable model; WO-028's twenty are WO-040's to reshape and no precedent, rule 30), and the authors' and critics' briefs name those
+  (WS-001 rules 9, 30 and 31; the shape WO-034's reshaped batch set and WO-039's reshaped enterprise batch sets for an executable model; WO-028's twenty, which WO-040 reshaped (DotLn-Angular #25) without changing `relationsModel` or this work's files, follow it too), and the authors' and critics' briefs name those
   rules; a changed record shape is a new schema version, never an edit.
   `Target release classification: minor` and `Target release notes:
   reviewed` are set under WO-012's declared policy.

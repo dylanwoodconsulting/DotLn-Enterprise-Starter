@@ -121,8 +121,8 @@ books and chapters and which nearby links lead to another study; what they
 decide is which concept to read next and, from the counts, which chapters
 the studies have not reached.
 
-**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-12 at
-`0f03947`, `DotLn Angular v0.15.0`):** `studies-summary.json` lists 120
+**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-22 at
+`b8e6fd0`, `DotLn Angular v0.17.1`):** `studies-summary.json` lists 120
 studies in six works: forty in AI for Games, twenty each in Enterprise
 Integration Patterns, Patterns of Enterprise Application Architecture and
 RxJS, and ten each in Gödel, Escher, Bach and Team Topologies, which WO-024
@@ -418,10 +418,12 @@ screenshots; the documents.
    link and read what each opens; from the home follow a work with
    studies, read its chapter rows' studied counts, open a chapter and a
    section that hold a study and open that concept from the contents. The
-   VER report carries a `## Walkthrough` section with the dated steps and
-   screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
-   `docs/evidence/WO-044/walkthrough/`, and states in the verifier's own
-   words which chapters of which works the studies cover, whether each
+   verifier files the dated steps and the names of the screenshots at 360,
+   768, 1440, about 2080 by 1460 and 3840 by 1620 under
+   `docs/evidence/WO-044/walkthrough/` in `docs/evidence/WO-044/walkthrough.md`
+   under a `## Walkthrough` heading after the executor's record, names that
+   file in the verification's row for this criterion, and states there in the
+   verifier's own words which chapters of which works the studies cover, whether each
    nearby mark matched what its link opened, and whether any UI issue
    showed at either full size. Met only when every step completed, that
    statement is present and it names no UI issue at either full size.
@@ -565,7 +567,7 @@ WO-045, which runs before this order, adds the `grid` case to
 `composites/study/study.html` and `study.ts` and its family to `types.ts`
 and `mappers/study-mapper.ts`, files steps 15 and 18 edit; step 1's
 integration carries it, and the gap's line numbers are those at
-`0f03947`. WO-035, sequenced after this order, routes the mined titles
+`b8e6fd0`. WO-035, sequenced after this order, routes the mined titles
 through the translator; the studied list and the home's work links are two
 more places those titles render, and step 22 names them in `catalog.md`
 §Reading and studying for its executor.
@@ -583,12 +585,15 @@ carries core WO-221's `--draft` form. Verification's named step
 (WO-024-D031): once `verification-result pass` is recorded, the
 verifier's session writes the draft's body from the Objective, with no
 launchpad identifier in it, which the publish helper refuses in a target's
-pull request, to `docs/evidence/WO-044/draft-body.md`, opens the draft
-from the launchpad
-root with `node scripts/worktree.mjs publish WO-044 --target-worktree
---draft --branch feat/find-the-studies --title
-":sparkles: Make every studied concept two steps from the Tools home"
---body-file docs/evidence/WO-044/draft-body.md` and files
+pull request, to `docs/evidence/WO-044/draft-body.md`, which opens with
+the level-one heading
+`# :sparkles: Make every studied concept two steps from the Tools home`,
+the pull request's title, and holds the pull request form's first five
+parts (`docs/product/15-what-each-document-says.md`, Pull request), opens
+the draft from the launchpad root with
+`node scripts/worktree.mjs publish WO-044`, whose branch,
+`feat/find-the-studies`, follows from that heading's gitmoji and this
+order's file name, and files
 `docs/evidence/WO-044/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft pull request and its workflow
 runs are a final-review obligation and never a criterion. Before
