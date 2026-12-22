@@ -269,13 +269,22 @@ function withHostLane(run, { name, prefix, refusal }, objectFormat) {
     if (init.status !== 0)
       throw refusal(`git init failed for the ${name}: ${init.stderr}`);
     const inLane = (args, { boundMs, ...options } = {}) => {
+      // A detached repack can recreate files while finally removes the lane,
+      // masking a refusal. These bare repositories last only for this call.
+      const command =
+        args[0] === "fetch"
+          ? ["fetch", "--no-auto-maintenance", ...args.slice(1)]
+          : args;
       // A time-limited read ends its transport helper with the limit; an
       // unlimited call, the publish push among them, keeps the caller's group.
-      const result = spawnGitLimited(["-C", lane, ...HOST_GIT_READ, ...args], {
-        encoding: "utf8",
-        maxBuffer: 16 * 1024 * 1024,
-        ...options,
-      });
+      const result = spawnGitLimited(
+        ["-C", lane, ...HOST_GIT_READ, ...command],
+        {
+          encoding: "utf8",
+          maxBuffer: 16 * 1024 * 1024,
+          ...options,
+        },
+      );
       // A call past its limit says so and carries the bound it was given, so a
       // caller can name it and its remedy instead of a failed transport.
       if (result.error?.code === "ETIMEDOUT") {
@@ -472,6 +481,36 @@ export function parsePullRequestUrl(stdout, forge) {
   if (!url || `${url[1]}/${url[2]}/${url[3]}`.toLowerCase() !== forge.identity)
     return null;
   return Number(url[4]);
+}
+/** An open pull request for this exact repository, head, branch and base. */
+export function publishedPullRequest(root, forge, branch, commit, base) {
+  const found = executeGh(root, [
+    "pr",
+    "view",
+    branch,
+    "--repo",
+    forge.selector,
+    "--json",
+    "url,state,headRefOid,headRefName,baseRefName",
+  ]);
+  let observed = null;
+  try {
+    if (found.status === 0) observed = JSON.parse(found.stdout);
+  } catch {
+    /* An unreadable answer adopts nothing. */
+  }
+  if (
+    observed?.state === "OPEN" &&
+    observed.headRefOid === commit &&
+    observed.headRefName === branch &&
+    observed.baseRefName === base &&
+    parsePullRequestUrl(String(observed.url), {
+      identity: forge.selector.toLowerCase(),
+    }) !== null
+  ) {
+    return observed.url;
+  }
+  return null;
 }
 /** The repository's GitHub Release for `tag`: current when one exists with
  * this title and body, created otherwise, refused when it differs. A Release

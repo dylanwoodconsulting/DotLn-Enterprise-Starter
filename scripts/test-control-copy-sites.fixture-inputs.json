@@ -70,6 +70,7 @@
       "packages/skeleton/src/worker-models.mjs",
       "packages/skeleton/src/writer-teardown.mjs",
       "packages/skeleton/src/time-limits.mjs",
+      "packages/compiler/src/publish-helpers.mjs",
       "packages/skeleton/src/stops.mjs"
     ],
     "directories": [
@@ -80,12 +81,17 @@
     "fixture": "harness completion ownership",
     "entries": [
       "scripts/resume.mjs",
+      "scripts/release.mjs",
       "scripts/work-orders.mjs"
     ],
     "files": [
       "scripts/resume.mjs",
+      "scripts/release.mjs",
+      "scripts/license-surfaces.mjs",
       "scripts/work-orders.mjs",
-      "scripts/temporary-root.mjs"
+      "scripts/temporary-root.mjs",
+      "packages/compiler/src/attribution.mjs",
+      "packages/compiler/src/publish-helpers.mjs"
     ],
     "directories": [
       "scripts/lib",

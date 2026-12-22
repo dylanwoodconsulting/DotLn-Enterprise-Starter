@@ -1,8 +1,10 @@
 #!/usr/bin/env node
+import { formsFile, formsPage, readForms } from "./lib/document-forms.mjs";
 import { readBudgets } from "./lib/process-budget.mjs";
 import { formatDuration } from "./lib/duration.mjs";
 import {
   phaseDispatchAnchor,
+  acceptPlanningCap,
   effectiveDispatchLimits,
   dispatchEvents,
   dispatchStanding,
@@ -46,6 +48,7 @@ import {
 import { createHash } from "node:crypto";
 import { recordPendingOverride } from "./lib/pending-overrides.mjs";
 import { captureFiledRevision, createCheckpoint } from "./lib/checkpoint.mjs";
+import { screenOrderRecord } from "./lib/branch-terms.mjs";
 import { verificationKnownIssues } from "./lib/verification-briefing.mjs";
 import { recutCommands, recutEpisode } from "./lib/recut.mjs";
 import { basename, dirname, join, posix, resolve } from "node:path";
@@ -82,6 +85,8 @@ import {
 import { requireLifecycleEvidence } from "./lib/lifecycle-evidence.mjs";
 import {
   PHASE_RESULT_KINDS,
+  PHASE_RESULT_VERSION,
+  PUBLICATION_VERSION,
   evidenceFile,
   handoffRecordId,
   handoffRecordPath,
@@ -143,6 +148,7 @@ import {
 } from "./lib/control-time.mjs";
 import {
   containedRegularFile,
+  readDocumentInput,
   readJsonFile,
   workOrderAuthorityFiles,
   workOrderAuthorityPath,
@@ -226,7 +232,12 @@ export {
   parseControlEvents,
 } from "./lib/control.mjs";
 
+import { hasTargetChange, orderCommand } from "./lib/publish-command.mjs";
 const repoRoot = findLaunchpad();
+const publishStep = (state, reviewed = state.targetSubject) => {
+  const order = state.workOrderId;
+  return `${state.repositoryId && hasTargetChange(reviewed) ? "Run once for the target and again for the instance records." : "Publish the reviewed branch."}\n${orderCommand(repoRoot, order)}\n`;
+};
 const effortLevels = ["low", "medium", "high", "xhigh", "max"];
 const effortDeclarations = new Set([
   "any",
@@ -445,6 +456,7 @@ const actorCommand = (action, positional = "") =>
   `npm run resume -- ${action}${positional ? ` ${positional}` : ""} ${actorFlagUsage}`;
 const captureUsage = "--capture <path> --capture-hash sha256:<digest>";
 const offRampPositional = {
+  "accept-overrun subagentCap --planning": `--ceiling <value|unlimited> --reason <text> ${captureUsage}`,
   "accept-overrun": `<wallClockMs|completeRuns|subagentCap|failedJudgments> --ceiling <value|unlimited> --reason <text> ${captureUsage}`,
   waive: `<criterion> --reason <text> ${captureUsage}`,
   withdraw: `--disposition ${WITHDRAWAL_DISPOSITIONS.join("|")} --reason <text> ${captureUsage}`,
@@ -539,7 +551,14 @@ const appendTransition = (action, event) => {
   // fold refuses is never written, and every later read folds what was
   // recorded. It runs before the checkpoint too, which a refusal then never
   // creates.
-  foldWithRecord(control, segment, controlRecord(event), storage);
+  const proposed = foldWithRecord(
+    control,
+    segment,
+    controlRecord(event),
+    storage,
+  );
+  if (event.type === "FinalReviewCompleted" && event.publicationForms)
+    screenOrderRecord(repoRoot, segment, proposed.sources.get(segment));
   const recovery = checkpoint(action, event.workOrderId);
   const filedRevision =
     event.type === "WorkOrderActivated" && !recovery.checkpointSha
@@ -667,17 +686,18 @@ const workOrderDeclaration = (
   const effortSource = fieldSource(effort, "Effort");
   // The value follows the label after a space, and its wrapped lines read as
   // one line.
-  const level = "(any|low\\+?|medium\\+?|high\\+?|xhigh\\+?|max\\+?)";
+  // Filed orders separate the three roles with either semicolons or commas.
+  // Require the same separator twice and validate each level independently.
   const match =
-    /^\s/u.test(effort.lineValue) &&
-    new RegExp(
-      `^executor\\s+${level}\\s*;\\s*verifier\\s+${level}\\s*;\\s*reviewer\\s+${level}(?:\\.\\s*.*|\\.)?$`,
-    ).exec(effort.value.replace(/\s+/g, " "));
+    /^executor (\w+\+?) *([;,]) *verifier (\w+\+?) *\2 *reviewer (\w+\+?)(?:\..*)?$/u.exec(
+      effort.value.replace(/\s+/g, " "),
+    );
   if (
+    !/^\s/u.test(effort.lineValue) ||
     !match ||
     !effortDeclarations.has(match[1]) ||
-    !effortDeclarations.has(match[2]) ||
-    !effortDeclarations.has(match[3])
+    !effortDeclarations.has(match[3]) ||
+    !effortDeclarations.has(match[4])
   )
     throw new Error(
       `work order has malformed **Effort:** line: ${workOrderPath}; expected executor <level+|any>; verifier <level+|any>; reviewer <level+|any>`,
@@ -689,8 +709,8 @@ const workOrderDeclaration = (
     effortSource,
     efforts: {
       executor: match[1],
-      verifier: match[2],
-      reviewer: match[3],
+      verifier: match[3],
+      reviewer: match[4],
     },
     repository,
   };
@@ -1318,6 +1338,35 @@ const routeCapture = (route, values) => {
   }
 };
 
+function overrunArgs(metric, rest, action = "accept-overrun") {
+  const { values, actorArgs } = routeArgs(action, rest, {
+    "--ceiling": "one",
+    "--reason": "one",
+    "--capture": "one",
+    "--capture-hash": "one",
+  });
+  const actor = routeActor(action, actorArgs);
+  const suppliedCeiling = values.get("--ceiling");
+  const ceiling =
+    suppliedCeiling === "unlimited" ? null : Number(suppliedCeiling);
+  if (
+    suppliedCeiling === undefined ||
+    (ceiling !== null && (!Number.isFinite(ceiling) || ceiling < 0))
+  )
+    throw new Error(
+      "accept-overrun requires a nonnegative finite --ceiling or unlimited",
+    );
+  if (
+    ["subagentCap", "failedJudgments"].includes(metric) &&
+    ceiling !== null &&
+    !Number.isSafeInteger(ceiling)
+  )
+    throw new Error(
+      `accept-overrun ${metric} requires a whole-number --ceiling or unlimited`,
+    );
+  return { values, actor, ceiling, suppliedCeiling };
+}
+
 const authorityHash = (state, workOrderPath = state.workOrderPath) =>
   sha256Bytes(
     readFileSync(
@@ -1406,12 +1455,14 @@ const orderSegment = (control, state) => {
 const storedBodyPath = (state) =>
   docRelative(repoRoot, "finalReviews", `${state.workOrderId}/PR.md`);
 const storedBodyHint = (state) =>
-  existsSync(join(repoRoot, storedBodyPath(state))) &&
-  criterionRecordsApply(repoRoot, state)
-    ? state.repositoryId
-      ? " The stored pull-request body's criterion lines are now stale: a target order's records body carries the record's lines written by hand, before the final review's pass."
-      : " The stored pull-request body's criterion lines are now stale: npm run release -- prepare --local rewrites them before the final review's pass."
-    : "";
+  state.finalReviewVersion === PUBLICATION_VERSION
+    ? ` Run npm run release -- render ${state.workOrderId} before the document gate.`
+    : existsSync(join(repoRoot, storedBodyPath(state))) &&
+        criterionRecordsApply(repoRoot, state)
+      ? state.repositoryId
+        ? " The stored pull-request body's criterion lines are now stale: a target order's records body carries the record's lines written by hand, before the final review's pass."
+        : " The stored pull-request body's criterion lines are now stale: npm run release -- prepare --local rewrites them before the final review's pass."
+      : "";
 // The order's own executor judges its own work, so it never records a waiver,
 // a defect or a retraction for its criteria (WO-158 criterion 2, WO-249). The
 // commands check it once the phase admits them and their arguments and actor
@@ -1504,6 +1555,15 @@ let orderLog = [];
  * and the fields, with the order's declared criteria where they can be
  * read. A criteria list the reader refuses is refused at completion, with
  * its line. */
+const publicationForms = (state, kind) =>
+  kind === "final-review" && state.finalReviewVersion === PUBLICATION_VERSION
+    ? readForms(
+        readDocumentInput(
+          repoRoot,
+          docRelative(repoRoot, "control", formsFile),
+        ),
+      )
+    : undefined;
 const recordBriefing = (state, kind, id, path, report) => {
   let criteria = null;
   try {
@@ -1512,6 +1572,7 @@ const recordBriefing = (state, kind, id, path, report) => {
     // The completion names the unread list; the briefing goes on without it.
   }
   return phaseResultBriefing(path, {
+    forms: publicationForms(state, kind),
     kind,
     workOrderId: state.workOrderId,
     id,
@@ -1545,18 +1606,11 @@ const operatorMessageSentence =
 const gateClaimSentence =
   "A met criterion naming npm test or npm run test:docs stands on that gate's passing row at the subject; completion consumes rows and runs no gate.";
 const verifySentence = `A finding names its class and the rule a repair must hold. ${defectBoundarySentence} ${offRampSentence} ${operatorMessageSentence} ${gateClaimSentence}`;
-// A target session works in the target worktree, where `npm run` reads the
-// target's own package.json. A text a target order can be printed is written
-// in npm form, and each printed text passes once through briefingCommands,
-// which gives a target order every `npm run <script> --` form in the launchpad
-// form the start handoff prints. Apart from `node scripts/plan-first.mjs`, a
-// node spelling is left as written, and a target session would read its
-// relative path against the target worktree, so only a text no target order is
-// printed uses one: a launchpad order's publish does, because the emitted
-// allow rule admits that spelling. The claim text `npm run test:docs` takes no
-// `--` and stays as written. This map mirrors package.json's scripts entries
-// for the forms printed.
+// In a target checkout, npm would read the target's package.json. Use the
+// launchpad's scripts for the npm commands and plan-first. Publication
+// resolves its own script path. A test:docs claim with no -- stays verbatim.
 const launchpadScripts = {
+  release: "release",
   resume: "resume",
   worktree: "worktree",
   plan: "refute-plan",
@@ -1689,7 +1743,7 @@ const targetBriefing = (state, review = false) => {
     : repository.profile.split("/").includes("..")
       ? `${location}; repositories.${state.repositoryId} declares a profile outside the launchpad (${JSON.stringify(repository.profile)}), which is not read.`
       : `${location} and the registered profile ${join(repoRoot, repository.profile)}.`;
-  return `\nRepo-native authority includes ${profile} Target gate claims stand on ${review ? targetGateCommand(repoRoot, state.workOrderId, "review") : `${targetGateCommand(repoRoot, state.workOrderId, "plain")} [--review]`}; the instance document gate, which a criterion names as npm run test:docs, runs as ${launchpadInvocation(repoRoot, "test-runner")} --document. This target order records no release; release prepare returns that outcome without assigning a version.${review ? ` Integrate the paired launchpad records with npm run worktree -- integrate ${state.workOrderId}, directly from this target root; this does not merge the target branch. Commit the reviewed target change on wo-${state.workOrderId.slice(3)} before final-review-result pass; after the pass, ${recordsInInstance(state) ? `commit the instance records (the order's records and evidence): repositories.${state.repositoryId}.records keeps them in this instance, so no records step is owed and the target is published at the reviewed commit.` : "commit the instance records (the order's records and evidence), run npm run resume -- target-records <actor flags>, whose footer names that commit, then commit the moved records' removal."} Publish the target with npm run worktree -- publish ${state.workOrderId} --target-worktree --branch <type>/<slug> --title <title> --body-file <path>, and publish the instance records with npm run worktree -- publish ${state.workOrderId} --title <title> --body-file <path>.` : ""}${areaNoteBriefing(state, repository)}${workstreamBriefing(state)}`;
+  return `\nRepo-native authority includes ${profile} Target gate claims stand on ${review ? targetGateCommand(repoRoot, state.workOrderId, "review") : `${targetGateCommand(repoRoot, state.workOrderId, "plain")} [--review]`}; the instance document gate, which a criterion names as npm run test:docs, runs as ${launchpadInvocation(repoRoot, "test-runner")} --document. This target order records no release; release prepare returns that outcome without assigning a version.${review ? ` Integrate the paired launchpad records with npm run worktree -- integrate ${state.workOrderId}, directly from this target root; this does not merge the target branch. Commit the reviewed target change on wo-${state.workOrderId.slice(3)} before final-review-result pass; after the pass, ${recordsInInstance(state) ? `commit the instance records (the order's records and evidence): repositories.${state.repositoryId}.records keeps them in this instance, so no records step is owed and the target is published at the reviewed commit.` : "commit the instance records (the order's records and evidence), run npm run resume -- target-records <actor flags>, whose footer names that commit, then commit the moved records' removal."} ${publishStep(state)}` : ""}${areaNoteBriefing(state, repository)}${workstreamBriefing(state)}`;
 };
 /** Whether an order's standing file is there: a regular file, never a link
  * or a directory at its path. */
@@ -1848,7 +1902,9 @@ async function phaseRecord(
   const kind = PHASE_RESULT_KINDS[action];
   const criteria = reportCriteria(state);
   const evidenceRoot = orderEvidenceRoot(repoRoot, state.workOrderId);
+  const forms = publicationForms(state, kind);
   const { record, digest } = readPhaseResult(repoRoot, path, directory, {
+    forms,
     kind,
     workOrderId: state.workOrderId,
     id,
@@ -1857,6 +1913,14 @@ async function phaseRecord(
     criteria,
   });
   const result = validatePhaseResult(record, {
+    forms,
+    followups:
+      forms && verdict === "pass"
+        ? (await import("./lib/review-publication.mjs")).followupIds(
+            repoRoot,
+            state.workOrderId,
+          )
+        : [],
     path,
     kind,
     workOrderId: state.workOrderId,
@@ -2101,6 +2165,33 @@ const run = async (argv) => {
   )
     rawArgs = [...rawArgs.slice(1), "--work-order", rawArgs[0]];
   const { args, workOrder } = selectionArgs(rawArgs);
+  const planning = action === "accept-overrun" && args[1] === "--planning";
+  if (planning && (workOrder || args[0] !== "subagentCap"))
+    throw new Error("--planning accepts only subagentCap without --work-order");
+  if (planning) {
+    const { added, branch, ceiling } = await acceptPlanningCap(repoRoot, () => {
+      const { values, actor, ceiling, suppliedCeiling } = overrunArgs(
+        args[0],
+        args.slice(2),
+        "accept-overrun subagentCap --planning",
+      );
+      if (ceiling !== null && !/^[1-9]\d*$/u.test(suppliedCeiling))
+        throw new Error(
+          "planning requires a whole-number ceiling or unlimited",
+        );
+      return {
+        ...routeCapture(action, values),
+        ceiling,
+        reason: values.get("--reason"),
+        actor,
+      };
+    });
+    process.stdout.write(
+      `${added ? "Recorded" : "Already recorded"} DispatchBoundAccepted for ${branch} subagentCap=${ceiling ?? "unlimited"}.\n`,
+    );
+    return;
+  }
+
   let control = readControl(repoRoot);
   let branch = action === "usage" ? undefined : branchWorkOrder(repoRoot);
   // Foreign worktrees need registration even when the launchpad has an order
@@ -2745,14 +2836,27 @@ const run = async (argv) => {
         "finalReviews",
         `${state.workOrderId}/${finalReviewId}.md`,
       );
+      const installed =
+        existsSync(docPath(repoRoot, "control", formsFile)) ||
+        existsSync(docPath(repoRoot, "product", formsPage)) ||
+        isKitRoot(repoRoot) ||
+        existsSync(join(repoRoot, "packages/skeleton/tsconfig.json"));
+      const resultVersion = installed
+        ? PUBLICATION_VERSION
+        : PHASE_RESULT_VERSION;
+      const briefing = finalReviewBriefing(
+        { ...state, finalReviewVersion: resultVersion },
+        reportPath,
+      );
       appendTransition(action, {
         type: "FinalReviewRequested",
+        resultVersion,
         workOrderId: state.workOrderId,
         throughVerificationId: state.latestVerificationId,
         finalReviewId,
         reportPath,
       });
-      message = finalReviewBriefing(state, reportPath);
+      message = briefing;
       break;
     }
     case "final-review-result": {
@@ -2816,7 +2920,15 @@ const run = async (argv) => {
       // order closes, so the pass refuses it while preparation can still
       // rewrite the lines (WO-249).
       const storedBody = join(repoRoot, storedBodyPath(state));
-      if (verdict === "pass" && existsSync(storedBody)) {
+      let acceptedPublication;
+      if (
+        verdict === "pass" &&
+        state.finalReviewVersion === PUBLICATION_VERSION
+      ) {
+        const { acceptPublication } =
+          await import("./lib/review-publication.mjs");
+        acceptedPublication = await acceptPublication(repoRoot, state);
+      } else if (verdict === "pass" && existsSync(storedBody)) {
         const problem = criterionRecordRefusal(
           repoRoot,
           readFileSync(storedBody, "utf8"),
@@ -2864,6 +2976,7 @@ const run = async (argv) => {
       appendTransition(action, {
         type: "FinalReviewCompleted",
         ...fields,
+        ...acceptedPublication,
         ...(targetSubject ? { targetSubject } : {}),
         ...(targetGate ? { targetGate } : {}),
         // The counts by class come from the record's findings.
@@ -2878,17 +2991,12 @@ const run = async (argv) => {
         verdict,
         actor,
       });
-      // A passing order that names a repository has a subject here, because
-      // reviewedTargetSubject returns one or throws. The second passing text
-      // is therefore printed to a launchpad order alone and gives its publish
-      // in the node spelling the emitted allow rule admits; the target's text
-      // keeps the npm form, which briefingCommands gives the launchpad's path.
       message = briefingCommands(
         state,
         verdict === "pass"
           ? targetSubject
-            ? `Recorded final review pass for target change committed before this result at ${targetSubject.commit}. ${recordsInInstance(state) ? `Commit the instance records (the order's records and evidence): repositories.${state.repositoryId}.records keeps them in this instance, so no records step is owed and the target is published at the reviewed commit.` : "Commit the instance records (the order's records and evidence) first, then run npm run resume -- target-records <actor flags>, whose footer names that commit, then commit the moved records' removal."} Publish the target with npm run worktree -- publish ${state.workOrderId} --target-worktree --branch <type>/<slug> --title "<title>" --body-file <contained-reviewed-body-path>, and publish the records with npm run worktree -- publish ${state.workOrderId} --title "<title>" --body-file <contained-reviewed-body-path>.`
-            : `Recorded final review pass; commit the reviewed state, then run node scripts/worktree.mjs publish ${state.workOrderId} --title "<title>" --body-file <contained-reviewed-body-path>.`
+            ? `Recorded final review pass for target change committed before this result at ${targetSubject.commit}. ${recordsInInstance(state) ? `Commit the instance records (the order's records and evidence): repositories.${state.repositoryId}.records keeps them in this instance, so no records step is owed and the target is published at the reviewed commit.` : "Commit the instance records (the order's records and evidence) first, then run npm run resume -- target-records <actor flags>, whose footer names that commit, then commit the moved records' removal."} ${publishStep(state, targetSubject)}`
+            : `Recorded final review pass. Commit the reviewed state. ${publishStep(state)}`
           : `Recorded ${state.finalReviewId}: fail. ${heldMessage(state, fields) || "Return to bounded repair."}`,
       );
       break;
@@ -2925,7 +3033,7 @@ const run = async (argv) => {
         });
       }
       removeMovedTargetRecords(repoRoot, result.moved, state.workOrderId);
-      message = `${result.already ? "Already recorded" : "Recorded"} target records for ${state.repositoryId} at ${result.payload.commit}: ${result.payload.records.map((row) => row.path).join(", ")}. Run npm run meta and npm run plan -- followups --sync to refresh moved-decision indexes, then commit the instance's control segment, indexes and record removals before publishing both branches.`;
+      message = `${result.already ? "Already recorded" : "Recorded"} target records for ${state.repositoryId} at ${result.payload.commit}: ${result.payload.records.map((row) => row.path).join(", ")}. Run npm run meta and npm run plan -- followups --sync to refresh moved-decision indexes, then commit the instance's control segment, indexes and record removals before publishing both branches. ${publishStep(state)}`;
       break;
     }
     case "accept-overrun": {
@@ -2944,31 +3052,7 @@ const run = async (argv) => {
         ].includes(metric)
       )
         throw new Error(`usage: ${commandFor(action)}`);
-      const { values, actorArgs } = routeArgs(action, rest, {
-        "--ceiling": "one",
-        "--reason": "one",
-        "--capture": "one",
-        "--capture-hash": "one",
-      });
-      const actor = routeActor(action, actorArgs);
-      const suppliedCeiling = values.get("--ceiling");
-      const ceiling =
-        suppliedCeiling === "unlimited" ? null : Number(suppliedCeiling);
-      if (
-        suppliedCeiling === undefined ||
-        (ceiling !== null && (!Number.isFinite(ceiling) || ceiling < 0))
-      )
-        throw new Error(
-          "accept-overrun requires a nonnegative finite --ceiling or unlimited",
-        );
-      if (
-        ["subagentCap", "failedJudgments"].includes(metric) &&
-        ceiling !== null &&
-        !Number.isSafeInteger(ceiling)
-      )
-        throw new Error(
-          `accept-overrun ${metric} requires a whole-number --ceiling or unlimited`,
-        );
+      const { values, actor, ceiling } = overrunArgs(metric, rest);
       // The operator authorizes the extension in conversation; the current
       // agent records that capture with its actual identity and keeps its
       // writer. Recording the authorization does not waive a criterion.

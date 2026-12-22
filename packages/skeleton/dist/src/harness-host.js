@@ -17,7 +17,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep, } from "no
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { text as streamText } from "node:stream/consumers";
 import { TARGET_PUBLICATION_EFFECTS, targetPublicationRefusal, } from "./target-publication-policy.js";
-import { applyFeedbackCorrection, compileFeedbackUnits, COMPILER_PACKAGE_VERSION, fnv1a64, canonicalStringify, showHarnessAdvisory, harnessPromptIntent, harnessPromptLine, operatorMessageClass, harnessSessionPhase, OPERATOR_ANSWER_CONTEXT, assertOutsideWriteGrants, outsideWriteEffect, } from "@dotln/compiler";
+import { applyFeedbackCorrection, compileFeedbackUnits, COMPILER_PACKAGE_VERSION, PUBLISH_HELPERS, fnv1a64, canonicalStringify, showHarnessAdvisory, startsSession, harnessPromptIntent, harnessPromptLine, operatorMessageClass, harnessSessionPhase, OPERATOR_ANSWER_CONTEXT, assertOutsideWriteGrants, outsideWriteEffect, } from "@dotln/compiler";
 import { harnessAuthorization } from "./reactor.js";
 import { personalFeedbackUnits } from "./loadouts/feedback.js";
 import { qualityPassGuidance } from "./document-quality.js";
@@ -120,8 +120,14 @@ function decodeHarnessRecord(value, expectedEvent) {
         : undefined;
     if (patch !== undefined && !patchWriteTargets(patch))
         return fail("INVALID_PATCH", "$.tool_input", "expected a bounded file patch");
+    // Claude Code passes a result as the tool made it, so a list or a string too.
+    const unnamedResult = value.hook_event_name === "PostToolUse" &&
+        "tool_response" in value &&
+        !object(value.tool_response);
     for (const key of ["tool_input", "tool_response", "effort"])
         if (key === "tool_input" && patch !== undefined)
+            continue;
+        else if (key === "tool_response" && unnamedResult)
             continue;
         else if (key in value && !object(value[key]))
             return fail("EXPECTED_OBJECT", `$.${key}`, "expected an object");
@@ -143,6 +149,11 @@ function decodeHarnessRecord(value, expectedEvent) {
     let normalized = patch === undefined
         ? decoded
         : { ...decoded, tool_name: "apply_patch", tool_input: { patch } };
+    if (unnamedResult)
+        normalized = {
+            ...normalized,
+            tool_response: { content: value.tool_response },
+        };
     if (harnessInputHarness(decoded) === "copilot-cli" &&
         ["Read", "Edit", "Write"].includes(decoded.tool_name ?? "") &&
         object(decoded.tool_input) &&
@@ -151,7 +162,7 @@ function decodeHarnessRecord(value, expectedEvent) {
             decoded.tool_input.file_path !== decoded.tool_input.path)
             return fail("AMBIGUOUS_PATH", "$.tool_input", "conflicting native and normalized paths");
         normalized = {
-            ...decoded,
+            ...normalized,
             tool_input: { ...decoded.tool_input, file_path: decoded.tool_input.path },
         };
     }
@@ -329,6 +340,10 @@ export function bindDispatchBound(root, session, role, intent, workOrder, now = 
         boundary--;
     const phaseBoundary = `${workOrder ?? "none"}:${request}:${boundary}`;
     const previous = session.boundDispatch;
+    // A planner may repeat the opening prompt. Only plan start changes which
+    // branch and counter belong to the dispatch.
+    if (role === "planner" && previous?.role === role && previous.planning)
+        return;
     const executed = new Set(session.executedOrders ?? []);
     if (session.role === "executor" && session.workOrder)
         executed.add(session.workOrder);
@@ -426,6 +441,7 @@ function dispatchBindingAdvisory(session) {
         : undefined;
 }
 const digest = (text) => createHash("sha256").update(text).digest("hex");
+const callDigest = (id) => digest(id).slice(0, 16);
 const physicalLines = (text) => text.match(/[^\n]*\n|[^\n]+$/g)?.length ?? 0;
 const lineParts = (text) => text.match(/[^\n]*\n|[^\n]+$/g) ?? [];
 const targetState = new AsyncLocalStorage();
@@ -1072,12 +1088,15 @@ const record = (root, input, value) => {
         recordedAt: new Date().toISOString(),
         event: input.hook_event_name,
         ...(input.tool_name ? { tool: input.tool_name } : {}),
+        ...(input.agent_id && input.hook_event_name === "PreToolUse"
+            ? { workerCall: true }
+            : {}),
         // The call a tool row belongs to, as a digest: a call's start rows and
         // end rows carry the same one, so a reader pairs them exactly.
         ...(input.tool_name &&
             typeof input.tool_use_id === "string" &&
             input.tool_use_id
-            ? { call: digest(input.tool_use_id).slice(0, 16) }
+            ? { call: callDigest(input.tool_use_id) }
             : {}),
         ...(input.effort?.level &&
             ["low", "medium", "high", "xhigh", "max"].includes(input.effort.level)
@@ -1293,14 +1312,18 @@ function nativeSubmissions(matches) {
     let nextDelivery = 0;
     for (const match of matches) {
         const delivery = !match.enqueue && pending[nextDelivery];
+        const delivered = { deliveredAt: match.position, deliveredEnd: match.end };
         if (delivery) {
-            delivery.deliveredAt = match.position;
+            Object.assign(delivery, delivered);
             nextDelivery++;
             continue;
         }
+        if (match.endsWaitOnly)
+            continue;
         const submission = {
             position: match.position,
-            deliveredAt: match.enqueue ? undefined : match.position,
+            end: match.end,
+            ...(match.enqueue ? {} : delivered),
         };
         submissions.push(submission);
         if (match.enqueue)
@@ -1329,6 +1352,15 @@ function missingPromptReceipts(rows) {
 const endsJournalTurn = (row) => Boolean(row.turnReset ||
     (row.event === "Stop" &&
         (row.finished === true || row.hookTiming || row.dispatchStopped)));
+function sessionJournal(root, input) {
+    const path = join(harnessStateDirectory(root), `${sessionKey(input)}.jsonl`);
+    // An intact journal reports no gap, and a torn first row reports one at zero.
+    let readableFrom = -1;
+    const rows = readJournalRows(path, (rowCount) => {
+        readableFrom = rowCount;
+    });
+    return { path, rows, readableFrom };
+}
 function openJournalPrompt(rows, readableFrom) {
     for (let at = rows.length - 1; at >= Math.max(0, readableFrom); at--) {
         const row = rows[at];
@@ -1339,7 +1371,16 @@ function openJournalPrompt(rows, readableFrom) {
     }
 }
 /** For matching the journal's digest, an attached image or document adds
- * no typed words. Tool-result and meta rows are not prompt submissions. */
+ * no typed words. */
+function promptWords(content) {
+    if (Array.isArray(content) &&
+        content.every((part) => part?.type === "text" ||
+            part?.type === "image" ||
+            part?.type === "document"))
+        return nativeText(content.filter((part) => part.type === "text"));
+    return nativeText(content);
+}
+/** Tool-result and meta rows are not prompt submissions. */
 function submittedText(row) {
     let content;
     if (row.type === "queue-operation" && row.operation === "enqueue")
@@ -1349,12 +1390,388 @@ function submittedText(row) {
         content = row.attachment.prompt;
     else if (row.type === "user" && row.message?.role === "user" && !row.isMeta)
         content = row.message.content;
-    if (Array.isArray(content) &&
-        content.every((part) => part?.type === "text" ||
-            part?.type === "image" ||
-            part?.type === "document"))
-        return nativeText(content.filter((part) => part.type === "text"));
-    return nativeText(content);
+    return promptWords(content);
+}
+/** A row that submits a prompt or delivers one, for pairing an enqueue with
+ * its delivery. The host marks a user row `isMeta` when it wrote the row
+ * itself. Of those rows, only its own continuation delivers a prompt: it
+ * queues one when it resumes after an error. A peer's message, a skill body
+ * or a reminder in the same words delivers nothing. */
+function promptSubmission(row) {
+    const meta = row.type === "user" && row.message?.role === "user" && Boolean(row.isMeta);
+    if (meta && row.origin?.kind !== "auto-continuation")
+        return;
+    // Claude Code writes a popAll row for each message its operator takes back.
+    const takenBack = row.type === "queue-operation" && row.operation === "popAll";
+    const text = takenBack
+        ? promptWords(row.content)
+        : meta
+            ? promptWords(row.message.content)
+            : submittedText(row);
+    if (text === undefined)
+        return;
+    return {
+        text,
+        enqueue: row.type === "queue-operation" && !takenBack,
+        endsWaitOnly: meta || takenBack,
+    };
+}
+const ownStart = (row) => row.event === "PreToolUse" && !row.workerCall;
+/** Only an accepted Stop ends delivery for a turn. Its timing row follows
+ * the decision. Keep both sides of the boundary so we can distinguish a
+ * queued opening from a new prompt without replaying the old turn. */
+function messageTurn(rows, end, floor) {
+    let turn = end;
+    while (turn > floor) {
+        const row = rows[turn - 1];
+        if (!endsJournalTurn(row)) {
+            turn--;
+            continue;
+        }
+        const endedAt = Date.parse(row.recordedAt);
+        if (row.event !== "Stop")
+            return { turn, endedAt };
+        let decision = turn - 1;
+        while (decision > floor &&
+            !rows[decision].finished &&
+            !rows[decision].dispatchStopped &&
+            rows[decision - 1].event === "Stop")
+            decision--;
+        if (!rows[decision].continuationRequested)
+            return { turn, endedAt, priorEnd: decision };
+        turn = decision;
+    }
+    return { turn };
+}
+function promptsDuringWork(rows, from, end, opened = false) {
+    const prompts = [];
+    for (let at = from; at < end; at++) {
+        const row = rows[at];
+        if (ownStart(row))
+            opened = true;
+        if (row.typedEvent !== "OperatorMessageObserved")
+            continue;
+        if (opened && row.source === "claude-prompt-hook")
+            prompts.push({ at, row });
+        opened = true;
+    }
+    return prompts;
+}
+/** The prompts typed before an accepted Stop that the host could still hold
+ * when the next turn began. A turn the queue opened runs no prompt hook for
+ * its opening, so the first prompt of a turn can be one typed during its
+ * work, and the transcript alone tells. Claude Code delivers a waiting
+ * message with an own call's result, so a message outlasts only turns that
+ * made no call: read back through those, to the latest turn that made one.
+ * A prompt journaled without a transcript cursor, by an older runtime or
+ * when its hook could not read the transcript, counts too; the transcript
+ * is then read from its start. */
+function promptsBeforeStop(rows, end, floor) {
+    const prompts = [];
+    while (end !== undefined) {
+        const { turn, priorEnd } = messageTurn(rows, end, floor);
+        prompts.unshift(...promptsDuringWork(rows, turn, end, true));
+        if (rows.slice(turn, end).some(ownStart))
+            break;
+        end = priorEnd;
+    }
+    return prompts;
+}
+const endsCall = (input) => ["PostToolUse", "PostToolUseFailure"].includes(input.hook_event_name);
+/** Journal order separates prompts typed during this call from those that
+ * have already waited for a call. The host can still deliver the former
+ * with this result. Repeated words name distinct submissions, even when two
+ * prompt hooks ran in the same millisecond. */
+function heldOperatorMessages(root, input, { path, rows, readableFrom }, remind) {
+    if (!endsCall(input) ||
+        input.agent_id ||
+        !input.tool_use_id ||
+        !input.transcript_path ||
+        harnessInputHarness(input) !== "claude-code")
+        return;
+    const call = callDigest(input.tool_use_id);
+    const start = rows.findIndex((row) => row.event === "PreToolUse" && row.call === call);
+    const floor = Math.max(0, readableFrom);
+    const { turn, priorEnd, endedAt = NaN, } = messageTurn(rows, rows.length, floor);
+    if (start <= turn)
+        return;
+    // Claude Code drops its queue when a session ends, though the rows stay.
+    let startedAt = NaN;
+    for (const row of rows.slice(floor, turn))
+        if (row.turnReset)
+            startedAt = Date.parse(row.recordedAt);
+    // Results can finish in either order. Keep an earlier start until the
+    // journal or the native transcript shows that particular call has ended.
+    const sent = new Set();
+    const starts = new Map();
+    for (let at = turn; at < rows.length; at++) {
+        const row = rows[at];
+        if (row.typedEvent === "OperatorMessageHandedOver")
+            sent.add(row.promptIndex);
+        if (!row.call || row.workerCall)
+            continue;
+        if (row.refusal ||
+            row.typedEvent === "HostPermissionDenied" ||
+            (row.event !== "PreToolUse" && row.hookTiming?.kind === "observe"))
+            // A sibling start hook can finish after a refusal. Keep the outcome.
+            starts.set(row.call, null);
+        else if (at < start && row.event === "PreToolUse" && !starts.has(row.call))
+            starts.set(row.call, at);
+    }
+    const prior = promptsBeforeStop(rows, priorEnd, floor);
+    const candidates = promptsDuringWork(rows, turn, start, prior.length > 0).filter(({ at }) => !sent.has(at));
+    if (!candidates.length)
+        return;
+    const matches = new Map();
+    for (const { row } of candidates)
+        matches.set(row.digest, []);
+    const texts = new Map();
+    const messages = [];
+    try {
+        // A gap could hide delivery. Stream the file without retaining unrelated
+        // transcript rows or copying any prompt text into session state.
+        let intact = true, gap = -1, interruptedAt = NaN, deliveredOpening = Infinity;
+        // Include the preceding prompt to see an intervening interrupt. A
+        // repeated digest needs its earlier submissions for occurrence pairing.
+        let first = candidates[0].row.transcriptCursor?.position ?? 0;
+        let preceding = false, worked = false;
+        for (let at = candidates[0].at - 1; at >= turn; at--) {
+            const row = rows[at];
+            if (ownStart(row))
+                worked = true;
+            if (row.typedEvent !== "OperatorMessageObserved")
+                continue;
+            if (!preceding || matches.has(row.digest))
+                first = Math.min(first, row.transcriptCursor?.position ?? 0);
+            preceding = true;
+        }
+        // A delivery of an earlier copy can be appended after the first call.
+        // Read back for repeats too, even when work has already started.
+        const earlier = (!preceding && !worked) ||
+            prior.some(({ row }) => matches.has(row.digest))
+            ? prior
+            : [];
+        let scanFrom = first;
+        const priorDigests = new Set();
+        for (const { row } of earlier) {
+            scanFrom = Math.min(scanFrom, row.transcriptCursor?.position ?? 0);
+            priorDigests.add(row.digest);
+        }
+        // Claude Code stamps a delivery with the time its message was typed.
+        const firstLater = new Map();
+        for (const row of rows.slice(turn, start))
+            if (row.typedEvent === "OperatorMessageObserved" && !row.transcriptCursor)
+                firstLater.set(Date.parse(row.recordedAt), Infinity);
+        if (firstLater.size && endedAt)
+            firstLater.set(endedAt, Infinity);
+        const queued = new Map();
+        transcriptMessages(input.transcript_path, {
+            scanFrom,
+            wholeRows: true,
+            from(file) {
+                for (const { row } of [...earlier, ...candidates]) {
+                    const cursor = row.transcriptCursor;
+                    if (cursor &&
+                        (cursor.dev !== file.dev ||
+                            cursor.ino !== file.ino ||
+                            cursor.position > file.size))
+                        intact = false;
+                }
+                return 0;
+            },
+            unreadable(position, partial) {
+                // Claude Code can be writing a row while a hook reads the transcript.
+                if (partial)
+                    return;
+                gap = position;
+                interruptedAt = NaN;
+                deliveredOpening = Infinity;
+                queued.clear();
+                for (const group of matches.values())
+                    group.length = 0;
+            },
+            row(row, position, _terminated, end) {
+                for (const [time, found] of firstLater)
+                    if (found === Infinity && Date.parse(row.timestamp) > time)
+                        firstLater.set(time, position);
+                if (interruptRow(row)) {
+                    gap = position;
+                    interruptedAt = Date.parse(row.timestamp);
+                    deliveredOpening = Infinity;
+                    return;
+                }
+                // A permission rule can deny a call without any hook at its end.
+                // A tool result closes only the call whose id it carries.
+                if (row.type === "user" &&
+                    row.message?.role === "user" &&
+                    !row.isMeta &&
+                    Array.isArray(row.message.content))
+                    for (const part of row.message.content)
+                        if (part?.type === "tool_result" &&
+                            typeof part.tool_use_id === "string")
+                            starts.delete(callDigest(part.tool_use_id));
+                const submitted = promptSubmission(row);
+                if (!submitted?.text)
+                    return;
+                const { text, enqueue, endsWaitOnly } = submitted;
+                if (enqueue && Date.parse(row.timestamp) < startedAt)
+                    return;
+                const key = textDigest(text);
+                if (enqueue && row.commandMode !== "task-notification") {
+                    const waiting = queued.get(key) ?? [];
+                    waiting.push(position);
+                    queued.set(key, waiting);
+                }
+                else if (!enqueue && row.promptSource !== "typed") {
+                    // Claude Code runs no Stop hook when its operator interrupts a turn.
+                    const enqueued = queued.get(key)?.shift();
+                    const interrupted = gap >= 0 && !(endedAt > interruptedAt);
+                    const fromEarlierTurn = row.promptSource === "queued" ||
+                        (enqueued !== undefined &&
+                            (interrupted ? enqueued < gap : priorDigests.has(key)));
+                    const inThisTurn = interrupted ||
+                        (priorEnd !== undefined && Date.parse(row.timestamp) > endedAt);
+                    if (fromEarlierTurn && inThisTurn)
+                        deliveredOpening = Math.min(deliveredOpening, position);
+                }
+                const group = matches.get(key);
+                if (!group)
+                    return;
+                group.push({ position, end, enqueue, endsWaitOnly });
+                if (end > first && enqueue && row.commandMode !== "task-notification")
+                    texts.set(position, text);
+            },
+        });
+        if (!intact || !texts.size)
+            return;
+        const turnStart = firstLater.get(endedAt) ?? 0;
+        let after = turn - 1;
+        for (const at of starts.values())
+            if (at !== null)
+                after = Math.max(after, at);
+        const submissions = new Map();
+        let queuedTurn;
+        const held = new Map();
+        let sawOpening = false;
+        for (let at = turn; at < start; at++) {
+            const row = rows[at];
+            // A queued delivery can open a turn without running the prompt hook
+            // again. Only work since the latest interrupt proves it is underway.
+            const sinceInterrupt = gap < 0 || Date.parse(row.recordedAt) > interruptedAt;
+            if (ownStart(row) && sinceInterrupt)
+                sawOpening = true;
+            if (row.typedEvent !== "OperatorMessageObserved")
+                continue;
+            const cursor = row.transcriptCursor?.position ??
+                firstLater.get(Date.parse(row.recordedAt));
+            if (cursor <= gap) {
+                // Claude Code runs a queued command's prompt hook as it opens the turn.
+                if (sinceInterrupt)
+                    sawOpening = true;
+                continue;
+            }
+            // The first receipt decides whether the queue opened this turn.
+            // A later delivery cannot turn a fresh start into a queued opening.
+            queuedTurn ??= deliveredOpening < cursor;
+            const typedOpening = !sawOpening && !queuedTurn;
+            sawOpening = true;
+            const history = matches.get(row.digest);
+            if (!history)
+                continue;
+            let group = submissions.get(row.digest);
+            if (!group) {
+                // When the queue survived, pair deliveries before discarding old
+                // submissions. A fresh start instead cancels earlier enqueues so
+                // they cannot take a delivery that belongs to a new message.
+                group = queuedTurn
+                    ? nativeSubmissions(history).filter(({ position }) => position > deliveredOpening)
+                    : nativeSubmissions(history.filter(({ position, end }) => position > gap && end > first));
+                submissions.set(row.digest, group);
+            }
+            // A typed opening can see its own delivery. With only a journal
+            // time, look for that delivery in this turn, since a full scan can
+            // include the same words before a Stop. A later scan can miss the
+            // evidence for a queued opening, so keep an already handed-over
+            // prompt paired with its copy.
+            if (typedOpening && !sent.has(at)) {
+                const sawDelivery = row.routeSource === "transcript-user" ||
+                    row.routeSource === "transcript-queued-command" ||
+                    (!row.transcriptCursor &&
+                        group.some(({ deliveredAt }) => deliveredAt !== undefined &&
+                            deliveredAt >= turnStart &&
+                            deliveredAt < cursor));
+                if (sawDelivery) {
+                    if (group[0]?.deliveredAt !== undefined)
+                        group.shift();
+                    continue;
+                }
+            }
+            // An interrupt cuts off the opening's enqueue but can leave its
+            // delivery in this turn. No later receipt owns a copy delivered
+            // before its cursor, even if it saw a new enqueue in the same words.
+            // Only a hook that read the file and saw no matching submission
+            // also rules out pending enqueues before its cursor.
+            const needsLaterEnqueue = row.transcriptCursor && !row.routeSource?.startsWith("transcript-");
+            while (group[0] &&
+                (needsLaterEnqueue
+                    ? group[0].end <= cursor
+                    : group[0].deliveredEnd !== undefined &&
+                        group[0].deliveredEnd <= cursor))
+                group.shift();
+            const submission = group.shift();
+            if (!submission ||
+                submission.deliveredAt !== undefined ||
+                typedOpening ||
+                at <= after)
+                continue;
+            const text = texts.get(submission.position);
+            if (text)
+                held.set(at, text);
+        }
+        if (!held.size)
+            return;
+        // Two observers for the same result may have read the same journal.
+        // A different result has its own interval and can finish independently.
+        const release = claimHookResult(root, digest(`operator-message:${sessionKey(input)}:${call}`));
+        if (!release)
+            return;
+        try {
+            for (const row of readJournalRows(path).slice(rows.length)) {
+                if (endsJournalTurn(row))
+                    return;
+                if (row.typedEvent === "OperatorMessageHandedOver")
+                    sent.add(row.promptIndex);
+            }
+            for (const { at, row } of candidates) {
+                const text = held.get(at);
+                if (!text || sent.has(at))
+                    continue;
+                record(root, input, {
+                    typedEvent: "OperatorMessageHandedOver",
+                    promptIndex: at,
+                    observedAt: row.recordedAt,
+                    digest: row.digest,
+                });
+                messages.push(`${row.recordedAt}\n${text}`);
+            }
+        }
+        finally {
+            release();
+        }
+    }
+    catch {
+        // Missing evidence cannot change the outcome of the tool itself.
+    }
+    if (!messages.length)
+        return;
+    // The host may preview only the beginning of a long context.
+    return [
+        "DotLn: queued operator input",
+        remind
+            ? "Answer now in one sentence under 200 characters, then continue unless asked to stop or wait. The host will deliver the same text again later and that copy needs no second answer."
+            : "The host will deliver the same text again later.",
+        ...messages,
+    ].join("\n");
 }
 function precedingPromptObservation(input, journal, readableFrom, now, receipt) {
     if (input.hook_event_name !== "UserPromptSubmit" ||
@@ -1384,16 +1801,14 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
             unreadable(position) {
                 gap = position;
             },
-            row(row, position) {
+            row(row, position, _terminated, end) {
                 if (interruptRow(row))
                     gap = position;
-                const text = submittedText(row);
-                if (text === undefined)
+                const submitted = promptSubmission(row);
+                if (!submitted)
                     return;
-                const submission = {
-                    enqueue: row.type === "queue-operation",
-                    position,
-                };
+                const { text, enqueue, endsWaitOnly } = submitted;
+                const submission = { enqueue, endsWaitOnly, position, end };
                 if (text === input.prompt)
                     current.push(submission);
                 if (previous &&
@@ -1407,6 +1822,8 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
         return;
     }
     receipt.route = promptRoute(input, transcript, () => journal);
+    if (receipt.route.attribution === "operator")
+        receipt.planningOwner = planningOwnerRow(sessionKey(input), transcript.at(-1));
     if (cursor) {
         // An unfinished enqueue, or a delivery seen beyond the last interruption,
         // identifies its native submission. When the only match was already
@@ -1421,6 +1838,14 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
             ? latest
             : undefined;
         receipt.cursor = native ? { ...cursor, position: native.position } : cursor;
+        // A mixed-content delivery can already be visible even when the general
+        // route is unknown. Include only this submission's own last delivery.
+        // The turn cursor can point back to an older enqueue or repetition.
+        receipt.planningStart =
+            native?.deliveredAt !== undefined &&
+                native.deliveredAt === transcript.at(-1)?.position
+                ? native.deliveredAt
+                : cursor.position;
     }
     if (!previous ||
         receipt.route.route === "interrupt" ||
@@ -1444,6 +1869,114 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
         transcript,
         line: `DotLn: at hook observation time ${now}, this session had no recorded Stop after its preceding prompt.`,
     };
+}
+// A user-role message can carry a system notice or come from a worker.
+// Check these marks for grants in both delivery orders, without changing
+// the host's general prompt observations.
+function planningOwnerRow(session, row) {
+    if (!row ||
+        row.isMeta ||
+        row.isSidechain ||
+        row.agentId ||
+        row.agent_id ||
+        (row.sessionId !== undefined &&
+            (typeof row.sessionId !== "string" ||
+                digest(row.sessionId) !== session)) ||
+        (row.promptSource !== undefined &&
+            !["typed", "queued"].includes(row.promptSource)) ||
+        row.origin?.kind === "task-notification" ||
+        row.turnOrigin === "task_notification" ||
+        row.turnOrigin === "sdk")
+        return false;
+    if (row.type === "queue-operation")
+        return row.commandMode === "prompt";
+    if (row.type === "attachment")
+        return row.attachment?.commandMode === "prompt";
+    return row.type === "user" && row.message?.role === "user";
+}
+// Keep the host's locator in private session scratch. The journal holds
+// only its digest, the original file identity and the hook's byte boundary.
+function pendingPlanningPrompt(root, input, receipt) {
+    const path = input.transcript_path;
+    if (!path || !isAbsolute(path) || receipt?.planningStart === undefined)
+        return;
+    try {
+        const scratch = ensureHarnessSessionScratch(input.session_id, root);
+        if (scratch.advisory)
+            return;
+        const key = digest(path);
+        writeJson(join(scratch.path, `planning-${key}.json`), path);
+        return { key, start: receipt.planningStart };
+    }
+    catch {
+        // An unavailable locator leaves the prompt unattributed.
+        return;
+    }
+}
+/** A batch can deliver earlier queued messages before this one. A different
+ * direct submission ends the search. Never cross a damaged record or use a
+ * second delivery to overrule the first delivery of these words. */
+export function planningPromptDelivery(session, observation, words) {
+    const { key, start } = observation.pendingPlanningPrompt ?? {};
+    const cursor = observation.transcriptCursor;
+    if (!cursor ||
+        !/^[a-f0-9]{64}$/u.test(session) ||
+        !/^[a-f0-9]{64}$/u.test(key) ||
+        !Number.isSafeInteger(start) ||
+        start < 0)
+        return;
+    try {
+        const path = readJson(join(sessionScratchByKey(session), `planning-${key}.json`), null);
+        if (!path || !isAbsolute(path) || digest(path) !== key)
+            return;
+        let queued = observation.routeSource === "transcript-enqueue";
+        let decided = false;
+        let delivery;
+        transcriptMessages(path, {
+            scanFrom: start,
+            from(file) {
+                if (file.dev !== cursor.dev ||
+                    file.ino !== cursor.ino ||
+                    file.size <= start)
+                    throw new Error("Planning transcript changed or has no delivery");
+                return start;
+            },
+            unreadable() {
+                decided = true;
+            },
+            row(row, _position, terminated) {
+                if (decided || !terminated)
+                    return;
+                const text = submittedText(row);
+                if (text === undefined)
+                    return;
+                if (row.type === "queue-operation") {
+                    if (text === words) {
+                        if (row.commandMode && row.commandMode !== "prompt")
+                            decided = true;
+                        else
+                            queued = true;
+                    }
+                    return;
+                }
+                if (queued &&
+                    text !== words &&
+                    (row.promptSource === "queued" || row.type === "attachment"))
+                    return;
+                decided = true;
+                if (text === words && planningOwnerRow(session, row))
+                    delivery =
+                        row.type === "user"
+                            ? "transcript-user"
+                            : "transcript-queued-command";
+            },
+        });
+        return delivery;
+    }
+    catch {
+        // A missing, changed or unreadable transcript supplies no authority.
+        return;
+    }
 }
 export function recordOperatorMessage(root, input, source = harnessInputHarness(input) === "copilot-cli"
     ? "copilot-prompt-hook"
@@ -1491,8 +2024,20 @@ opensDispatch) {
                     return undefined;
                 }
             }));
+    const planningBoundary = session.boundDispatch?.planning &&
+        !input.agent_id &&
+        !input.agent_type &&
+        receipt?.planningOwner !== false
+        ? session.boundDispatch.phaseBoundary
+        : undefined;
     record(root, input, {
         typedEvent: "OperatorMessageObserved",
+        planningBoundary,
+        pendingPlanningPrompt: planningBoundary &&
+            source === "claude-prompt-hook" &&
+            route.attribution === "unattributed"
+            ? pendingPlanningPrompt(root, input, receipt)
+            : undefined,
         ...(receipt?.cursor ? { transcriptCursor: receipt.cursor } : {}),
         ...observationContext(session),
         // The host's own notification and a worker's hand-back are journaled
@@ -1846,54 +2391,216 @@ function plainShellWords(command, limit = Infinity) {
     const plain = words.map((word) => writtenText(word.text));
     return plain.length && !plain[0].includes("=") ? plain : null;
 }
-/** Diagnose a recognizable helper without interpreting or admitting its shell.
- * Only this advisory strips prefixes; the permission parsers never do. */
-function registeredTargetNearMiss(root, input, session) {
-    if (input.tool_name !== "Bash" ||
-        typeof input.tool_input?.command !== "string")
+/** Keep the helper's original span, including quoted flags. The rest must
+ * account for every character. Never drop a conditional predecessor, an
+ * expansion, an input redirect, a substitution or another piece of work. */
+function alteredHelper(command, root) {
+    const read = readShellText(command);
+    if (!read ||
+        read.incomplete ||
+        read.syntaxFaults.length ||
+        read.background ||
+        read.comments.length ||
+        read.heredocs.length ||
+        read.arithmetic.length ||
+        read.words.some((w) => w.scope || w.text.includes("\0")))
         return null;
-    const command = input.tool_input.command.trimStart();
-    let helper = command;
-    helper = helper
-        .replace(/^![ \t]*/u, "")
-        .replace(/^cd[ \t]+(?:'[^']*'|"[^"]*"|[^ \t;&|<>]+)[ \t]*&&[ \t]*/u, "")
-        .replace(/^env[ \t]+/u, "")
-        .replace(/^(?:[A-Za-z_][A-Za-z0-9_]*=(?:'[^']*'|"[^"]*"|[^ \t;&|<>]+)[ \t]+)+/u, "");
-    const prefixed = helper !== command;
-    if (!prefixed && plainShellWords(command))
+    const words = read.words;
+    const start = words.findIndex((word, i) => {
+        if (word.position !== "head" ||
+            !["node", process.execPath].includes(writtenText(word.text)))
+            return false;
+        const script = /(?:^|\/)scripts\/(worktree|release|refute-plan|launchpad)\.mjs$/u.exec(words[i + 1]?.text ?? "")?.[1];
+        const operation = words[i + 2]?.text;
+        if (script === "launchpad")
+            return operation === "update" && words[i + 3]?.text === "--publish";
+        return (!!script && operation === (script === "release" ? "close" : "publish"));
+    });
+    if (start < 0)
         return null;
-    const words = plainShellWords(helper, 3);
-    if (!words || !["node", process.execPath].includes(words[0] ?? ""))
+    const head = words[start];
+    let at = start + 1;
+    while (words[at]?.position === "argument" &&
+        words[at]?.command === head.command)
+        at++;
+    const end = words[at - 1].end;
+    const bare = command.slice(head.start, end);
+    const argv = plainShellWords(bare);
+    if (!argv ||
+        (start === 0 && at === words.length && !command.slice(end).trim()))
         return null;
-    const script = words[1] && resolve(root, words[1]);
-    if (!((script === join(root, "scripts/worktree.mjs") && words[2] === "publish") ||
-        (script === join(root, "scripts/release.mjs") && words[2] === "close")))
-        return null;
-    const unquoted = helper.replace(/'(?:[^']|'\\'')*'|"(?:\\.|[^"\\])*"|\\[\s\S]/gu, "");
-    const syntax = prefixed
-        ? "prefix"
-        : /\|/u.test(unquoted)
-            ? "pipe"
-            : /[<>]/u.test(unquoted)
-                ? "redirect"
-                : null;
-    if (!syntax)
-        return null;
-    // A hidden release-close helper of the dispatched order is told the
-    // shell-operator class and both exact spellings, as releaseCloseAdmission
-    // tells a visible one (WO-226-D021).
-    const dispatched = session?.releaseCloseDispatch?.workOrder;
-    if (script === join(root, "scripts/release.mjs") && dispatched) {
-        const exact = `${shellWord(process.execPath)} ${shellWord(join(root, "scripts/release.mjs"))} close ${dispatched}`;
-        return {
-            journal: { kind: "near-miss", syntax },
-            advisory: `Release-close admission withheld: byte-exact helper spelling missing (${syntax === "prefix" && !/&&|;/u.test(command) ? "extra or non-canonical words or whitespace before the helper" : "shell operator or redirect"}); expected ${exact} --publish OR ${exact} --dry-run; host permissions decide.`,
-        };
+    const before = command.slice(0, head.start).trim();
+    const after = command.slice(end).trim();
+    let safe = !before;
+    if (start === 2 &&
+        words[0]?.raw === "cd" &&
+        words[1]?.position === "argument" &&
+        /^\s*&&\s*$/u.test(command.slice(words[1].end, head.start))) {
+        const cd = plainShellWords(command.slice(0, words[1].end));
+        safe = false;
+        const dir = cd?.[1];
+        if (dir && !dir.startsWith("-") && resolve(root, dir) === root) {
+            try {
+                const physical = realpathSync.native(dir.startsWith("/") ? dir : `${root}/${dir}`);
+                safe = physical === realpathSync(root);
+            }
+            catch {
+                // A failed cd would have skipped the helper.
+            }
+        }
     }
+    // Give a redirect or printer argument a dummy command head so the same
+    // plain-word check applies. Only the printed exit status ($?) is allowed
+    // to expand. The substitution is for validation, never execution.
+    let previous = end;
+    let printing = false;
+    for (const word of words.slice(at)) {
+        const gap = command.slice(previous, word.start);
+        if (word.position === "redirect") {
+            safe &&=
+                /^[ \t]*(?:\d*>>?|&>|\d*>&)[ \t]*$/u.test(gap) &&
+                    !!plainShellWords("out " + word.raw);
+        }
+        else if (word.position === "head") {
+            printing = true;
+            safe &&=
+                /^[ \t]*(?:[|;]|&&)[ \t]*$/u.test(gap) &&
+                    ["echo", "cat", "head", "tail", "cut"].includes(word.raw);
+        }
+        else {
+            safe &&=
+                printing &&
+                    word.position === "argument" &&
+                    /^[ \t]+$/u.test(gap) &&
+                    !!plainShellWords("print " + word.raw.replaceAll("$?", "0"));
+        }
+        previous = word.end;
+    }
+    safe &&= !command.slice(previous).trim() && !!(before || after);
     return {
-        journal: { kind: "near-miss", syntax },
-        advisory: `Registered-target admission not judged: shell syntax (${syntax}) hides the helper; run the plain spelling; host permissions decide.`,
+        bare,
+        argv,
+        safe,
+        prefixed: !!before && !/[;&|]/u.test(before),
+        dropped: [before, after].filter(Boolean).join(" and "),
     };
+}
+/** The emitted rules admit only these three prefixes. A registered target
+ * and a release close still have to pass their own full admission. */
+function alteredPublication(root, input, session) {
+    const command = input.tool_input?.command;
+    if (input.tool_name !== "Bash" ||
+        typeof command !== "string" ||
+        harnessInputHarness(input) !== "claude-code" ||
+        !/\b(?:publish|close)\b/u.test(command))
+        return null;
+    const helper = alteredHelper(command, root);
+    if (!helper)
+        return null;
+    const { bare, argv, dropped } = helper;
+    const updatedInput = { ...input.tool_input, command: bare };
+    const plain = { ...input, tool_input: updatedInput };
+    let reason;
+    let journal = {};
+    const admitted = () => {
+        if (!helper.safe ||
+            session.correction ||
+            emittedDenyMatches(root, bare, argv) ||
+            realpathSync(input.cwd) !== realpathSync(root))
+            return false;
+        for (const dir of [input.tool_input?.cwd, input.tool_input?.workdir])
+            if (dir !== undefined &&
+                (typeof dir !== "string" ||
+                    realpathSync(resolve(root, dir)) !== realpathSync(root)))
+                return false;
+        if (argv[2] === "close") {
+            const close = releaseCloseAdmission(root, plain, session);
+            reason = close?.advisory;
+            journal = {
+                releaseCloseAdmission: session.releaseCloseDispatch?.workOrder ?? "pending",
+            };
+            return !!close?.response;
+        }
+        if (argv[2] === "publish" && /\/worktree\.mjs$/u.test(argv[1] ?? "")) {
+            const id = argv[3];
+            if (!id ||
+                !/^WO-\d{3}$/u.test(id) ||
+                (session.workOrder && session.workOrder !== id))
+                return false;
+            const control = harnessControl(root);
+            if (control.workOrder !== id)
+                return false;
+            if (argv[4] === "--target-worktree" ||
+                (control.repositoryId &&
+                    argv[4] !== "--title" &&
+                    argv[4] !== "--body-file")) {
+                const target = registeredTargetAdmission(root, plain, session);
+                reason = target?.advisory;
+                journal = { registeredTargetAdmission: target?.journal };
+                return !!target?.response;
+            }
+            if (session.workOrder !== id ||
+                control.phase !== "closed" ||
+                control.latestVerdict !== "pass")
+                return false;
+            // The request-file target route has its own authority. It never
+            // inherits admission from a reviewed launchpad branch.
+            if (argv.length !== 4 &&
+                !(argv.length === 8 &&
+                    argv[4] !== argv[6] &&
+                    [argv[4], argv[6]].every((flag) => flag === "--title" || flag === "--body-file") &&
+                    argv[5] &&
+                    argv[7]))
+                return false;
+        }
+        const prefix = Object.values(PUBLISH_HELPERS).find((p) => bare === p || bare.startsWith(p + " "));
+        if (!prefix)
+            return false;
+        const settings = readJson(join(root, ".claude/settings.json"), {});
+        if (!settings.permissions?.allow?.includes(`Bash(${prefix} *)`))
+            return false;
+        if (prefix === PUBLISH_HELPERS.order)
+            return true;
+        const branch = git(root, ["symbolic-ref", "--short", "HEAD"]).trim();
+        return prefix === PUBLISH_HELPERS.planning
+            ? /^planning\/\d{4}-\d{2}-\d{2}-[a-z][a-z0-9-]*$/u.test(branch)
+            : /^chore\/[a-z0-9][a-z0-9._-]*$/u.test(branch);
+    };
+    try {
+        if (admitted()) {
+            record(root, input, { publicationCommand: "updated", ...journal });
+            return {
+                hookSpecificOutput: {
+                    hookEventName: "PreToolUse",
+                    permissionDecision: "allow",
+                    permissionDecisionReason: "The plain publication helper passed its admission. Host deny and ask rules still apply.",
+                    updatedInput,
+                    additionalContext: `DotLn removed ${dropped} from the publication command.`,
+                },
+            };
+        }
+    }
+    catch {
+        // Missing checkout or control facts confer no permission.
+    }
+    // A relative close or an unsupported pipeline can miss the exact
+    // admission entirely. Keep both spellings for the recorded dispatch.
+    const dispatched = session.releaseCloseDispatch?.workOrder;
+    if (!reason &&
+        dispatched &&
+        argv[2] === "close" &&
+        resolve(root, argv[1]) === join(root, "scripts/release.mjs")) {
+        const exact = `${shellWord(process.execPath)} ${shellWord(join(root, "scripts/release.mjs"))} close ${dispatched}`;
+        const syntax = helper.prefixed
+            ? "extra or non-canonical words or whitespace before the helper"
+            : "shell operator or redirect";
+        reason = `Release-close admission withheld: byte-exact helper spelling missing (${syntax}); expected ${exact} --publish OR ${exact} --dry-run`;
+        if (argv[3] === dispatched &&
+            argv.length === 5 &&
+            (argv[4] === "--publish" || argv[4] === "--dry-run"))
+            return { reason, bare: `${exact} ${argv[4]}` };
+    }
+    return { reason, bare };
 }
 const BRANCH_NAME = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/;
 const COMMIT_SHA = /^[0-9a-f]{40}$/;
@@ -2028,10 +2735,17 @@ function registeredTargetCommand(words, root) {
             return null;
         rest = words.slice(2);
     }
-    if (rest[0] !== "publish" || rest[2] !== "--target-worktree")
+    if (rest[0] !== "publish")
         return null;
     const workOrder = rest[1];
     if (!workOrder || !/^WO-\d{3}$/.test(workOrder))
+        return null;
+    if (rest.at(-2) === "--confirm-terms" &&
+        /^sha256:[0-9a-f]{64}$/u.test(rest.at(-1)))
+        rest = rest.slice(0, -2);
+    if (rest.length === 2)
+        return { kind: "helper", workOrder };
+    if (rest[2] !== "--target-worktree")
         return null;
     let draft = false;
     let branch;
@@ -2352,12 +3066,20 @@ function registeredTargetAdmission(root, input, session) {
     });
     // The helper owns a controlled push lane. Raw git and gh commands run the
     // clone's mutable configuration; npm additionally runs lifecycle scripts.
-    if (requested && (requested.kind !== "helper" || words[0] === "npm"))
-        return withheld("use the node spelling of worktree publish; raw git, gh and npm receive no registered-target admission");
-    if (session.correction)
-        return withheld("typed correction freezes destructive effects");
+    const nodeOnly = "use the node spelling of worktree publish; raw git, gh and npm receive no registered-target admission";
+    if (requested.kind !== "helper")
+        return withheld(nodeOnly);
     try {
-        const control = harnessControl(root);
+        // Only the implicit form needs a repository lookup to distinguish an
+        // order's own branch from a target before the spelling checks.
+        const implicit = requested.draft === undefined ? harnessControl(root) : null;
+        if (implicit && !implicit.repositoryId)
+            return null;
+        if (words[0] === "npm")
+            return withheld(nodeOnly);
+        if (session.correction)
+            return withheld("typed correction freezes destructive effects");
+        const control = implicit ?? harnessControl(root);
         const order = control.workOrder;
         if (!order || !/^WO-\d{3}$/.test(order))
             return withheld("helper does not name the dispatched order");
@@ -2432,6 +3154,8 @@ function registeredTargetAdmission(root, input, session) {
         if (entries.length !== 1)
             return withheld(`no single recorded target worktree for ${order} in main's registry`);
         const entry = entries[0];
+        if (control.repositoryId && entry.repositoryId !== control.repositoryId)
+            return withheld("target differs from the order's repository");
         comparePublication(entry.repositoryId);
         const rootEntries = Object.values(readJson(localFile(root, registryName), {})).filter((row) => row?.workOrderId === order);
         if (rootEntries.length !== 1 ||
@@ -2541,7 +3265,8 @@ function registeredTargetAdmission(root, input, session) {
                 [local, lexical].some((candidate) => spawnSync("git", ["check-ignore", "--no-index", "--quiet", "--", candidate], { cwd: parent, encoding: "utf8", timeout: 10_000 }).status !== 1))
                 return withheld("--body-file is ignored or intake material");
         }
-        const legal = shape.draft
+        const draft = shape.draft ?? control.phase === "verified";
+        const legal = draft
             ? control.phase === "verified"
             : control.phase === "closed" && control.latestVerdict === "pass";
         if (!legal)
@@ -3003,11 +3728,11 @@ function answeredShellResults(root, eligible) {
     }
     return answered;
 }
-/** One short-lived hook owns a failed-use answer. Prepare an immutable
+/** One short-lived hook owns an answer. Prepare an immutable
  * nonce-named owner before atomically placing its directory, as the writer
  * reservation does. Dead-owner recovery removes only that observed nonce:
  * a delayed reclaimer cannot unlink a replacement's claim. No waiter sleeps. */
-function claimShellResult(root, use) {
+function claimHookResult(root, use) {
     const parent = harnessStateDirectory(root);
     mkdirSync(parent, { recursive: true, mode: 0o700 });
     const directory = join(parent, `${use}.shell-claim`);
@@ -3112,7 +3837,7 @@ function observeShellDiagnostics(root, input, role, scope) {
             const use = failedCall && found.length && typeof input.tool_use_id === "string"
                 ? digest(input.tool_use_id)
                 : null;
-            const release = use ? claimShellResult(root, use) : null;
+            const release = use ? claimHookResult(root, use) : null;
             try {
                 if (!use ||
                     (release && !answeredShellResults(root, new Set([use])).has(use))) {
@@ -3154,7 +3879,7 @@ function observeShellDiagnostics(root, input, role, scope) {
                     !said.includes(guidance) &&
                     Array.from([...said, guidance].join(" ")).length > 1800)
                     continue;
-                const release = claimShellResult(root, use);
+                const release = claimHookResult(root, use);
                 if (!release)
                     continue;
                 try {
@@ -5236,7 +5961,8 @@ function planningWriteRefusal(input, root, tools) {
     return null;
 }
 /** A new scratch convention, not discovery of a native harness scratch path. */
-export const harnessSessionScratch = (sessionId) => join(tmpdir(), "dotln", digest(sessionId), "scratch");
+const sessionScratchByKey = (key) => join(tmpdir(), "dotln", key, "scratch");
+export const harnessSessionScratch = (sessionId) => sessionScratchByKey(digest(sessionId));
 /** Why a path is not a real directory the session user owns; null when it is. */
 const notOwnDirectory = (info) => info.isSymbolicLink()
     ? "it is a symbolic link"
@@ -5245,6 +5971,16 @@ const notOwnDirectory = (info) => info.isSymbolicLink()
         : typeof process.getuid === "function" && info.uid !== process.getuid()
             ? "another user owns it"
             : null;
+/** The process whose life bounds what a session keeps between its turns: its
+ * host, never the command that ran, and none where no host is verified. */
+export function sessionHostIdentity(root) {
+    const host = process.env.CODEX_THREAD_ID
+        ? codexHostProcess()
+        : harnessHostProcess();
+    return host.pid
+        ? temporaryProcessIdentity(host.pid, root)
+        : { pid: null, birth: null };
+}
 /**
  * WO-168 (WO-166-D015): a printed scratch path exists. Every place that
  * prints or returns the path creates the directory first, mode 0700; an
@@ -5265,20 +6001,13 @@ export function ensureHarnessSessionScratch(sessionId, root = temporaryRepositor
             info = lstatSync(path);
         }
         cause = notOwnDirectory(info);
-        if (!cause) {
-            const host = process.env.CODEX_THREAD_ID
-                ? codexHostProcess()
-                : harnessHostProcess();
-            const identity = host.pid
-                ? temporaryProcessIdentity(host.pid, root)
-                : { pid: null, birth: null };
+        if (!cause)
             ensureTemporaryRoot(path, {
                 class: "session-scratch",
                 repository: root,
                 adoptExisting: true,
-                owner: { ...identity, session: digest(sessionId) },
+                owner: { ...sessionHostIdentity(root), session: digest(sessionId) },
             });
-        }
     }
     catch (error) {
         cause =
@@ -5827,15 +6556,17 @@ function assertHarnessRuntime(config, root) {
  * its own list also holds those lines when the judgment throws. */
 export async function evaluateHarnessHook(config, input, root, boundary, 
 // WO-144: why the session's directory is not this worktree's root, if so.
-moved, advised = [], promptReceipt = {}) {
-    return withAdvisedStops(await judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt), advised);
+moved, advised = [], promptReceipt = {}, observed = {}) {
+    return withAdvisedStops(await judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt, observed), advised);
 }
-async function judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt) {
+async function judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt, observed) {
     if (config.event === "SessionStart") {
         const { snapshot, ...built } = config.runtime;
         assertHarnessRuntime({ ...config, runtime: built }, root);
     }
     assertHarnessRuntime(config, root);
+    if (config.kind === "observe")
+        observed.journal = sessionJournal(root, input);
     if (input.hook_event_name !== config.event || !input.session_id)
         throw new Error("Hook input contract mismatch");
     const desktop = config.kind === "permission"
@@ -5910,7 +6641,7 @@ async function judgeHarnessHook(config, input, root, boundary, moved, advised, p
     // or opaque permission classifier cannot erase a known destination refusal.
     let result;
     try {
-        result = await evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop, ghRepository?.advisory, advised, promptReceipt);
+        result = await evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop, ghRepository?.advisory, advised, promptReceipt, observed.journal);
     }
     catch (error) {
         if (outsideDenied)
@@ -5923,7 +6654,7 @@ async function judgeHarnessHook(config, input, root, boundary, moved, advised, p
         ? result
         : (outside ?? result);
 }
-async function evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop = null, ghAdvisory, advised = [], promptReceipt = {}) {
+async function evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop = null, ghAdvisory, advised = [], promptReceipt = {}, hookJournal) {
     if (config.event === "SessionStart" &&
         input.hook_event_name === "SessionStart") {
         const warning = input.agent_id
@@ -6011,12 +6742,7 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
     else
         delete session.correction;
     const scope = readJson(join(harnessStateDirectory(root), "read-scope.json"), null);
-    const journal = join(harnessStateDirectory(root), `${sessionKey(input)}.jsonl`);
-    // A torn first row reports zero earlier parsed rows; an intact journal reports no gap.
-    let readableFrom = -1;
-    const journalEntries = readJournalRows(journal, (rowCount) => {
-        readableFrom = rowCount;
-    });
+    const { path: journal, rows: journalEntries, readableFrom, } = hookJournal ?? sessionJournal(root, input);
     if (journalEntries.length || existsSync(journal)) {
         session.reads = journalEntries.flatMap((row) => row.receipts ?? []);
         session.byteReads = journalEntries.flatMap((row) => row.byteReads ?? []);
@@ -6224,7 +6950,7 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         }
         if (input.hook_event_name === "PostToolUse" &&
             ["Agent", "Task"].includes(input.tool_name ?? "")) {
-            linkSubagentResult(harnessStateDirectory(root), input);
+            linkSubagentResult(harnessStateDirectory(root), input, root);
             linkDrivenResult(input);
         }
         const before = session.reads.length;
@@ -6616,15 +7342,13 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         }
         if (scopeResult)
             return protocolAdvisory(scopeResult.reason);
-        const nearMiss = registeredTargetNearMiss(root, input, session);
-        if (nearMiss) {
-            record(root, input, {
-                registeredTargetAdmission: nearMiss.journal,
-                advisory: nearMiss.advisory,
-            });
-            return protocolAdvisory(nearMiss.advisory);
-        }
-        const close = releaseCloseAdmission(root, input, session);
+        const publication = alteredPublication(root, input, session);
+        if (publication && "hookSpecificOutput" in publication)
+            return publication;
+        // An unchanged call still goes through the original authority check.
+        const close = publication
+            ? null
+            : releaseCloseAdmission(root, input, session);
         if (close) {
             if (close.advisory) {
                 record(root, input, { advisory: close.advisory });
@@ -6635,7 +7359,9 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
             });
             return close.response;
         }
-        const target = registeredTargetAdmission(root, input, session);
+        const target = publication
+            ? null
+            : registeredTargetAdmission(root, input, session);
         if (target?.response) {
             record(root, input, { registeredTargetAdmission: target.journal });
             return target.response;
@@ -6651,7 +7377,18 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
                 allowedEffects: config.envelope.allowedEffects.filter((effect) => session.correction.allowedEffects.includes(effect)),
             }
             : config.envelope, effect, Date.now());
-        record(root, input, { effect, allowed: decision.authorized });
+        record(root, input, {
+            effect,
+            allowed: decision.authorized,
+            ...(publication ? { publicationCommand: "unchanged" } : {}),
+        });
+        if (publication) {
+            const advice = protocolAdvisory(publication.reason ?? "Run the publication helper by itself");
+            if (!decision.authorized)
+                advice.systemMessage += ` Compiled authority does not permit ${effect}.`;
+            advice.systemMessage += `\n${publication.bare}`;
+            return advice;
+        }
         return decision.authorized
             ? ghAdvisory
                 ? protocolAdvisory(ghAdvisory)
@@ -6965,6 +7702,61 @@ export async function rideHeartbeat(event, input, environment = process.env) {
         process.stderr.write("DotLn advisory: presence heartbeat unavailable\n");
     }
 }
+const hookTiming = (kind) => ({
+    kind,
+    // Node counts this clock from the start of the hook's own process.
+    durationMs: performance.now(),
+    gateChild: process.env.DOTLN_GATE_CHILD === "1",
+});
+function withHeldMessages(response, root, input, journal, unequippedRules = []) {
+    let held;
+    try {
+        held = heldOperatorMessages(root, input, journal, !unequippedRules.includes("question-pathways"));
+    }
+    catch {
+        return response;
+    }
+    if (!held)
+        return response;
+    const context = response.hookSpecificOutput;
+    return {
+        ...response,
+        hookSpecificOutput: {
+            hookEventName: input.hook_event_name,
+            ...context,
+            additionalContext: [context?.additionalContext, held]
+                .filter(Boolean)
+                .join("\n"),
+        },
+    };
+}
+/** Journals a hook under operator control and adds any waiting message. */
+export function controlledHookAnswer(control, root, value, config) {
+    const decoded = decodeHarnessInput(value);
+    if (!decoded.ok)
+        return control;
+    const input = decoded.value;
+    let answer = control;
+    if (endsCall(input))
+        try {
+            // A generated hook names its root with a closing slash.
+            assertHarnessRuntime(config, resolve(root));
+            answer = withHeldMessages(control, root, input, sessionJournal(root, input), config.unequippedRules);
+        }
+        catch { }
+    try {
+        record(root, input, { hookTiming: hookTiming(config.kind) });
+    }
+    catch { }
+    return answer;
+}
+/** Journals a prompt or a session's start under operator control. */
+export function recordControlledSession(root, input) {
+    if (startsSession(input))
+        record(root, input, { turnReset: true, hookTiming: hookTiming("session") });
+    else
+        recordOperatorMessage(root, input);
+}
 export async function runHarnessHook(config, boundary, decodedInput, inputText, operatorControl) {
     const overrideExit = operatorOverrideExit(operatorControl);
     const promptReceipt = {};
@@ -7031,7 +7823,7 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
             ? moved !== undefined
                 ? overrideAdvisory(overrideExit, "the session's directory is not this hook's worktree")
                 : recordOperatorOverride(config, input, root, boundary, overrideExit)
-            : await evaluateHarnessHook(config, input, root, boundary, moved, advised, promptReceipt);
+            : await evaluateHarnessHook(config, input, root, boundary, moved, advised, promptReceipt, observed);
     }
     catch (error) {
         reasonClass =
@@ -7071,6 +7863,8 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
     }
     finally {
         if (observed) {
+            if (observed.journal)
+                response = withHeldMessages(response, observed.root, observed.input, observed.journal, config.unequippedRules);
             if (config.kind === "session") {
                 try {
                     recordOperatorMessage(observed.root, observed.input, harnessInputHarness(observed.input) === "copilot-cli"
@@ -7110,19 +7904,8 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
                             },
                         }
                         : {}),
-                    ...(input.hook_event_name === "SessionStart" &&
-                        (input.source === "startup" ||
-                            input.source === "resume" ||
-                            input.source === "clear")
-                        ? { turnReset: true }
-                        : {}),
-                    hookTiming: {
-                        kind: config.kind,
-                        // A generated hook owns this Node process. Its uptime includes module
-                        // loading and evaluation, ending immediately before this journal append.
-                        durationMs: performance.now(),
-                        gateChild: process.env.DOTLN_GATE_CHILD === "1",
-                    },
+                    ...(startsSession(input) ? { turnReset: true } : {}),
+                    hookTiming: hookTiming(config.kind),
                 });
             }
             catch {

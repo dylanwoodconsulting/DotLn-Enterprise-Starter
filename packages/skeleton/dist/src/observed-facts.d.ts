@@ -26,8 +26,8 @@ export declare function taskNotice(notice: string, invoked: (invocationKey: stri
     status: string | undefined;
 };
 /** Whether a journal's rows hold the dispatch of the task under `key` and no
- * end of it observed before `before`, a time in milliseconds. An end whose
- * time cannot be read counts as an earlier one. */
+ * end of its current turn observed before `before`, a time in milliseconds.
+ * An end whose time cannot be read counts as an earlier one. */
 export declare function taskOpenBefore(rows: readonly Row[], key: string, before: number): boolean;
 export declare function observeBackgroundTool(tool: string, input: Row, output: Row, at: string, invocationId?: string, agentId?: string): Row | null;
 export declare function observedFacts(root: string, scope: ObservationScope, now?: string): {
@@ -75,8 +75,13 @@ export declare function scanHedges(text: string, facts: ReturnType<typeof observ
 interface TranscriptInspection {
     /** Byte position from which even a large record must be judged. */
     from: (file: Stats) => number;
-    row: (row: Row, position: number) => void;
-    unreadable: (position: number) => void;
+    /** Inspect only an appended interval, retaining no transcript history. */
+    scanFrom?: number;
+    /** Starts with the whole row that scanFrom cuts through. */
+    wholeRows?: boolean;
+    row: (row: Row, position: number, terminated: boolean, end: number) => void;
+    /** Reports an unreadable row, partial where scanFrom or the end cuts it. */
+    unreadable: (position: number, partial?: boolean) => void;
 }
 export declare function transcriptMessages(path: string, inspection?: TranscriptInspection): Row[];
 export declare function scanMessage(root: string, scope: ObservationScope, text: string, identity: string, now: string): void;

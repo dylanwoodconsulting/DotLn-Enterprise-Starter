@@ -929,8 +929,8 @@ export const targetReadinessEvidence = Object.freeze({
   monitoring: "Monitoring owner and stop policies recorded for commit {head}.",
 });
 
-export function targetGateSection(gate) {
-  return `## Target checks\n\nReviewed commit: \`${gate.commit}\`.\n\n| Command | Outcome |\n| --- | --- |\n${gate.names.map((name) => `| ${name} | Passed |`).join("\n")}\n\nTotal duration: ${gate.durationMs} ms (${gate.selection} selection).`;
+export function targetGateSection(gate, heading = "Target checks") {
+  return `## ${heading}\n\nReviewed commit: \`${gate.commit}\`.\n\n| Command | Outcome |\n| --- | --- |\n${gate.names.map((name) => `| ${name} | Passed |`).join("\n")}\n\nTotal duration: ${gate.durationMs} ms (${gate.selection} selection).`;
 }
 
 const changeCount = (value) => (value === null ? "binary" : String(value));
@@ -943,9 +943,10 @@ export const targetChangeSection = ({
   activationBase = baseCommit,
   headCommit,
   files,
+  heading = "Change",
 }) => {
   return [
-    "## Change",
+    `## ${heading}`,
     "",
     "| Path | Added | Removed |",
     "| --- | ---: | ---: |",
@@ -989,26 +990,37 @@ export const composeTargetBody = ({
   files,
   baseTree = new Set(),
   kitPaths = new Set(),
+  changeHeading,
   gate,
+  publishParts = ["files", "checks"],
 }) => {
-  const composed = labelledParts([
-    ["reviewed prose", body.trimEnd()],
-    ["", "\n\n"],
-    [
-      "Change table",
-      targetChangeSection({ baseCommit, activationBase, headCommit, files }),
-    ],
-    ...(gate
-      ? [
-          ["", "\n\n"],
-          ["Target checks", gate],
-        ]
-      : []),
-  ]);
+  const parts = [["reviewed prose", body.trimEnd()]];
+  for (const id of publishParts) {
+    if (id === "files")
+      parts.push(
+        ["", "\n\n"],
+        [
+          "Change table",
+          targetChangeSection({
+            baseCommit,
+            activationBase,
+            headCommit,
+            files,
+            heading: changeHeading,
+          }),
+        ],
+      );
+    if (id === "checks" && gate)
+      parts.push(["", "\n\n"], ["Target checks", gate]);
+  }
+  const composed = labelledParts(parts);
   const text = `${composed.text}\n`;
-  // The rows stand in file order after the table's header, so each is found
-  // from where the previous one ended.
-  let cursor = composed.sections[1].start;
+  const table = composed.sections.find(
+    (section) => section.name === "Change table",
+  );
+  if (!table) return { text, sections: composed.sections, rows: [] };
+  // Find each path within the generated table, in file order.
+  let cursor = table.start;
   const rows = files.map((file) => {
     const row = changeRow(file);
     const start = text.indexOf(row, cursor);
@@ -1360,6 +1372,15 @@ const hasProseParagraph = (node) => {
     (node.children ?? []).some(hasProseParagraph)
   );
 };
+// The first block is a level-one ATX heading with a title, opening its
+// line. A setext heading spans its underline too.
+export const isPullRequestHeading = (node) =>
+  node?.type === "heading" &&
+  node.depth === 1 &&
+  node.children.length > 0 &&
+  node.position.start.column === 1 &&
+  node.position.start.line === node.position.end.line;
+
 /** The structural shape of a stored pull-request body: its first
  * non-blank line is a level-one heading, a prose paragraph stands before the
  * process-meter block, and that block is the last block; the published body
@@ -1370,16 +1391,8 @@ export const pullRequestBodyShapeFailures = (
   { published = false } = {},
 ) => {
   const failures = [];
-  // The first block is a level-one ATX heading with a title, opening its
-  // line; a setext heading spans its underline too.
   const [first] = parseMarkdown(markdown).children;
-  if (!(
-    first?.type === "heading" &&
-    first.depth === 1 &&
-    first.children.length &&
-    first.position.start.column === 1 &&
-    first.position.start.line === first.position.end.line
-  ))
+  if (!isPullRequestHeading(first))
     failures.push({
       kind: "shape",
       rule: "heading-first",

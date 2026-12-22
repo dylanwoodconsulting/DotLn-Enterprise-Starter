@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { checkPublication } from "./lib/review-publication.mjs";
 import { partialClone } from "./lib/merged-change.mjs";
 import { markdownMarkerBlocks } from "./lib/markdown-links.mjs";
 import { pathToFileURL } from "node:url";
@@ -54,6 +55,7 @@ import {
   fetchIntoCheckout,
   executeGh,
   parseGitHubTarget,
+  publishedPullRequest,
   pushUrl,
   resolveGitHubPushTarget,
   HOST_GIT_READ,
@@ -106,6 +108,12 @@ import {
 } from "./lib/worktree-material.mjs";
 import { scratchMaterial } from "./lib/intake-reconciliation.mjs";
 import { parseRepositoryDeclaration } from "./lib/work-order-repository.mjs";
+import {
+  publishCommand,
+  publicationBranch,
+  publicationTitle,
+  orderCommand,
+} from "./lib/publish-command.mjs";
 import { takeConfirmTerms } from "./lib/confirm-terms.mjs";
 import { umbrellaRecord } from "./lib/dependencies.mjs";
 import {
@@ -152,7 +160,7 @@ const timed = (name, operation) => {
 
 /** The order's reviewed release notes at HEAD: present, a contained regular
  * file, parsed as the five-section edition and laid out for the forge. */
-const requireReleaseNotes = (subject, workOrderId) => {
+const requireReleaseNotes = (subject, workOrderId, headings) => {
   const releaseNotesPath = releaseNotesPathFor(workOrderId, subject);
   const releaseNotesFile = resolve(subject, releaseNotesPath);
   if (!existsSync(releaseNotesFile))
@@ -172,7 +180,7 @@ const requireReleaseNotes = (subject, workOrderId) => {
     releaseNotesPath,
     releaseNotesPath,
   );
-  parseReleaseNotes(releaseNotes, releaseNotesPath);
+  parseReleaseNotes(releaseNotes, releaseNotesPath, headings);
   assertGitHubBodyProfile(releaseNotes, releaseNotesPath);
   return releaseNotes;
 };
@@ -1459,10 +1467,10 @@ const main = async () => {
   }
   const confirmTerms =
     action === "publish" &&
-    ["--target", "--target-worktree"].includes(actionArgs[0])
+    ["--target", "--target-worktree", "--confirm-terms"].includes(actionArgs[0])
       ? takeConfirmTerms(actionArgs)
       : undefined;
-  if (action === "publish") {
+  if (action === "publish" && actionArgs.length) {
     if (actionArgs[0] === "--target") {
       if (
         ![2, 3].includes(actionArgs.length) ||
@@ -1488,7 +1496,8 @@ const main = async () => {
         pairs.some((value, index) => index % 2 === 1 && !value)
       )
         throw new Error(
-          'usage: worktree publish WO-NNN --target-worktree [--draft] --branch <type>/<slug> --title "<title>" --body-file <contained reviewed path> [--confirm-terms sha256:<digest>]',
+          'usage: worktree publish WO-NNN --target-worktree [--draft] --branch <type>/<slug> --title "<title>" --body-file <contained reviewed path> [--confirm-terms sha256:<digest>]\nRun the finished command on its own line.\n' +
+            orderCommand(toolRoot, workOrderId),
         );
     } else if (
       actionArgs.length !== 4 ||
@@ -1499,7 +1508,8 @@ const main = async () => {
       !actionArgs[3]
     ) {
       throw new Error(
-        'usage: worktree publish WO-NNN --title "<title>" --body-file <contained regular-file path>; quote titles with spaces',
+        'usage: worktree publish WO-NNN --title "<title>" --body-file <contained regular-file path>; quote titles with spaces\nRun the finished command on its own line.\n' +
+          orderCommand(toolRoot, workOrderId),
       );
     }
   }
@@ -1517,6 +1527,23 @@ const main = async () => {
   const suffix = workOrderId.slice(workOrderId.indexOf("-") + 1);
   const branch = `wo-${suffix}`;
   const target = join(dirname(mainPath), `${basename(mainPath)}-wo${suffix}`);
+
+  // Both spellings use the same subject, body checks and publication lanes.
+  let subject, next;
+  if (action === "publish" && actionArgs[0] !== "--target") {
+    const item = parseWorktrees(repoRoot).find(
+      (candidate) => candidate.branch === `refs/heads/${branch}`,
+    );
+    if (!item?.worktree) throw new Error(`no worktree found for ${branch}`);
+    subject = resolve(item.worktree);
+    if (!actionArgs.length) next = publishCommand(subject, workOrderId);
+    if (
+      confirmTerms &&
+      (next?.kind === "order" ||
+        (!next && actionArgs[0] !== "--target-worktree"))
+    )
+      throw new Error("--confirm-terms requires a target publication");
+  }
 
   if (action === "start") {
     if (repoRoot !== mainPath)
@@ -1723,19 +1750,19 @@ const main = async () => {
       ),
       confirmTerms,
     });
-  } else if (action === "publish" && actionArgs[0] === "--target-worktree") {
-    const item = parseWorktrees(repoRoot).find(
-      (candidate) => candidate.branch === `refs/heads/${branch}`,
-    );
-    if (!item?.worktree) throw new Error(`no worktree found for ${branch}`);
-    const subject = resolve(item.worktree);
+  } else if (
+    action === "publish" &&
+    (actionArgs[0] === "--target-worktree" ||
+      next?.kind === "target" ||
+      next?.kind === "draft")
+  ) {
     // The draft form runs at verified, before the order worktree's records
     // are committed, so it reads the body's working bytes and needs no clean
     // launchpad; the final publish keeps both requirements (WO-221).
-    const draft = actionArgs[1] === "--draft";
+    const draft = next?.kind === "draft" || actionArgs[1] === "--draft";
     if (!draft) ensureClean(subject);
     const flag = (name) => actionArgs[actionArgs.indexOf(name) + 1];
-    const bodyFile = flag("--body-file");
+    const bodyFile = next?.bodyFile ?? flag("--body-file");
     const bodyPath = resolve(subject, bodyFile);
     if (
       !bodyPath.startsWith(`${subject}${sep}`) ||
@@ -1770,21 +1797,33 @@ const main = async () => {
     }
     const { publishTargetWorktree, publishTargetDraft } =
       await import("./lib/target-publish.mjs");
-    (draft ? publishTargetDraft : publishTargetWorktree)({
-      launchpad: subject,
-      workOrderId,
-      branch: flag("--branch"),
-      title: flag("--title"),
-      body,
-      confirmTerms,
-    });
+    const title = next ? publicationTitle(body, bodyFile) : flag("--title");
+    let vocabulary;
+    if (next && !next.branch) {
+      const { readOutwardVocabulary } = await import("./outward-lint.mjs");
+      const { validateOutwardVocabulary } =
+        await import("./lib/outward-lint.mjs");
+      vocabulary = validateOutwardVocabulary(
+        readOutwardVocabulary(mainWorktree(subject)),
+        next.repositoryId,
+      );
+    }
+    try {
+      (draft ? publishTargetDraft : publishTargetWorktree)({
+        launchpad: subject,
+        workOrderId,
+        branch: next
+          ? publicationBranch(next, title, vocabulary)
+          : flag("--branch"),
+        title,
+        body,
+        confirmTerms,
+      });
+    } catch (error) {
+      if (next && error?.confirmationDigest) error.retry = next.command;
+      throw error;
+    }
   } else if (action === "publish") {
-    const item = parseWorktrees(repoRoot).find(
-      (candidate) => candidate.branch === `refs/heads/${branch}`,
-    );
-    if (!item?.worktree) throw new Error(`no worktree found for ${branch}`);
-    const subject = resolve(item.worktree);
-    ensureClean(subject);
     // The order branch is published only after its final review passed, as
     // the order's committed control record shows, like the target forms.
     {
@@ -1800,28 +1839,33 @@ const main = async () => {
           `${workOrderId} has no committed passing final review: its committed control record reads phase ${phase}; record final-review-result pass and commit the reviewed state before publishing`,
         );
     }
-    // The files the branch carries are screened as the document gate's terms
-    // task screens them, before anything reaches the remote: a refuse-mode
-    // match refuses, and a context-mode match is listed for the stage to read.
-    {
-      const { branchChanges } = await import("./lib/branch-changes.mjs");
-      const { branchTermClasses, branchTermFindings, branchTermLines } =
-        await import("./lib/branch-terms.mjs");
-      const changed = branchTermFindings(subject, {
-        changes: branchChanges(subject, { committed: true }),
-      });
-      if (changed.status === "unavailable")
-        process.stdout.write(
-          `local-terms list: unavailable; the ${changed.files} files ${branch} changes were not screened\n`,
+    // A successful push alone is not proof that gh opened the request.
+    if (next) {
+      const remote = runGit(
+        subject,
+        ["rev-parse", "--verify", `refs/remotes/origin/${branch}`],
+        { onFailure: () => null },
+      );
+      if (remote && remote === runGit(subject, ["rev-parse", "HEAD"])) {
+        const open = publishedPullRequest(
+          subject,
+          resolveGitHubPushTarget(subject),
+          branch,
+          remote,
+          "main",
         );
-      const { refused, context } = branchTermClasses(changed.findings);
-      if (refused.length)
-        throw new Error(
-          `the local-terms list refuses lines ${branch} adds: ${branchTermLines(refused).join("; ")}`,
-        );
-      for (const line of branchTermLines(context))
-        process.stdout.write(`CONTEXT ${line}\n`);
+        if (open) {
+          process.stdout.write(
+            `Already published ${branch} at ${remote}: ${open}. No push needed.\n`,
+          );
+          return;
+        }
+      }
     }
+    ensureClean(subject);
+    const { screenOrderBranch, screenOrderTitle } =
+      await import("./lib/branch-terms.mjs");
+    screenOrderBranch(subject, { branch, committed: true });
     resolveGitHubPushTarget(subject);
     const surfaces = spawnSync(
       process.execPath,
@@ -1841,20 +1885,26 @@ const main = async () => {
     }
     const titleAt = actionArgs.indexOf("--title");
     const bodyAt = actionArgs.indexOf("--body-file");
-    const title = titleAt >= 0 ? actionArgs[titleAt + 1] : undefined;
-    const bodyFile = bodyAt >= 0 ? actionArgs[bodyAt + 1] : undefined;
+    const bodyFile = next?.bodyFile ?? actionArgs[bodyAt + 1];
     const bodyPath = bodyFile ? resolve(subject, bodyFile) : undefined;
     if (
-      !title ||
       !bodyPath ||
       !bodyPath.startsWith(`${subject}${sep}`) ||
       !containedRegularFile(bodyPath, subject)
     )
       throw new Error(
-        "usage: worktree publish WO-NNN --title <title> --body-file <contained regular-file path>",
+        `${bodyFile}: body must be a contained regular file of the order worktree`,
       );
     const bodyRelativePath = relative(subject, bodyPath);
     const body = readTrackedTextAtHead(subject, bodyRelativePath, bodyFile);
+    const title = next
+      ? publicationTitle(body, bodyFile)
+      : actionArgs[titleAt + 1];
+    const publication = checkPublication(subject, workOrderId, {
+      revision: "HEAD",
+      body,
+      title,
+    });
     assertGitHubBodyProfile(body, bodyFile);
     assertPullRequestBodyShape(body, bodyFile);
     const { hasAiAttribution } =
@@ -1863,23 +1913,7 @@ const main = async () => {
       throw new Error(
         "PR title or body contains AI attribution or a session trailer/URL",
       );
-    // The title is the one published text no file of the branch holds, so
-    // the branch screen above never read it: it is screened here against the
-    // same list, named by its place and never by the entry.
-    {
-      const { localTermFindings, localTermLine } =
-        await import("./lib/terms.mjs");
-      const found =
-        localTermFindings(subject, [{ name: "pr-title", text: title }])
-          .findings ?? [];
-      const refused = found.filter(({ mode }) => mode === "refuse");
-      if (refused.length)
-        throw new Error(
-          `the local-terms list refuses the pull request's title: ${refused.map(localTermLine).join("; ")}`,
-        );
-      for (const finding of found)
-        process.stdout.write(`CONTEXT ${localTermLine(finding)}\n`);
-    }
+    screenOrderTitle(subject, title);
     const control = readControl(subject, "HEAD");
     const state = control.orders.get(workOrderId)?.state;
     // The operator merges by hand and reads the order's waived and defective
@@ -1887,7 +1921,8 @@ const main = async () => {
     // lines release preparation writes for the committed record. The pass
     // already refused stale lines while preparation could rewrite them, so a
     // refusal here means the body changed after it (WO-249).
-    const recordProblem = criterionRecordRefusal(subject, body, state);
+    const recordProblem =
+      !publication && criterionRecordRefusal(subject, body, state);
     if (recordProblem)
       throw new Error(
         `${bodyFile}: ${recordProblem}\n${criterionRecordsApply(subject, state) ? (state?.repositoryId ? (expectedCriterionRecordLines(subject, state).length ? "Add the lines, commit" : "Remove the lines, commit") : "Restore the reviewed lines, commit") : "Commit"} the body and publish again.`,
@@ -1951,42 +1986,43 @@ const main = async () => {
           state.workOrderPath,
         ) === "reviewed"
       )
-        requireReleaseNotes(subject, workOrderId);
-      gateBlock = reviewedLaunchpadIdentity(subject, workOrderId).body;
+        requireReleaseNotes(subject, workOrderId, publication?.noteHeadings);
+      gateBlock = reviewedLaunchpadIdentity(
+        subject,
+        workOrderId,
+        "HEAD",
+        publication?.headings.identity,
+      ).body;
       process.stdout.write(
         inInstance
           ? `${workOrderId}: target order records no release; its records are in this instance (repositories.${state.repositoryId}.records is "instance") and this pull request publishes them.\n`
           : `${workOrderId}: target order records no release; records live in ${state.targetRecords.repositoryId} at ${state.targetRecords.commit}.${registration?.records === "instance" ? ` repositories.${state.repositoryId}.records is now "instance": this order's records were already filed into the target at that commit and are published from there.` : ""}\n`,
       );
     } else {
-      requireReleaseNotes(subject, workOrderId);
+      requireReleaseNotes(subject, workOrderId, publication?.noteHeadings);
       gateBlock = productGateBody(
         reviewedProductGate(subject, workOrderId, "HEAD", {
           liveInstance: true,
         }),
+        publication?.headings.gate,
       );
     }
     checkPublicationSignoff(subject);
     const repository = ensureGh(subject);
-    const { mergedSubjects } = await import("./lib/meta.mjs");
-    process.stdout.write(
-      "Last five merged subjects (characters; visibility only):\n",
-    );
-    for (const row of mergedSubjects(mainPath))
-      process.stdout.write(`  ${row.characters}: ${row.title}\n`);
-    process.stdout.write(`Proposed ${[...title].length}: ${title}\n`);
-    const { writingGuidance } = await import("./lib/reader-profiles.mjs");
-    process.stdout.write(
-      `${writingGuidance("prTitle", subject)}\n${writingGuidance("prBody", subject)}\n`,
-    );
     const [gateInBody] = markdownMarkerBlocks(
       body,
       "dotln-product-gate:start",
       "dotln-product-gate:end",
     );
-    const publicationBody = gateInBody
-      ? `${body.slice(0, gateInBody.start)}${gateBlock}${body.slice(gateInBody.end)}`
-      : `${body.trimEnd()}\n\n${gateBlock}\n`;
+    // Evidence is checked even when the form omits its display block.
+    const includeGate =
+      !publication ||
+      publication.headings[state.repositoryId ? "identity" : "gate"];
+    const publicationBody = !includeGate
+      ? body
+      : gateInBody
+        ? `${body.slice(0, gateInBody.start)}${gateBlock}${body.slice(gateInBody.end)}`
+        : `${body.trimEnd()}\n\n${gateBlock}\n`;
     // The stored body links file-relative, the form the document gate
     // resolves; on the forge those resolve nowhere, so the published body
     // links absolute to the repository at the reviewed revision.
@@ -2242,7 +2278,7 @@ const main = async () => {
     );
   } else {
     throw new Error(
-      "usage: worktree clone <repository-or-export-sibling-id> <absolute-path> | worktree start WO-NNN <work-order-path> | worktree integrate WO-NNN [--intake-backup <archive.zip>] [--continue] | worktree publish WO-NNN --title <title> --body-file <path> | worktree publish WO-NNN --target <request.json> [--require-deliverable-ready] [--confirm-terms sha256:<digest>] | worktree publish WO-NNN --target-worktree [--draft] --branch <type>/<slug> --title <title> --body-file <path> [--confirm-terms sha256:<digest>] | worktree observe-pr --store <episode-store> --number <N> [--repository HOST/OWNER/REPO] | worktree resolve-pr --request <review-loop-request.json> | worktree finish WO-NNN [--dry-run] [--list-material] | worktree settle WO-NNN [--dry-run] [--list-material]",
+      "usage: worktree clone <repository-or-export-sibling-id> <absolute-path> | worktree start WO-NNN <work-order-path> | worktree integrate WO-NNN [--intake-backup <archive.zip>] [--continue] | worktree publish WO-NNN [--confirm-terms sha256:<digest>] | worktree publish WO-NNN --title <title> --body-file <path> | worktree publish WO-NNN --target <request.json> [--require-deliverable-ready] [--confirm-terms sha256:<digest>] | worktree publish WO-NNN --target-worktree [--draft] --branch <type>/<slug> --title <title> --body-file <path> [--confirm-terms sha256:<digest>] | worktree observe-pr --store <episode-store> --number <N> [--repository HOST/OWNER/REPO] | worktree resolve-pr --request <review-loop-request.json> | worktree finish WO-NNN [--dry-run] [--list-material] | worktree settle WO-NNN [--dry-run] [--list-material]",
     );
   }
 };
@@ -2258,6 +2294,22 @@ if (isMainModule(import.meta.url))
     process.stderr.write(
       `error: ${error instanceof Error ? error.message : String(error)}\n`,
     );
+    if (error?.confirmationDigest) {
+      const [, , , id, ...flags] = process.argv;
+      takeConfirmTerms(flags);
+      const command = error.retry ?? orderCommand(toolRoot, id);
+      const original = flags.map((word) =>
+        /^[a-zA-Z0-9_./-]+$/u.test(word) ? word : shellQuote(word),
+      );
+      process.stderr.write(
+        [
+          command,
+          ...original,
+          "--confirm-terms",
+          error.confirmationDigest,
+        ].join(" ") + "\n",
+      );
+    }
     process.exitCode = 1;
   } finally {
     if (Object.keys(removalTimings).length)

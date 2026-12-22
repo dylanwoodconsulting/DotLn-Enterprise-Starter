@@ -114,7 +114,6 @@ import {
   renderRulesRecordedBlock,
   rulesRecordedBlock,
 } from "./lib/planning-document.mjs";
-import { publishedReleases, recordScores } from "./lib/reader-profiles.mjs";
 import {
   beginDirectRefutation,
   fileDirectRefutation,
@@ -964,64 +963,7 @@ export async function fixtures() {
           ).length,
           3,
         );
-        write(
-          repo,
-          "docs/control/reader-profiles.json",
-          read(root, "docs/control/reader-profiles.json"),
-        );
-        runGit(repo, ["add", "docs/control/reader-profiles.json"]);
-        runGit(repo, [
-          "-c",
-          "maintenance.auto=false",
-          "commit",
-          "-qm",
-          "Fixture reader profile",
-        ]);
-        runGit(repo, [
-          "tag",
-          "-a",
-          "v90.0.0",
-          "-m",
-          "DotLn v90.0.0\n\nAn operator can inspect the evidence.\n\nDOTLN-MANIFEST-BEGIN\n{}\nDOTLN-MANIFEST-END\n",
-        ]);
-        const publication = publishedReleases(repo).find(
-          (row) => row.release === "v90.0.0",
-        );
-        recordScores(
-          {
-            schemaVersion: 1,
-            reader: { model: "fixture", effort: "fixture", source: "fixture" },
-            releases: [
-              {
-                release: publication.release,
-                textSha256: publication.textSha256,
-                answers: ["change", "action", "limits", "evidence"].map(
-                  (question) => ({
-                    question,
-                    quote:
-                      question === "evidence"
-                        ? "An operator can inspect the evidence."
-                        : null,
-                  }),
-                ),
-              },
-            ],
-          },
-          repo,
-        );
-        runGit(repo, ["add", "docs/publication/reader-scores.jsonl"]);
-        runGit(repo, [
-          "-c",
-          "maintenance.auto=false",
-          "commit",
-          "-qm",
-          "Fixture reader score",
-        ]);
         const before = await plan(["start", "operator-record"], repo);
-        assert.equal(before.readerScores.figures[0].found, 1);
-        assert.equal(before.readerScores.figures[0].questions, 4);
-        assert.ok(before.readerScores.figures[0].medianPosition > 0);
-        assert.equal(before.readerScores.readerDue, false);
         assert.equal(before.failures.localReleaseCloses, 1);
         assert.equal(before.failures.localHostDenials, 1);
         assert.equal(before.failures.interventions.count, 3);
@@ -7996,7 +7938,6 @@ else {
         assert.ok(existsSync(join(large, ".dotln-owner.json")));
         for (const step of [
           "failures",
-          "reader scores",
           "conditions",
           "census",
           "prune",
@@ -9246,7 +9187,6 @@ else {
           "phase",
           "authority",
           "failures",
-          "readerScores",
           "conditions",
           "documents",
           "features",
@@ -9261,8 +9201,6 @@ else {
         // start block above it.
         assert.ok(Buffer.byteLength(JSON.stringify(started.documents)) <= 8192);
         assert.ok(existsSync(join(repo, started.document)));
-        assert.equal(started.readerScores.readerDue, false);
-        assert.match(started.readerScores.unavailable, /reader-profiles\.json/);
         assert.equal(started.conditions.command, "npm run plan -- conditions");
         // This fixture has no numeric table sources; an unavailable count
         // remains a bounded advisory alongside the failure counts.
@@ -11043,7 +10981,7 @@ test("WO-246 plan publish lints, pushes to origin's repository only and opens th
           },
         )
         .stderr.trim(),
-      "usage: plan publish --title <title> --body-file <path>",
+      "usage: plan publish [--title <title> --body-file <path>]",
     );
 
     // Lint and repository pass: one push, one pull request on origin's
@@ -11053,7 +10991,22 @@ test("WO-246 plan publish lints, pushes to origin's repository only and opens th
       existsSync(join(repo, "docs/control/outward-vocabulary.json")),
       false,
     );
-    const opened = publish();
+    const automatic = () =>
+      childProcess.spawnSync(
+        process.execPath,
+        [join(root, "scripts/refute-plan.mjs"), "publish"],
+        {
+          cwd: repo,
+          encoding: "utf8",
+          env: { ...environment, DOTLN_LAUNCHPAD: repo },
+        },
+      );
+    const missing = automatic();
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /docs\/control\/local\/plan\/pr-body\.md/u);
+    const headed = ownBody.replace("## The pass", `# ${title}`);
+    write(repo, "docs/control/local/plan/pr-body.md", headed);
+    const opened = automatic();
     assert.equal(opened.status, 0, opened.stderr);
     // The context-mode matches, in a line the branch adds and in the body,
     // are listed by file and line before the push and refuse nothing.
@@ -11085,7 +11038,7 @@ test("WO-246 plan publish lints, pushes to origin's repository only and opens th
       "--body-file",
       bodyPath,
     ]);
-    assert.equal(readFileSync(forge.body, "utf8"), ownBody);
+    assert.equal(readFileSync(forge.body, "utf8"), headed);
     // The push leaves the checkout's refs and upstream configuration alone.
     assert.equal(git("rev-parse", "HEAD"), head);
     assert.equal(git("status", "--porcelain"), "");

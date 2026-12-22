@@ -577,10 +577,11 @@ CONTEXT docs/sample.md:2: a local term in context mode
 
 - A present list with no entries is `present` with counts of zero and
   refuses nothing.
-- An absent list is `unavailable`. The publish of a planning branch, of a
-  kit update and of a target's change refuses until a list is registered,
-  and an order's own publish says that the files its branch changes were not
-  screened.
+- An absent list is `unavailable`. A target's version 2 final review needs
+  the list before it can pass. Register it in the launchpad's main checkout
+  at the path the check prints and retry the same review. A planning branch,
+  a kit update and a target's change also need it to publish. For a launchpad
+  order, review and publication report how many files went unscreened.
 
 #### Where the list is applied
 
@@ -589,6 +590,7 @@ CONTEXT docs/sample.md:2: a local term in context mode
 | `npm run terms -- check <paths>` | The named files. |
 | `node scripts/terms.mjs branch` | The lines a branch adds against its merge base with `main` (on `main`, what the last merge brought in). |
 | `npm run test:docs` | The branch screen, as its `terms` task. It relays the `CONTEXT` lines when the task passes, and advises `local-terms list: unavailable` where no list is registered. |
+| A version 2 final review before a pass | The title, the lines the order adds on its launchpad branch and the new log entry that saves the forms. This includes uncommitted work and a target's records. |
 | The publish helpers for a planning branch, a kit update and an order branch | The lines their branch adds, before the first push. A refuse-mode match refuses before anything is pushed; a context-mode match is printed by file and line and the publish proceeds. |
 
 `npm run terms -- check <paths>` and `node scripts/terms.mjs branch` each
@@ -617,7 +619,17 @@ section; this subsection covers the rest of what a new instance sets.
 
 The example declares only the `docs` base, from which every other root
 derives. A root declared on its own stays where it is declared when the
-base moves.
+base moves. Move the files with their folders when changing a root. An
+export update uses the configured paths for carried documents, including
+`document-forms.json` under `control`. The manifest keeps the original
+kit path for a moved document so the next update can follow another move.
+The preview and update both account for links between carried documents
+when their relative paths change. A locally edited file keeps its previous
+kit hash. See [What an update replaces](#what-an-update-replaces).
+
+Run `node scripts/harness.mjs emit` after moving a folder by hand to update
+each host's role instructions. In a required read, `%20` means a space and `%23`
+means a literal `#`. An unescaped `#` starts the section name.
 
 #### A registered repository
 
@@ -679,9 +691,9 @@ Execution, verification and review run in the order's registered worktree.
 
 At `awaiting-publish`, the launchpad has an `origin` and its local checks
 show no publication record for one or more reviewed branches. The stop names
-each branch and gives its `worktree publish` command. In the launchpad checkout,
-supply the reviewed title and body path and, for a target, the publication
-branch. After publishing, enter the same drive phrase.
+each branch and prints the complete command. Run the printed line in the
+launchpad checkout. If both the target and the order's records are due,
+run it once for each, target first. Then enter the same drive phrase.
 The guide to [how an order's pull requests merge](#how-an-orders-pull-requests-merge)
 explains what the drive reads.
 
@@ -792,6 +804,54 @@ does not carry:
 - an operator grant naming the registered repository in
   `packages/skeleton/loadouts/grants.json`.
 
+#### Choose which naming checks to use
+
+If your team already checks names, a new `outward-vocabulary.json` can
+contain just `{"reviewTerms":[]}`. Supply the public words you want reviewed.
+To keep an existing vocabulary and leave naming to your team, add
+`"conventions": false`. Private terms, review words, internal identifiers,
+safe branch references and the form of the review still apply.
+
+One instance can work with several teams. Use the registration id under
+`repositories`. Each entry overrides only the choices it names. Here
+`web` uses conventional titles, `mobile` wants an icon, and `tools`
+uses its own naming checks.
+
+```json
+{
+  "reviewTerms": [],
+  "conventions": false,
+  "repositories": {
+    "web": { "title": "conventional", "commit": true, "subjectLimit": 100 },
+    "mobile": { "title": "gitmoji" },
+    "tools": false
+  }
+}
+```
+
+| Choice | What it checks |
+| --- | --- |
+| `title` | `"conventional"` requires a type such as `fix:` at the start. `"gitmoji"` requires an emoji or shortcode and a subject. `"either"` accepts both formats. `"off"` leaves the wording to the team. |
+| `commit` | `true` checks the conventional type and the blank line before a body. `false` skips those checks. |
+| `subjectLimit` | A positive number limits the commit's first line. `null` removes that limit independently of `commit`. |
+| `branch` | `true` checks `type/lower-case-slug`. `false` allows the team's own branch names. |
+| `types` | Supply the allowed lowercase types when they differ from the built-in list. Include `docs` when checking the kit's records commits. |
+
+Earlier files with top-level `types` keep `"either"`, both conventional
+checks and the 72-character commit limit. To change just one, put its
+value in `conventions` or the repository entry. With no top-level `types`,
+only the checks you select run. The pull request's title limit comes from
+[`document-forms.json`](product/15-what-each-document-says.md#how-a-form-changes).
+
+Try a title from the launchpad with
+`node scripts/outward-lint.mjs pr-title --target web`, supplying the title
+on standard input. Use `commit` or `branch` for the other names. The
+review and publish read the target's choices from the launchpad's main
+checkout. A separate team lint runs only where you have wired it in,
+such as a registered target check, and sees only the inputs it reads.
+An update preserves local edits to the lint script. If you maintain a fork
+of that script, merge any new checks you want into that copy.
+
 #### How the registration lands
 
 1. The registration order lands four things from the values the operator
@@ -852,26 +912,35 @@ is studied area by area.
 
 ### Publish a target order's change
 
-A target order that has passed its final review goes to the registered
-repository through one publish. The reviewer's session runs it from the
-launchpad root, in this order:
+Use the configured document roots in place of the defaults below.
+[What each document says](product/15-what-each-document-says.md#pull-request)
+gives the fields and their limits.
 
-1. Commit the instance records (the order's records and evidence) on the
-   order branch.
-2. Where the registration's `records` value is `target`, the value when
-   the key is absent, file the order's records in the target with
-   `npm run resume -- target-records`. With `instance` there is no such
-   step ([Where the order's records go](#where-the-orders-records-go)).
-3. Run the publish:
+1. Fill in the version 2 passing record beside the final review. Run
+   `npm run release -- render WO-NNN` in the launchpad or the qualified
+   command in the target's briefing. Read `PR.md`, `RELEASE-NOTES.md` and,
+   for a target, `TARGET-PR.md` in `docs/final-reviews/WO-NNN/`. The first
+   heading gives each request its title. Correct the record and render again
+   before running the document gate. A refusal of the target text at
+   completion takes the same correction and a fresh document gate. Commit
+   the records after the pass. Later checks use the forms saved at the pass.
+   Reviews already open on version 1 finish with their hand-written files.
+2. For a target whose `records` value is `target` (the default), file the
+   records with `npm run resume -- target-records`
+   ([Where the order's records go](#where-the-orders-records-go)).
+3. Run the line the kit prints. In the launchpad it looks like this.
 
    <!-- operator-commands aside: the reviewer's session runs a target order's publish; the operator does not type it -->
    ```sh
-   node scripts/worktree.mjs publish WO-NNN --target-worktree --branch <type>/<slug> --title <title> --body-file <committed-reviewed-body-path> [--confirm-terms sha256:<digest>]
+   node scripts/worktree.mjs publish WO-NNN
    ```
 
-4. Where the publish lists review words or context-mode terms, read each
-   listed line and run it again with the digest it printed
+4. If the helper lists review words or context-mode terms, read each line.
+   Run the complete command on the last line of the refusal
    ([Confirm the listed words](#confirm-the-listed-words)).
+5. After the target is published, the same command publishes the records
+   on the order's branch. A repeat reports an already open pull request for
+   the same committed head.
 
 The pull request the publish opens merges by the method that repository's
 team uses
@@ -935,16 +1004,33 @@ which cites the decision).
 
 #### Which forms of the command run
 
-- Only the node spelling above. The hook withholds the
-  `npm run worktree -- publish` form, naming the admitted node spelling.
-- Trust for the target's publication commands comes from the registration
-  and the kit: the generated hook admits only the node spelling of the
-  publish helper for the recorded target worktree, under the merged
-  registration, clone map and authority grant at the phases the lifecycle
-  makes them legal.
-- `--draft` is opt-in. At `verified` it pushes the target's working tree
-  under a draft pull request that the final publish reuses. This instance's
-  order names the actor and the phrase for it; core declares neither.
+In the target checkout the line starts with `node` and the absolute path
+of the launchpad script. Run it there as printed. The host decides there.
+The hook admits a target publish only from the launchpad root, under the
+merged registration, clone map, operator grant and lifecycle checks.
+It withholds admission from `npm run worktree -- publish`. Commands with
+explicit title, branch and body flags still work.
+
+If the instance authorizes a draft at `verified`, put the draft in
+`docs/evidence/WO-NNN/draft-body.md` and run the same line. The helper
+pushes the target working tree. It reuses the recorded branch or derives
+one from the heading's gitmoji and the order filename. For example,
+`# :sparkles: Add courses` and `WO-999-scene-courses.md` give
+`feat/scene-courses`. An unmapped symbol uses `chore`. A conventional
+heading without a symbol supplies its own type. If the repository's branch
+check excludes that type, the helper uses the first type on its list.
+The reviewed change keeps the draft branch even when its title changes.
+
+Run the publish command the kit printed, with nothing added. If the host
+declines that command, say so in the host's words, give the operator the
+command, and go on with every step that does not need it.
+
+Claude's hook can remove output redirection, a pipe to a printer, a later
+print command or a redundant `cd` from an admitted helper. It tells you
+which parts it removed. It leaves other work in place. The host can still
+ask or decline. Codex relies on the printed command alone. See the
+[execution guide](product/07-execution-guide.md#operator-resume-phrases--how-you-get-dispatched)
+for the full sequence.
 
 #### How a session reaches the target
 
@@ -1248,7 +1334,8 @@ Three features have conditions of their own:
   no emit.
   - _When it asks._ A session dispatched to execute, repair, verify or
     review sometimes ends a turn with its dispatch unfinished. Where no
-    task of its own is running, and all you wrote in that turn was a
+    task of its own is running, a worker it resumed by message included,
+    and all you wrote in that turn was a
     question or a `conversation only:` message, or nothing, the hook asks
     the host to continue the turn. It asks once in a dispatch. A turn you
     wrote anything else in ends as before: you may have told the session
@@ -1713,6 +1800,7 @@ In this section:
 - [The seeds a pass reads](#the-seeds-a-pass-reads)
 - [Planning inputs a fresh instance lacks](#planning-inputs-a-fresh-instance-lacks)
 - [Study a large target an area at a time](#study-a-large-target-an-area-at-a-time)
+- [Add tests or consumer documentation to an application](#add-tests-or-consumer-documentation-to-an-application)
 - [Publish a pass into a target](#publish-a-pass-into-a-target)
 
 ### Run the first pass
@@ -1730,6 +1818,9 @@ The session then:
 1. Runs `npm run plan -- start first-pass` on clean `main`. It creates the
    planning branch and reads the current follow-up feed. `plan start` also
    writes the pass's planning document with its standard section headings.
+   To continue an interrupted pass, a planner on the original branch runs
+   `npm run plan -- start first-pass --resume`. This keeps the existing
+   document and [worker count](#a-planning-pass-that-needs-more-workers).
 2. Drafts this instance's orders and sequence.
 3. Records its dated planning pass in `docs/lineage/idea-ledger.md`.
 4. Commits the planning subject, records the plan's costs against those
@@ -1965,6 +2056,14 @@ for what stops its next order and has no working route here, each entry says
 whether it does, and what to paraphrase to a core planning pass or send is
 the operator's choice.
 
+Core answers what it was sent in two places. What ships is in the release
+that carries it: set `answered` to that version once this instance has taken
+it. What core declined or put off is in its planning documents, under
+_Declined_, with the reason and what reopens it. `UPSTREAM.md` names core's
+repository and commit, and those documents stand there under
+`docs/planning/passes/`. Such an entry keeps `answered` at `null` and the
+route it records.
+
 <!-- operator-commands tell-core: Read the instance's `FOR-CORE.md`, where its final reviews and planning passes write what the kit got wrong or made hard. Each entry says which kit version it met, whether it stops the instance's next order and whether a release has answered it. Paraphrase the entries you choose into a core planning pass, or send them yourself: nothing leaves the instance unless you carry it. A file that holds only the form of an entry has nothing to send. If the document gate refuses the file, it names the entry and the field to mend. -->
 ```sh
 cat FOR-CORE.md
@@ -2039,11 +2138,10 @@ Entropy review:
 
 Before handing off the planning pass, run:
 
-<!-- operator-commands aside: the planning session runs these four checks before it hands the pass off -->
+<!-- operator-commands aside: the planning session runs these three checks before it hands the pass off -->
 ```sh
 node scripts/docs-check.mjs
 npm run publication:check
-npm run reader -- check
 npm run test:docs
 ```
 
@@ -2087,8 +2185,9 @@ Decisions:
 
 ### Publish the pass
 
-`node scripts/refute-plan.mjs publish --title <title> --body-file <path>`
-ends a pass; `npm run plan -- publish` takes the same flags.
+Write `docs/control/local/plan/pr-body.md` and open it with the pull
+request title as a level-one heading. Run `node scripts/refute-plan.mjs publish`.
+The explicit title and body flags still work.
 
 What it does, on a `planning/<date>-<slug>` branch with a clean tree and
 its planning document committed:
@@ -2100,8 +2199,9 @@ its planning document committed:
 
 What it checks:
 
-- A title is a gitmoji and a subject, with or without a conventional type,
-  or a conventional type alone, and has no length limit.
+- A title fits on one line. The instance can select
+  [naming checks](#choose-which-naming-checks-to-use) for the title.
+  With no vocabulary file a kit instance requires no prefix.
 - A refuse-mode private term refuses, in the title, the body or the lines
   the branch adds, and so do an absent local-terms list and AI attribution.
 - A context-mode match refuses nothing. The command prints it before the
@@ -2128,7 +2228,8 @@ Which publish commands a session may run:
 
 Decisions:
 [where each screen lists a context-mode match](evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4),
-[the reviewed branch's publish in the node spelling](../UPSTREAM.md#upstream-pointers).
+[the reviewed branch's publish in the node spelling](../UPSTREAM.md#upstream-pointers),
+[how the kit completes each publish command](../UPSTREAM.md#upstream-pointers).
 
 ### The seeds a pass reads
 
@@ -2195,14 +2296,12 @@ A fresh instance has no `docs/product/00-vision.md`,
 - The document check judges instance-owned product documents and links;
   carried operating documents retain their upstream history.
 - No publication editions means `publication: no editions declared`.
-- No reader profiles, examples or score rows means no editorial records to
-  verify. A recorded score whose tag object is missing fails with its
-  release, object and restoring fetch command.
-- `npm run reader -- profile <surface>` still supplies the balanced default
-  when no profile is declared. It creates no editorial records and links an
-  example only when examples are present. A malformed declared profile
-  remains an error; publication guidance reports it without rewriting the
-  text.
+- The kit carries `docs/control/document-forms.json` and its
+  [forms page](product/15-what-each-document-says.md). Change a local
+  limit in the JSON file. The `docs-form` check reports a difference from
+  the kit page, which sync leaves intact. Keep an intentional local limit
+  or restore the kit file to clear the difference. Completion requires the
+  record version the review opened with.
 
 The refutation goal standard contains the execution guide's marked
 `dotln-goal-rules` blocks and this instance's purpose, or an explicit
@@ -2249,6 +2348,45 @@ Who judges the note:
 Decisions:
 [area notes beside a target's profile](evidence/WO-276/decisions.md#wo-276-d086--part-l-as-built-area-notes-beside-a-targets-profile-read-by-the-document-check-and-the-briefing-and-one-sentence-in-three-roles).
 
+### Add tests or consumer documentation to an application
+
+An order on a registered repository can add tests to the application, or
+pages for the people who use it. Name the area and what its users rely on
+in a planning dispatch here, and the pass cuts the orders. Each runs and
+publishes like any other target order.
+
+Such an order needs a way to show that what it adds is worth having. The
+target gate reports whether the application's own commands pass, and they
+pass with a test that asserts nothing and with a page whose example shows a
+wrong value. In a small application whose fault takes a discount twice:
+
+| What the order added | The application's code | The application's tests |
+| --- | --- | --- |
+| A test that calls the discount and asserts nothing | takes it twice | pass |
+| A test that asserts the discounted total | takes it twice | fail |
+| A page that shows a wrong total, which no test runs | sound | pass |
+| The same page, its example run by a test | sound | fail |
+
+The pass cuts it this way:
+
+1. Study the area first, so that its note holds each rule the code follows
+   and the file that shows it
+   ([Study a large target an area at a time](#study-a-large-target-an-area-at-a-time)).
+2. Give each criterion one behavior a user relies on, the test that holds
+   it, and one fault: a small change to the application that breaks that
+   behavior. The test passes without the fault and fails with it. That is
+   the control every criterion has
+   ([How work runs](product/14-how-work-runs.md#2-what-a-criterion-is)).
+3. Plant the fault in a scratch copy of the target. A target gate that finds
+   its target's own tree changed does not pass.
+4. For a page, have one command of the target gate run each example and
+   compare the result with the value the page shows. It fails on an example
+   it cannot run, so that none is passed over in silence. Where the
+   application has no such command, the first order adds it.
+
+Evidence:
+[the run behind the table](../UPSTREAM.md#upstream-pointers).
+
 ### Publish a pass into a target
 
 A target-scoped planning pass publishes with:
@@ -2261,6 +2399,9 @@ npm run plan -- target-publish <repository-id> --base <commit> --from <directory
 - It publishes only the directory's `product/` and `planning/` files under
   the target's documentation root, from the target commit the planner read,
   under the registered profile and operator grant.
+- The example uses the conventional `docs` type. Follow the target's
+  [naming checks](#choose-which-naming-checks-to-use) for the branch
+  and title. The title also serves as the commit subject.
 - It prints repository, commit and path links to keep in the instance's
   planning document; refutation still judges the instance's subject.
 - It refuses a review word or a context-mode term and has no confirmation:
@@ -2626,7 +2767,9 @@ npm run worker -- record --request "$request_id" --from "$return_slot"
 ```
 
 Use the `requestId` and `returnSlot` printed for the batch as the two shell
-variables above. Give the worker its printed `prompt` and `inputDirectory`.
+variables above. Give the worker its printed `prompt` and `inputDirectory`,
+which stay until the session's dispatch ends, so a turn may end before the
+worker has read them.
 Save the complete worker JSON to the assigned slot before running `record`.
 Supply the `--host`, `--model`, `--effort`, `--duration-ms` and `--tokens`
 the host reports. The record files what the session attests: a value left
@@ -2725,6 +2868,10 @@ Decisions:
   re-task (a `SendMessage` or a resumed agent) and each kit launch by its
   literal command; under Codex the helper counts its own launch.
   `node scripts/harness.mjs usage <session>` prints the counts by host.
+  Two observations of a kit launch with the same invocation ID cost one use.
+  Distinct invocations of the same command each cost one. The remainder
+  stays unknown where the host cannot attribute uses. Keep an explicit
+  count of direct Codex launches and re-tasks.
 - **The kit closes the server Codex leaves.** Codex's command line leaves a
   background server of its own running when a run ends. The kit closes it,
   and only when no other Codex process is alive to use it: when a worker the
@@ -2832,7 +2979,7 @@ observed harness smoke.
 The observed selections in a fresh fixture instance are:
 
 - `npm test`: `format`, `configuration`, `registrations`, `declarations`, `generated`, `host`, `kit-verify`.
-- `npm run test:docs`: `format`, `configuration`, `registrations`, `declarations`, `generated`, `host`, `kit-verify`, `license-surfaces`, `docs-check`, `terms`, `harness-context`, `plan-refutation-current`, `plan`, `reader-profiles`, `entropy`.
+- `npm run test:docs`: `format`, `configuration`, `registrations`, `declarations`, `generated`, `host`, `kit-verify`, `license-surfaces`, `docs-check`, `terms`, `harness-context`, `plan-refutation-current`, `plan`, `entropy`.
 - `npm test -- --review`: `format`, `configuration`, `registrations`, `declarations`, `generated`, `host`, `kit-verify`.
 
 - These checks run fresh: the active snapshot and coordination records can
@@ -2951,9 +3098,8 @@ run in core only.
 | `lineage-fixtures` | core idea ledger |
 | `local-runner-double` | role-qualification oracle reads core verification report WO-052/VER-001 |
 | `outward-lint` | core outward-vocabulary control data |
-| `plan-refutation` | core reader profiles, planning history, budgets and historical Git objects |
+| `plan-refutation` | core planning history, budgets and historical Git objects |
 | `process-debt` | historical Git trees, package sources, core budgets and work orders |
-| `reader-fixtures` | core historical publication examples and their recorded comparison |
 | `release` | core TypeScript and release records |
 | `resume` | core legacy lifecycle and timing observations WO-030 |
 | `resume-docs` | core legacy lifecycle and timing observations WO-030 |
@@ -3260,13 +3406,14 @@ signed in to:
 #### An operator's question
 
 You can message a working session in ordinary language. With the author's
-`question-pathways` rule equipped, the role asks the session to reply in one
-short paragraph of visible chat text before its next tool call.
+`question-pathways` rule equipped, the session answers in visible chat text
+before its next tool call. A message that opens a turn gets one short
+paragraph. During the work, the reply is one sentence under 200 characters.
 [Rules a pass records](#rules-a-pass-records)
 
-When your message arrives alongside a tool result, the role asks for that
-reply alone, in one short sentence under 200 characters. Claude's API can
-return a longer note written between tool calls as a progress update, and
+When your message arrives alongside a tool result, the session answers
+before acting on the result. Claude's API can return a longer note
+written between tool calls as a progress update, and
 Claude Code then shows you the API's summary. In the sample from Claude Code
 2.1.332 to 2.1.337, 760 of 761 notes kept as text after a tool result were
 under 200 characters. A stored summary gives no original character count.
@@ -3300,17 +3447,66 @@ that cannot distinguish Ctrl+Enter
 from Enter, press **Ctrl+X**, then **Ctrl+S**.
 [Claude Code interactive mode](https://code.claude.com/docs/en/interactive-mode#when-claude-code-sends-what-you-queued)
 
-A message sent while the hook of the prompt before it is still running
-waits longest. That hook runs for about a second after a dispatch phrase.
-In eleven recorded sessions on Claude Code 2.1.335 and 2.1.336, the host
-held such a message until the running turn ended and then sent it as a
-prompt of its own. Until it had gone out, the host passed nothing typed
-after it to the running turn, a request to stop included. In three
-sessions that typed the next message after the turn's first model request,
-the host held nothing: each message reached the running turn when the
-running tool call returned.
+DotLn needs a record from your message's prompt hook. If you type while
+the previous prompt hook is running, you may have to wait for Claude Code
+to deliver the message. In eleven sessions on 2.1.335 and 2.1.336, Claude
+Code ran the second prompt hook only after the turn ended.
+[When the prompt hook ran](../UPSTREAM.md#upstream-pointers)
+
+At the end of the first tool call your session starts after the prompt hook
+records your message, DotLn hands the queued message to the session if Claude
+Code's transcript still shows it waiting. Every kind of call carries it: an
+MCP call, a call that fails, one that reads an image or a file outside the
+project, and one that runs from a subfolder. So does a call made while
+`analysis:` or `operator override:` is on.
+[How the hook identifies a waiting message](../UPSTREAM.md#upstream-pointers)
+[Calls the hook cannot otherwise record](../UPSTREAM.md#upstream-pointers)
+[Calls under a recovery control](../UPSTREAM.md#upstream-pointers)
+
+If a permission rule denies a call without running its end hook, the next
+call can carry the message once the transcript shows the denial.
+[Calls with no end hook](../UPSTREAM.md#upstream-pointers)
+
+Claude Code may deliver the same text later, sometimes with that very
+result. The session is asked to answer once. If you remove
+`question-pathways`, DotLn still supplies the text, time and notice of
+later delivery, with no answer instructions.
+
+If you take a queued message back with the Up key before a call hands it
+over, the session never sees it. After the hand-over the session has read
+it, so send a correction instead.
+[What ends a message's wait](../UPSTREAM.md#upstream-pointers)
+
+If you close a session while a message still waits, send the message again
+after you resume. Claude Code 2.1.351 dropped the queued message when the
+session closed. DotLn treats your repeat as a new message, including when
+you resume under `analysis:` or `operator override:`.
+[What a resumed session loses](../UPSTREAM.md#upstream-pointers)
+[Repeating a message after recovery](../UPSTREAM.md#upstream-pointers)
+
+If a queued question opens a turn after an interrupt and you type it
+again, the repeat is a separate message. If it is still waiting at the
+next eligible call, the session gets it with the time of the repeat.
+[How the hook distinguishes repeated messages](../UPSTREAM.md#upstream-pointers)
+
+The hook cannot interrupt a long call. A message typed during that call
+can arrive with its result. If it stays queued, the hook needs another
+call in the same turn and a readable transcript. With no further call,
+delivery remains up to Claude Code. Three messages sent later in the turn
+reached versions 2.1.335 and 2.1.336 during the work.
+On 2.1.345 a message sent well into the turn waited through 23 calls.
 [Queue observations](../UPSTREAM.md#upstream-pointers)
 [Sessions with a clear queue](../UPSTREAM.md#upstream-pointers)
+[A later hold](../UPSTREAM.md#upstream-pointers)
+
+In three sessions on Claude Code 2.1.347, the recorder typed a question
+during a model request after the first tool result. In all three the
+question was still queued when the hook checked. DotLn handed it over at
+call 3, the first call started after the question. Claude Code delivered
+its copy with the same result. Each session answered once. These runs
+show how the session handled two copies. They give no measure of time
+saved during a longer hold.
+[Terminal observations](../UPSTREAM.md#upstream-pointers)
 
 Core work orders can explicitly run
 `DOTLN_LIVE_HARNESS=1 node scripts/operator-turn-episode.mjs` to record
@@ -3456,6 +3652,7 @@ files; a re-emit regenerates the bundle from the runtime.
 - These documents: `docs/product/07-execution-guide.md`,
   `docs/product/operator-reference.md`,
   `docs/product/08-publication-compiler.md`, `docs/product/14-how-work-runs.md`,
+  `docs/product/15-what-each-document-says.md`, `docs/control/document-forms.json`,
   `docs/PLAYBOOK.md`, this guide
   (`docs/KIT.md`), the operator commands page generated from it
   (`docs/OPERATOR.md`) and
@@ -3477,7 +3674,8 @@ Decisions:
 Instance files are yours:
 
 - `dotln.config.json`, the product overlay and the build overlay.
-- `docs/control/`, `docs/work-orders/`, `docs/evidence/`,
+- `docs/control/` except for the kit's `document-forms.json`,
+  `docs/work-orders/`, `docs/evidence/`,
   `docs/verifications/`, `docs/final-reviews/`, `docs/workstreams/`,
   `docs/repositories/` and `docs/planning/`.
 - `FOR-CORE.md`, seeded once with no entry and never rewritten by a refresh.
@@ -4050,8 +4248,27 @@ The update reaches the instance's `main` through its own update pull
 request, so a later order's pull request carries only that order's commits.
 The example names the starter remote `upstream`.
 
-Before step 1, read the release's Read before upgrading. An instance whose
-kit is older than v1.0.0 first does what
+Before step 1, read the release's Read before upgrading, which the starter's
+tag for that release carries. The first line below fetches every starter tag
+under `refs/upstream-releases/` and adds no tag to this instance; the second
+prints the newest release's note:
+
+<!-- operator-commands take-release -->
+```sh
+git fetch --no-tags upstream '+refs/tags/*:refs/upstream-releases/*'
+git for-each-ref --sort=-version:refname --count=1 --format='%(contents)' refs/upstream-releases
+```
+
+- An instance that skipped releases raises `--count` until the notes reach
+  the release `UPSTREAM.md` names, the one this instance holds.
+- An owner who takes a named release and not the newest reads that
+  release's note
+  ([Preview a named starter release](#preview-a-named-starter-release)).
+- A tag that prints only its name and core's commit was published before
+  the tags carried the note: read that release's note on core's GitHub
+  Release of the same name.
+
+An instance whose kit is older than v1.0.0 first does what
 [An instance older than v1.0.0](#an-instance-older-than-v100) lists as due
 before the release is taken.
 
@@ -4068,7 +4285,7 @@ opens the pull request without the publish
    of its export and refuses a manifest naming a later one; the incoming
    launchpad knows every path it ships.
 
-   <!-- operator-commands take-release: Take a release on your own word, never in a planning pass, and read its Read before upgrading first: tell a plain session in `main` to take the starter update, or type these lines yourself, one at a time. The first block previews the starter's revision and changes nothing: read its rows, above all each `both changed:` file and each `refused` kit file. The second takes the update on a `chore/` branch, regenerates what this instance generates and opens the update's pull request, which you merge with a merge commit; the third finishes in `main`. Stop after the `git merge` line. For each `both changed:` file, whether or not the merge stopped on it, run `git checkout main -- <path>` to keep this instance's bytes; where that checkout says the path did not match any file known to Git, this instance deleted the file, so run `git rm <path>` to keep it deleted. If the merge stops on `.claude/harness-manifest.json`, as it can where this instance has a host the starter lacks, run `git checkout main -- .claude/harness-manifest.json`, which the next line's emit rewrites. Then go on from the emit. If the publish refuses, the refusal says what to do; if the finish refuses, it names the fact, and past its time bound it prints the lines that finish by hand. -->
+   <!-- operator-commands take-release: Take a release on your own word, never in a planning pass, and read its Read before upgrading first: tell a plain session in `main` to take the starter update, or type these lines yourself, one at a time. The first block prints that note for the newest release. The second previews the starter's revision and changes nothing: read its rows, above all each `both changed:` file and each `refused` kit file. The third takes the update on a `chore/` branch, regenerates what this instance generates and opens the update's pull request, which you merge with a merge commit; the fourth finishes in `main`. Stop after the `git merge` line. For each `both changed:` file, whether or not the merge stopped on it, run `git checkout main -- <path>` to keep this instance's bytes; where that checkout says the path did not match any file known to Git, this instance deleted the file, so run `git rm <path>` to keep it deleted. If the merge stops on `.claude/harness-manifest.json`, as it can where this instance has a host the starter lacks, run `git checkout main -- .claude/harness-manifest.json`, which the next line's emit rewrites. Then go on from the emit. Before publishing, write the body at `docs/control/local/plan/update-body.md` with the title as its opening level-one heading. If the publish refuses, the refusal says what to do; if the finish refuses, it names the fact, and past its time bound it prints the lines that finish by hand. -->
    ```sh
    git config remote.upstream.tagOpt --no-tags
    git fetch --no-tags upstream
@@ -4114,8 +4331,10 @@ opens the pull request without the publish
       branch. This includes a lineage index missing from an older export,
       and the derived pages a release changes, which the instance's first
       document gate otherwise fails naming the sync;
-   5. publishes the branch with
-      `node scripts/launchpad.mjs update --publish --from <revision> --title <title> --body-file <path>`.
+   5. writes `docs/control/local/plan/update-body.md` with the title as
+      its opening level-one heading and publishes the branch with
+      `node scripts/launchpad.mjs update --publish`. Explicit flags such
+      as `--from <revision>` remain available.
 
    The block below is those sub-steps as commands, with one pause: stop
    after the `git merge` line, do sub-step 3 for each `both changed:`
@@ -4130,7 +4349,7 @@ opens the pull request without the publish
    npm run sync
    git add -A
    git commit -m "Take the starter update"
-   node scripts/launchpad.mjs update --publish --from upstream/main --title "<title>" --body-file <path>
+   node scripts/launchpad.mjs update --publish
    ```
 
    The publish refuses until the branch is ready
@@ -4191,6 +4410,7 @@ opens the pull request without the publish
   planning branch.
 
 Decisions:
+[a starter's tag and Release carry the release's note](../UPSTREAM.md#upstream-pointers),
 [the paths that keep an update from finishing](../UPSTREAM.md#upstream-pointers),
 [passes take no update unasked, and the opt-out](evidence/WO-258/decisions.md#wo-258-d005),
 [a host's surfaces through an update](evidence/WO-258/decisions.md#wo-258-d004),
@@ -4358,13 +4578,15 @@ Decisions:
 
 To select one starter tag without adding it to the instance's tags, fetch
 it into a non-tag ref and use that ref for both the detached worktree and
-the preview revision:
+the preview revision. The second line prints that release's Read before
+upgrading, which the owner reads before the preview:
 
 <!-- operator-commands aside: a named starter release's preview, the alternative to the step's preview of the starter's main -->
 ```sh
-git fetch --no-tags upstream refs/tags/v0.85.0:refs/upstream-releases/v0.85.0
-git worktree add --detach .runtime/upstream-preview refs/upstream-releases/v0.85.0
-node .runtime/upstream-preview/scripts/launchpad.mjs preview --from refs/upstream-releases/v0.85.0
+git fetch --no-tags upstream refs/tags/v1.18.1:refs/upstream-releases/v1.18.1
+git for-each-ref --format='%(contents)' refs/upstream-releases/v1.18.1
+git worktree add --detach .runtime/upstream-preview refs/upstream-releases/v1.18.1
+node .runtime/upstream-preview/scripts/launchpad.mjs preview --from refs/upstream-releases/v1.18.1
 git worktree remove .runtime/upstream-preview
 ```
 
@@ -4449,8 +4671,16 @@ Decisions:
 
 ### What an update replaces
 
-- The kit's guide is `docs/KIT.md`, a manifest-listed file carried by every
-  kit update.
+- The kit carries this guide, the forms page and `document-forms.json`.
+  A preview or update finds them under the configured
+  [document roots](#document-roots). The manifest records where each
+  moved document came from.
+  [Document layout decision](../UPSTREAM.md#upstream-pointers)
+- The installed role instructions use the configured paths. When an
+  [opted-in update](#opting-in-to-instance-actions) moves a root with
+  `--apply`, the instructions use its new path on that first update.
+  [Installed paths](../UPSTREAM.md#upstream-pointers)
+  [Update actions](../UPSTREAM.md#upstream-pointers)
 - The root `README.md` is an instance seed, outside the manifest: a kit
   update never replaces it. The starter refresh replaces an unedited seed
   README with the current short front page and keeps a customized, missing
@@ -4995,6 +5225,73 @@ npm run resume -- accept-overrun <wallClockMs|completeRuns|subagentCap> --ceilin
 Decisions:
 [a cap accepted for one dispatch is read by every counter of that dispatch](evidence/WO-276/decisions.md#wo-276-d016--a-cap-accepted-for-one-dispatch-is-read-by-every-counter-of-that-dispatch-step-a11).
 
+### A planning pass that needs more workers
+
+Open the pass in a fresh planner session if you may need a higher cap or
+want to resume it later. A session that kept an earlier role, for example
+after `resume: status`, can still open the branch. So can a planner already
+attached to another open pass. In either case the new pass uses the
+configured cap and has no dispatch to resume or extend.
+
+On the planning branch, the owner can authorize a higher total for that
+pass. For example, the owner can say “I authorize 23 workers for this
+planning dispatch.” The total includes uses already charged. The message
+can also say `unlimited` in place of the number, or name the exact planning
+branch in place of `this planning dispatch`. The owner can put the scope
+first, as in “For this planning pass, I approve unlimited worker uses.”
+Keep the affirmative grant in a sentence of its own. A short review task
+can follow, such as “Review criteria 1 and 2.” or “Please review the
+revised plan.” The command checks the whole message. It refuses conditions,
+conflicting totals and text it cannot recognize as a review task. Send
+other instructions separately.
+
+The planner saves the message exactly in ignored intake and records it
+with the planner's own actor flags.
+
+<!-- operator-commands aside: a planner records the owner's worker grant -->
+```sh
+npm run resume -- accept-overrun subagentCap --planning --ceiling 23 --reason "Review the remaining criteria" --capture "$capture" --capture-hash "$capture_hash" <actor-flags>
+```
+
+The host must identify the owner in the attached session. In Claude Code
+the prompt hook can run before the message reaches the transcript.
+The command checks for the owner's delivery in that same transcript.
+If the host queues several messages, earlier messages in the batch can
+arrive first. A queued message with no command mode needs a matching user
+delivery or a queued command in prompt mode. A pending repeat leaves an
+earlier delivery valid.
+
+Include all the typed text in the capture, including any conditions the
+owner wrote alongside an image or document. Leave out the attachment.
+
+If the command cannot confirm the sender, retry once the message arrives.
+If the transcript changed or a different direct message arrived first, ask the
+owner to type the grant again in the attached session. Save that message
+exactly and use its hash. A worker's copy or system notification cannot
+authorize a change. Repeating the command for the same grant records it
+once. Standing budgets stay unchanged.
+[How the command checks delivery](../UPSTREAM.md#upstream-pointers)
+and [how it matches queued messages](../UPSTREAM.md#upstream-pointers).
+
+If startup stopped before branch creation and `main` is clean, retry
+`npm run plan -- start <slug>`. To resume a pass with a dispatch, use the
+original checkout and branch. Run
+`npm run plan -- start <slug> --resume` in the new planner session, then
+check `node scripts/harness.mjs usage <session>`. It reports the launches
+and re-tasks already charged to the pass. Re-entry skips branch creation,
+the census and pruning. Only the attached session can use the higher cap.
+
+The pass ends at a cutoff supplied on opening with
+`npm run plan -- start <slug> --cutoff <future-UTC-time-ending-in-Z>`,
+when the attached planner runs `npm run plan -- cancel <slug>`, or when
+[publication of the pass](#publish-the-pass) succeeds for the branch.
+A failed publication leaves the pass open. If the binding is missing,
+ambiguous or ended, the configured cap and the root's `worker-cap` stop
+apply. An unreadable line in the original journal also withholds the
+higher cap. You can still publish the pass.
+[Planning dispatch decision](../UPSTREAM.md#upstream-pointers)
+and [recovery rules](../UPSTREAM.md#upstream-pointers).
+
 ### When an order keeps failing
 
 `npm run resume -- status` shows how many verifications and final reviews
@@ -5298,6 +5595,7 @@ private local-terms list, whose two classes
 Decisions:
 [the screen](evidence/WO-259/decisions.md#wo-259-d009),
 [the two classes and what a match joins across](evidence/WO-276/decisions.md#wo-276-d008--the-lists-two-classes-and-the-runs-a-match-joins-across-step-a1),
+[how to retry a target review when the list was missing](../UPSTREAM.md#upstream-pointers),
 [where each screen lists a match](evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4).
 
 ### Artifacts follow their contract
