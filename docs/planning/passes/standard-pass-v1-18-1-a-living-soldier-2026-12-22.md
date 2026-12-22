@@ -139,6 +139,7 @@ Three reviews read the changed documents on Codex before the refutation: criteri
 ### Follow-ups
 
 - **The critical-path declaration still puts the study batches first.** The third paragraph of `docs/planning/passes/critical-path-2026-09-08.md` places them at the front, while the sequence keeps them on a track of their own. The passes of 2026-12-13 and 2026-12-14 each left the sentence to the next one, and receipt 034 binds it again. Reopens when the next planning pass opens, which corrects it before its own refutation.
+- **WO-018's Design, step 10 and known issues still send The Twenty's link to the scene's front page.** Its criterion 5 holds over them. Reopens when a pass next amends WO-018, or when the order is activated.
 
 ## Orders
 
@@ -356,11 +357,11 @@ The first five are the operator's directions as their record holds them. The res
 
 [Receipt 034](../refutations/2026-12-22-planning-675ceb29ec81768c-034.md) judged the fourteen open orders and the sequence at `cde181c5`. One fresh `dotln-worker` read the canonical prompt and nothing else. The prompt carries an order's objective, Cost line, criteria and non-goals, so the pass read each known issue against the whole order.
 
-Two were plain faults. Each is repaired and bound to the receipt with a disposition. No reviewer has read the two repairs.
+Two were plain faults. Each is repaired in its criterion and bound to the receipt with a disposition. A first repair of the link also changed the order's Design and steps, which the plan check refused, so those lines went back to the judged text; the record of dispositions keeps both. No reviewer has read the two repairs.
 
 | Order | Known issue | Repair |
 | --- | --- | --- |
-| WO-018, criterion 5 | The Twenty's link on the toy shelf would open the soldier, since WO-050 gives the soldier the bare `/scene` | The toy's record gains a query beside its route, and the link opens The Twenty itself; the browser case follows it there |
+| WO-018, criterion 5 | The Twenty's link on the toy shelf would open the soldier, since WO-050 gives the soldier the bare `/scene` | The link carries its scene as the query and opens The Twenty itself, and the browser case follows it there. The criterion says that it holds over the Design, which the receipt keeps as it was judged |
 | WO-018, criterion 6 | Nothing said what the Tools home shows when the toys fail to load | Its other lines stay as they are, and the Toys line keeps its link and says that the counts did not load |
 
 The other 35:

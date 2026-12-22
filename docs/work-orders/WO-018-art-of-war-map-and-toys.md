@@ -220,8 +220,7 @@ is how many of them the catalog has.
   paragraph of the toy's design file at the anchor the row names), `status`
   (`designed`, `built`,
   `graduated`, `did-not-stick`), `route` (a `BasePaths` value for a built
-  toy, else null), `query` (what its address carries after that path, as the
-  app's route helper takes it, else null), `origin`, and `toolIds`, one catalog id or null per
+  toy, else null), `origin`, and `toolIds`, one catalog id or null per
   entry of `tools`, kept beside the run’s values. For a `this-app` design
   the author supplies the catalog ids directly, in the toy’s declared
   order. Its page shows their linked catalog titles, scene type and named
@@ -261,8 +260,7 @@ is how many of them the catalog has.
   an unresolved one reads as the run wrote it, with the words "not in the
   catalog" (`tools.toys.notInCatalog`) and no link. The run's values are
   never rewritten, so parity holds whatever resolves.
-- **Status and routes.** The Twenty is `built` with `route` `BasePaths.Scene`
-  and `query` `{ "scene": "the-twenty" }`.
+- **Status and routes.** The Twenty is `built` with `route` `BasePaths.Scene`.
   Every other run toy, The patience lane among them, is `designed` with a
   null route, and a designed toy's page shows no route link.
 - **The scene's demos, and three shelves.** At `220a248`, `/scene` with no
@@ -274,12 +272,12 @@ is how many of them the catalog has.
   no entry on the toy shelf, and The Twenty stays the scene's one built toy
   entry. WO-049, merged as DotLn-Angular #24 (`764d205`), opened `/scene` on
   the scene's courses and left The Twenty in free play at
-  `/scene?scene=the-twenty`, listed on the course page. WO-050 opens the bare
-  `/scene` on one living soldier. The toy's link therefore carries its
-  query, which `RouteParameters` in
-  `libs/shared/core/src/lib/paths/routes.ts` takes beside the path and the
-  scene reads (`scene.facade.ts` line 493), and it opens The Twenty itself.
-  Three things in the app are called a shelf: the
+  `/scene?scene=the-twenty`, listed on the course page. The toy's `route` stays `BasePaths.Scene`: the
+  toy became the scene as a whole, and its link leads to the scene's front
+  page. A toy's `route` takes a `BasePaths` value only, a bare path segment
+  (`libs/shared/core/src/lib/paths/routes.ts` lines 4 to 9), while the scene
+  reads `?scene=` from the query (`scene.facade.ts` line 493), so a demo's
+  address is no toy route. Three things in the app are called a shelf: the
   toy shelf this order builds at `/tools/toys`, the scene's demo shelf, and
   the catalog's works shelf (`work-shelf`, titled The works). In this order
   "the shelf" alone means the toy shelf.
@@ -292,8 +290,7 @@ is how many of them the catalog has.
   each ships its test kit. The Tools home reads the counts by status from
   the same chunk and loads no work's chunk for them (WO-035's Tools home
   loads the last reading's work to name it, and this order leaves that as
-  it is). When that chunk fails, its Toys line keeps the link and says that
-  the counts did not load, and the rest of the page is as it was; the toy page names each resolved tool by its title message,
+  it is); the toy page names each resolved tool by its title message,
   loading the works its tools come from through the loader's `load(work)`
   and registering them as WO-035 does.
 - **The toy shelf and the toy page** (`ChildPaths.Toys = 'toys'` and
@@ -443,12 +440,11 @@ record, `walkthrough.md` and its screenshots.
    README records how many resolved and how many did not. Check:
    `npm run toys:check` exits 0, and the resolution file has one entry per
    entry of every run toy's `tools`.
-6. Status and routes: The Twenty `built` with `BasePaths.Scene` and its
-   query, every
+6. Status and routes: The Twenty `built` with `BasePaths.Scene`, every
    other run toy `designed`, The patience lane among them; a
    spec in `libs/shared/catalog` asserts that every built toy's `route` is
-   a `BasePaths` value, The Twenty's is `BasePaths.Scene` with the scene
-   `the-twenty` in its query, and a toy with a null route is not built. Check: `npx nx test catalog` exits 0.
+   a `BasePaths` value, The Twenty's is `BasePaths.Scene`, and a toy with a
+   null route is not built. Check: `npx nx test catalog` exits 0.
 7. Loading and state: `toys()` on `CatalogLoader` in
    `libs/shared/catalog/src/lib/types.ts` and its chunk in
    `catalog-loader.ts`; `ToysStore` in `toys-store.ts`, added to
@@ -483,8 +479,7 @@ record, `walkthrough.md` and its screenshots.
     Toys; `/tools/toys` lists the nineteen toys; a source filter narrows
     the toy shelf and the status filter narrows it to designed toys; The
     Twenty's page shows its question and what you would see, links a
-    resolved tool into `/tools/catalog/<id>` and its status into
-    `/scene?scene=the-twenty`, where free play shows The Twenty;
+    resolved tool into `/tools/catalog/<id>` and its status into `/scene`;
     an intercepted `toys` scope whose every value carries a visible prefix
     shows the prefix on every field the record supplies on The Twenty's
     page and on the toy shelf's titles and questions; a case in the toy
@@ -592,12 +587,14 @@ once each.
    with its scene type and metrics. Swapping two resolved ids in a run
    toy fails the per-entry check.
 5. **Status and routes.** The Twenty is `built` with `route`
-   `BasePaths.Scene` and `query` `{ "scene": "the-twenty" }`; every other
-   run toy, The patience lane among them, is `designed` with both null;
+   `BasePaths.Scene`; every other run toy, The patience lane among them,
+   is `designed` with a null route;
    step 6's spec passes, so every built toy's route is a `BasePaths` value
-   and no toy with a null route shows a route link. In step 10's case The
-   Twenty's status opens `/scene?scene=the-twenty`, and free play shows The
-   Twenty.
+   and no toy with a null route shows a route link. The Twenty's link carries
+   its scene as the query and opens `/scene?scene=the-twenty`, where free play
+   shows The Twenty, and step 10's case follows it there. This holds over what
+   the Design, step 10 and the known issues say of where that link leads: they
+   were written before WO-050 gave the bare `/scene` to the soldier.
 6. **Every toy string through the message system (rule 9).**
    `npm run i18n:check` exits 0, and step 10's case with the intercepted
    `toys` scope shows its prefix on every field the record supplies on The
@@ -665,8 +662,9 @@ screenshots, and `docs/evidence/WO-018/host-qualification.md`.
 and WO-040 have merged since (DotLn-Angular #19 to #25), and in the
 sequence WO-050, then WO-008, WO-045, WO-044, WO-035, WO-046, WO-017
 and WO-016 run before this order, and WO-043 after it. WO-050 opens the
-bare `/scene` on one living soldier, so The Twenty's
-link carries the query that opens it in free play; step 1
+bare `/scene` on one living soldier, so step 10's case that follows The
+Twenty's status into `/scene` lands there, with The Twenty one link on, in
+free play at `/scene?scene=the-twenty`; step 1
 fast-forwards the target worktree to `main` as it finds it.
 From the 2026-11-01 pass's criteria adversary (its R1
 and R9), carried into this text by the 2026-11-01 second pass: step 1's

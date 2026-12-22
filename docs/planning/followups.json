@@ -9499,6 +9499,21 @@
         }
       ],
       "dispositions": []
+    },
+    {
+      "id": "FUP-1347ee98f0a34e47",
+      "key": "candidate:docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups::7874b1a5f9fe7bcba30abd01c5d9c2ef32dfd08ec6a8e78a3208898a72b5098e",
+      "kind": "candidate",
+      "revisions": [
+        {
+          "hash": "6838675e9139fce7125dbd2f5c0abbb0ae780c8c65aefe58bd976472bc5169e3",
+          "ref": "docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups",
+          "title": "WO-018's Design, step 10 and known issues still send The Twenty's link to the scene's front page.",
+          "summary": "- **WO-018's Design, step 10 and known issues still send The Twenty's link to the scene's front page.** Its criterion 5 holds over them. Reopens when a pass next amends WO-018, or when the order is activated.",
+          "missing": false
+        }
+      ],
+      "dispositions": []
     }
   ]
 }
