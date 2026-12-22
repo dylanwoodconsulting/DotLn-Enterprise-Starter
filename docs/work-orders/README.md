@@ -30,55 +30,55 @@ Full evidence for the active and sequenced orders follows; the Open cards are in
 
 ### WS-001
 
-- [WO-003] — repository: self; base: caa2bf6503b91e101b15df3d76e996e2d52c14ca; phase: closed; verdict: pass; integration: current; stale: no; observed target: caa2bf6503b91e101b15df3d76e996e2d52c14ca.
-- [WO-004] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-011] — repository: self; base: caa2bf6503b91e101b15df3d76e996e2d52c14ca; phase: closed; verdict: pass; integration: current; stale: no; observed target: caa2bf6503b91e101b15df3d76e996e2d52c14ca.
-- [WO-005] — repository: dotln-angular; base: 651d76ff68e9b3a38fe770226deb634bca28b54c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-012] — repository: self; base: caa2bf6503b91e101b15df3d76e996e2d52c14ca; phase: closed; verdict: pass; integration: current; stale: no; observed target: caa2bf6503b91e101b15df3d76e996e2d52c14ca.
-- [WO-006] — repository: dotln-angular; base: 5102783f5cf575a6b487e75ed9bb0c064d6dbd9c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-007] — repository: dotln-angular; base: 90fa6e8d879cb499107ff79d1051c200d17c1cbc; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-013] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-014] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-019] — repository: dotln-angular; base: 1c3a4ff24e38d179d0fd1ad910bc6719c2740045; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-015] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-016] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-008] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-017] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-018] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-025] — repository: self; base: caa2bf6503b91e101b15df3d76e996e2d52c14ca; phase: closed; verdict: pass; integration: current; stale: no; observed target: caa2bf6503b91e101b15df3d76e996e2d52c14ca.
-- [WO-026] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-020] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-021] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-022] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-023] — repository: dotln-angular; base: d7d842dc4fdbde03099695933a448d9632fa4335; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-024] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-027] — repository: dotln-angular; base: 48c7f8e6916692bca833c4985e2cf95978ab2c06; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-034] — repository: dotln-angular; base: d7d842dc4fdbde03099695933a448d9632fa4335; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-035] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-036] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-037] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-039] — repository: dotln-angular; base: f99580f10803bfaa5abae7cd8b0af3b6eeaf8ed3; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-040] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-045] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-043] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-044] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-046] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
+- [WO-003] — repository: self; base: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0; phase: closed; verdict: pass; integration: current; stale: no; observed target: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0.
+- [WO-004] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-011] — repository: self; base: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0; phase: closed; verdict: pass; integration: current; stale: no; observed target: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0.
+- [WO-005] — repository: dotln-angular; base: 651d76ff68e9b3a38fe770226deb634bca28b54c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-012] — repository: self; base: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0; phase: closed; verdict: pass; integration: current; stale: no; observed target: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0.
+- [WO-006] — repository: dotln-angular; base: 5102783f5cf575a6b487e75ed9bb0c064d6dbd9c; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-007] — repository: dotln-angular; base: 90fa6e8d879cb499107ff79d1051c200d17c1cbc; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-013] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-014] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-019] — repository: dotln-angular; base: 1c3a4ff24e38d179d0fd1ad910bc6719c2740045; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-015] — repository: dotln-angular; base: bc9133e932a00d33c15bc5289d683b8078f51ee4; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-016] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-008] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-017] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-018] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-025] — repository: self; base: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0; phase: closed; verdict: pass; integration: current; stale: no; observed target: a77dcc588eedafd9da83cb764d503bbb8a3bb1e0.
+- [WO-026] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-020] — repository: dotln-angular; base: 6268de9fc3cae84bf66091c1fbcc30d344411cd2; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-021] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-022] — repository: dotln-angular; base: 4c21c586634ac8a5ab5dba9852cd7da81c6d6ee9; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-023] — repository: dotln-angular; base: d7d842dc4fdbde03099695933a448d9632fa4335; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-024] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-027] — repository: dotln-angular; base: 48c7f8e6916692bca833c4985e2cf95978ab2c06; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-034] — repository: dotln-angular; base: d7d842dc4fdbde03099695933a448d9632fa4335; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-035] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-036] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-037] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-039] — repository: dotln-angular; base: f99580f10803bfaa5abae7cd8b0af3b6eeaf8ed3; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-040] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-045] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-043] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-044] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-046] — repository: dotln-angular; base: 6eef542987ab2183817baba329a64373cb61b157; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
 
 ### WS-002
 
 Separate track; outside the proposed serial order.
 
-- [WO-028] — repository: dotln-angular; base: 55b59c9133056c1d6471274a9676a7d5649196ac; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-029] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-030] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-031] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-032] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
+- [WO-028] — repository: dotln-angular; base: 55b59c9133056c1d6471274a9676a7d5649196ac; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-029] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-030] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-031] — repository: dotln-angular; base: eb9d227483e30164105da077f50673789d1e5c9f; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-032] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: draft; verdict: unknown; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
 
 ### WS-003
 
-- [WO-047] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-048] — repository: dotln-angular; base: 0f03947b3b13466f3b5a12e8113eb0bc810e411a; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
-- [WO-049] — repository: dotln-angular; base: 220a2487acb6271741aee7bc47a426885d3bb6de; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: 764d205b37d362028e8ee0c27d3f0c6df5e2923d.
+- [WO-047] — repository: dotln-angular; base: b6e47f16bf8a1f7a31bb70282ca72ed615c029d5; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-048] — repository: dotln-angular; base: 0f03947b3b13466f3b5a12e8113eb0bc810e411a; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
+- [WO-049] — repository: dotln-angular; base: 220a2487acb6271741aee7bc47a426885d3bb6de; phase: closed; verdict: pass; integration: behind; stale: yes; observed target: b8e6fd0498476229bbd2f842d52ea960c77b04dd.
 
 ## Active
 

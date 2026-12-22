@@ -26,6 +26,9 @@ export const machinerySources = {
     // release.mjs, worktree.mjs and plan failures import.
     "scripts/lib/release-steps.mjs",
     "scripts/lib/release-preparation.mjs",
+    "scripts/lib/review-publication.mjs",
+    "scripts/lib/document-forms.mjs",
+    "scripts/lib/form-tables.mjs",
     "scripts/lib/proposal-delivery.mjs",
     "scripts/test-runner.mjs",
     "scripts/lib/machinery-sources.mjs",
@@ -47,6 +50,11 @@ export const machinerySources = {
     defaultDocRelative("docs", "OPERATOR.md"),
   ],
   "launchpad-planning": [
+    "scripts/lib/document-forms.mjs",
+    "scripts/lib/form-tables.mjs",
+    "scripts/lib/review-publication.mjs",
+    defaultDocRelative("control", "document-forms.json"),
+    defaultDocRelative("product", "15-what-each-document-says.md"),
     // A phase's record, which each completion of the suite's lifecycles
     // reads, and the fixture that writes one.
     "scripts/lib/phase-result.mjs",
@@ -89,8 +97,6 @@ export const machinerySources = {
     "scripts/lib/meta.mjs",
     "scripts/docs-check.mjs",
     "scripts/check-publication.mjs",
-    "scripts/lib/reader-profiles.mjs",
-    "scripts/reader.mjs",
     "scripts/work-orders.mjs",
     "scripts/test-runner.mjs",
     "scripts/lib/machinery-sources.mjs",
@@ -206,6 +212,25 @@ export const machinerySources = {
     "scripts/lib/off-ramps.mjs",
     "scripts/lib/release-close-handoff.mjs",
     "scripts/test-dispatch-bound.mjs",
+    // The planning fixtures exercise the publish and worker commands and
+    // the two host adapters inside their own launchpad.
+    "scripts/test-plan-order-fixture.mjs",
+    "scripts/kit/budgets.template.json",
+    "scripts/lib/host-lock.c",
+    "scripts/lib/plan-subject.mjs",
+    "scripts/lib/plan-receipts.mjs",
+    "packages/skeleton/src/plan-refutation-fake.ts",
+    "packages/skeleton/src/plan-refutation-protocol.ts",
+    "scripts/test-target-publication-fixture.mjs",
+    "scripts/refute-plan.mjs",
+    "scripts/worker.mjs",
+    "scripts/lib/launchpad-publish.mjs",
+    "scripts/lib/publish-command.mjs",
+    "packages/compiler/src/publish-helpers.mjs",
+    "scripts/lib/review-worker.mjs",
+    "scripts/lib/review-worker-fake.mjs",
+    "scripts/lib/review-record.mjs",
+    "packages/compiler/src/codex-continuation.mjs",
     "scripts/test-temporary-roots.mjs",
     "scripts/lib/temporary-prune.mjs",
     "scripts/lib/temporary-root-declarations.mjs",
@@ -247,6 +272,7 @@ export const machinerySources = {
     "packages/skeleton/src/gate-evidence.mjs",
     "packages/skeleton/src/runtime-inputs.mjs",
     "scripts/test-harness.mjs",
+    "scripts/fixtures/hook-input/altered-publish.json",
     "scripts/operator-turn-episode.mjs",
     "scripts/lib/operator-turn-judge.mjs",
     "scripts/fixtures/operator-turn/recording.json",
@@ -402,6 +428,8 @@ export const machinerySources = {
     // which screens the branch's change with the local-terms list (WO-259).
     "scripts/test-target-publication-fixture.mjs",
     "scripts/lib/launchpad-publish.mjs",
+    "scripts/lib/publish-command.mjs",
+    "packages/compiler/src/publish-helpers.mjs",
     "scripts/lib/branch-terms.mjs",
     "scripts/lib/branch-changes.mjs",
     // Plan failures, which the refutation fixtures import, reads the close's
@@ -445,7 +473,6 @@ export const machinerySources = {
     "scripts/lib/recut.mjs",
     "scripts/lib/recut-rounds.mjs",
     "scripts/refute-plan.mjs",
-    "scripts/lib/reader-profiles.mjs",
     "scripts/lib/plan-",
     // plan-failures reads the persisted correction ids through meta.mjs.
     "scripts/lib/meta.mjs",
@@ -493,6 +520,9 @@ export const machinerySources = {
     "packages/skeleton/src/usage-reading.mjs",
   ],
   "runner-fixtures": [
+    "scripts/lib/form-tables.mjs",
+    "scripts/lib/document-forms.mjs",
+    defaultDocRelative("control", "document-forms.json"),
     // The gate records the scan's case reads, the kit's own writer's
     // (WO-299).
     "scripts/test-gate-record-fixture.mjs",
@@ -615,7 +645,6 @@ export const machinerySources = {
     "scripts/test-gate-deadlines.mjs",
     "scripts/test-release-fixtures.mjs",
     "scripts/test-release.sh",
-    "scripts/test-reader-fixture.mjs",
     "scripts/test-close-admission.mjs",
     "scripts/lib/worktree-removal.mjs",
     "scripts/lib/release-steps.mjs",

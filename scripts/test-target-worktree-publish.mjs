@@ -1,3 +1,5 @@
+import { publicationBranch, publicationTitle } from "./lib/publish-command.mjs";
+import { spawnSync } from "node:child_process";
 import { absoluteBodyLinks, relativeLinkFailures } from "./lib/github-body.mjs";
 import { readDecisions, writeDecisionsIndex } from "./lib/meta.mjs";
 import { syncFollowups } from "./lib/planning-followups.mjs";
@@ -19,7 +21,8 @@ import {
 } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { markdownLinks } from "./lib/markdown-links.mjs";
-import { docPath } from "./lib/config.mjs";
+import { docPath, TOOL_ROOT } from "./lib/config.mjs";
+import { publicationFixture } from "./lib/phase-result-fixture.mjs";
 import {
   isolatedGitEnvironment,
   releaseCloseCommand,
@@ -39,9 +42,11 @@ import {
   fixture,
   withFixture,
   closeOrder,
+  prepareFinalReview,
   commitInstanceRecords,
   plannedRecordsOrder,
   reviewedRecordsOrder,
+  releaseSurfaces,
   publishRecordsTarget,
   publishRecordsOrder,
   publicationSetup,
@@ -49,6 +54,177 @@ import {
   fixtureForgeUrl,
   assertNoResolvableFixtureRemote,
 } from "./lib/target-worktree-fixture.mjs";
+
+test("publication takes the title from the first block under the stored body heading rule", () => {
+  assert.equal(
+    publicationTitle("\n# :bug: Keep `courses` ###\n\nBody.\n", "PR.md"),
+    ":bug: Keep `courses`",
+  );
+  for (const body of [
+    "",
+    "#",
+    "## Other",
+    "Title\n=====",
+    "Text\n\n# Late",
+    "> # Quoted",
+  ])
+    assert.throws(
+      () => publicationTitle(body, "PR.md"),
+      /PR\.md: open the body/u,
+    );
+});
+
+test("a branch keeps the heading's conventional type and equivalent gitmoji agree", () => {
+  const branch = (title) =>
+    publicationBranch({ orderPath: "WO-999-scene-courses.md" }, title);
+  for (const title of [
+    "fix(courses)!: Add courses",
+    "fix: Add courses",
+    ":lock: Add courses",
+    "🔒 Add courses",
+    "🚑️ Add courses",
+  ])
+    assert.equal(branch(title), "fix/scene-courses");
+  assert.equal(branch("feat: Add courses"), "feat/scene-courses");
+  assert.equal(branch("📦 Add courses"), "build/scene-courses");
+  const options = { orderPath: "WO-999-scene-courses.md" };
+  const convention = { conventions: { branch: true }, types: ["ship", "docs"] };
+  assert.equal(
+    publicationBranch(options, "✨ Add courses", convention),
+    "ship/scene-courses",
+  );
+  assert.equal(
+    publicationBranch(
+      { ...options, branch: "docs/draft" },
+      "✨ Add courses",
+      convention,
+    ),
+    "docs/draft",
+  );
+});
+
+// Execute the kit's own output, including its retry, in the shell that
+// received it. All repository operations stay on the two local remotes.
+for (const mode of ["derived", "recorded", "clean"]) {
+  test(`finished publication command follows the reviewed head and then the records (${mode})`, () =>
+    withFixture((f) => {
+      const id = "WO-999";
+      const relative = "node scripts/worktree.mjs publish " + id;
+      const draft = "records/evidence/WO-999/draft-body.md";
+      const review = "records/final-reviews/WO-999";
+      const cwd = mode === "derived" ? f.orderRoot : f.target;
+      const command =
+        cwd === f.target
+          ? `node ${f.orderRoot}/scripts/worktree.mjs publish ${id}`
+          : relative;
+      const run = (line) =>
+        spawnSync("/bin/sh", ["-c", line], {
+          cwd,
+          env: f.env,
+          encoding: "utf8",
+        });
+      const ref = (remote, branch) =>
+        runGit(
+          join(f.base, remote + ".git"),
+          ["rev-parse", "--verify", "--quiet", "refs/heads/" + branch],
+          { onFailure: () => null },
+        );
+      const branch =
+        mode === "recorded" ? "feat/older-name" : "feat/scene-courses";
+      if (mode !== "clean") f.config.repositories.target.records = "instance";
+      f.config.contributions = {
+        operatorAuthor: "Fixture <fixture@example.invalid>",
+      };
+      releaseSurfaces(f);
+      const file = f.order.replace("fixture", "scene-courses");
+      renameSync(join(f.main, f.order), join(f.main, file));
+      const forge = publicationSetup(f, { launchpadForge: true });
+      f.mapClone();
+      f.ok(f.worktree("start", id, file));
+      write(f.target, "reviewed.txt", "Reviewed change.\n");
+      const gate = () =>
+        f.ok(f.call(f.orderRoot, f.orderRoot, "target-gate", [id, "--review"]));
+      gate();
+      f.ok(f.resume(["implementation-ready", ...actorArgs]));
+      f.ok(f.resume(["verify"]));
+      f.ok(f.resume(["verification-result", "pass", ...actorArgs]));
+      if (mode !== "clean") {
+        write(f.orderRoot, draft, "# :sparkles: Add courses\n\nAdd courses.\n");
+        const flags =
+          mode === "recorded"
+            ? [
+                "--target-worktree",
+                "--draft",
+                "--branch",
+                branch,
+                "--title",
+                ":sparkles: Add courses",
+                "--body-file",
+                draft,
+              ]
+            : [];
+        f.ok(f.worktree("publish", id, ...flags));
+        assert.ok(ref("target", branch), branch);
+      }
+      git(f.target, "add", "-A");
+      git(f.target, "commit", "-qm", "feat: add courses");
+      gate();
+      f.ok(f.resume(["final-review"]));
+      const pass = f.ok(
+        f.resume(["final-review-result", "pass", ...actorArgs], {}, cwd),
+      );
+      const line = pass.split("\n").find((s) => s.includes("publish WO-999"));
+      assert.equal(line, command);
+      const title =
+        mode === "clean" ? ":sparkles: Add courses" : ":bug: Keep courses";
+      write(
+        f.orderRoot,
+        review + "/TARGET-PR.md",
+        `# ${title}\n\n${mode === "clean" ? "A course" : "A gem"} for every student.\n`,
+      );
+      write(
+        f.orderRoot,
+        review + "/PR.md",
+        "# :memo: File records\n\nRecord the reviewed courses.\n",
+      );
+      if (mode === "clean") {
+        write(
+          f.orderRoot,
+          "records/evidence/WO-999/decisions.md",
+          "# Decisions\n\nKeep the reviewed courses.\n",
+        );
+        commitInstanceRecords(f);
+        f.ok(f.resume(["target-records", ...actorArgs]));
+      }
+      const records = commitInstanceRecords(f);
+      let published = run(line);
+      if (mode !== "clean") {
+        assert.notEqual(published.status, 0);
+        const retry = published.stderr.trimEnd().split("\n").at(-1);
+        assert.equal(retry.slice(0, command.length), command, published.stderr);
+        assert.match(
+          retry.slice(command.length),
+          /^ --confirm-terms sha256:[a-f0-9]{64}$/u,
+        );
+        published = run(retry);
+      }
+      f.ok(published);
+      assert.equal(ref("target", branch), git(f.target, "rev-parse", "HEAD"));
+      assert.equal(ref("launchpad", "wo-999"), null);
+      f.ok(run(line));
+      assert.equal(ref("launchpad", "wo-999"), records);
+      write(f.orderRoot, "unfinished.txt", "A later local edit.\n");
+      assert.match(f.ok(run(line)), /Already published wo-999/u);
+      const { pulls } = JSON.parse(readFileSync(forge.state, "utf8"));
+      assert.deepEqual(
+        Object.values(pulls).map((p) => [p.head, p.title, p.draft]),
+        [
+          [branch, title, false],
+          ["wo-999", ":memo: File records", false],
+        ],
+      );
+    }));
+}
 
 test("publication setup applies listed-term refusals under a configured control root", () =>
   withFixture(
@@ -2517,7 +2693,14 @@ test("WO-221 the draft form at verified pushes the working tree under a draft pu
       "refs/heads/feat/reviewed-behavior",
       f.baseCommit,
     );
-    const movedDraft = f.worktree(...publishArgs("feat/reviewed-behavior"));
+    const trace = join(f.base, "moved-draft.jsonl");
+    const movedDraft = f.call(
+      f.main,
+      f.main,
+      "worktree",
+      publishArgs("feat/reviewed-behavior"),
+      { GIT_TRACE2_EVENT: trace },
+    );
     assert.notEqual(movedDraft.status, 0);
     assert.match(
       movedDraft.stderr,
@@ -2529,6 +2712,29 @@ test("WO-221 the draft form at verified pushes the working tree under a draft pu
       ),
       movedDraft.stderr,
     );
+    // A detached repack can race removal of the disposable lane and mask
+    // the refusal. Check the child launch even when cleanup wins the race.
+    const gitEvents = readFileSync(trace, "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line));
+    const fetches = gitEvents.filter(
+      (event) =>
+        event.event === "start" &&
+        event.argv.includes("fetch") &&
+        event.argv.some((arg) => arg.includes("/dotln-target-push-")),
+    );
+    assert.ok(fetches.length, "traced a publish lane fetch");
+    for (const fetch of fetches)
+      assert.ok(
+        !gitEvents.some(
+          (event) =>
+            event.sid === fetch.sid &&
+            event.event === "child_start" &&
+            event.argv.some((arg) => arg === "maintenance" || arg === "gc"),
+        ),
+        "a disposable publish fetch started automatic maintenance",
+      );
     git(remote, "update-ref", "refs/heads/feat/reviewed-behavior", draftHead);
     const published = f.ok(
       f.worktree(...publishArgs("feat/reviewed-behavior")),
@@ -2786,11 +2992,20 @@ test("WO-227 criteria 2 to 4: a target publication checks private terms on kit p
       /vocabulary\.local: context \(line \d+, Change table\)/u,
     );
     assert.match(pending.stderr, /path fixtures\/launchpad-board\.json/u);
+    // Only the retry names the order. Its arguments must be exactly the
+    // caller's flags and the digest from the redacted diagnostic.
+    const diagnostic = pending.stderr.trimEnd().split("\n");
+    const retry = diagnostic.pop();
+    const message = diagnostic.join("\n");
     assert.doesNotMatch(
-      pending.stderr,
+      message,
       /fixture md|WO-999|work-orders|decisions\.md/u,
     );
-    const reviewedDigest = /sha256:[0-9a-f]{64}/u.exec(pending.stderr)[0];
+    const reviewedDigest = /sha256:[0-9a-f]{64}/u.exec(message)[0];
+    assert.equal(
+      retry,
+      `node scripts/worktree.mjs publish WO-999 --target-worktree --branch feat/board --title 'feat: add the board' --body-file reviewed-body.md --confirm-terms ${reviewedDigest}`,
+    );
     assert.notEqual(reviewedDigest, digest);
     const published = f.ok(publish("--confirm-terms", reviewedDigest));
     assert.match(published, /Review items confirmed: 3 matches under/u);
@@ -3513,5 +3728,134 @@ test("same-tree draft retry refreshes the body when the remote base advances wit
     assert.equal(
       calls.filter((args) => args[0] === "pr" && args[1] === "edit").length,
       1,
+    );
+  }));
+
+import { publishChangedWord } from "./lib/target-worktree-fixture.mjs";
+test("WO-354 criterion 4: target publication refuses a changed word", () =>
+  publishChangedWord(false));
+
+test("target review screens publications when owners decline naming conventions", () =>
+  withFixture((f) => {
+    const root = f.orderRoot;
+    write(
+      f.main,
+      `${f.config.roots.control}/document-forms.json`,
+      readFileSync(
+        docPath(TOOL_ROOT, "control", "document-forms.json"),
+        "utf8",
+      ),
+    );
+    f.config.repositories.target.release = { policy: "declared" };
+    f.config.repositories.target.records = "instance";
+    write(
+      f.main,
+      f.order,
+      `${readFileSync(join(f.main, f.order), "utf8")}**Target release classification:** minor\n**Target release notes:** reviewed\n`,
+    );
+    publicationSetup(f);
+    f.mapClone();
+    f.start();
+    const vocabulary = `${f.config.roots.control}/outward-vocabulary.json`;
+    write(
+      f.main,
+      vocabulary,
+      JSON.stringify({
+        ...JSON.parse(readFileSync(join(f.main, vocabulary), "utf8")),
+        repositories: { target: false },
+      }),
+    );
+    const base = spawnSync(
+      process.execPath,
+      ["scripts/outward-lint.mjs", "branch", "--target", "target"],
+      {
+        cwd: f.main,
+        env: f.env,
+        encoding: "utf8",
+        input: "main",
+      },
+    );
+    assert.equal(base.status, 1, base.stderr);
+    assert.equal(JSON.parse(base.stdout).findings[0].rule, "branch.base");
+    write(f.target, "reviewed.txt", "Reviewed change.\n");
+    git(f.target, "add", "-A");
+    git(f.target, "commit", "-qm", "[UI-42] Add courses");
+    prepareFinalReview(f);
+    const judge = (changes) =>
+      f.resume(["final-review-result", "pass", ...actorArgs], {}, root, root, {
+        fields: {
+          unread: Array.from({ length: 6 }, (_, index) => ({
+            what: `Case ${index}`,
+            risk: "Not exercised.",
+          })),
+          publication: { ...publicationFixture(), ...changes },
+        },
+      });
+    for (const [changes, rule] of [
+      [
+        { title: ":bug: Correct WO-999" },
+        /pr-title refused: identifier\.launchpad/u,
+      ],
+      [
+        { check: [{ what: "Course", how: "Private Fixture Term" }] },
+        /pr-body refused: vocabulary\.local/u,
+      ],
+      [
+        { polish: ["FINAL-001 changed the text."] },
+        /release-body refused: identifier\.launchpad/u,
+      ],
+    ]) {
+      const result = judge(changes);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, rule);
+      assert.doesNotMatch(result.stderr, /Private Fixture Term/u);
+      assert.equal(
+        readControl(root).orders.get("WO-999").state.phase,
+        "final-review",
+      );
+    }
+    const valid = { title: "[UI-42] Add courses.", now: "The mask fits." };
+    const terms = `${f.config.roots.control}/local/terms.txt`;
+    const list = join(f.main, terms);
+    renameSync(list, `${list}.saved`);
+    const missing = judge(valid);
+    assert.notEqual(missing.status, 0);
+    assert.ok(
+      missing.stderr.includes(`register the local-terms list at ${terms}`),
+    );
+    assert.doesNotMatch(missing.stderr, /correct the final review/u);
+    assert.equal(
+      readControl(root).orders.get("WO-999").state.phase,
+      "final-review",
+    );
+    renameSync(`${list}.saved`, list);
+    f.ok(judge(valid));
+    const request = readFileSync(
+      docPath(root, "finalReviews", "WO-999/PR.md"),
+      "utf8",
+    );
+    assert.match(
+      request,
+      /All unchecked items in the final review\]\(FINAL-001\.json\)/u,
+    );
+    commitInstanceRecords(f);
+    write(
+      f.main,
+      vocabulary,
+      JSON.stringify({
+        reviewTerms: ["mask"],
+        repositories: { target: { branch: true, types: ["ship", "docs"] } },
+      }),
+    );
+    const publish = (...args) => f.worktree("publish", "WO-999", ...args);
+    const pending = publish();
+    const digest = /--confirm-terms (sha256:[a-f0-9]{64})/u.exec(
+      pending.stderr,
+    )?.[1];
+    assert.ok(digest, pending.stderr);
+    f.ok(publish("--confirm-terms", digest));
+    assert.match(
+      git(join(f.base, "target.git"), "branch", "--list", "ship/*"),
+      /ship\//u,
     );
   }));

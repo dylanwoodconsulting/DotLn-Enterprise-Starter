@@ -39,7 +39,11 @@ import {
 } from "../../packages/skeleton/src/runtime-inputs.mjs";
 import { workingTree } from "./checkpoint.mjs";
 import { containedRegularFile, workOrderAuthorityPath } from "./paths.mjs";
-import { createScratchRoot, removeTemporaryPath } from "./temporary-roots.mjs";
+import {
+  createScratchRoot,
+  createTemporaryRoot,
+  removeTemporaryPath,
+} from "./temporary-roots.mjs";
 import { dispatchSession } from "./dispatch-bound.mjs";
 import {
   eventsForOrder,
@@ -1280,8 +1284,8 @@ export const capAnswer = (root, stop, result) => {
 /** Under Codex no hook sees the command, so the helper charges its own launch
  * to the session's counter before any process starts, with the hook's refusal
  * past the cap. A hooked session has already counted the command. */
-async function admitCodexLaunch(root, host) {
-  const session = process.env.CODEX_THREAD_ID;
+export async function admitCodexLaunch(root, host, input) {
+  const session = input.session_id;
   if (!session) return null;
   const { admitSubagentTool, admitDrivenTool, initializeSubagentCounter } =
     await skeleton("subagent-budget");
@@ -1292,10 +1296,6 @@ async function admitCodexLaunch(root, host) {
     session,
   );
   if (missing) return { advisory: `DotLn advisory: subagent ${missing}.` };
-  const input = {
-    session_id: session,
-    tool_use_id: `worker-review:${randomUUID()}`,
-  };
   const kit = { uses: 1, host };
   const answer = (stop, result) => capAnswer(root, stop, result);
   const admission = answer(
@@ -2364,7 +2364,13 @@ export async function runChangeReview(
     ? join(tmpdir(), "dotln-review-preview")
     : (old?.value.scratch ??
       realpathSync(
-        createScratchRoot(join(tmpdir(), "dotln-review-allocation-")),
+        options.prepare
+          ? // The session's workers read it after this command has ended.
+            createTemporaryRoot(join(tmpdir(), "dotln-review-allocation-"), {
+              class: "session-scratch",
+              owner: (await skeleton("harness-host")).sessionHostIdentity(root),
+            })
+          : createScratchRoot(join(tmpdir(), "dotln-review-allocation-")),
       ));
   const common = {
     workOrder: resolved.workOrder,
@@ -2606,7 +2612,11 @@ export async function runChangeReview(
         });
         return incomplete(root, "pinned input unavailable", write);
       }
-      const admission = await admitCodexLaunch(root, options.host);
+      // The CLI has no host invocation id. Each actual launch is distinct.
+      const admission = await admitCodexLaunch(root, options.host, {
+        session_id: process.env.CODEX_THREAD_ID,
+        tool_use_id: `worker-review:${randomUUID()}`,
+      });
       if (admission?.refusal) {
         write(admission.refusal + "\n");
         return { refused: admission.refusal };

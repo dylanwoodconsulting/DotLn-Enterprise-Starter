@@ -198,6 +198,10 @@ printf '%s\n' '# missing effort' '' '**Model:** fixture-model.' '**Objective:** 
 assert_refusal 'missing **Effort:** line' activate WO-097 docs/work-orders/WO-097-missing-effort.md
 printf '%s\n' '# malformed effort' '' '**Model:** fixture-model.' '**Effort:** executor high+; verifier any.' '**Objective:** fixture.' >"$fixture_repo/docs/work-orders/WO-098-malformed-effort.md"
 assert_refusal 'malformed **Effort:** line' activate WO-098 docs/work-orders/WO-098-malformed-effort.md
+for effort in 'executor high, verifier any; reviewer high' 'executor high, verifier any' 'executor high, verifier unknown, reviewer high'; do
+  printf '%s\n' '# malformed effort' '' '**Model:** fixture-model.' "**Effort:** $effort." '**Objective:** fixture.' >"$fixture_repo/docs/work-orders/WO-098-malformed-effort.md"
+  assert_refusal 'malformed **Effort:** line' activate WO-098 docs/work-orders/WO-098-malformed-effort.md
+done
 printf '%s\n' '# buried model' '' '**Objective:** fixture.' '**Model:** fixture-model.' '**Effort:** executor high+; verifier any; reviewer any.' >"$fixture_repo/docs/work-orders/WO-094-buried-model.md"
 assert_refusal 'leading metadata header' activate WO-094 docs/work-orders/WO-094-buried-model.md
 printf '%s\n' '# h2 buried model' '' '## Body' '' '**Model:** fixture-model.' '**Effort:** executor high+; verifier any; reviewer any.' >"$fixture_repo/docs/work-orders/WO-090-h2-buried-model.md"
@@ -265,7 +269,7 @@ printf '%s\n' \
   '# WO-904 — Quoted examples (version assigned at activation)' \
   '' \
   '**Model:** fixture-model.' \
-  '**Effort:** executor high; verifier high; reviewer any.' \
+  '**Effort:** executor xhigh, verifier xhigh, reviewer high.' \
   '**Objective:** fixture draft.' \
   '' \
   '> **Model:** quoted-example.' \
@@ -280,6 +284,7 @@ fi
 test -s "$quoted_repo/docs/control/orders/WO-904.jsonl"
 quoted_status="$(node "$quoted_repo/scripts/resume.mjs" status --json)"
 grep -Eq '"workOrder": ?"WO-904"' <<<"$quoted_status"
+node "$quoted_repo/scripts/resume.mjs" next | grep -F '**Effort:** executor xhigh, verifier xhigh, reviewer high.'
 grep -Eq '"effortDrift": ?\[\]' <<<"$quoted_status"
 activate_warning="$(node "$fixture_repo/scripts/resume.mjs" activate WO-099 docs/work-orders/WO-099-fixture.md 2>&1 >/dev/null)"
 assert_status_read_only
@@ -558,7 +563,7 @@ assert_refusal 'actor differs from the completion flags; expected: {"harness":"c
 final_pass_output="$(node "$fixture_repo/scripts/resume.mjs" final-review-result pass "${human_flags[@]}" 2>/dev/null)"
 assert_status_read_only
 assert_status_json '{"workOrder":"WO-099","workOrderPath":"docs/work-orders/WO-099-fixture.md","phase":"closed","judgments":{"failed":2,"ceiling":3,"level":"refuse","held":false},"route":{"action":null,"role":null,"phrase":null,"stop":{"reason":"awaiting-merge","next":"The operator merges the reviewed pull request(s), then types the same drive phrase again."},"eventCount":20},"latestVerification":"VER-004","verificationPath":"docs/verifications/WO-099/VER-004.md","latestVerdict":"pass","finalReview":"FINAL-003","finalReviewPath":"docs/final-reviews/WO-099/FINAL-003.md","latestAttestation":{"harness":"human","harnessVersion":"not-applicable","model":"human","effort":"unknown","source":"operator-attested"},"effortDrift":[{"effort":"xhigh"},{"effort":"custom-selector"},{"effort":"high"},{"effort":"custom-selector-2"},{"effort":"unknown"}],"latestCheckpoint":{"unavailable":true},"legalNextActions":["release-close","next","activate"],"legalOffRamps":["correct","override-record","retract"],"boundAcceptances":[],"waivedCriteria":[],"unmetCriteria":[],"withdrawal":null,"corrections":[],"overrideRecords":[],"defectiveCriteria":[],"retractedOffRamps":[],"reopenedHandoffs":[]}'
-grep -Fq 'node scripts/worktree.mjs publish WO-099 --title "<title>" --body-file <contained-reviewed-body-path>' <<<"$final_pass_output"
+grep -Fxq 'node scripts/worktree.mjs publish WO-099' <<<"$final_pass_output"
 grep -Fq 'Latest attestation: harness human; version not-applicable; model human; effort unknown; source operator-attested' "$fixture_repo/docs/control/current.md"
 if grep -Fq 'raw: unknown' "$fixture_repo/docs/control/current.md"; then printf 'error: canonical unknown was duplicated as a raw label\n' >&2; exit 1; fi
 node - "$active_log" <<'NODE'

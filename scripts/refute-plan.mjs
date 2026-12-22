@@ -1,8 +1,14 @@
 #!/usr/bin/env node
 import {
+  PLANNING_BRANCH,
   planningDocumentPath,
   planningSkeleton,
 } from "./lib/planning-document.mjs";
+import {
+  startPlanning,
+  cancelPlanning,
+  publishPlanning,
+} from "./lib/dispatch-bound.mjs";
 import { json as prettyJson, pairedFlags } from "./lib/helpers.mjs";
 import { formatDuration } from "./lib/duration.mjs";
 import { docPath, docRelative, findLaunchpad } from "./lib/config.mjs";
@@ -84,7 +90,7 @@ const amendmentUsage =
   "amend-order <WO-NNN> <WO-NNN-DNNN> <operator-authorization reason> | amend-order <WO-NNN> --recut <refuter-report> | amend-order <WO-NNN> --withdraw <row-ordinal> <reason>";
 
 const toolRoot = findLaunchpad();
-const usage = `plan subject | check [--timing] | documents [--cursor <revision>:<row>] | publish --title <title> --body-file <path> | target-publish <repository-id> --base <commit> --from <directory> --branch docs/<slug> --title <title> --body-file <path> | conditions [--slow] | failures […] | refute [--direct] [--scope pass|full] [--model <worker or model>] [--effort <level>] [--provider <provider>] | refute --transport claude-cli-print|codex-cli-exec|fake [--slug <label>] [--model <worker or model>] [--effort <level>] [--dispositions <file>] [--evidence-only] | dispose <receipt-id> <hold-id|known-issue-id> <reason> | ${amendmentUsage} | override <receipt-id> <hold-id> <reason> --capture <ignored-intake-file> --capture-hash sha256:<digest> [actor-flags]`;
+const usage = `plan subject | check [--timing] | documents [--cursor <revision>:<row>] | publish [--title <title> --body-file <path>] | target-publish <repository-id> --base <commit> --from <directory> --branch docs/<slug> --title <title> --body-file <path> | conditions [--slow] | failures […] | refute [--direct] [--scope pass|full] [--model <worker or model>] [--effort <level>] [--provider <provider>] | refute --transport claude-cli-print|codex-cli-exec|fake [--slug <label>] [--model <worker or model>] [--effort <level>] [--dispositions <file>] [--evidence-only] | dispose <receipt-id> <hold-id|known-issue-id> <reason> | ${amendmentUsage} | override <receipt-id> <hold-id> <reason> --capture <ignored-intake-file> --capture-hash sha256:<digest> [actor-flags]`;
 const followupsUsage = [
   "usage: plan followups [--all] [--cursor <cursor>] | --sync | --show <FUP-id> | --apply <request.json or batch.json> | --touching [<path or WO-NNN>…] [--cursor <cursor>] | --touching --work-order <WO-NNN> [--cursor <cursor>] | --export <file> [--all]",
   "Each --apply request has exactly seven fields — expectedRevision (the register revision), id, sourceRevision (the row's source revision), status (open, deferred, allocated, declined, duplicate or settled), reason, reopenWhen and targets.",
@@ -386,27 +392,33 @@ export async function main(args = process.argv.slice(2), root = toolRoot) {
     });
   }
   if (command === "publish") {
-    const values = pairedFlags(rest, ["--title", "--body-file"]);
+    const values = rest.length
+      ? pairedFlags(rest, ["--title", "--body-file"])
+      : {};
     if (!values)
-      throw new Error("usage: plan publish --title <title> --body-file <path>");
+      throw new Error(
+        "usage: plan publish [--title <title> --body-file <path>]",
+      );
     const { publishLaunchpadBranch } =
       await import("./lib/launchpad-publish.mjs");
-    return publishLaunchpadBranch(root, {
-      kind: "planning",
-      title: values["--title"],
-      bodyFile: values["--body-file"],
-      ready(branch, fail) {
-        const document = planningDocumentPath(root, branch);
-        if (
-          runGit(root, ["cat-file", "-e", `HEAD:${document}`], {
-            onFailure: () => null,
-          }) === null
-        )
-          throw fail(
-            `the planning document ${document} is not committed on ${branch}`,
-          );
-      },
-    }).url;
+    return publishPlanning(root, () =>
+      publishLaunchpadBranch(root, {
+        kind: "planning",
+        title: values["--title"],
+        bodyFile: values["--body-file"],
+        ready(branch, fail) {
+          const document = planningDocumentPath(root, branch);
+          if (
+            runGit(root, ["cat-file", "-e", `HEAD:${document}`], {
+              onFailure: () => null,
+            }) === null
+          )
+            throw fail(
+              `the planning document ${document} is not committed on ${branch}`,
+            );
+        },
+      }),
+    );
   }
   if (command === "target-publish") {
     const [repositoryId, ...flags] = rest;
@@ -432,10 +444,45 @@ export async function main(args = process.argv.slice(2), root = toolRoot) {
       bodyFile: resolve(values["--body-file"]),
     });
   }
+  if (
+    command === "cancel" ||
+    (command === "start" && rest.includes("--resume"))
+  ) {
+    const branch = runGit(root, ["branch", "--show-current"]);
+    const slug = PLANNING_BRANCH.exec(branch)?.[2];
+    if (
+      !slug ||
+      rest[0] !== slug ||
+      (command === "cancel"
+        ? rest.length !== 1
+        : rest.length !== 2 || rest[1] !== "--resume")
+    )
+      throw new Error(
+        "use plan start <slug> --resume or plan cancel <slug> on its original planning branch",
+      );
+    if (command === "cancel") {
+      await cancelPlanning(root);
+      return { branch, phase: "cancelled" };
+    }
+    await startPlanning(root, branch, { resume: true });
+    return {
+      branch,
+      document: planningDocumentPath(root, branch),
+      phase: "planning",
+      resumed: true,
+    };
+  }
   if (command === "start") {
     reportHarnessRuntime(root);
-    if (rest.length !== 1 || !/^[a-z][a-z0-9-]{0,60}$/.test(rest[0]))
-      throw new Error("usage: plan start <slug>");
+    const cutoff = rest.length === 3 && rest[1] === "--cutoff" ? rest[2] : null;
+    if (
+      (rest.length !== 1 && !cutoff) ||
+      !/^[a-z][a-z0-9-]{0,60}$/.test(rest[0]) ||
+      (cutoff && (!cutoff.endsWith("Z") || !(Date.parse(cutoff) > Date.now())))
+    )
+      throw new Error(
+        "usage: plan start <slug> [--cutoff <future UTC time> | --resume]",
+      );
     if (
       runGit(root, ["symbolic-ref", "--short", "HEAD"]) !== "main" ||
       runGit(root, ["status", "--porcelain"])
@@ -464,10 +511,6 @@ export async function main(args = process.argv.slice(2), root = toolRoot) {
       });
       for (const line of repeatedBlockers) console.log(line);
       return failures;
-    });
-    const readerScores = await timed("reader scores", async () => {
-      const { readerScoresAtStart } = await import("./lib/reader-profiles.mjs");
-      return readerScoresAtStart(root);
     });
     const conditions = await timed("conditions", () => conditionsAtStart(root));
     // The documents report and the red tags the new pass document carries.
@@ -503,40 +546,41 @@ export async function main(args = process.argv.slice(2), root = toolRoot) {
     });
     const branch = `planning/${new Date().toISOString().slice(0, 10)}-${rest[0]}`;
     const document = planningDocumentPath(root, branch);
-    await timed("branch", () => {
-      if (existsSync(join(root, document)))
-        throw new Error(`Planning document already exists: ${document}`);
-      const destination = join(root, document);
-      const skeleton = planningSkeleton(rest[0], branch.slice(9, 19), {
-        redTags: redTagsFor(root, document, {
-          rows: documentRows(root, documentInputs),
-          report: documentInputs.report,
-        }),
-      });
-      mkdirSync(dirname(destination), { recursive: true });
-      // Prepare the document before changing branches. Failed creation leaves
-      // main selected; a failed switch removes only this invocation's new file.
-      const descriptor = openSync(destination, "wx");
-      try {
+    await timed("branch", () =>
+      startPlanning(root, branch, { cutoff }, () => {
+        if (existsSync(join(root, document)))
+          throw new Error(`Planning document already exists: ${document}`);
+        const destination = join(root, document);
+        const skeleton = planningSkeleton(rest[0], branch.slice(9, 19), {
+          redTags: redTagsFor(root, document, {
+            rows: documentRows(root, documentInputs),
+            report: documentInputs.report,
+          }),
+        });
+        mkdirSync(dirname(destination), { recursive: true });
+        // Prepare the document before changing branches. Failed creation leaves
+        // main selected; a failed switch removes only this invocation's new file.
+        const descriptor = openSync(destination, "wx");
         try {
-          writeFileSync(descriptor, skeleton);
-        } finally {
-          closeSync(descriptor);
+          try {
+            writeFileSync(descriptor, skeleton);
+          } finally {
+            closeSync(descriptor);
+          }
+          runGit(root, ["switch", "-c", branch]);
+        } catch (error) {
+          if (runGit(root, ["symbolic-ref", "--short", "HEAD"]) === "main")
+            rmSync(destination);
+          throw error;
         }
-        runGit(root, ["switch", "-c", branch]);
-      } catch (error) {
-        if (runGit(root, ["symbolic-ref", "--short", "HEAD"]) === "main")
-          rmSync(destination);
-        throw error;
-      }
-    });
+      }),
+    );
     return {
       document,
       branch,
       phase: "planning",
       authority: "document-only planning dispatch",
       failures,
-      readerScores,
       conditions,
       documents,
       features,

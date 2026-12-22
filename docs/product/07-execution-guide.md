@@ -60,9 +60,15 @@ implementation aims to improve operator flow by moving recurring supervision,
 coordination, recovery and verification into dependable machinery, while
 preserving correctness, authority, evidence, privacy and recoverability.
 
-The current [critical-path plan](../planning/critical-path-2026-09-08.md) targets
-the always-on runtime, its first real external source change and an independently
-verified source-to-deliverable loop.
+The current outcome is the one this root's owner has recorded. In core it is
+the _Focus_ of `docs/planning/sequence.md`: one instance on the operator's
+managed work machine, shared by a small team, and what it must do there. The
+table _Where the focus stands_ below it says what an instance has today and
+what is missing. An order is on the path
+when it moves that outcome or removes a stop that an instance, the operator
+or every order meets. The
+[critical-path plan of 2026-09-08](../planning/critical-path-2026-09-08.md)
+is the record of the path before it.
 
 <!-- dotln-goal-rules:start -->
 
@@ -668,23 +674,19 @@ external-effect authority. A passing final reviewer may commit the reviewed
 state, push only its work-order branch, and open the mergeable PR; it may never
 merge it. For a registered-target order the reviewer commits the reviewed
 target change on its `wo-NNN` branch before recording the passing result,
-commits the instance records on the order branch, then records the order's
-records in the target's documentation root as one records-only commit after
-it, and may push that commit to one conventional
-branch on the target's origin and open its pull request with `worktree publish
-WO-NNN --target-worktree` under an admitted operator grant, spelled
-`node scripts/worktree.mjs publish WO-NNN --target-worktree …` from the
-launchpad root (since v0.87.0 the hook admits only that spelling and
-withholds the `npm run worktree -- publish` form with an advisory naming
-it, WO-218 D062); it never merges either. An instance order may name an actor and the phrase for the opt-in
-`--draft` form at `verified`, which pushes the target worktree's working tree
-to that branch under a draft pull request the closed-phase publish reuses;
-core declares no draft step and no actor (WO-221). Its Change table describes
+commits the instance records on the order branch and, where the registration
+keeps records in the target, files one records-only commit there. Under the
+operator grant the reviewer may publish that head to a conventional branch
+on the target's origin and open its pull request. The operator merges both.
+
+An instance can authorize a draft at `verified` and name its actor. The
+same command then uses `draft-body.md` under the order's evidence and
+publishes the working tree. Core assigns no draft step. The Change table describes
 the subject against its merge base with the target's base branch fetched at
 publish, retaining the activation base when it is not an ancestor of that
 merge base and naming it beside the described base when the two differ.
-Release close of a target
-order fetches the target's base branch and
+
+Release close of a target order fetches the target's base branch and
 fast-forwards the clone's base branch before it judges containment. Release
 close may create and push only the validated annotated tag, create the
 matching GitHub Release as a projection of that tag's reviewed human layer, and
@@ -695,19 +697,50 @@ branch or repository, publish packages/binaries, or change repository settings. 
 authority and explicitly supplies the release-close phrase before tag and
 Release publication.
 
-After recording a passing final review and committing the reviewed state, the
-reviewer uses the durable publication mechanism below with a committed,
-contained PR body file. The kit writes this command one way wherever it is
-run in the launchpad checkout, in the reviewer's root, in the line a passing
-final review prints and in the route's `awaiting-publish` stop: the node
-spelling, which the emitted allow rule admits. A target order's reviewer works
-in the target worktree and is printed the launchpad's script under its
-absolute path instead
-([decision](../../UPSTREAM.md#upstream-pointers)):
+A final review ends with the version its opening event recorded. A review
+opened before version 2 keeps its hand-written files. In version 2, write
+each unread item as `{what, risk}`. For a pass, fill in `publication`
+following [the forms](15-what-each-document-says.md#pull-request). Each
+`open` item names its decision id, what remains and what reopens it.
+
+Run `npm run release -- render WO-NNN` before the last document gate.
+Read `PR.md` and `RELEASE-NOTES.md` beside the review, plus `TARGET-PR.md`
+for a target. The title is the first heading. Before a pass, completion
+screens the title, every line the order adds to the launchpad branch and
+the new log entry that saves the forms. For a target it also applies the main
+checkout's outward rules to the title, request and any reviewed notes
+selected for a declared release.
+
+Correct a refused line at its source. For rendered text, edit the record.
+If the new log entry contains a refused form description, correct it in
+`document-forms.json`. A form edit changes the inputs to the launchpad
+gate. Render again, run the checks the briefing names and retry the same review.
+Confirm review terms at publish time against the composed body.
+[Branch and log screening](../../UPSTREAM.md#upstream-pointers)
+
+Completion compares the files, excluding the meter, and consumes the
+document row without rewriting them. The pass saves both forms in
+`FinalReviewCompleted.publicationForms`. Later checks use those forms and
+the accepted record, even if a planning pass changes a form or feedback
+adds a follow-up. A failed review saves no forms. Readers of draft notes
+use the forms at the commit that holds the notes. After a pass, commit
+the reviewed state and run the printed line.
+[Draft notes](../../UPSTREAM.md#upstream-pointers)
+[Acceptance decision](../../UPSTREAM.md#upstream-pointers)
+[Publication decision](../../UPSTREAM.md#upstream-pointers)
 
 ```bash
-node scripts/worktree.mjs publish WO-NNN --title '<reviewed title>' --body-file <contained-reviewed-body-path>
+node scripts/worktree.mjs publish WO-NNN
 ```
+
+The reviewer and the drive use this spelling in the launchpad. Inside the
+target checkout the command uses the launchpad script's absolute path,
+with no environment prefix. The host decides there. Run the same line
+again for the records after publishing the target. The log must show the
+reviewed head (including a filed records commit where due) before the
+records become next. An open request for the published order head ends
+the sequence. The explicit flags on earlier orders still work.
+[Publication decisions](../../UPSTREAM.md#upstream-pointers)
 
 The helper first runs the release-surface preflight and validates the committed
 five-section `RELEASE-NOTES.md` beside the final-review report. The current
@@ -1378,6 +1411,13 @@ The agent still acts within the actual operator request and the host's tool
 permissions. These controls must be present in Claude's generated entry code
 and Codex's shared instructions, with a dependency-free local adapter.
 
+While either control is on, Claude's observers and Stop hook judge nothing
+and still journal each call's start, its end and the turn's end, and the
+session hook a session's start. A message typed during the turn therefore
+reaches the session at its next call, joined to the control's own answer. A
+runtime that cannot load or fails its pins leaves that answer as it is
+([decision](../../UPSTREAM.md#upstream-pointers)).
+
 The override is the operator's last resort for pushing something through
 whatever state the repository is in, and no refusal names it as its route.
 Every stop is a row of the table of stops
@@ -1545,6 +1585,12 @@ fold validates each event's shape; the route judges its legality.
   No surface computes standing from a fresh anchor, zero consumption or an exceeded
   verdict from that error (WO-234 D013, D018). The meter records stops, acceptances and
   the next same-order event with its delay for planning.
+- `npm run resume -- accept-overrun subagentCap --planning --ceiling <value|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>`
+  records the owner's grant in the original planning dispatch journal.
+  It requires an open pass and an attributed owner message in the attached
+  planner session. It selects no work order. See the
+  [planning pass instructions](#operator-opened-planning-pass).
+
 - `npm run resume -- waive <criterion> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>`
   appends `CriterionWaived` in `verifying`, `needs-fix`, `held`, `repairing`,
   `verified` or `final-review`. The capture is an ignored, untracked file under
@@ -2005,15 +2051,70 @@ for one episode, not the whole workstream. Each pass that consumed a review is l
 
 Preconditions and inputs:
 
-1. Run on the clean main checkout. Between work orders is the normal case; an
-   active order is context, never a scope fence, exactly as in ideation mode.
-   Run `npm run plan -- start <slug>` before the first planning write. It
-   requires clean main and creates `planning/YYYY-MM-DD-<slug>` through the
-   classified command path; unknown tool effects are advisory and host permissions decide. It also
-   returns the first bounded page of the public follow-up register. A stale
-   register refuses entry before creating the branch; refresh it with
-   `npm run meta` and include that document update in the preceding checkpoint.
-2. Read `npm run plan -- failures`; route each failed report's cause in the pass.
+1. Start on clean `main`. Most passes run between orders. An active order
+   supplies context and leaves the scope of planning open, as in ideation.
+   Before the first planning write, run `npm run plan -- start <slug>`.
+   It creates `planning/YYYY-MM-DD-<slug>` through the classified command
+   path and returns the first page of the public follow-up register. Host
+   permissions decide unknown tool effects, which are advisory. A stale
+   register stops startup before branch creation. Refresh it with
+   `npm run meta` and include that update in the preceding checkpoint.
+
+   Use a fresh planner session to open a pass that may need a higher
+   worker cap or re-entry. A session that retains an earlier role, even
+   from `resume: status`, can still open the branch. It keeps its previous
+   observations and uses the configured cap. The same applies if the
+   planner is still bound to a different open pass. Neither case creates
+   a new dispatch to resume. [Session and recovery rules](../../UPSTREAM.md#upstream-pointers).
+
+   The opening command accepts `--cutoff` followed by a future UTC timestamp
+   ending in `Z`. If startup stopped before creating the branch and
+   `main` is clean, retry the opening command. If the branch exists,
+   continue the bound pass in a planner session in the original checkout
+   on that branch. Run `npm run plan -- start <slug> --resume` to attach
+   to the one open dispatch and skip startup work. Check the original
+   count and remaining uses with `node scripts/harness.mjs usage <session>`.
+
+   The owner can [grant a higher worker cap](../KIT.md#a-planning-pass-that-needs-more-workers)
+   for this dispatch. Use the planning form of `accept-overrun` in the
+   attached session with the owner's exact message in ignored intake.
+   The host's message record establishes the owner, and the actor flags
+   identify the recorder.
+
+   In Claude Code, a prompt can precede its delivery. For each matching
+   prompt the grant command checks the host's evidence separately. A
+   pending repeat cannot hide an earlier confirmed grant. For a prompt
+   the hook could not attribute, the command checks that submission in
+   the same transcript. It compares all typed text, including text beside
+   attachments. The hook observation stays as recorded.
+
+   A direct prompt needs its own user delivery. An enqueue without a
+   command mode must await a matching user delivery or a queued command
+   in prompt mode. Earlier queued deliveries in that batch can precede
+   the grant. A worker copy, a system notice or text from before the
+   submission supplies no authority. If confirmation fails, retry after
+   delivery or have the owner type the grant again in the attached session.
+   [Delivery evidence](../../UPSTREAM.md#upstream-pointers)
+   and [matching rules](../../UPSTREAM.md#upstream-pointers).
+
+   Re-entry carries the ceiling and the count.
+   Successful `plan publish`, the cutoff or `npm run plan -- cancel <slug>`
+   ends the grant. A later pass reads its own policy.
+   [Planning dispatch decision](../../UPSTREAM.md#upstream-pointers).
+2. Start from the product. Read what this root's owner is after and how far
+   it stands. In core that is the _Focus_ of `docs/planning/sequence.md`,
+   with the table of where it stands, and `docs/planning/operator-intent.md`.
+   In an instance it is the layout of the initiative the pass serves
+   ([Plan an initiative in waves](../KIT.md#plan-an-initiative-in-waves)) or,
+   where there is none, the owner's dispatch. Say in the pass's answer what
+   of it the pass moves.
+
+   The readings that follow are the kit's own. They show what stops an
+   instance, the operator or every order, and a pass that plans from them
+   alone plans the kit's work on itself
+   ([the pass of 2026-12-21](../../UPSTREAM.md#upstream-pointers)).
+
+   Read `npm run plan -- failures`; route each failed report's cause in the pass.
    Its `pairedRounds` table counts, for every order whose header declares a
    paired first round and whose decisions record that round's findings, what
    only the combined worker found, what only the three kinds found and what
@@ -2053,12 +2154,34 @@ Preconditions and inputs:
    command expose the remaining pages; a page is at most 8 KB and eight rows.
    Unresolved items remain queued across passes even when this pass does not
    choose them. The feed is navigation, not authority to activate an order.
-3. Equip Beware of Naive Interventionism and Do Nothing: every candidate the
-   pass declines is recorded as a NoOp with its evidence and reversal
-   condition, in the `NoOpIntent` shape, so a later pass sees what was weighed.
-   A standard pass files an order only for a reopening condition that has
-   occurred or an operator direction, and disposes every other row it reads
-   ([2026-09-27 pass](../planning/passes/onesie-twosie-followup-drain-2026-09-27.md#13-the-operators-answer-decisions-made-under-delegation)).
+3. Choose as the operator's partner. Choosing what not to build is the
+   planner's work ([the core bet](../../UPSTREAM.md#upstream-pointers)),
+   and an order that meets the letter of a request without its goal is
+   worth nothing ([Quality](../../UPSTREAM.md#upstream-pointers)). For each order the pass
+   would file, say who gets what they lack today or whose stop it removes,
+   and compare it with the strongest product work it would displace and with
+   doing nothing ([§Goal-aligned decisions](#goal-aligned-decisions)). No
+   queue has to drain first.
+
+   A request, a complaint and a reopening condition that has occurred are
+   reasons to weigh something, and none is a reason to file it. This
+   replaces [the rule of 2026-09-27](../planning/passes/onesie-twosie-followup-drain-2026-09-27.md#13-the-operators-answer-decisions-made-under-delegation),
+   under which a direction or an occurred condition was enough. Where the
+   evidence says something else than the operator does, say so with what you
+   recommend, and keep to it until the evidence changes.
+
+   Act on what the pass recommends in the same turn. An act that is the
+   operator's alone, such as the withdrawal of an order that has started,
+   goes into the plan, and the merge puts it in force
+   ([how work runs §4](14-how-work-runs.md#4-how-the-queue-runs)). Leave the
+   operator no step to do by hand.
+
+   No phase is dispatched in a withdrawn order's worktree. Its own log does
+   not hold the withdrawal and still reads as open. It also holds intake and
+   journals that exist nowhere else, so no session removes it by hand.
+
+   Record a decline that a later pass would otherwise weigh again, with its
+   evidence and what reopens it, in the `NoOpIntent` shape.
 4. `ideation:` entries in the same dispatch run the complete ideation pipeline
    first; their synthesis is planning input.
 5. An instance's observations and requests arrive from its root
@@ -2078,17 +2201,21 @@ Preconditions and inputs:
    `9006bd8cbcdabb5647594adb6893150aaff9e5a8ee74260a4e890e9cba3d69ae`;
    [the 2026-11-09 pass](../planning/passes/whole-plan-and-codebase-review-2026-11-09.md)).
    The pass reads each item against the
-   record it names, files, declines or defers it with its reopening
-   condition, and answers in a paste-ready block the instance's next pass
-   reads; an item is evidence the operator carried, never operator direction
+   record it names and files, declines or defers it with its reopening
+   condition, and its document answers each item under _Orders_ or
+   _Declined_. What ships reaches the instance in the release that carries
+   it, whose Read before upgrading says what its owner must know. The rest
+   the instance's next pass reads in core's planning documents, at the commit
+   the instance's `UPSTREAM.md` names
+   ([What core should hear](../KIT.md#what-core-should-hear)). No pass writes
+   a block for the operator to carry unless the operator asks for one. An
+   item is
+   evidence the operator carried, never operator direction
    (the 2026-10-20 and 2026-10-21 passes). An ask names the remedy its
    instance's session chose: the pass reads the evidence under it against
    what the operator needs from that host before it reads the remedy, and
    files the remedy only when the two agree (the host-refusal screen below;
-   the 2026-11-08 pass). When the pass files an order for an item,
-   its answer says whether the item blocks the instance's next order, so
-   the instance waits for the carrying release, or is a convenience with a
-   working route today, so the instance continues; a release's Read before
+   the 2026-11-08 pass). A release's Read before
    upgrading says what an instance must read, and nothing else obliges an
    instance to take it (operator question, 2026-10-22). A private instance
    whose operator never clones core carries its needs the same way, in the
@@ -2136,7 +2263,11 @@ Preconditions and inputs:
    operator's standing directions, each as the rule with its date and capture
    digest, and never an account of the day, the history of how a rule arrived
    or a characterization of the operator; the pass's own document holds the
-   day. A standing rule enters that record, or any standing document, only
+   day. A pass reads that record at entry, before it weighs a new directive.
+   A rule every session must apply, whatever its role, is written into the
+   root instruction file's floor, the one text every session reads untold: a
+   rule kept only in a workstream's section reaches the sessions that read
+   that workstream. A standing rule enters that record, or any standing document, only
    from an operator message the session journal holds: the pass names each
    one in its document's `Rules recorded` block, which `plan start` writes
    empty, as `{rule, document, section, message: {sessionKey, recordedAt},
@@ -2199,17 +2330,23 @@ captureDigest}` with an optional `class`, and the plan check reads that
    every standing document
    ([WO-281](../evidence/WO-281/decisions.md#wo-281-d010--step-4-the-document-check-lists-the-long-paragraphs-a-branch-writes-in-standing-documents-at-a-figure-of-120-words-and-prints-the-whole-list-on-request);
    [a figure the check cannot use stops no command](../evidence/WO-281/decisions.md#wo-281-d022--round-ones-fixes-as-built-the-rule-table-regenerated-a-case-for-criterion-3-no-refusal-over-the-figure-the-cases-the-reviewers-found-missing-and-the-guide-and-the-map-changed-where-a-reader-was-stopped-or-the-text-read-as-filler)).
-8. The critics' record is read at every pass, by a critic of the critics,
-   from the release in which the kit launches it by name (the second kind
-   of WO-288's Part A). Until then the input is core's alone: its pass
-   launches one research worker with
+8. The critics' record is read at every pass, by a critic of the critics.
+   The kit does not launch it by name: that was Part A of WO-288, which
+   the pass of 2026-12-13 declined with what reopens it
+   ([its answer](../../UPSTREAM.md#upstream-pointers)).
+   The input is core's alone: its pass launches one research worker with
    [the brief the 2026-11-16 pass kept](../planning/passes/the-kit-stops-no-work-2026-11-16-critic-of-the-critic-brief.md),
    which an instance does not carry, over the criticisms and the
-   operator's recorded corrections since the last pass. For each class it
-   reports, the pass changes a document in
-   the pass, files the change in an order, or declines it with what would
-   show the decline wrong; a class given nothing is read again when it
-   comes back.
+   operator's recorded corrections since the last pass.
+
+   The worker answers first for each remedy of the last pass, an order or a
+   recommendation: whether it held, broke, met no occasion or was not done,
+   with the line or the commit that shows it. The pass writes those answers
+   as its [_Earlier fixes_](15-what-each-document-says.md#planning-pass),
+   beside the earlier orders on its own subject. For each class the worker
+   reports and each change it recommends, the pass changes a document in the
+   pass, files the change in an order, or declines it with what would show
+   the decline wrong; one given nothing is read again when it comes back.
 
    A class that came back while a rule for it stood is answered first by
    looking for what the kit itself said at the moment of choice: a
@@ -2283,28 +2420,33 @@ details the result and provenance contracts.
 
 After the refutation receipt is filed with its holds answered and
 `npm run test:docs` is green, a planning or ideation pass on a planning branch
-pushes that branch and opens its `:memo:` pull request with `node
-scripts/refute-plan.mjs publish --title <title> --body-file <path>` (`npm run plan
--- publish` takes the same flags). The emitted `.claude/settings.json` allows
-three publish helpers by their node spelling, that one,
+writes `docs/control/local/plan/pr-body.md` with the title in the opening
+level-one heading and runs `node scripts/refute-plan.mjs publish` to push
+the branch and open its `:memo:` pull request.
+
+The emitted `.claude/settings.json` allows three publish helpers by their
+node spelling. They are the planning command above,
 `node scripts/launchpad.mjs update --publish` and
-`node scripts/worktree.mjs publish`, and nothing else, so that Claude Code
-resolves them before its auto-mode classifier
+`node scripts/worktree.mjs publish`. Unless `autoMode.classifyAllShell`
+is set, Claude Code resolves these rules before its auto-mode classifier
 ([decision](../evidence/WO-246/decisions.md#wo-246-d010--the-operator-authorizes-the-two-allow-rules);
 the third rule is WO-257's, authorized as the first two were,
 [D022](../evidence/WO-257/decisions.md#wo-257-d022--step-17-the-target-publish-helpers-allow-rule-and-the-new-session-line),
 and it also admits the publish of an order's reviewed branch, which the
 reviewer's root names in that spelling,
 [decision](../../UPSTREAM.md#upstream-pointers)).
-The helper admits a `planning/<date>-<slug>` branch
+
+The planning helper admits a `planning/<date>-<slug>` branch
 with a clean tree and its planning document committed. As the target publish does,
 it lints the title and body, refuses AI attribution, proves gh and its login for
 the repository `origin`'s push URL names, pushes from a host-created lane and
 opens the pull request with `--repo`; a failed create is followed by a lookup that
 adopts the open pull request whose head, branch and base match, so a retry repeats
 no push and opens no second one ([decision](../evidence/WO-246/decisions.md#wo-246-d004--one-helper-with-two-doors-linted-as-the-launchpads-own-text)).
+
 `node scripts/launchpad.mjs update --publish` is the same helper for an instance's
-update branch. The dispatch phrase is
+update branch. It takes the body and heading from
+`docs/control/local/plan/update-body.md`. The dispatch phrase is
 the operator's authorization for those two effects; the pass never merges.
 A target-scoped pass publishes its product and planning files with `plan
 target-publish` under the registered profile and operator grant, then records
@@ -2431,7 +2573,7 @@ amended, register, red tags, NoOps, sequence, write-backs, process cost, and
 validation; it also prints the documents report of `npm run plan -- documents`
 and writes the red tags into the red-tags section. It prints one
 `<step>: <h> h <m> min` line as each startup step completes, for failures,
-reader scores, conditions, census, prune and branch, so a slow start says
+conditions, census, prune and branch, so a slow start says
 where its minutes went; its prune is the bounded step of §Workflow closeout
 and releases. The headings
 live in [planning-document.mjs](../../scripts/lib/planning-document.mjs);
@@ -2906,9 +3048,9 @@ order whose output a part consumes.
 The workers, the critic's interval and any midpoint are the order's to
 state. In this repository the critic on a cadence is on for an order of
 this form by core's own election, on the worker the operator named; an
-instance elects its own. Until WO-288 changes it, the executor's role
+instance elects its own. The executor's role
 text gives an order in parts a ladder for each part, and a queue order's
-own text is the one to follow.
+own text is the one to follow; WO-315 removes that text with the form.
 
 ### Paired passes and the synthesis pass
 
@@ -3353,16 +3495,25 @@ cleanliness, remote binding and ancestry, then updates a disposable worktree
 bundle comparison, harness check, kit verify and exact staged-file check run
 before the hookless push. Before the branch push, an existing sibling tag must name the proposed
 refresh commit or a proven prior refresh of the same core release. GitHub
-availability and authentication precede the tag push. After the branch push,
-core's release tag name is pushed
-as an annotated tag onto the refresh commit through the same isolated lane
-and the sibling's GitHub Release is created pointing at it, with a one-line
-body naming core's Release, so a fork previews `--from vX.Y.Z`; a retry
-finds both and reports current. On an already-current sibling with a missing tag,
-the tag targets the earliest ancestor whose committed manifest names that exact
-core commit and release tag. The tag's name is core's. A fork configures
-`remote.upstream.tagOpt=--no-tags`, fetches with `--no-tags`, and previews a
-named starter release through a non-tag ref. Local instance release checks
+availability and authentication precede the tag push.
+
+After the branch push, core's release tag name is pushed as an annotated tag
+onto the refresh commit through the same isolated lane and the sibling's
+GitHub Release is created pointing at it, so a fork previews
+`--from vX.Y.Z`. The tag's message and the Release's body name core's release
+and commit and then carry its Read before upgrading, the reviewer's items and
+the derived notices as core's own notes print them, because an instance's
+owner may hold the starter alone. The kit guide's §Take a starter update
+prints it from the tag. A retry finds both and reports current; it rewrites
+neither, and admits a Release published with the one sentence that stood
+before the section
+([decision](../evidence/WO-351/decisions.md#wo-351-d003--a-starters-tag-and-release-carry-the-releases-upgrade-note)).
+On an already-current sibling with a missing tag, the tag targets the
+earliest ancestor whose committed manifest names that exact core commit and
+release tag. The tag's name is core's.
+
+A fork configures `remote.upstream.tagOpt=--no-tags`, fetches with
+`--no-tags`, and previews a named starter release through a non-tag ref. Local instance release checks
 exclude annotated tags whose message begins `Starter <tag>` and binds a
 `Core commit:`; ordinary tags reachable from the current `HEAD` still count.
 Both `check-surfaces --local` and `release prepare --local` use that ancestry
@@ -3733,21 +3884,33 @@ criteria and declared references, omitting unmappable evidence with a count.
 The outward lint rejects runtime evidence identifiers in branches, commit
 messages, titles, bodies and replies; event payload references remain intact.
 
-For a session order, `worktree publish WO-NNN --target-worktree --branch
-<type>/<slug> --title <title> --body-file <path>` reads a committed contained
-regular body file from the clean order launchpad. Both session forms use
-the same publication base: the subject's merge
-base with the fetched target base branch when it descends from the activation
-base, otherwise the activation base; the Change table, existing-path exemptions
-and no-change check use that described base, and the closing sentence also
-names the activation base when different, without rebinding any record.
-Its opt-in `--draft` form
-is legal at `verified` with a passing verification: it reads the body's
-working bytes, writes a commit object from the target worktree's working tree
-through a temporary index (HEAD and the index unchanged), pushes it to the
-declared branch from the isolated lane, opens a draft pull request and records
-`DraftPrepared` before remote effects, then `PullRequestOpened` with `draft`,
-`branch` and `headSha`. Retries reuse a prepared commit while its tree, parent
+For a session order, `node scripts/worktree.mjs publish WO-NNN` reads
+the committed contained `TARGET-PR.md` from the clean order launchpad.
+It takes the branch from the draft record. Without one, the kind follows
+the title's gitmoji (`:sparkles:` gives `feat`, `:bug:` gives `fix`,
+an unmapped symbol gives `chore`) and the slug comes from the order
+filename after its number. A conventional heading without a symbol keeps
+its type. A plain heading uses `chore`. If the repository checks branch
+names and excludes the inferred type, the helper takes the first allowed
+type. Supply the branch explicitly when the team needs a different name.
+A refusal over review terms ends with the full
+command including its digest. Read the matches before running that line.
+
+Draft and reviewed publications use the subject's merge base with the
+fetched target base branch when that merge base descends from the activation
+base. Otherwise they use the activation base. The Change table, existing-path
+exemptions and no-change check use that described base. The closing sentence
+also names the activation base when different, without rebinding any record.
+
+At `verified` with a passing verification, an authorized draft uses
+`draft-body.md` in the order's evidence. The explicit `--draft` form still
+works. The helper reads the body's working bytes and uses a temporary
+index to commit the target's working tree without changing HEAD or the
+worktree's index. It records `DraftPrepared` before remote effects, pushes
+from the isolated lane to the selected branch, opens a draft pull request
+and records `PullRequestOpened` with `draft`, `branch` and `headSha`.
+
+Retries reuse a prepared commit while its tree, parent
 and title match. A failed PR edit may retry with a corrected title against any
 recorded preparation or pull-request head for the same order, repository and
 branch. An unexpected remote head refuses with commands to preserve that head
@@ -3756,13 +3919,16 @@ never created its branch may create it under an empty lease. Ignored and intake 
 those paths, refuse. A draft at `active`
 or `ready-to-verify` refuses naming the phase, a second draft at the same tree
 reports already published, and one at a new tree updates the same pull
-request. The closed-phase publish of the same order reuses that branch and
+request.
+
+The closed-phase publish of the same order reuses that branch and
 pull request: it pushes the reviewed commit with `--force-with-lease` against
 the recorded draft head, updates the title and body, marks the pull request
 ready and records the reuse; another `--branch` refuses. One pull request per
 order; core names no draft step and no actor, the instance's order does
-(WO-221). Trust for these commands comes from the registration and the kit:
-the emitted hook admits only the node spelling of the controlled publish helper
+(WO-221).
+
+The emitted hook admits only the node spelling of the controlled publish helper
 in main at the phases the lifecycle makes it legal, under main's committed
 registration, authority profile, operator grant and clone map, with host deny
 rules still applying. The helper's tracked source files in main are compared
@@ -3771,11 +3937,25 @@ with the command for main's copy. The comparison with both checkouts projects
 the configured roots and the selected registration's `baseBranch`,
 `authorityProfile` and `release`; gate commands and other operational fields
 may differ. A differing publication field is named, while the grants file
-still requires byte equality with main's committed file. A recognizable
-node publish or release-close helper hidden by a pipe, redirect or prefix
-gets a `registeredTargetAdmission` row with `kind: "near-miss"` and its
-`syntax`, plus an advisory to run the plain spelling; it gets no permission
-decision. Raw Git, gh and npm receive no automatic
+still requires byte equality with main's committed file.
+
+Claude's PreToolUse hook checks the bare helper
+before returning a changed Bash input. A target publish and a release
+close retain their admissions. A launchpad order must be the dispatched
+order with a passing final review. A pass or update must be on its own
+branch. A typed correction prevents substitution.
+
+For a single admitted helper the hook can drop output redirects, a
+redundant `cd` and output sent to or followed by `echo`, `cat`, `head`,
+`tail` or `cut`. Its `allow` returns the original input with only the
+command changed, keeps flags and describes what it dropped. Other work
+stays in place with advice to run the plain helper. Host deny and ask
+rules still apply. Other PreToolUse hooks see the original. Auto mode can
+still decline. With `autoMode.classifyAllShell` the outcome is unknown.
+Codex has no tool-call hook. On a decline, report the host's words and the
+command and continue independent work.
+
+Raw Git, gh and npm receive no automatic
 registered-target admission; `worktree start` prints launchpad-based sessions
 for Codex (`codex --add-dir <target>`), Copilot (`copilot --allow-tool …`)
 and Claude Code (`claude`, then `resume: next`). Claude's executor-only
@@ -3785,27 +3965,35 @@ only the registered target under the row's physical launchpad binding.
 Copilot reuses the same hook; host deny and ask rules still apply. The
 `Next (run manually)` block starts Codex from the launchpad and adds the
 target, consistently with these host lines; a session started inside the
-target uses the separate worker bundle. A registration's `hostRules: "literal"` writes that
+target uses the separate worker bundle.
+
+A registration's `hostRules: "literal"` writes that
 order's exact rules to the main checkout's untracked local settings and
 `.codex/rules/dotln-WO-NNN.rules` until the close removes them, `harness check`
-naming a stale one. The hook journals each admission it carries as a
+naming a stale one.
+
+The hook journals each admission it carries as a
 `registeredTargetAdmission` row (the order, the registration and the
 command's kind) and each withholding as an `advisory` row in the session's
 host observation log, `docs/control/local/harness/<session digest>.jsonl`
 under the launchpad root (the digest is the SHA-256 of the session id),
 which a session reads as a file; a host denial after the hook's allow is
 journaled as a `HostPermissionDenied` row, and a prompt the operator
-answers leaves no row (the 2026-10-19 fork-requests pass §6). A session that
-ran the npm spelling reads, at v0.85.0, the ordinary PreToolUse row with
+answers leaves no row (the 2026-10-19 fork-requests pass §6).
+
+A session that ran the npm spelling reads, at v0.85.0, the ordinary PreToolUse row with
 `effect: "lifecycle.run"` and `allowed: true` and no
 `registeredTargetAdmission` row, which is what the operator's instance
 observed for its WO-005 draft on 2026-10-20; since v0.87.0 it reads an
-`advisory` row naming the node spelling (the 2026-10-20 fork-answers pass §4). Claude ownership is held in an ignored per-order sidecar
+`advisory` row naming the node spelling (the 2026-10-20 fork-answers pass §4).
+
+Claude ownership is held in an ignored per-order sidecar
 under the configured control root's `local/host-rules/`, preserving rules the
 operator already held; JSON settings contain no comment markers and Codex's
 TOML configuration contains no prefix-rule table. A `host-rules --rewrite`
 requires the committed literal opt-in and matching target registration before
 changing any rules; `--remove` remains available after opt-out for recovery.
+
 Settings and sidecars are checked before start or close mutations. The Codex
 file hash and path are owned by that sidecar and its exact ignore line is
 removed at teardown. Rewrite removes retired owned prefixes; removal journals
@@ -3814,22 +4002,28 @@ a retry removes one owned occurrence and preserves duplicates. Intervening
 allow-list edits refuse for inspection, and an incomplete removal must finish
 before a rewrite. A removed and identically re-added
 sole operator rule is unobservable and remains an ownership limitation.
-Its latest passing final
-review must bind `targetSubject` and `targetGate`, and `TargetRecordsCommitted`
-must bind the target's current clean HEAD as a records-only child of the
-reviewed commit. It validates installed bundle ownership before reading its
+
+The latest passing final review must bind `targetSubject` and `targetGate`.
+When records are filed in the target, `TargetRecordsCommitted` must bind
+the target's clean HEAD as a records-only child of the reviewed commit.
+When records stay in the instance, the reviewed commit itself must be
+the target's clean HEAD.
+
+The publisher validates installed bundle ownership before reading its
 file list; a missing or drifted manifest cannot erase that ownership. It
 rechecks each recorded blob, path and mode, refuses bundle files and a reviewed base with no change, screens every pushed commit and the
 final body, and requires both effects in the registered profile and an
 operator grant for that repository. Session publication reads both from
 main's committed configuration and registry, requiring the working files to
-match those blobs; the publishing branch cannot authorize itself. It uses the same isolated push lane and
+match those blobs. The publishing branch cannot authorize itself.
+
+The publisher uses the same isolated push lane and
 forge identity check as the episode route. The body appends the change and
 target check results, never command text or runtime identifiers. The main
 checkout's ignored control-local `target-publications/WO-NNN` log records
-`PullRequestOpened`; a rerun reports the same commit's publication without
-pushing. No launchpad branch moves. Publish the launchpad's records branch
-separately with the self form: it carries the control segment and record
+`PullRequestOpened`. An explicit target retry reports that same commit's
+publication without pushing. Run the finished command again to publish
+the launchpad's records branch. It carries the control segment and record
 links, refuses re-added moved reports, and proves equal code identities at
 HEAD and its merge base with `origin/main` in place of a reviewer product gate.
 A changed code identity still requires that reviewed gate.
@@ -3881,12 +4075,16 @@ Records-only and planning commits use the host's signing policy, as starter
 refresh does; hooks and filesystem monitors stay disabled. A signing failure
 retains the pending work for retry.
 Changed inputs refuse with the work retained. Raw evidence and the body stay in the instance.
+
 `npm run plan -- target-publish <repository-id> --base <commit> --from
 <directory> --branch docs/<slug> --title <title> --body-file <path>` publishes
 only product and planning documents under the same root, refusing hidden files,
 Finder metadata, editor backups and unsupported file extensions from the planner's
-read commit. The title becomes the commit subject and must use the conventional
-`docs:` or `docs(scope):` type; other types refuse before remote access.
+read commit. The title becomes the commit subject, so both naming checks
+apply when selected. The conventional checks use the `docs` type for
+planning, for example `docs/course-notes` and `docs: Add course notes`.
+The destination can [choose its own conventions](../KIT.md#choose-which-naming-checks-to-use).
+
 Its operator-grant registry must match committed authority bytes; unrelated
 planning drafts may remain. The target cleanliness check disables configured
 filesystem monitors as the other host Git reads do.
@@ -4077,10 +4275,15 @@ A finding fixed during a passing final review remains listed once with its
 original class and the `follow-up` route; the report prose records its fix and
 passing evidence. This retains the complete finding count without adding a
 fourth route or presenting an already fixed defect as an unmet criterion.
+A final review's `findings` hold what that review found. A follow-up the
+verification listed, which the final review repairs, stays in the
+verification's record and is not listed again, since the class counts measure
+what verification missed; the report's prose and the order's decision record
+its repair.
 
 Every finding takes a route: `blocking` when an acceptance criterion is
-unmet, or when the change breaks behavior `main` had and a probe or fixture
-shows it (fail the verdict); `follow-up` for every other defect, reproduced
+unmet, or when the change breaks behavior `main` had and a probe on
+supported input shows it (fail the verdict); `follow-up` for every other defect, reproduced
 and boarded, a defect in the declared surfaces that breaks no criterion
 among them; or `operator` for a decision packet that names the choice only
 the operator can make, evidence, alternatives and consequence. The verdict
@@ -4097,9 +4300,12 @@ immutable report, never the implementation it judges.
 
 A blocking finding names the criterion it fails and the supported input
 that reproduces it, or the behavior `main` had and the probe that shows
-the change broke it. An input the verifier constructed outside the
-supported vocabulary, a hardening wish or a design preference is a
-follow-up: WO-247's verifier announced that an injected status string would
+the change broke it.
+[How work runs §3](14-how-work-runs.md#3-what-ends-an-order) says what
+supported input is and which input that a judge writes by hand returns an
+order, and a judge reads it before routing a finding. A finding on an input
+that the section does not let return the order, a hardening wish or a design
+preference is a follow-up: WO-247's verifier announced that an injected status string would
 block criterion 1 before any supported input reproduced it, corrected the
 classification before filing and boarded the hardening (D014), and the
 operator's direction of 2026-11-01 is that more findings take that funnel
@@ -4127,7 +4333,10 @@ the event. It also requires the Markdown report and saves its digest. The
 report explains the judgment to people. The command takes the judgment
 from the record, which must contain exactly the following fields.
 
-- `schemaVersion` is `phase-result-v1`. `kind`, `workOrderId`, `id`,
+- `schemaVersion` follows the opening event. Verification and final reviews
+  opened before the update use `phase-result-v1`. New final reviews use
+  `phase-result-v2`. The briefing prints the version to file.
+- `kind`, `workOrderId`, `id`,
   `verdict` and `report` are the dispatch's own: `verification` or
   `final-review`, the order, the allocated id and report path, and the
   verdict the command states.
@@ -4145,8 +4354,13 @@ from the record, which must contain exactly the following fields.
   A waived or a defective entry adds the `ordinal` of its record, and a
   defective one its `class` (§Operator recovery controls). A criterion judged
   twice, left out or not declared is refused.
-- `findings` lists every finding once (below), and `unread` lists, one line
-  each, what the judge names as unread.
+- `findings` lists every finding once (below). Each `unread` item is a
+  line of text in version 1. In version 2 it is an object with two fields,
+  `what` for the unchecked item and `risk` for what could be wrong.
+- A passing version 2 final review also requires `publication`. Follow
+  [the forms](15-what-each-document-says.md#pull-request) and run
+  `npm run release -- render WO-NNN` before the document gate. A failing
+  judgment omits `publication`.
 
 If the record is missing or the command cannot parse its JSON, the refusal
 gives the path and the full field list. If a field fails validation, the
@@ -4269,10 +4483,15 @@ refuses any other value on an open order; a settled order keeps what it
 closed with ([WO-276-D039](../evidence/WO-276/decisions.md#wo-276-d039--part-c-as-built-the-blocking-rule-in-every-brief-one-review-for-a-fix-the-ladder-line-and-the-paired-record)).
 The criteria adversary seeks concrete
 counterexamples, failed acceptance criteria and missing regression tests;
-design cleanup is outside its brief. The design improver seeks simpler
-structure, lower coupling, sound error handling and what a maintainer will
-not understand in six months; criterion verdicts and adversarial test design
-are outside its brief. The consistency reviewer's sole brief is to verify
+design cleanup is outside its brief.
+
+The design improver looks for simpler structure, lower coupling, sound
+error handling and what a maintainer will struggle to understand in six
+months. For a tool or lint, identify valid work it could obstruct and
+check how the owner can adapt or decline it. Criterion verdicts and
+adversarial test design are outside this brief.
+
+The consistency reviewer's sole brief is to verify
 that write-backs and related metadata are complete and agree with the change:
 product and operational documentation, decisions, indexes, cross-references,
 package and lockfile versions, release metadata, generated artifacts and
@@ -4307,7 +4526,11 @@ failure on an input no writer produces, with no code. A reviewer's
 round-one finding blocks on the verifier's standard above: the criterion it
 fails with a supported input, a leak, or behavior `main` had. The brief of
 every round states that standard, and a round-one brief asks each finding to
-say which writer produces the input it names or that it found none. A parsed
+say which writer produces the input it names or that it found none. A review
+worker's label sorts findings for the executor before a handoff and returns
+no order: the judgment above decides what is fixed, and a judge returns an
+order only on the grounds of
+[How work runs §3](14-how-work-runs.md#3-what-ends-an-order). A parsed
 structure is preferred to a new scanner of source text. WO-259's executor
 wrote and then reverted a second JSON reader for a key spelling no writer
 produces because its reviewer had marked the finding blocking, and thirteen
@@ -4600,9 +4823,17 @@ consolidated account and the handoff line are the committed one.
 
 ## Discipline
 
+Before adding or tightening a tool or lint, try a team whose workflow
+differs. Identify the work the tool saves and a valid task it could
+interrupt. Try the team's way through, whether that means changing a
+setting, keeping its own tool or working without the check. A preference
+that forces a fork or costs the team unrelated protections fails this test.
+[Design decision](../../UPSTREAM.md#upstream-pointers)
+
 An artifact's shape comes from its contract and the check that judges it; an
-older instance records what happened and supplies no template. If the contract
-is silent, state that and choose the structure that serves the reader's task.
+older instance records what happened and supplies no template. For an order or pass
+document without a form, use the nearest one on [page 15](15-what-each-document-says.md)
+and record the gap in a decision for the next planning pass.
 Preserve required content. Useful information helps the intended reader
 understand the subject, answer questions, decide or act, verify claims, or
 recover reasoning. Retain the context, evidence, examples and alternatives
@@ -4829,16 +5060,21 @@ and generated evidence, including fixtures, manifests and installed guidance.
   records its path, its head commit and whether a remote held it; intake and
   declared submodules stay, an operator word through `--material` preserves a
   scratch repository, and teardown is never forced.
-- **Comments (WO-188).** A comment says what the code does or why, in words a
-  reader who has not seen the order understands; an order, report, finding or
-  decision identifier never leads or replaces that explanation, and a
-  report-local label (a verification or final-review finding label, a bare
-  decision number) never appears in code. The document gate refuses a new or
-  changed comment line that breaks the rule; the lines that carried one when
-  the check was installed, all in edition-registered sources, pass by a
-  fingerprint baseline in `docs/control/comment-baseline.json` that only
-  shrinks: a baselined line that is edited without being fixed fails, and a
-  file outside every evidence edition is never baselined.
+- **Comments (WO-188).** Where a comment stands, how long it and a test title
+  may be, and how a message reads is
+  [one table](15-what-each-document-says.md#code), a convention the writer
+  follows and the reviewer reads against. A comment says what the code does or why, in
+  words a reader who has not seen the order understands; an order, report,
+  finding or decision identifier never leads or replaces that explanation,
+  and a report-local label (a verification or final-review finding label, a
+  bare decision number) never appears in code.
+
+  The document gate refuses a new or changed comment line that breaks the rule
+  on identifiers; the lines that carried one when the check was installed, all
+  in edition-registered sources, pass by a fingerprint baseline in
+  `docs/control/comment-baseline.json` that only shrinks: a baselined line that
+  is edited without being fixed fails, and a file outside every evidence
+  edition is never baselined.
 - **Experiments (WO-196, WO-188).** An experiment happens when the work shows
   two credible ways to the same result that differ on a named axis, at any
   point in the order: the executor runs one bounded comparison and records
@@ -4909,65 +5145,51 @@ and generated evidence, including fixtures, manifests and installed guidance.
   timeout; it does not leave a waiter behind. This recovery preserves the
   live guard's observation history (WO-217).
 
-- **Outward artifacts (WO-063).** The [pure lint and stdin CLI](../evidence/WO-063/implementation.md) check conventional commit subjects, PR titles and branch names plus the configured public vocabulary and redacted local-term check, report absent local coverage as `unavailable`, and leave publication integration to WO-064.
-  A commit subject takes a conventional type, optionally behind a gitmoji, and at
-  most 72 characters; a PR title may instead be a gitmoji and a subject, the form
-  core's own titles take, and has no length limit, except that `plan
-  target-publish` keeps its `docs:` type because its title is the commit's subject ([decision](../evidence/WO-246/decisions.md#wo-246-d002--a-pull-request-title-may-be-a-gitmoji-and-a-subject-at-any-length)).
-  What the lint was for, in the operator's correction of 2026-10-21 (the
-  planning dispatch's sibling capture, SHA-256 in the planning document §1):
-  three things, and no fourth. Launchpad identifiers (work-order numbers,
-  decision, follow-up, verification and review ids) stay out of comments,
-  commits and pull requests that leave the launchpad; the private
-  local-terms list (`docs/control/local/terms.txt`, ignored, refused by file
-  and line without printing the term, rule `vocabulary.local`) applies to
-  commit messages and pull-request text and not only to committed prose,
-  which is the gap WO-063's observed gap named; and DotLn-specific terms
-  that are not publicly known words in the target's context are a reviewer's
-  judgment, because they are still ordinary English words. WO-063 built the
-  third as a token ban: `terms` in `docs/control/outward-vocabulary.json`
-  refuses every outward artifact of a target publication that contains a
-  listed word (rule `vocabulary.launchpad`), which the operator's instance
-  met as a refusal of its own fixture name and its target's subject matter.
-  That reading was never the intent, and the 2026-10-21 pass records it as
-  a misreading, not a rule. The same holds for a private term that is also
-  an ordinary word (the operator's second correction of the same day): it
-  is refused as the private system's name, never as the word. The public
-  list is a review list (`reviewTerms`; the older `terms` key is read as
-  the same list for one kit release): a target publish names the words it
-  found with their lines and the part of the composed body they sit in,
-  reviewed prose, Change table or target checks, and refuses until the
-  reviewer confirms them with `--confirm-terms sha256:<digest of the
-  composed body>`, never on the word alone. Each private entry has one of two
-  classes, `refuse` or `context`; an unmarked line outside a section is
-  context, and `review:` is read as `context:`. In a target publication a
-  context-mode match is confirmed the same way and a refuse-mode match
-  refuses as before. Everywhere else a screen reads the list (committed text,
-  a launchpad publish, an export, a receipt) a refuse-mode match refuses by
-  file, line and mode, and a context-mode match refuses nothing: the screen
-  lists its file and line, and the stage at hand reads the line beside the
-  entry it matched and states how many it read
+- **Outward artifacts (WO-063).** The [pure lint and stdin CLI](../evidence/WO-063/implementation.md)
+  check the public vocabulary and report absent local coverage as
+  `unavailable`. The instance can [choose naming checks](../KIT.md#choose-which-naming-checks-to-use)
+  for each registered repository, including leaving them to its team.
+  The private screen and the checks for internal identifiers run under
+  every choice. The [pull request form](15-what-each-document-says.md#pull-request)
+  limits a version 2 title to 90 characters by default, including any prefix.
+
+  A word can name a private system in one repository and describe ordinary
+  work in another. Put public words that need a reader's judgment in
+  `reviewTerms` in `docs/control/outward-vocabulary.json`. For one kit
+  release the older `terms` key means the same thing. At target publication,
+  check the reported lines in the composed body, including the Change
+  table and target checks. Confirm them with `--confirm-terms sha256:<digest
+  of the composed body>`. A change to that body needs a new confirmation.
+
+  The ignored [local list](../KIT.md#the-local-terms-list) also covers
+  commit messages and pull request text. A `refuse` match stops publication.
+  A `context` match in a target order needs the same confirmation as a
+  public review word. A planning pass into a target stops on either match.
+  An unmarked line outside a section is context, and `review:` means
+  `context:`. For committed files, a launchpad publish, an export or a
+  receipt, the screen lists context matches by file and line. The stage
+  reads each line beside its list entry and states how many it read
   ([WO-276-D008](../evidence/WO-276/decisions.md#wo-276-d008--the-lists-two-classes-and-the-runs-a-match-joins-across-step-a1);
-  [WO-276-D010](../evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4)). Launchpad identifiers (`WO-NNN`,
-  `WO-NNN-DNNN`, `FUP-<16 hex>`, `VER-NNN`, `FINAL-NNN`, `REVIEW-NNN`,
-  `WS-NNN`) refuse in a target's branch, commits, title and body under
-  `identifier.launchpad`; the kit's own frame, the records it moves into the
-  target and a Release's order title and close line, is exempt from that
-  rule alone. Either list may be empty. A Change-table row of a path the
-  target's base already held is the target's vocabulary and is not reported.
-  An exemption covers only a match lying wholly inside its frame part or
-  row; a match that runs out of it into authored or added text is reported.
-  Private findings retain the complete contributing line range without the
-  term or its columns. Every row in that range keeps its path and other
-  matched text redacted in diagnostics; the rule, starting line, section and
-  private mode still locate the review item.
-  The confirmation (digest, match count, actor attestation) is recorded in
-  the publication log and the session journal, so nothing leaves without a
-  reader having seen the flagged lines (WO-227). The
-  publication helpers read the vocabulary and the grant from `main`'s
-  committed bytes, so a change reaches `main` through a documents pull
-  request before the publish that needs it, never by editing `main`'s
-  working tree, which the next `worktree finish` refuses.
+  [WO-276-D010](../evidence/WO-276/decisions.md#wo-276-d010--where-each-screen-lists-a-context-mode-match-steps-a2-to-a4)).
+
+  Keep launchpad identifiers out of target branches, commits, comments and
+  requests. The `identifier.launchpad` rule covers `WO-NNN`, `WO-NNN-DNNN`,
+  `FUP-<16 hex>`, `VER-NNN`, `FINAL-NNN`, `REVIEW-NNN` and `WS-NNN`.
+  The kit exempts the records it moves, a release's order title and its
+  closing line from that rule alone. A Change row for a path already on
+  the target's base is exempt from vocabulary checks. The match must fit
+  entirely inside the exempt text.
+
+  Either list may be empty. Private findings keep the line range and hide
+  the term and its columns. Diagnostics also hide paths and other matched
+  text on those lines. The rule, starting line, section and private mode
+  locate the review item. The publication log and session journal record
+  the confirmed digest, match count and actor attestation (WO-227).
+
+  Target review and publication read the vocabulary in the main checkout.
+  Publication also checks that the registration and grant match their
+  committed versions. Merge changes to those files through a pull request
+  before publishing an order that needs them.
 
 - **Compose adjacent repair with decision evidence.** The executor/fixer
   equips [Adjacent Repair and Decision
@@ -5025,7 +5247,8 @@ and generated evidence, including fixtures, manifests and installed guidance.
     it under its own command mode. One queued under no command mode is the
     host's where it names a background task whose dispatch this session's
     journal holds, and the journal holds no end of that task read from
-    before the notification was queued. Otherwise it is read as the
+    before the notification was queued. For a worker resumed by message, an
+    end from before the resume does not count. Otherwise it is read as the
     operator's message: it names a task the session did not start, or one
     whose end the journal already holds. Where the transcript holds no row
     for the prompt yet, its form decides, and that form is one whole
@@ -5047,7 +5270,11 @@ and generated evidence, including fixtures, manifests and installed guidance.
   durations, and usage counters with source and cutoff. Missing values remain
   `unknown` with a cause. Within a dispatch, the earliest terminal observation
   fixes a task's state and elapsed time; later statusless reads, errors or stops
-  cannot restart it. Claude's prompt hook reads native task notices directly
+  cannot restart it. A message that resumes a finished worker does: the worker
+  counts as running until a notice names that message as the call it answers,
+  and a repeat of an earlier notice ends nothing
+  ([decision](../evidence/WO-351/decisions.md#wo-351-d009--an-ending-belongs-to-the-message-it-answers)).
+  Claude's prompt hook reads native task notices directly
   when the transcript has not yet flushed them. Bounded terminal notice
   envelopes also journal as host messages and are excluded from operator
   intervention counts. A background worker's hand-back journals as the
@@ -5199,15 +5426,14 @@ and generated evidence, including fixtures, manifests and installed guidance.
   reports for third parties); whether a DotLn term reads as jargon in a
   target's context is the reviewer's judgment, never a ban on the English
   word [operator correction, 2026-10-21; the Outward artifacts bullet](../planning/passes/fork-notes-and-operator-questions-2026-10-21.md).
-- **PR titles carry a relevant gitmoji shortcode.** Choose deliberately from
+- **Use the destination's conventions.** Core prefers a gitmoji shortcode
+  for its own PR titles. Where the repository uses one, choose from
   the [full gitmoji catalog](https://gitmoji.dev/) for the current change's main
   purpose. Use its more specific choices where they fit; explore beyond the
   familiar feature, documentation, and fix defaults. Relevance takes priority
   over novelty, with no forced rotation or ban on repeating a good choice.
-  Titles only: commit messages stay plain, and a merged
-  commit is never rewritten to add one. On a squash merge the platform copies
-  the PR title into the commit subject — that inherited emoji is fine; the plain
-  rule governs hand-authored messages. Retitle with `gh pr edit <n> --title`.
+  Core's hand-authored commits stay plain. A squash merge can inherit
+  the title's icon. Leave merged commits intact.
 - **Write PRs and commits for the reviewer.** Apply the
   [publication guidance](08-publication-compiler.md#prs-and-commits): name the
   change in the title, summarize its effect and relevant validation in the body,
@@ -5227,7 +5453,9 @@ and generated evidence, including fixtures, manifests and installed guidance.
   before the drift restarts. Merged PR titles show the shape: 5–10 words for
   the first sixteen, 98 by the twentieth after, 12 at the operator's first
   correction, 28 nine PRs later. The defect is the drift, not any particular
-  size. Size every artifact from its content and the standard, never from the
+  size.
+
+  Size every artifact from its content and the standard, never from the
   previous instance; before writing one in a series, compare with the whole
   series and the operator's corrections, not only the newest entry; when the
   last three entries rose monotonically, cut below the series median instead
@@ -5235,23 +5463,30 @@ and generated evidence, including fixtures, manifests and installed guidance.
   measured from the corrected instance. This binds every authored series:
   titles, commit subjects, PR bodies, release notes, verification and
   final-review reports, checklists, receipts, and replies to the operator.
-  The same holds for shape [operator correction, 2026-10-21](../planning/passes/fork-notes-and-operator-questions-2026-10-21.md): an artifact in
-  a series takes its structure from a written standard, a template the
-  tooling seeds or a check that judges the structure, and the previous
-  instance is additional context, never the source; where no standard states
-  a shape, the shape is ad hoc and no later instance is faulted for differing
-  from the last; a drifted predecessor is corrected at its source, the
-  template or the check, not imitated. The pull-request body is the recorded
-  case: `release prepare` seeds `PR.md` with the meter block, the balanced
-  example shows prose first and the block last, and the reviewed series
-  flipped to prose appended under the block between PR #223 and PR #225 on
-  2026-10-19 with no rule changing, then repeated it twice (the 2026-10-21
-  pass; WO-227 makes the seed a template and the shape a check).
-- **Answer the operator before acting.** After any operator message, write one
-  short paragraph in visible chat text before the next tool call. Say how you
-  read the message and what changes in the work. When the message arrives
-  alongside a tool result, write the reply alone before the next tool call, as
-  one short sentence under 200 characters, and act on the result afterwards.
+
+  The same holds for shape: [What each document says](15-what-each-document-says.md)
+  gives every document a role writes its parts, what each part says and the
+  most it holds, and a writer fills them in and adds none. The previous
+  instance is never the source, no finished example is kept to copy, and a
+  form grows only on the operator's word. A document that page does not name
+  takes the form nearest to it, its writer names the gap in a decision, and
+  the next planning pass answers it (operator direction, 2026-12-15, ignored
+  captures SHA-256
+  `ccd117c875809982887e0c4bd0d8a89480aecd4abe54c20ed9df94bfc491ba4c` and
+  `0e8e53f8c678a07ca89420db31a8932cc8d09a656331322b3c0c40d55442b7a7`;
+  [the 2026-10-21 pass](../planning/passes/fork-notes-and-operator-questions-2026-10-21.md)
+  holds the earlier rule).
+
+  Correct drift at the form or the check. For example, a rendered pull
+  request always ends with its process meter where the meter is installed.
+  The release helper still moves a misplaced meter in a hand-written body
+  from an older review.
+- **Answer the operator before acting.** Say how you read the message and
+  what changes in the work. Reply in visible chat text before the next tool
+  call. A message that opens a turn gets one short paragraph. During the
+  work, write only the reply in one sentence under 200 characters. When it
+  arrives alongside a tool result, answer before acting on the result.
+  [Reply length and delivery](../../UPSTREAM.md#upstream-pointers)
   [Role and prompt controls](../../UPSTREAM.md#upstream-pointers)
   [Replies the host keeps and replaces](../../UPSTREAM.md#upstream-pointers)
 
@@ -5292,13 +5527,134 @@ and generated evidence, including fixtures, manifests and installed guidance.
   form and decides no answer, waiver or rule. For an operator prompt with
   no recorded Stop since the preceding prompt, the hook gives the time of
   its observation, then a reminder to answer everything delivered together
-  once before the next tool call. This shorter context keeps the message's
+  once, in one sentence under 200 characters before the next tool call.
+  This shorter context keeps the message's
   own dispatch, control or quality-pass guidance, the declared daily-use
   figure and any pending measurement advisory. A prompt that opens a turn
-  keeps its facts block. Unequipping the author's `question-pathways`
-  removes the answer reminder and keeps the observation. Codex supplies the rule through the role
-  text. Copilot uses Claude's hook registration and its delivery remains
-  unobserved. [role and prompt controls](../../UPSTREAM.md#upstream-pointers)
+  keeps its facts block. [Role and prompt controls](../../UPSTREAM.md#upstream-pointers)
+
+  When a Claude Code session's own tool call ends, the hook checks
+  prompts recorded after the turn opened and before the call began. It
+  hands over messages still queued in the transcript, in order, with
+  their observation times. Overlapping calls take messages in start
+  order. A matching result in the transcript can close an earlier call
+  even when its end hook never ran.
+  [Call outcomes](../../UPSTREAM.md#upstream-pointers)
+
+  Every call gets this check, whatever else the hook cannot record about
+  it: an MCP call, a failed call, a Read of an image or outside the
+  worktree, a call made below the root, and a result that is a list or
+  plain text. The check comes after the hook's other observations and
+  before its timing row, and a failed observation keeps its own
+  advisory.
+  [Calls the hook cannot otherwise record](../../UPSTREAM.md#upstream-pointers)
+  [Result shapes](../../UPSTREAM.md#upstream-pointers)
+
+  A call leaves the message to the next one when the host runs no end hook
+  for it, as when a rule denies it, when its start has no journal row, or
+  when its hook cannot load, read its input or finish in time. A runtime
+  whose bytes differ from the hook's pins hands nothing over either.
+  [What still waits a call](../../UPSTREAM.md#upstream-pointers)
+  [A runtime that fails its pins](../../UPSTREAM.md#upstream-pointers)
+
+  A user row or a queued-command attachment can deliver a waiting
+  message, and takes the oldest copy waiting in those words. A message
+  that the operator takes back with the Up key leaves a `popAll` row in
+  its words, which ends its wait and delivers nothing. The
+  auto-continuation that Claude Code queues after an API error can arrive
+  as a row the host marks as its own. Other such rows, including a peer's
+  message, deliver nothing. A host-authored row is never a new operator
+  message.
+  [Copies in the same words](../../UPSTREAM.md#upstream-pointers)
+  [Messages taken back](../../UPSTREAM.md#upstream-pointers)
+  [Host rows](../../UPSTREAM.md#upstream-pointers)
+  [Peer rows](../../UPSTREAM.md#upstream-pointers)
+
+  A blocked Stop can send the session back to work. Delivery of an
+  earlier queued message can also start a turn without a new prompt
+  hook. In either case the first prompt recorded during the work is
+  eligible for delivery. A message whose prompt hook has yet to run, or
+  whose enqueue holds no text, remains invisible to the tool hook.
+  [Turn openings](../../UPSTREAM.md#upstream-pointers)
+
+  An interrupt ends a turn without running a Stop hook. The later of
+  the last interrupt and the last accepted Stop bounds the new turn.
+  A queued message can open that turn even if it waited through several
+  turns with no tool call. Claude Code can deliver a waiting message with
+  a call's result, so the hook looks back through those turns to the
+  latest one that made a call.
+  [Queued openings](../../UPSTREAM.md#upstream-pointers)
+  [Later boundaries](../../UPSTREAM.md#upstream-pointers)
+
+  Claude Code drops its queue when a session ends but leaves the old
+  rows in the transcript. On startup, resume or clear, the session hook
+  records a turn reset so that an old enqueue cannot take the delivery
+  of a new message with the same words. Compaction keeps the turn open.
+  If the runtime cannot load under a recovery control, the generated
+  hook writes the reset directly to the session journal. The control
+  response stays the same even if the journal is unavailable.
+  [Session starts](../../UPSTREAM.md#upstream-pointers)
+  [Recovery without a runtime](../../UPSTREAM.md#upstream-pointers)
+
+  A user row that Claude Code marks `queued` shows that the queue opened
+  the turn, whatever words it holds. A queued command runs its prompt
+  hook as it opens the turn, so its receipt is that turn's first. A
+  message still queued behind the command belongs to the turn before, and
+  Claude Code delivers it.
+  [Openings in other words](../../UPSTREAM.md#upstream-pointers)
+
+  Two identical messages can open successive turns, one delivery each.
+  When a queued delivery opens the turn, the hook pairs the remaining
+  deliveries with the queue before excluding older messages from
+  hand-over. A fresh start excludes older enqueues first so a cancelled
+  message cannot take a new message's delivery. A user row marked `typed`
+  can repeat a cancelled message word for word and still open a fresh
+  turn.
+  [Repeated words](../../UPSTREAM.md#upstream-pointers)
+
+  Claude Code runs the prompt hook when the operator types a message.
+  If a queued message opens the turn, its prompt was already recorded
+  in an earlier turn. Its delivery belongs to that earlier message even
+  if the operator types the same words again before the first tool call.
+  Each repeat keeps its own observation time. The hook skips copies
+  delivered before that observation and checks whether the repeat itself
+  was delivered. Claude Code can write the repeat's enqueue on either
+  side of the observation.
+  [One receipt per message](../../UPSTREAM.md#upstream-pointers)
+  [Interrupts and repeats](../../UPSTREAM.md#upstream-pointers)
+
+  A prompt recorded without a transcript position still counts. This
+  happens with runtimes before v1.10.0 and when the session hook stops
+  before it reads the transcript, as when a hold refuses a dispatch
+  phrase. The tool hook then reads from the beginning and places the
+  prompt before the first row stamped later than its journal time. An
+  older stamp shows no order, since Claude Code stamps a delivery with
+  the time its message was typed.
+  [Receipts without a cursor](../../UPSTREAM.md#upstream-pointers)
+  [Placement by time](../../UPSTREAM.md#upstream-pointers)
+
+  A directly typed opening can already have its own user row in this
+  turn. That row accounts for the opening and leaves a later repeat
+  waiting. A delivery before the turn began cannot do that.
+  [Typed openings](../../UPSTREAM.md#upstream-pointers)
+
+  A missing transcript, a task notification or a worker report causes no
+  hand-over. A transcript row that Claude Code is still writing counts as
+  not there yet. A row that was half written when a prompt's hook read the
+  file counts as one that hook did not see, so it can still be that
+  prompt's own. A damaged row hides every message before it.
+  [Rows read in part](../../UPSTREAM.md#upstream-pointers)
+
+  Each receipt identifies the prompt without storing its text. The notice
+  that the host's later copy needs no second answer precedes the message
+  so it stays visible in a preview.
+  [Long messages](../../UPSTREAM.md#upstream-pointers)
+
+  Unequipping `question-pathways` removes the prompt reminder and the
+  answer instructions from the hand-over. The observation, message and
+  notice of later delivery remain. Codex supplies the rule through role
+  text. Copilot shares the hook registration. The hand-over runs only on
+  Claude Code. [Delivery and rule election](../../UPSTREAM.md#upstream-pointers)
 - **When a dispatched session waits.** A session waits at turn end when
   the operator asks it to, when only the operator can clear a block, or
   when a task of its own is running and no other step is available. For
@@ -5737,7 +6093,8 @@ and generated evidence, including fixtures, manifests and installed guidance.
   the newest complete row at that identity, whichever role recorded it. The runner records `npm test` by tracked and non-ignored untracked code paths
   and bytes, independent of staging. Symbolic source aliases refuse the key
   rather than silently omitting their target bytes. The identity excludes `docs/` except
-  `docs/control/outward-vocabulary.json`, `.claude/`, `.agents/`, root Markdown
+  `docs/control/outward-vocabulary.json` and `docs/control/document-forms.json`,
+  `.claude/`, `.agents/`, root Markdown
   and the paths Git marks
   `dotln-generated` or `dotln-documentation`; the package READMEs no suite
   reads carry the documentation mark in `.gitattributes`, while a README or
@@ -6306,12 +6663,10 @@ six-hour outer bound, `probe.test-selection`, in place of an ordinary
 command's 900 seconds, `probe.command`; an explicitly
 bounded live lifecycle probe can set `--timeout-seconds` from 1 to 21600
 without changing memory protection or the command's own deadlines),
-awaiting it with `node scripts/harness.mjs evidence --wait`. The FINAL
-report, PR.md and RELEASE-NOTES.md are written after it passes, since a
-review gate admits no record writes while it runs and a judgment is written
-with its evidence;
-`npm run test:docs` runs once after the last document edit; then the
-result is recorded. Completion consumes the newest passing complete review
+awaiting it with `node scripts/harness.mjs evidence --wait`. After it passes,
+write the FINAL report and record, render the publication and read it. A
+review gate admits no record writes while it runs. Run `npm run test:docs`
+once after the last document edit and record the result. Completion consumes the newest passing complete review
 row at that identity and the newest passing document row for the exact candidate
 tree, and runs no gate itself; a newer failed run at the same identity displaces an older pass. No
 pass crosses a code identity. Source changes require a complete row at the
