@@ -134,6 +134,11 @@ Three reviews read the changed documents on Codex before the refutation: criteri
 | The 2026-12-14 decline of one piece in the operator's hand | Kept play at the knobs | Broke: the operator has now named one soldier as the base |
 | WS-003 rule 11, hours at the knobs | The measure of a member | Broke on its wording: the operator measured time spent, and the knobs were what there was |
 | Three reviews before the refutation | Findings in the text | Held for text. They cannot see a misreading they are not shown, so this pass put the operator's words to a critic first |
+| The critical-path sentence that puts the study batches first, left to this pass by the last one | Nothing yet | Not done. The pass missed it until the refuter named it again, and a change now would void the receipt; the follow-up below carries it |
+
+### Follow-ups
+
+- **The critical-path declaration still puts the study batches first.** The third paragraph of `docs/planning/passes/critical-path-2026-09-08.md` places them at the front, while the sequence keeps them on a track of their own. The passes of 2026-12-13 and 2026-12-14 each left the sentence to the next one, and receipt 034 binds it again. Reopens when the next planning pass opens, which corrects it before its own refutation.
 
 ## Orders
 
@@ -342,3 +347,43 @@ The first five are the operator's directions as their record holds them. The res
 | The criteria review's reading of three messages | All three acted on |
 | Private terms, in the branch's changed files | 0 lines to refuse and 0 to read |
 | Words shared with the operator's captures | 0 runs of twelve |
+| The refutation | aligned-with-findings, no hold, 37 known issues: 2 repaired, 35 answered below. 0 h 16 min and 235,694 tokens as the host counted them |
+| Workers | Seven: three readers and three reviews on Codex, and the refuter. The kit's counter shows four, since the readers were launched outside it |
+| This session, to 2026-12-22T18:35:15Z | 95,824,960 tokens, 94,423,180 of them read from cache; `node scripts/harness.mjs usage`, from the transcript |
+| The document gate | Run on the final tree before the publish |
+
+### Independent refutation
+
+[Receipt 034](../refutations/2026-12-22-planning-675ceb29ec81768c-034.md) judged the fourteen open orders and the sequence at `cde181c5`. One fresh `dotln-worker` read the canonical prompt and nothing else. The prompt carries an order's objective, Cost line, criteria and non-goals, so the pass read each known issue against the whole order.
+
+Two were plain faults. Each is repaired and bound to the receipt with a disposition. No reviewer has read the two repairs.
+
+| Order | Known issue | Repair |
+| --- | --- | --- |
+| WO-018, criterion 5 | The Twenty's link on the toy shelf would open the soldier, since WO-050 gives the soldier the bare `/scene` | The toy's record gains a query beside its route, and the link opens The Twenty itself; the browser case follows it there |
+| WO-018, criterion 6 | Nothing said what the Tools home shows when the toys fail to load | Its other lines stay as they are, and the Toys line keeps its link and says that the counts did not load |
+
+The other 35:
+
+| Order | Known issue | What the pass found |
+| --- | --- | --- |
+| WO-050, criterion 1 | The verifier's wish to go on playing stands in for the operator's | Stands. Step 6 puts the exchange in the operator's hands before the rest is built |
+| WO-050, Cost | The hours are scaled from two orders without saying what those hours held | Stands. It is an estimate and nothing is judged by it |
+| WO-008, criterion 1 | A search for browser storage may find another order's file | Answered by a run: it finds nothing at `b8e6fd0`, and WO-050 writes in the scene's libraries, which it does not search |
+| WO-008, criterion 5 | A hosted provider may name its claims in its own way | Stands. The operator chooses the provider, and none is chosen |
+| WO-008, criterion 9 | Every receipt judges the order again | Stands. This pass changed one address in it |
+| WO-008, criterion 4, and WO-029, criterion 8 | The critical-path declaration and the sequence disagree on their places | The declaration names the sequence as the record that is kept. Its sentence on the study batches is the follow-up above |
+| WO-045, criterion 4, and WO-043, criterion 4 | A schema version for one new value | Stand, as the two passes before found |
+| WO-045, criterion 9, and WO-029 to WO-032, criterion 5 | The Cost lines leave out images of a page that WO-044 will add | Stand as estimates. That page does not exist yet, and each order records every image it regenerates |
+| WO-044, criterion 2 | The search's studied filter lists nothing until something is typed | Stands, in the register as FUP-0fb531a975308a81 |
+| WO-044, criterion 1 | The files its executor reads are large and grow | Stands with its observation |
+| WO-035, criteria 1, 4 and 8 | Nothing changes on screen; a missing message is a visible failure; the cost of registering is unknown | Stand. WO-018 and WO-043 are written on the text route it builds, the failure is rule 9's, and its step 12 records the cost |
+| WO-046, criterion 3, twice | It reads the platform at v1.4.0; a verifier without a clone rests on the executor's run | The first is answered in the order: it stops at step 1 until a pass has moved the pin to the starter then installed. The second stands |
+| WO-017, criterion 5, and WO-016, criterion 6 | Four orders treat a stored value they cannot read in four ways | Stand with their observations |
+| WO-017, criteria 2 and 3 | It reads the operator's own journals; its list of variants only grows | Stand. No real record is committed or served |
+| WO-016, criterion 2 | A second model of one recorded order's events | Stands with its observation |
+| WO-018, criterion 3 | A verifier without the run's file rests on the executor's record | Stands, as the last pass found |
+| WO-043, criteria 7 and 8 | Its reading of the app will age; seven works are entered in tables kept by hand | Stand, as the last pass found |
+| WO-029 to WO-032, criterion 5 | Four batches, one after another, each with a full run of checks | Stand. They hold nothing else up, and what the first one costs says whether to join the rest |
+| WO-031, criterion 7 | A page on architecture takes a paragraph from the readings | Stands with its observation |
+| WO-032, criterion 5 | A browser check that its Objective does not name | Answered in the order: its step 5 carries it from WO-024's decisions |

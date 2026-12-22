@@ -9484,6 +9484,21 @@
           "at": "2026-12-22T17:42:54.468Z"
         }
       ]
+    },
+    {
+      "id": "FUP-d9231cb4204fbde2",
+      "key": "candidate:docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups::382c1418204c6f9864f1ec36abb95640027b4ceb22f21d70b4ec7a49b295e144",
+      "kind": "candidate",
+      "revisions": [
+        {
+          "hash": "f2dcb28314782e9d263ce9d2057335628a8c7eb8bcb48abca5f02e8e06c4c3c5",
+          "ref": "docs/planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md#follow-ups",
+          "title": "The critical-path declaration still puts the study batches first.",
+          "summary": "- **The critical-path declaration still puts the study batches first.** The third paragraph of `docs/planning/passes/critical-path-2026-09-08.md` places them at the front, while the sequence keeps them on a track of their own. The passes of 2026-12-13 and 2026-12-14 each left the sentence to the next one, and receipt 034 binds it again. Reopens when the next planning pass opens, which corrects it before its own refutation.",
+          "missing": false
+        }
+      ],
+      "dispositions": []
     }
   ]
 }
