@@ -50,6 +50,7 @@ An author rule is removed by its id in the `unequip` list of the build overlay (
 | no-partial-completion | feedback unit | author | a sentence in the role's text and an advisory when a session stops | yes | the kit | "unequip": ["no-partial-completion"] |
 | bounded-boy-scout-cleanup | feedback unit | author | a sentence in the role's text | yes | the kit | "unequip": ["bounded-boy-scout-cleanup"] |
 | operator-controls | shared rule | platform | a sentence in the role's text | yes | the kit | none: every build carries it |
+| publish-command | shared rule | platform | a sentence in the role's text | yes | the kit | none: every build carries it |
 | browser-verification | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["browser-verification"] |
 | session-commands | shared rule | platform | a sentence in the role's text | yes | the kit | none: every build carries it |
 | quality-pass | shared rule | platform | a sentence in the role's text; the session hook's context on a &#96;quality pass:&#96; prompt | yes | the kit | none: every build carries it |
@@ -73,7 +74,7 @@ An author rule is removed by its id in the `unequip` list of the build overlay (
 | own-decisions | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["own-decisions"] |
 | operator-aim | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["operator-aim"] |
 | operator-words | shared rule | author | a sentence in the role's text; a worker's own prompt; the document gate's screen of committed text is the stop verbatim-operator-words | yes | the kit | "unequip": ["operator-words"] |
-| question-pathways | shared rule | author | a sentence in the role's text; the session hook's answer line after a preceding prompt with no recorded turn end | yes | the kit | "unequip": ["question-pathways"] |
+| question-pathways | shared rule | author | a sentence in the role's text; the prompt reminder and the answer request on a queued message handed over at a tool call's end | yes | the kit | "unequip": ["question-pathways"] |
 | claims-evidence | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["claims-evidence"] |
 | request-authority | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["request-authority"] |
 | blocked-turn | shared rule | author | a sentence in the role's text | yes | the kit | "unequip": ["blocked-turn"] |
@@ -156,7 +157,6 @@ This root is an exported instance: where no line of its own says otherwise, a wo
 | gate-plan-refutation-current | record | current planning receipts that pass their own check | the gate's plan-refutation-current row | advise | the kit | "stops": { "gate-plan-refutation-current": "refuse" } |
 | gate-meta | record | the decisions index, the follow-up register and the features page kept current | the gate's meta row | advise | the kit | "stops": { "gate-meta": "refuse" } |
 | gate-plan | record | the planning record: a pass with its receipt, bound to the current subject | the gate's plan row | advise | the kit | "stops": { "gate-plan": "refuse" } |
-| gate-reader-profiles | record | reader profiles whose choices, anchors and hashes agree | the gate's reader-profiles row | advise | the kit | "stops": { "gate-reader-profiles": "refuse" } |
 | record-input | record | a completed change review bound to its prepared request | the review launcher and the in-session recorder | advise | the kit | "stops": { "record-input": "refuse" } |
 | gate-entropy | record | entropy receipts that are valid | the gate's entropy row | advise | the kit | "stops": { "gate-entropy": "refuse" } |
 | verbatim-operator-words | record | the author's rule that committed text paraphrases the operator | the gate's document check | advise | the kit | "stops": { "verbatim-operator-words": "refuse" } |
