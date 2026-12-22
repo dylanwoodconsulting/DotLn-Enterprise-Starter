@@ -1,6 +1,6 @@
-# WS-003 — scene-toolbox: living soldiers, first one the operator cannot leave alone, then a squad they command, then a base it holds
+# WS-003 — scene-toolbox: living soldiers, first one the operator teaches and tries to beat, then a squad they command, then battles to set up and watch
 
-**Outcome:** the soldier scene is DotLn-Angular's killer app. Marks that stood on a field are alive: a soldier has a body, a face, a temper and a memory. The operator meets one up close, changes how it behaves, commands several, and watches them hold a base against a swarm, sometimes as a team nobody scripted. The operator judges it by playing, against the five to six hours they want it to hold them, and ends the workstream when it is a game or when they say it is deep enough.
+**Outcome:** the soldier scene is DotLn-Angular's killer app. Marks that stood on a field are alive: a soldier has a body, a face, a temper and a memory. The operator meets one up close, teaches it what to do and tries to beat what they taught, commands several, and in time sets them into battles, where they sometimes work as a team nobody scripted. The operator judges it by playing, against the five to six hours they want it to hold them, and ends the workstream when it is a game or when they say it is deep enough.
 **Acceptance contract:** each member order is accepted by use under WS-001 rule 24 (the verifier performs the order's session in the served production build), under the rule of cool (WS-001 rule 28) and at the operator's sizes (WS-001 rule 29), and passes the repository's declared gate in its target worktree (`node scripts/target-gate.mjs WO-NNN --review`).
 **Delivery state:** active
 
@@ -39,7 +39,7 @@ The scene as `DotLn Angular v0.17.0` released it and `v0.17.1` left it ([scene m
 
 ### What the initiative asks
 
-The operator has pictured this for twenty years: what stands still is made to live. The base is what passes between a person and one soldier, with close to endless interactions out of body parts, expressions, animations and sequences that join. On it come command as in a real-time-strategy game, and a base held against a swarm whose bodies pile up, by soldiers who think for themselves and sometimes work as a team nobody scripted (rule 10's captures).
+The operator has pictured this for twenty years: what stands still is made to live. The base is what passes between a person and one soldier, with close to endless interactions out of body parts, expressions, animations and sequences that join. On it comes command as in a real-time-strategy game. One idea they gave of where it could lead is a base held against a swarm whose bodies pile up, by soldiers who think for themselves and sometimes work as a team nobody scripted (rule 10's captures).
 
 Their earlier words fill the picture in. They want to make the behaviour themselves and see the change at once (rule 13). They want to say something to a soldier in plain, even rude words and see it change what that soldier does later, and in time to talk tactics with a commander who offers options they can take or riff on (core's capture of 2026-09-03, SHA-256 `dd2327da…`). They want actors who chat and deal with one another like people (2026-11-30, SHA-256 `e60b1385…`), more and finer places to be hit, glancing blows, injuries, personality, improvisation and humour, and one day two armies (WO-049-D007). They want to set things up and catch a reaction so rare that they wonder whether anyone put it there (core's capture of 2026-09-02, SHA-256 `f6957f79…`).
 
@@ -50,9 +50,10 @@ Every member of this path uses one design, so that what is made for one soldier 
 1. **An act** is anything done to a soldier: which part, from where, how hard, when and by whom. The operator is one doer. Another soldier, an enemy or a falling crate is another, and nothing else about the act changes.
 2. **The body gives.** The touched part moves at once, and one footing rule says whether the feet still hold.
 3. **The soldier takes it in.** They saw it coming or they did not. It is what they expected or it is not. It moves what they feel.
-4. **They answer** with authored pieces for the face, the arms, the body, the feet and the voice, which join, run side by side and can be cut short by the next act.
-5. **They remember**, and the next answer is different for it.
-6. **The operator can open any answer** and make it otherwise, and can give a soldier an idea that changes how they choose.
+4. **They decide**, and a decision costs something, because a soldier has something of their own to do: a beat to walk, a post to hold, a friend to reach.
+5. **They show it** with authored pieces for the face, the arms, the body, the feet and their words, which join, run side by side and can be cut short by the next act.
+6. **They remember**, and the next decision is different for it.
+7. **The operator can open any exchange**, teach another decision, make another performance, and see the two futures side by side.
 
 What changes where a unit stands or what it decides belongs to the engine and replays. What only shows (a face, a spring, a glance) is drawn from it (rule 6).
 
@@ -60,28 +61,28 @@ What changes where a unit stands or what it decides belongs to the engine and re
 
 | Layer | What the operator can do in it | Show someone | Stands on |
 | ----- | ------------------------------ | ------------ | --------- |
-| 1. One soldier (WO-050, filed) | touch, shove, fool and send one soldier, up close, in 3D; rebuild how they answer and give them an idea to live by | "Give that soldier a shove. Now do it again." | the released engine |
-| 2. Who they are | type to a soldier and have it matter later; meet several with tempers, names and voices of their own; be interrupted by one who wants something; give a thing on the ground a behaviour too | say the same sentence to two of them | 1 |
-| 3. The field comes alive | open the Twenty, Camp and the rest with these bodies: draw a box round some, send them, drop "flock" on them, and zoom from above into one face | the first example the operator gave, in 3D | 1 |
-| 4. Between two | soldiers who talk, shove, spar and help one another up; the first enemy, one against one; a hit that has a place, a glancing blow, a wound that changes how they move; bodies that stay | watch two of them sort it out | 1, 3 |
+| 1. One soldier (WO-050, filed) | shove, lean on, feint at and steady a soldier who is trying to get somewhere, up close, in 3D; teach them when to brace, step aside or walk on; make movements out of pieces; then beat their own lesson | "Teach them to reach that mark. I'll try to stop them." | the released engine |
+| 2. Who they are | type to a soldier and have it matter later, and see what they understood by it; meet several with tempers, names and voices of their own; give a thing on the ground a behaviour too | say the same sentence to two of them | 1 |
+| 3. The field comes alive | open the Twenty, Camp and the rest with these bodies: draw a box round some, send them, give them "flock" or a lesson from the first layer, and go from above into one face | the first example the operator gave, in 3D | 1 |
+| 4. Between two | soldiers who talk, shove, spar and help one another up; the first enemy, one against one; a wound that has a place and changes how they move; bodies that stay | watch two of them sort it out | 1, 3 |
 | 5. A squad that thinks | give an order and see each carry it out in their own way: cover, carry, refuse, improvise; a commander who offers options to take or riff on | an order nobody spelled out | 2, 4 |
-| 6. Hold the base | walls, posts and waves; a swarm whose dead block a lane, give cover and at last make a ramp over the wall | the pile reaches the parapet | 4, 5 |
-| 7. Two armies | sides, doctrines of the operator's own, a battle to fight or only to watch, and any one soldier in it to zoom into | find the soldier you taught | 5, 6 |
+| 6. Battles | set up a fight, command it or only watch it, and go into any one soldier in it. Two are asked for: a base held against a swarm whose dead pile up, and two armies | find the soldier you taught | 4, 5 |
 
-A pass files the next layer as one design when the one before it is released and the operator has played it, and what they kept trying decides which it is. Layers 2 and 3 stand side by side on the first and may trade places. Layers 4 to 7 are cut again by the pass that files them.
+A pass files the next layer as one design when the one before it is released and the operator has played it, and what they kept trying decides which it is. Layers 2 and 3 stand side by side on the first and may trade places. Layers 4 to 6 are cut again by the pass that files them, and the order of the two battles is the operator's to pick. How the dead of a swarm change the ground (block a lane, give cover, make a slope over a wall) is this workstream's proposal and nobody's request.
 
-What earlier layouts planned has a place on this path or beside it. On it: talk and care (2, 4), orders and a unit card (3, 5), individual reactions in battle (4), minds as state machines and behaviour trees, cover, tactics and a commander (5), targets and threats, sides and bouts, ground that matters (4 to 7), formations that route and squads with an objective of their own (3, 5). Beside it, kept for whoever wants them and on nobody's way: courses without end, the landscape of two knobs at once, a camp that holds, scent, and time controls in free play ([the design kept for Camp](../planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md#design-kept-a-camp-that-holds), [the designs kept on 2026-12-13](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md#design-kept-for-the-planned-items)).
+What earlier layouts planned has a place on this path or beside it. On it: talk and care (2, 4), orders and a unit card (3, 5), individual reactions in battle (4), minds as state machines and behaviour trees, cover, tactics and a commander (5), targets and threats, sides and bouts, ground that matters (4 to 6), formations that route and squads with an objective of their own (3, 5). Beside it, kept for whoever wants them and on nobody's way: courses without end, the landscape of two knobs at once, a camp that holds, scent, and time controls in free play ([the design kept for Camp](../planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md#design-kept-a-camp-that-holds), [the designs kept on 2026-12-13](../planning/passes/standard-pass-v1-13-2-lives-of-their-own-2026-12-13.md#design-kept-for-the-planned-items)).
 
 ### What is unknown
 
-- **Whether one soldier holds the operator, and for how long.** The bet is on a skill to learn against somebody who is learning too, on finding things and on making answers. Only their play settles it, and WO-050 puts the first three seconds in their hands before the rest is built.
+- **Whether one soldier holds the operator, and for how long.** The bet is that teaching somebody, finding the hole in the lesson and closing it does not run out as fast as finding every performance does. Only their play settles it, and WO-050 puts that exchange in their hands before the rest is built.
+- **Whether a beat to walk is the right thing for a soldier to be busy with.** It is the cheapest thing that makes a decision cost something. Guarding a post or carrying something may be better, and play says so.
 - **Whether words should have come first.** The first version is physical. If the operator's first wish is to talk to the soldier, layer 2 comes forward.
 - **How the soldier should look.** The free body with a working face is realistic and some years old. WO-050's first pair sets its own cloth against flat painted tones.
 - **How typed words will be read.** By rules, by a model, or by both. It decides cost, privacy and whether the scene works offline, and layer 2 settles it with the operator.
-- **How a fall by physics can be had.** Babylon's stock ragdoll moved this body in neither of two tries. Layer 6 needs bodies that pile, so the pass that files layer 4 or 6 tries again with bodies built for it.
+- **How a fall by physics can be had.** Babylon's stock ragdoll moved this body in neither of two tries. A swarm's dead need bodies that pile, so the pass that files layer 4 or 6 tries again with bodies built for it.
 - **Which enemy.** Freely licensed creatures with walk, attack, hurt and death movements exist; none has been opened and tried.
 - **How many fit.** 160 full-detail soldiers walked at 60 frames a second on the operator's machine at 2080 by 1460, using 11 ms of processor time a frame, with one movement each. Faces, footing and choice for many are not measured.
-- **How many sides there are, and whether friendly fire exists.** The operator decides it before layer 7 is filed.
+- **How many sides there are, and whether friendly fire exists.** The operator decides it before two armies are filed.
 - **The operator's further subject.** They keep it for a planning session of its own. Nothing here guesses at it or stands in its way.
 
 ## Member orders
@@ -91,7 +92,7 @@ What earlier layouts planned has a place on this path or beside it. On it: talk 
 | WO-047 | dotln-angular | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` (WO-024's merge, the target's `main` at filing; step 1 integrated the target's `main`) | the field: damage you can read, opened from a shelf of demo scenes |
 | WO-048 | dotln-angular | the tip of the target's `main` at its start; written against `0f03947b3b13466f3b5a12e8113eb0bc810e411a` (WO-047's merge), which its first step requires the start to contain | the field: pieces that look after their own needs, opened as Camp |
 | WO-049 | dotln-angular | the tip of the target's `main` at its start; written against `220a2487acb6271741aee7bc47a426885d3bb6de` (WO-048's merge), which its first step requires the start to contain | courses with a figure to beat, a deck that answers while a knob is dragged, a best to race and courses rolled from a seed |
-| WO-050 | dotln-angular | the tip of the target's `main` at its start; written against `b8e6fd0498476229bbd2f842d52ea960c77b04dd` (WO-040's merge), which its first step requires the start to contain | the base: one living soldier in 3D, touched, fooled, sent and taught |
+| WO-050 | dotln-angular | the tip of the target's `main` at its start; written against `b8e6fd0498476229bbd2f842d52ea960c77b04dd` (WO-040's merge), which its first step requires the start to contain | the base: one living soldier in 3D, with somewhere to be, who can be fooled and taught |
 
 ## Dependency and compatibility plan
 

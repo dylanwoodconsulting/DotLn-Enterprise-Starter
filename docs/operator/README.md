@@ -50,7 +50,8 @@ an audience beyond the operator (2026-11-05, journal row
   names a film, a book, a game or a scene, they are passing on the shape of an
   experience. A session says that experience in plain words, starts from it
   and works back to the technology. The reference's setting, names, props and
-  story are not asked for, and a loose analogy is still a precise request.
+  story are not asked for. Its mechanics, scale and order are proposals to
+  weigh, unless the operator has settled them separately.
 - **Research before asking:** the product the UI serves is described in the
   platform's records; a pass reads them through research workers, splitting a
   large corpus across several agents, rather than asking the operator to
@@ -513,9 +514,9 @@ an audience beyond the operator (2026-11-05, journal row
 - **The killer app** (2026-12-22, journal row 2026-12-22T15:24:38Z, digest
   `6f05d8a4…`): the soldier scene is the app's killer app. The operator has
   pictured it for twenty years: what stands still is made to live. Soldiers
-  think and act for themselves, take command as in a real-time-strategy game,
-  and hold a base against a swarm whose bodies pile up, sometimes working as a
-  team in ways nobody scripted.
+  think and act for themselves, sometimes work as a team in ways nobody
+  scripted, and take command as in a real-time-strategy game. An idea they
+  gave with it is a base held against a swarm whose bodies pile up.
 - **One soldier first** (the same row): the base to perfect is what passes
   between a person and one soldier. The operator wants close to endless
   interactions, made of different body parts, expressions, animations and

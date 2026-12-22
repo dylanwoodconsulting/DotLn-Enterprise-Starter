@@ -7,8 +7,8 @@
 - The scene is still far from the picture for three reasons. No order ever gave a soldier a body. 3D was ruled out in six orders running. And no pass record here names what the operator had said about it in core in September.
 - What they mean by their references had been on record since 2026-09-02: a reference passes on the shape of an experience. The rule stood in a section that a planning session is not told to read.
 - It can be done now. A test in a browser on the operator's machine drew a free soldier with 175 face shapes, moved body halves apart and held 60 frames a second with 160 of them.
-- WO-050 is filed at the head. The app opens on one living soldier who feels every touch, learns what is coming, can be fooled, and can be taught a new answer out of the same pieces.
-- WS-003 is written again as seven layers, from one soldier to a siege and two armies, each with what the operator does in it. Their play picks the next one.
+- WO-050 is filed at the head. The app opens on one living soldier who has somewhere to be, feels every touch, comes to expect the operator, can be fooled, and can be taught what to do about it.
+- WS-003 is written again as six layers, from one soldier to battles, each with what the operator does in it. Their play picks the next one.
 - The thirteen other open orders are brought to the new kit and the released app, and none moves ahead of WO-050.
 - The merge puts the plan in force, and with it Babylon.js as a dependency of the soldier's page. The operator's further subject stays for its own session.
 
@@ -33,15 +33,15 @@ Read in the prompt histories of both hosts, 9,113 messages from 2026-08-30 on, b
 
 | When, and where it is kept | The shape it passes on | Where it stands now |
 | --- | --- | --- |
-| 2026-09-01, core `839ce00a…` | One basic action can be worth hours, for its animation, its immediate response and its feedback | WS-003 rule 10; WO-050 criteria 2 and 6 |
-| 2026-09-02, core `f6957f79…` | What looks usable in a world should really work; reactions that differ, and some so rare that one wonders who put them there | WS-003 rule 15; WO-050's rare answers |
+| 2026-09-01, core `839ce00a…` | One basic action can be worth hours, for its animation, its immediate response and its feedback | WS-003 rule 10; WO-050 criteria 2 and 5 |
+| 2026-09-02, core `f6957f79…` | What looks usable in a world should really work; reactions that differ, and some so rare that one wonders who put them there | WS-003 rule 15; WO-050's rare pieces |
 | 2026-09-02, the same capture | A reference passes on a shape; start from the experience and work back to the technology | The operator record |
 | 2026-09-03, core `dd2327da…` | Say something to someone in plain words and see it matter later; a commander who offers options; things that behave too | WS-003 layers 2 and 5, rule 15 |
 | 2026-10-22, core's run of that day | Twenty soldiers in a 3D scene, chosen as in a strategy game and given "flock"; making game AI by hand is the goal itself | WS-003 rule 13 and layer 3 |
-| 2026-10-30, WO-015's captures | Someone who expects slop is won over in five minutes; play early, say what is wrong, go round again | WO-050 step 5 and criterion 1 |
+| 2026-10-30, WO-015's captures | Someone who expects slop is won over in five minutes; play early, say what is wrong, go round again | WO-050 step 6 and criterion 1 |
 | 2026-11-30, `c0dc265f…`, `e60b1385…` | Hollow on a second look; actors who deal with one another like people | WS-003 layers 2 and 4 |
 | 2026-12-14, `c258c096…`, `308a7d85…` | Five to six hours, and a base that holds before anything is laid on it | WS-003 rules 10 and 11 |
-| 2026-12-14, WO-049-D007 | Finer places to be hit, glancing blows, wounds, personality, improvisation, humour; two armies | WO-050; WS-003 layers 4 and 7 |
+| 2026-12-14, WO-049-D007 | Finer places to be hit, glancing blows, wounds, personality, improvisation, humour; two armies | WO-050; WS-003 layers 4 and 6 |
 
 ### Why it was still far
 
@@ -71,16 +71,18 @@ Throwaway pages outside both repositories, on the operator's M3 Max, in the head
 | One frame at 1440 by 900 without a graphics processor | 115 ms, against 17 ms with one | The browser suites step by tick |
 | Size of the page's code and textures | 0.73 MB compressed; one soldier's textures 1.0 MB at 1024 pixels and 4.5 MB at 2048, from 91 MB | WO-050's Cost |
 
-### Two readers on GPT 6.3 Astra
+### Three readers on GPT 6.3 Astra
 
-Both ran read-only at effort max, pinned on the command line; the host printed no effective setting.
+Each ran read-only at effort max, pinned on the command line; the host printed no effective setting.
 
 | Reader | Given | What it returned |
 | --- | --- | --- |
 | The meta critic the operator asked for, 9 minutes | Their dated words, the first pass's transcript and its commits | The plan went off course in substance as well as theme: it made the operator a spectator of answers somebody else wrote and took the line that says they author the behaviour out of the purpose. The reading was fixed at the first summary and handed to the researchers as settled; three reviews found 58 things and none questioned it. Worth keeping: the diagnosis of today's soldier, the rule that forbade life at rest, pieces with joins, body and choice kept apart |
 | An independent reading, 17 minutes | Their dated words and the application, and nothing of either plan | Babylon.js in 3D now, one soldier filling the view, courses kept aside, the operator as designer of behaviour, a playable three seconds in their hands first. The best sign of a mind is a reasonable mistake: a soldier who expects the push and can be fooled |
 
-This pass took the second reader's anticipation and feint, and left out its visible hand, since the pointer already says where the operator is.
+| A critic of this pass's own draft, 9 minutes | Their dated words, the draft of WO-050 and WS-003 and the pictures of the test | Faithful with changes. The draft let the operator direct a performance more than teach a decision, nothing the soldier did cost them anything, a feint could be told from a shove too early, a test of variety could be passed by a loop, and one idea of the operator's had become a fixed destination |
+
+The pass took all eight changes the critic asked for. The soldier has somewhere to be, so that a decision costs something. The operator teaches decisions as lessons and runs an approach again from before it began, beside its ghost. Several pieces can be saved as one. The soldier holds out a hand, and what is done with it matters. The variety test is gone, and the first playable holds the whole exchange. A battle for a base is one of two that layer 6 names. From the second reader the pass took anticipation and the feint, and left out a visible hand for the operator, since the pointer already says where they are.
 
 ### The line since the last pass
 
@@ -108,7 +110,7 @@ This pass took the second reader's anticipation and feint, and left out its visi
 
 | Order | What it does and what changed | Why it stands where it does |
 | --- | --- | --- |
-| WO-050 | Filed, first. The app opens on one living soldier in 3D: touched, shoved, fooled, sent and taught | The operator lacks the base they named; it displaces WO-008 |
+| WO-050 | Filed, first. The app opens on one living soldier in 3D with somewhere to be: shoved, fooled, steadied and taught | The operator lacks the base they named; it displaces WO-008 |
 | WO-008 | Second. Sign-in and permissions. Brought to the kit and the released app | The last member of the purpose's critical path; WO-017 waits on it |
 | WO-045 | Third. A* stepped cell by cell, and the study link | It edits scene files after WO-050 |
 | WO-044 | Fourth. Every studied concept on one page | WO-035 waits on it |
@@ -128,6 +130,7 @@ This pass took the second reader's anticipation and feint, and left out its visi
 | Anything of the first pass's soldier: its page, its name, its six acts, its flat figure | It turned a reference into furniture and left the operator watching | Nothing |
 | A second scene order filed now | The next layer stands on files WO-050 makes, and the operator's play picks it | WO-050 is released and played |
 | Typed words in the first version | How they are read, by rules or by a model, is a choice of its own with a cost and a privacy side | The operator wants words first, or layer 2 is filed |
+| A test that counts how varied the answers are | A loop of seven passes any count the draft had, and a soldier who repeats a guard that works would fail it | Play finds the soldier repeating themselves |
 | A visible hand for the operator | They asked for none, and the pointer already says where they are | Play shows the soldier's answers need something to hold |
 | A physics engine for falls | Two tries moved nothing | The layer where bodies pile |
 | Withdrawing a road order to clear the way | Each is the operator's own and none blocks WO-050 | The operator withdraws one |
@@ -152,7 +155,7 @@ This pass took the second reader's anticipation and feint, and left out its visi
 ```json
 [
   {
-    "rule": "A reference carries a shape: a film, book, game or scene the operator names passes on the shape of an experience, and its setting, names, props and story are not asked for.",
+    "rule": "A reference carries a shape: a film, book, game or scene the operator names passes on the shape of an experience; its setting, names, props and story are not asked for, and its mechanics, scale and order are proposals to weigh.",
     "document": "docs/operator/README.md",
     "section": "How the operator directs a session",
     "message": {
@@ -162,7 +165,7 @@ This pass took the second reader's anticipation and feint, and left out its visi
     "captureDigest": "sha256:2bf35e291e08f74107c18c868b003c9d27232bf21d058762d811a8aeee797696"
   },
   {
-    "rule": "The killer app: the soldier scene, where what stands still is made to live, soldiers take command as in a real-time-strategy game and hold a base against a swarm whose bodies pile up.",
+    "rule": "The killer app: the soldier scene, where what stands still is made to live and soldiers think for themselves and take command as in a real-time-strategy game; a base held against a swarm is an idea the operator gave with it.",
     "document": "docs/operator/README.md",
     "section": "The app and its subject",
     "message": {
@@ -212,7 +215,7 @@ This pass took the second reader's anticipation and feint, and left out its visi
     "captureDigest": "sha256:6f05d8a487abcbc6a611472131af08820db084d6daf4ed44cb750756554afcae"
   },
   {
-    "rule": "WS-003's outcome: living soldiers, first one the operator cannot leave alone, then a squad they command, then a base it holds.",
+    "rule": "WS-003's outcome: living soldiers, first one the operator teaches and tries to beat, then a squad they command, then battles to set up and watch.",
     "document": "docs/workstreams/WS-003-scene-toolbox.md",
     "section": "Outcome",
     "message": {

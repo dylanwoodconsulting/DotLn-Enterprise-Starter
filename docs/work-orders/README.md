@@ -4,7 +4,7 @@
 
 ## Proposed order
 
-- [ ] [WO-050] — One living soldier: the scene opens in 3D on somebody who feels every touch, learns what is coming and can be taught · **queued**
+- [ ] [WO-050] — One living soldier: the scene opens in 3D on somebody with somewhere to be, who comes to expect the operator and can be taught · **queued**
 - [ ] [WO-008] — Authentication and permissions · **queued**
 - [ ] [WO-045] — The grid family and the A* study · **queued**
 - [ ] [WO-044] — Find the studies · **queued**
@@ -88,7 +88,7 @@ None.
 
 ### WO-050
 
-[WO-050 — The scene opens on one living soldier who feels every touch, learns what is coming and can be taught a new answer](WO-050-scene-one-living-soldier.md)
+[WO-050 — The scene opens on one living soldier who has somewhere to be, comes to expect the operator, and can be taught](WO-050-scene-one-living-soldier.md)
 
 - State: draft.
 - Repository: dotln-angular @ main.

@@ -14,17 +14,17 @@ serves two outcomes at once: the operator's reference Angular workspace, which a
 colleague should recognize as the way the operator builds Angular, and the
 operator's sandbox app, one app with sub-apps behind a menu: the soldier
 scene, its killer app, where the operator authors game AI from a toolbox mined
-from the works they read and the soldiers it drives are alive, met one at a
-time, then commanded, then holding a base; a view of what DotLn core currently
+from the works they read and the soldiers it drives are alive, met and taught
+one at a time, then commanded together; a view of what DotLn core currently
 has, a later replay of a recorded work order that shows its agents with their
 machinery and what a change to that machinery would have changed, the
 operator's own digital twin, and side utilities. Every new idea lives there
-first as a toy the operator plays with
-before promoting the ones that work, for the five UIFA roles, people and
-software actors alike. The app is not wired to DotLn core: its data comes from
-public mining into its own store, served to the UI through its own API, and it
-informs the platform through GitHub issues, never by writing a control record,
-so that the app improves the platform, the platform the starter, the starter
+first as a toy the operator plays with before promoting the ones that work,
+for the five UIFA roles, people and software actors alike. The app is not
+wired to DotLn core: its data comes from public mining into its own store,
+served to the UI through its own API, and it informs the platform through
+GitHub issues, never by writing a control record, so that the app improves the
+platform, the platform the starter, the starter
 this fork, and the fork the app in turn. The critical path runs from registering
 that repository in this launchpad, through one witnessed target order that
 scaffolds the workspace, to a foundation where a feature is added by convention:

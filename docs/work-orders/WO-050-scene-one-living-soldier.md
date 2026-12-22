@@ -1,4 +1,4 @@
-# WO-050 — The scene opens on one living soldier who feels every touch, learns what is coming and can be taught a new answer
+# WO-050 — The scene opens on one living soldier who has somewhere to be, comes to expect the operator, and can be taught
 
 **Repository:** dotln-angular
 **Model:** any capable model; state the model and effort actually run
@@ -15,12 +15,12 @@ and `drive: WO-050 --host codex` are admitted.
 `main` on 2026-12-22 (`DotLn Angular v0.17.1`). Every line number below was
 read there.
 **Cost:** adds a `soldier/` folder to `libs/shared/scene-engine`; a page, a
-facade, a mapper, about four composites and a 3D stage to the scene feature;
+facade, a mapper, about five composites and a 3D stage to the scene feature;
 one helper script; about 10 MB of bodies, textures, movements and sounds; and
-two runtime packages, Babylon.js's core and loaders, whose test build
-in the pass was 0.73 MB compressed, loaded with this page alone. About 75
-files. Removes nothing. Wall-clock: 4 to 7 hours of executor work, from
-WO-048's 2 h 29 min and WO-049's 2 h 56 min for about half the surface.
+two runtime packages, Babylon.js's core and loaders, whose test build in the
+pass was 0.73 MB compressed, loaded with this page alone. About 80 files.
+Removes nothing. Wall-clock: 5 to 8 hours of executor work, from WO-048's
+2 h 29 min and WO-049's 2 h 56 min for less than half the surface.
 **Nomination provenance:** the operator's directions of 2026-12-22: the
 soldier scene is the killer app and what passes between a person and one
 soldier is the base to perfect (ignored capture, SHA-256
@@ -55,12 +55,12 @@ design rule G2 of [WS-001](../workstreams/WS-001-dotln-angular.md).
 its subject); the target's `docs/dev-reference/architecture/scene.md`,
 `docs/ai-reference/scene-rules.md` and `docs/ai-reference/component-rules.md`.
 
-**Objective:** (WS-001 rule 24) the operator opens the app on one soldier,
-close enough to see their eyes move. They press a shoulder, let go, shove,
-stop short, and watch the soldier give, lean, step, guard too early, lose
-patience, laugh. They swap a piece of the last answer, or give the soldier an
-idea to live by, and do it again to see the difference. After the first
-minute they are still trying things, because this soldier remembers.
+**Objective:** (WS-001 rule 24) the operator opens the app on one soldier
+walking a beat, close enough to read their face. They shove, lean, let go and
+feint, and the soldier braces, walks on, stumbles, is fooled and remembers.
+They teach the soldier when to brace, run the same approach again beside its
+ghost, and try to beat their own lesson. After the first minute they are
+still at it, because every lesson has a hole in it.
 
 **Observed gap (checked 2026-12-22 at `b8e6fd0`, `DotLn Angular v0.17.1`):**
 
@@ -91,49 +91,56 @@ minute they are still trying things, because this soldier remembers.
 
 **Design:**
 
-- **One soldier, the whole view.** `/` and the bare `/scene` open on ground,
-  light, shadow and one soldier about two thirds of the view's height. The
-  pointer is where the operator is. No hand is drawn, and the page has no
-  story and no set. Dragging the ground turns the camera, and the wheel goes
-  from the eyes to overhead. The courses answer at `/scene?course=…` and
-  `/scene?roll=…`, where their links already point, and free play stays.
+- **One soldier, with somewhere to be.** `/` and the bare `/scene` open on
+  ground, light and one soldier who fills the view's height, face lit, walking
+  between two marks. The operator moves the marks, draws a wall, turns the
+  camera by dragging the ground and wheels from the eyes to overhead. The
+  pointer is where the operator is: no hand is drawn, and there is no story
+  and no set. The courses answer at `/scene?course=…` and `/scene?roll=…`,
+  where their links already point, and free play stays.
 - **What the operator does.** They press any of twenty-three parts: helmet,
   goggles, face, neck, chest, belly, back, pouches and knife, and on each side
-  shoulder, upper arm, forearm, hand, thigh, shin and boot. A tap pokes it. A held press leans on it,
-  harder the further it is dragged. A quick drag shoves. An approach stopped
-  short is a feint. A right-click on the ground sends the soldier there. Each
-  is an act with a part, a direction, a strength, who did it and its tick.
-- **What the soldier feels.** The touched part gives on the next tick, along
-  the push, by a damped spring over whatever is playing, and a glancing push
-  gives less. One footing rule, where the weight is against where the feet
-  are, decides whether they lean, step, stumble or go down, so letting go of
-  a leaning soldier tips them forward. A step or a fall moves the unit by a
-  new recorded step, `unit.push`, and walls stop it.
-- **What the soldier knows.** They see what is in front of them and feel what
-  is not. They remember recent acts by part and approach and come to expect
-  the next: after a few alike they guard early, a feint makes them guard
-  against nothing, and being fooled teaches them. Alarm, anger and amusement
-  move with what happens and settle with time. Left alone they find
-  something to do, and sooner or later start something with the operator.
-- **What an answer is made of.** A piece is a stretch of a recorded movement,
-  a face or a short line of text, with the parts of the body it uses, the
-  stance it needs and leaves, where it may be cut and the moment that makes
-  its point. Pieces follow one another and run side by side. What fits the
-  body, what is expected, what is felt and what was not used lately choose
-  the answer, then the run's seed. A few answers need rare circumstances, and
-  the page does not announce them.
-- **The operator makes what they do.** The last answer lies open in rows:
-  face, arms, body, feet, words. The operator swaps, moves, adds or removes a
-  piece from those that fit, and Again plays the same touch from the moment
-  before it. Keep makes that this soldier's answer to that kind of touch.
-- **The operator makes how they decide.** Five ideas lie beside the soldier,
-  each a change to what the choice prefers: stand your ground, guard your
-  left, give as good as you get, laugh it off, don't be fooled twice. The
-  operator picks one for the soldier and does the same things again, and
-  Again can run their last ten acts with it and without. An idea is one entry
-  of data that may name a catalog row, so that lessons from the shelf can
-  join it. Ideas and kept answers are saved in the browser, listed on the
-  page and taken back by Forget.
+  shoulder, upper arm, forearm, hand, thigh, shin and boot. A tap pokes it, a
+  held press leans on it, a quick drag shoves. Coming near is an act too,
+  recorded as it happens with its path and speed, so that a shove and a feint
+  that begin alike cannot be told apart until they part.
+- **What a push does.** The body gives where it is touched on the next tick,
+  along the push, by a damped spring over whatever is playing, and a glancing
+  push gives less. One footing rule, where the weight is against where the
+  feet are, decides whether they hold, lean, step, stumble or go down. A step
+  or a fall moves the unit by a new recorded step, `unit.push`, and walls
+  stop it.
+- **What the soldier decides.** Seeing the operator come, or feeling a touch,
+  they walk on, brace, turn into it, step aside or stop and face it. Each pays
+  and costs by the footing rule: a brace holds a shove and loses a stride,
+  walking on beats a feint and risks a stumble. The choice rests on what they
+  expect, from what they remember of approaches like this one, and on trust,
+  alarm, anger and amusement, which move with what happens and settle.
+- **What the soldier wants.** To reach the next mark, and sometimes something
+  from the operator. After a stumble they may hold out a hand. Pressed and
+  held, it steadies them; left, they manage alone; let go halfway, they go
+  down. What was done with it moves their trust, and trust moves what they
+  expect next. Left alone they find something to do, and sooner or later
+  start something themselves.
+- **How it shows.** A piece is a stretch of a recorded movement, a face or a
+  short line of text, with the parts of the body it uses, the stance it needs
+  and leaves, where it may be cut and the moment that makes its point. Pieces
+  follow one another and run side by side. A decision is played by those that
+  fit the body and the feeling, and the run's seed picks among equals. A few
+  need rare circumstances, and the page does not announce them.
+- **The operator teaches the decision.** The last exchange lies open and says
+  what the soldier saw, expected and chose, and why. A lesson is when, while
+  and do: when I come fast from the left, while walking, step aside. Lessons
+  stand in an order and the first that applies decides. Again runs the same
+  approach from before it began, with the same memory, beside a faint ghost
+  of the run before, so that the place where the two part can be seen. A set
+  of lessons can be named and given to the soldier again.
+- **The operator makes the performance.** Under it the answer lies in rows:
+  face, arms, body, feet, words. Pieces are swapped, moved in time, added or
+  removed, from those that fit. Several can be saved under one name, and are
+  from then on one piece like any other, to be joined to other endings.
+  Lessons, sets and saved pieces are kept in the browser, listed, and taken
+  back by Forget.
 - **Where it comes from and where it lives.** The body is Microsoft
   Rocketbox's `Military_Male_01` with its face rig (MIT, commit `0943055d`),
   its army patches painted over. Movements are Rocketbox's male set and, for
@@ -143,18 +150,23 @@ minute they are still trying things, because this soldier remembers.
   pure TypeScript in `scene-engine/src/lib/soldier/`; Babylon.js only draws.
 - **What it meets, and the first pair.** The soldier is a unit of the
   released engine on a field of its own: they walk by its routes, stop at its
-  walls and replay from a seed and steps (WS-003 rules 4 and 6). An act names
+  walls, replay from a seed and steps, and Again draws two futures from one
+  start as free play's comparison does (WS-003 rules 4 and 6). An act names
   who did it, so that a later soldier or enemy can be the one. The first
-  design pair is the look: A the body's own cloth and skin in low sun, B the
-  same body painted in a few flat tones.
+  design pair is the look, judged in one shove and one feint: A the body's
+  own cloth and skin in low sun, B the same body in a few flat tones.
 - **The standing questions (WS-003 rule 12).** Cool and not hollow: weight, a
-  face and being fooled, judged in criterion 1. Added to later: a part, a
-  piece or an answer is one entry of data. Unplanned: any act can land in the
-  middle of any other, a laugh cut by a stumble into a wall. Procedural: the
-  footing, the springs and the gaze, over recorded movement. Emergent: the
-  habits a soldier forms about this operator. Antifragile: criterion 6 throws
-  acts at random moments. Beautiful: five small modules, one idea each.
+  face, being fooled, and a lesson to beat, judged in criterion 1. Added to
+  later: a part, a piece, a decision or a lesson is one entry of data.
+  Unplanned: any act can land in the middle of any other, near a wall or on
+  one foot. Procedural: footing, springs and gaze, over recorded movement.
+  Emergent: habits a soldier forms, and what a lesson does where nobody meant
+  it to. Antifragile: criterion 5 throws acts at random moments. Beautiful:
+  small modules, one idea each.
 - **Alternatives not taken.**
+  - _A soldier who only reacts._ It differs on what a decision costs. With
+    nowhere to be, no answer is better than another, and there is nothing to
+    teach but gestures. Reopen: play shows the walk gets in the way.
   - _Stay flat and draw an articulated soldier._ It differs on what can be
     touched, and from where, now and in every later layer. Reopen: the 3D
     view cannot be read at the operator's sizes.
@@ -162,9 +174,6 @@ minute they are still trying things, because this soldier remembers.
     Babylon's stock ragdoll on Havok moved this body in neither of the pass's
     two tries, and one footing rule replays the same everywhere. Reopen: the
     layer in which bodies pile up.
-  - _A stylised free body._ It differs on the face: none was found with
-    controls for one. Reopen: the operator picks the painted look and wants
-    another body under it.
   - _Babylon's own animation player for the pieces._ It differs on who owns
     the pose: the footing must read it and the joins must be held in a test
     without a browser. Reopen: the pose costs more than a frame allows.
@@ -186,24 +195,29 @@ minute they are still trying things, because this soldier remembers.
    Check: criterion 10, row 5.
 3. `libs/shared/scene-engine/src/lib/soldier/pose.ts` and `pieces.ts` (new):
    sample a movement, mix pieces by body part, blend a join, lay the springs,
-   the gaze and planted feet over it. Check: criterion 6, rows 4 and 5.
+   the gaze and planted feet over it. Check: criterion 5, rows 4 and 5.
 4. `…/soldier/footing.ts` (new), and `unit.push` in `interpreter.ts` beside
-   the field steps. Check: criteria 2 and 3.
-5. The first playable. `libs/features/scene/src/lib/wrappers/soldier-stage/`
-   and `containers/soldier-page/` (new), and in `scene.routes.ts` the bare path
-   for it, with the course page matched by its own two parameters: one shoulder that can be pressed, held, let go and
-   shoved. Tune those three seconds until they feel good, open them in a
+   the field steps. Check: criterion 2.
+5. `…/soldier/senses.ts` and `decisions.ts` (new): the approach as it
+   happens, memory, expectation, the five decisions and lessons, for one
+   shoulder first. Check: criterion 3, and criterion 6, rows 1 to 4.
+6. The first playable.
+   `libs/features/scene/src/lib/wrappers/soldier-stage/` and
+   `containers/soldier-page/` (new), and in `scene.routes.ts` the bare path
+   for it, with the course page matched by its own two parameters: the walk,
+   one shoulder to shove or feint at, brace or walk on, one lesson, and Again
+   with its ghost. Tune that exchange until it feels good. Open it in a
    visible browser that stays open for the rest of the order, tell the
-   operator in one line that they can play, and go on without waiting. What
-   they say while playing is direction for this order.
-6. `…/soldier/senses.ts` and `answers.ts` (new): what is seen, remembered,
-   expected and felt, and the choice. Check: criteria 4 and 5.
-7. The pieces and the answers as data under schemas in
-   `libs/features/scene/src/lib/soldier/`, with their sounds and lines, until
-   criteria 4 to 6 hold and the executor would play it unasked.
+   operator in one line that they can play, and go on without waiting: what
+   they say while playing is direction for this order. The executor plays ten
+   minutes too and records the first experiment it made up. If neither finds
+   one, it changes the exchange before it goes on to step 7.
+7. The breadth: every part, the decisions' pieces, the faces, the hand held
+   out, the sounds and the lines, as data under schemas in
+   `libs/features/scene/src/lib/soldier/`. Check: criteria 4 and 5.
 8. `facades/soldier.facade.ts`, `mappers/soldier-mapper.ts` and the
-   composites (new): the last answer open in rows, the ideas, Again, Keep and
-   Forget. Check: criterion 7.
+   composites (new): the last exchange open, its lessons and its pieces,
+   Again, sets, saved pieces and Forget. Check: criteria 6 and 7.
 9. Words, keyboard, reduced motion, no 3D and the two links;
    `apps/dotln-e2e/src/scene-soldier.spec.ts` (new) and its baselines, each
    image read before it is kept; the released cases that open the bare address
@@ -213,7 +227,7 @@ minute they are still trying things, because this soldier remembers.
 10. Write-backs: `scene.md` gains a section, The soldier; `scene-rules.md`
     changes the rule that opens "Nothing animates at rest" and
     `component-rules.md` its G2, both to say that a soldier in the 3D view
-    lives at rest and under reduced motion waits; the scene rule on where a
+    lives when nothing is asked of them and under reduced motion waits; the scene rule on where a
     `<canvas>` may stand admits the soldier's stage; the root `README.md`
     changes its Scene row. Then the Evidence gate and the handoff.
 
@@ -222,93 +236,89 @@ minute they are still trying things, because this soldier remembers.
 1. The operator's session can be performed as the Objective states (WS-001
    rule 24). Supported input: the served production build at about 2080 by
    1460 and at 3840 by 1620, every row at both, in a browser with a graphics
-   processor. Command: the verifier's own session, whose dated steps and
-   screenshots' names, at 360, 768, 1440 and the two full sizes, it files in
-   `docs/evidence/WO-050/walkthrough.md` under a `## Walkthrough` heading
-   after the executor's record, and names in the verification's row for this
-   criterion.
+   processor. Command: the verifier's own session, which opens with ten
+   minutes of play and no list and then takes the rows. It files the dated
+   steps and the screenshots' names, at 360, 768, 1440 and the two full
+   sizes, in `docs/evidence/WO-050/walkthrough.md` under a `## Walkthrough`
+   heading after the executor's record, and names that file in the
+   verification's row for this criterion.
 
    | Given (one step) | Then (what is seen) |
    | --- | --- |
-   | the app's address opened | one soldier fills the view and looks at the pointer |
-   | nothing done for two minutes | they do several different things, and at some point start something with whoever is there |
-   | a tap on the helmet, the vest, a shoulder, a hand and a boot | each gives where it was touched, sounds like what it is and is answered |
-   | a shoulder pressed, held, then let go | they lean into it, and tip forward when it goes |
-   | the same shove four times, then an approach stopped short | they get ready sooner, and guard against nothing |
-   | a hard shove | they go down and get up by themselves |
-   | a piece of the last answer swapped, then Again | the same touch is answered the new way |
-   | that answer kept, the page loaded again, the touch made by hand | it is still answered the new way |
-   | an idea picked for the soldier, then the same shoves | they behave differently, in the way the idea says |
-   | a right-click on the ground beyond a wall | they walk round the wall to it |
+   | the app's address opened | one soldier fills the view, walking between two marks, and looks at the pointer when it comes near |
+   | a shoulder shoved as they walk, harder each time | they give, step, stumble, and at last go down and get up |
+   | a standing soldier's shoulder pressed, held, then let go | they lean into it, and tip forward when it goes |
+   | the same fast approach, three times with a shove and once stopped short | they get ready sooner each time, then brace against nothing and lose a stride |
+   | five exchanges with the page's words hidden | what was touched, whether they saw it coming and when they knew they were fooled can be told from the body and the face, and the words then agree |
+   | the hand they hold out after a stumble: held, left, and let go halfway | they steady, manage alone, and go down, and the next approach is met accordingly |
+   | a lesson on when to brace, then Again | the run parts from its ghost at the decision, and the walk goes otherwise |
+   | an approach of the verifier's own that beats that lesson | it is found |
+   | three pieces saved as one and joined to another answer | they play there as one movement |
+   | two minutes left alone | they do several different things, and at some point start something |
 
-   Then the verifier plays for ten minutes with no list. Met only when every
-   row was seen at both sizes and the walkthrough says in the verifier's own
-   words what they kept trying, what surprised them and when they would have
-   stopped. Rule 28 applies: a soldier who reads as a puppet with buttons,
-   floats, slides or answers late fails here, and so does a UI issue at
-   either size (rule 29).
+   Met only when every row was seen at both sizes and the walkthrough says in
+   the verifier's own words which experiment they made up first, whether they
+   wanted another go and when they would have stopped. Rule 28 applies: a
+   soldier who reads as a puppet with buttons, floats, slides or answers late
+   fails here, and so does a UI issue at either size (rule 29).
 
    Control: the base, where row 1 fails: `/` opens on a score.
 
-2. A touch moves what was touched, at once, the way it was pushed. Supported
-   input: an act on each of the twenty-three parts of the shipped soldier,
-   standing and calm. Command: `npx nx test scene-engine -t "soldier touch"`.
-
-   | Given (one act) | Then (one observable) |
-   | --- | --- |
-   | a tap on a part | on the next tick its bone has moved, further than any bone outside its chain |
-   | the same tap from the other side | it moves the other way |
-   | the same tap at a glancing angle | it moves less |
-   | the same tap, stronger | it moves more |
-
-   Control: with the springs' push set to nothing, row 1 fails for every part.
-
-3. One footing rule decides how a push ends. Supported input: acts on the
-   shipped soldier, standing, at the strengths the spec names. Command:
+2. A push does to the body what its place, direction and strength say, and
+   what the feet can bear. Supported input: acts on the shipped soldier at
+   calm, at the strengths the spec names. Command:
    `npx nx test scene-engine -t "soldier footing"`.
 
-   | Given (one act or two) | Then (one observable) |
+   | Given (one act, or two) | Then (one observable) |
    | --- | --- |
-   | a light press held on a shoulder | the weight leans into it and neither foot moves |
+   | a tap on each of the twenty-three parts, standing | on the next tick the body gives there, along the push: the part, or the joint above it where the ground holds the part |
+   | the same tap from the other side | it gives the other way |
+   | the same tap at a glancing angle | it gives less |
+   | a light press held on a standing shoulder | the weight leans into it and neither foot moves |
    | that press let go once they lean | a foot steps toward where the press came from |
-   | a shove the feet cannot hold | a foot steps the way they were pushed |
-   | a second shove before that foot is down | they stumble: more than one step before standing |
+   | the shove the spec names, on one who walks on | they step or stumble |
+   | the same shove, on one who has braced | both feet hold, and the next mark is reached later than without the brace |
    | a hard shove | they go down, lie, and stand again |
    | a hard shove toward a wall close behind | the unit stops at the wall |
 
-   Control: with the rule made to answer that the feet always hold, rows 2 to
-   5 fail.
+   Control: with the springs' push set to nothing, row 1 fails for every
+   part; with the rule made to answer that the feet always hold, rows 5, 6
+   and 8 fail.
 
-4. The soldier learns what is coming and can be fooled. Supported input: the
-   shipped answers, and approaches seen from the front except where a row
-   says otherwise. Command: `npx nx test scene-engine -t "soldier expects"`.
+3. The soldier decides on what they have come to expect, and can be fooled.
+   Supported input: one recorded approach to a shoulder of a walking soldier,
+   seen from the front except where a row says otherwise, under the shipped
+   decisions and no lesson. Command:
+   `npx nx test scene-engine -t "soldier expects"`.
 
    | Given (what went before; the approach) | Then (one observable) |
    | --- | --- |
-   | nothing; to a shoulder | no guard before the touch |
-   | three pushes on it, each after such an approach; the same again | a guard begins before the touch |
-   | the same three; one that stops short | a guard begins, and the piece after it is one marked as fooled |
-   | three that stopped short; the same again | no guard before the touch |
-   | three pushes on it; one from behind | no guard before the touch, and a stronger start than from the front |
-   | three pushes, then the long quiet the spec names; the same again | no guard before the touch |
+   | nothing; it ends in a shove | no brace before the touch |
+   | three alike that ended in a shove; the same again | a brace begins before the touch |
+   | the same three; one that stops short | the same decision at the same tick as the row above |
+   | that brace, met by nothing | a stride is lost, and the piece after it is one marked as fooled |
+   | three that stopped short; one that ends in a shove | no brace before the touch |
+   | three that ended in a shove; one from behind | no brace before the touch, and a stronger start than from the front |
+   | three that ended in a shove, then the long quiet the spec names; the same again | no brace before the touch |
 
    Control: with the memory emptied after every act, rows 2 and 3 fail.
 
-5. The same act keeps being answered differently. Supported input: the
-   shipped pieces and answers, and one shove to the chest made twenty-four
-   times, each once they stand again, under each of the three seeds the spec
-   names. What is compared is the movement and the face, never a piece's
-   name. Command: `npx nx test scene-engine -t "soldier variety"`.
+4. What was done with the hand they hold out changes what they do next.
+   Supported input: a stumble that leaves them off balance, then the hand,
+   then one recorded approach and shove, under one seed. Command:
+   `npx nx test scene-engine -t "soldier remembers"`.
 
-   | Given (the answers of one seed) | Then (one observable) |
+   | Given (what was done with it) | Then (one observable) |
    | --- | --- |
-   | each two in a row | they differ |
-   | all twenty-four in order | they repeat with no period of six or fewer |
-   | the first six beside the last six | the pieces used most are not the same |
+   | the stumble, before anything is done | a hand is held out, unasked |
+   | pressed and held | they stand, and the next approach is braced for later than after a hand left alone |
+   | left alone | they stand by themselves |
+   | let go halfway | they go down, the next approach is braced for sooner than after a hand left alone, and the next stumble holds out none |
+   | each of the three, with the memory emptied before the approach | the approach is met as if nothing had gone before |
 
-   Control: with the chest's answers cut to three used in turn, row 2 fails.
+   Control: with trust held still, rows 2 and 4 fail.
 
-6. Whatever is done, whenever it is done, is answered, and nothing breaks.
+5. Whatever is done, whenever it is done, is answered, and nothing breaks.
    Supported input: for rows 1 to 3, acts drawn from the three seeds the spec
    names over ten thousand ticks each, while standing, walking, falling and
    lying; for rows 4 and 5, every piece of the shipped library. Command:
@@ -316,46 +326,60 @@ minute they are still trying things, because this soldier remembers.
 
    | Given (one input) | Then (one observable) |
    | --- | --- |
-   | any act | the touched part answers on the next tick |
+   | any act | the body answers it on the next tick |
    | any two ticks in a row | no bone turns further than the bound the spec takes from the fastest turn inside the shipped movements |
-   | the last act, then quiet | the soldier stands |
+   | the last act, then quiet | the soldier stands and goes back to the walk |
    | any piece, then any that fits it | row 2 holds across the join |
    | any piece | it can be reached from standing and leads back to it |
 
-   Control: with the length of every blend set to nothing, row 4 fails; and
-   with one piece's stance on leaving misnamed, row 5 or row 4 fails and names
-   it.
+   Control: with the length of every blend set to nothing, row 4 fails; with
+   one piece's stance on leaving misnamed, row 4 or row 5 fails and names it.
 
-7. What the operator makes is the soldier's from then on. Supported input:
-   the page's facade over the shipped library and a store of its own, and for
-   the last five rows the ten acts the spec names, under one seed.
-   Command: `npx nx test scene -t "soldier taught"`.
+6. A lesson the operator gives decides where it applies and nowhere else.
+   Supported input: lessons made of the whens, whiles and dos the library
+   lists, on one recorded approach. Command:
+   `npx nx test scene-engine -t "soldier lesson"`.
 
    | Given (one input) | Then (one observable) |
    | --- | --- |
-   | a piece of the last answer swapped, then Again | the same touch, from the moment before it, plays the new piece |
-   | a place in a row opened | only pieces that fit there are offered |
-   | Keep, then the same kind of touch | the kept answer plays |
-   | the page made anew over the same store | the kept answer plays |
-   | Forget, then the same kind of touch | the soldier chooses as before |
-   | a stored answer that names a piece the library lacks | it is passed over, reported and left in the store |
-   | stand your ground, then the ten acts | fewer steps than the same ten without it |
-   | guard your left, then the ten acts | more early guards on the left than without it |
-   | give as good as you get, then the ten acts | more pieces marked as a return than without it |
-   | laugh it off, then the ten acts | more pieces marked as amused than without it |
-   | don't be fooled twice, then the ten acts | the first early guard comes after fewer like acts than without it |
+   | a lesson whose when and while hold | the soldier does what it says |
+   | the same lesson where its when does not hold | they decide as they would without it |
+   | two lessons that both hold | the first in their order decides |
+   | one approach, one memory and one seed, with a lesson and without | the two runs are the same, tick for tick, up to the decision and differ after it |
+   | a lesson to brace, against an approach that stops short | the next mark is reached later than without the lesson |
+   | a lesson to walk on, against one that ends in a shove | a stumble that a brace would have held |
+   | a named set given to a soldier with no lessons | its lessons decide |
 
-   Control: with Keep made to store nothing, rows 3 and 4 fail; with an
-   idea's change to the choice set to nothing, its row fails.
+   Control: with a lesson read only after the soldier has chosen, rows 1, 3
+   and 7 fail.
+
+7. What the operator makes out of pieces is a piece, and stays. Supported
+   input: the page's facade over the shipped library and a store of its own,
+   with chance switched off. Command: `npx nx test scene -t "soldier made"`.
+
+   | Given (one input) | Then (one observable) |
+   | --- | --- |
+   | a piece of the last answer swapped, then Again | the same approach, from before it began, plays the new piece |
+   | a place in a row opened | only pieces that fit there are offered |
+   | a glance moved earlier against a gesture | it starts that much earlier |
+   | three pieces saved under one name | they are offered as one piece wherever the first fits |
+   | the saved piece joined to each of two endings | it plays the same both times, and each ending follows |
+   | the saved piece, with a shove halfway through | the shove is answered on the next tick, and the soldier stands again |
+   | the page made anew over the same store | the lessons, the sets and the saved pieces are there |
+   | Forget | the soldier is as shipped |
+   | a stored entry that names a piece the library lacks | it is passed over, reported and left in the store |
+
+   Control: with saving made to store nothing, rows 4 and 7 fail.
 
 8. The soldier is a unit of the same engine, and a session replays. Supported
-   input: one recorded session of acts, sends and a wall, with its seed.
-   Command: `npx nx test scene-engine -t "soldier world"`.
+   input: one recorded session of approaches, acts, a moved mark, a wall and
+   a lesson, with its seed. Command:
+   `npx nx test scene-engine -t "soldier world"`.
 
    | Given (one input) | Then (one observable) |
    | --- | --- |
-   | a send to the far side of a wall | the unit follows the route the engine finds, and stops there |
-   | the session replayed from its seed and steps | the same hash at every sampled tick and the same pieces in order |
+   | a mark moved to the far side of a wall | the unit follows the route the engine finds, and reaches it |
+   | the session replayed from its seed and steps | the same hash at every sampled tick, and the same decisions and pieces in order |
    | the session replayed with the drawing left out | the same hash at every sampled tick |
 
    Control: with one act moved by one tick, row 2 fails.
@@ -369,11 +393,11 @@ minute they are still trying things, because this soldier remembers.
    | --- | --- |
    | `/`, then the bare `/scene` | each opens the soldier's page, with a link to the course last open and one to free play |
    | the page at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 | no sideways scroll, and the whole soldier in view on arrival |
-   | the keyboard alone | every act on every part, a send, the rows of the last answer, the ideas, Again, Keep and Forget are reached and worked |
-   | an act and its answer | the page says in words what was done, where, what the soldier did and what they seem to feel |
-   | reduced motion | nothing moves until something is done, and an answer plays to its end |
+   | the keyboard alone | every act on every part, a feint, the marks, the last exchange with its lessons and pieces, Again, saving and Forget are reached and worked |
+   | an exchange | the page says in words what was done and where, what the soldier expected, chose and did, and why |
+   | reduced motion | nothing moves until something is done or a step is asked, and an exchange plays to its end |
    | a browser with no 3D | the page says so and leads to free play |
-   | the page with an answer open | axe finds nothing at the board spec's threshold |
+   | the page with an exchange open | axe finds nothing at the board spec's threshold |
 
    Control: with the stage given a fixed width wider than 360 pixels, row 2
    fails at 360.
@@ -436,9 +460,10 @@ each order puts on screen.
 
 - The app opens on the soldier, and the courses and free play are one link
   away. Reopens when the operator wants another front page.
-- What passes between the operator and the soldier is physical first: touch,
-  shove, feint, send. Talking to them in typed words is the layer after it.
-  Reopens when the operator wants words in the first version.
+- The first version is physical, around a soldier who walks a beat so that a
+  decision costs something. Typed words are the layer after it. Reopens when
+  the operator wants words first, or another thing for the soldier to be
+  busy with.
 
 **Non-goals:** each is a planned item of WS-003. Typed words, a voice, names
 and other temperaments; a second soldier; weapons, enemies and wounds that

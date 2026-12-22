@@ -6,7 +6,7 @@ Two entries between blank lines are a lane pair; the entries after the last
 pair run one at a time.
 
 <!-- dotln-work-order-sequence:start -->
-- WO-050 — One living soldier: the scene opens in 3D on somebody who feels every touch, learns what is coming and can be taught
+- WO-050 — One living soldier: the scene opens in 3D on somebody with somewhere to be, who comes to expect the operator and can be taught
 
 - WO-008 — Authentication and permissions
 
