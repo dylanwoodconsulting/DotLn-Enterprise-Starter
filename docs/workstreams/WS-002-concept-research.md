@@ -86,7 +86,9 @@ their decisions hold the history.
    its next batch cut only after the standards pass filed against that
    work's landed code has merged, so that the batch copies a reshaped
    example (WO-034, merged on 2026-11-07, gated the next Movement batch;
-   WO-039, merged on 2026-11-08, gated WO-031), while a work whose studies
+   WO-039, merged on 2026-11-08, gated WO-031; WO-040, merged on 2026-12-15
+   as DotLn-Angular #25, read the second Movement batch, so the next one may
+   be cut), while a work whose studies
    are data passed to a family builder (`marbles`, `flow`, and `relations`
    and `grid` as WO-024 and WO-045 build them) owes no pass before its next
    batch, the builder being the one place its shape lives; and the

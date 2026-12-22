@@ -217,16 +217,21 @@ the arriving page with its view of what core has and adds
 `MachineryFacade`, the miner `tools/scripts/core-snapshot.mjs` with its
 `--check` in `check:fixtures`, `apps/dotln-e2e/src/machinery.spec.ts` and the
 two documents this order extends; this order activates on the `main` that
-holds it. Re-read on 2026-12-14 at `220a248` (WO-048's merge, released as
-`DotLn Angular v0.16.0`): every fact above still holds; of the code and
+holds it. Re-read on 2026-12-22 at `b8e6fd0` (WO-040's merge, released as
+`DotLn Angular v0.17.1`): every fact above still holds; of the code and
 configuration files the Cites name at the base, only `catalog-loader.ts`
 changed after `eb9d227`, gaining two study chunks, and it is still a lazy
 `import()` loader, and none changed after `0f03947`, while
-`docs/ai-reference/scene-rules.md` did; WO-046 has not merged, so none of
-its files named above exists yet; and the app's whole-page visual
-baselines, each showing the menu, number 28 there against 23 at `eb9d227`,
-WO-047's two scene demo baselines and WO-048's `scene-camp-1440.png` among
-them.
+`docs/ai-reference/scene-rules.md`, `state-rules.md` and
+`catalog-rules.md` did, `state-rules.md` now naming the
+`protectExternalChanges` setting WO-049's merge (DotLn-Angular #24) gave
+`withPersistedState`, which declines a write when another tab changed the
+key since the store's last read or write and merges what `unwritable`
+returns; WO-046 has not merged, so none of its files named above exists
+yet; and the app's whole-page visual baselines, each showing the menu,
+number 28 at `220a248` against 23 at `eb9d227`, WO-047's two scene demo
+baselines and WO-048's `scene-camp-1440.png` among them, and at `b8e6fd0`
+the course page adds five more.
 
 The platform's public segments at core
 `49d8c4c364dc5986e8c76b4ac27a0110c380206f` (SHA-256 `WO-221.jsonl`
@@ -497,7 +502,7 @@ slots, select-then-apply, no generated cards, ideas saved to ignored intake.
   feature writes nothing under the key for the rest of that session and merges
   what the store's `unwritable` option returns, as a refused save does at the
   base, and the shelf says that the saved state could not be read and that
-  nothing is being saved. The four stores that use the feature today pass no
+  nothing is being saved. The five stores that use the feature today pass no
   such setting and behave as they do.
 
   `ReplayStore` imports no `records`, which a `type:data-access` library may
@@ -708,7 +713,8 @@ disposable entry; `docs/evidence/WO-016/`.
    spec reproduces the WO-221 rows at their frames. Check: `npx nx test
    replay` exits 0.
 8. In `libs/shared/data-access`: `with-persisted-state.ts` and `types.ts`
-   gain the Design's optional setting, with its cases in
+   gain the Design's optional setting beside the `protectExternalChanges`
+   setting WO-049's merge added there, with its cases in
    `data-access.spec.ts`: the copy written, for a value that does not
    parse and for one that parses and `restore` rejects; an earlier and
    different copy kept with the next key taken; the same string found under
@@ -716,10 +722,14 @@ disposable entry; `docs/evidence/WO-016/`.
    nothing is written under the key. In
    `libs/features/machinery-data-access`:
    `order-machinery.ts` and `ReplayStore` with `withPersistedState` under
-   `dotln-angular.machinery.replay` and that setting, the snapshot loads,
+   `dotln-angular.machinery.replay`, that setting and
+   `protectExternalChanges`, so that a save another tab has overtaken is
+   declined and the page tells the reader to reload, the snapshot loads,
    its event groups and its testing kit (rule 5). Check: `npx nx test
-   data-access` exits 0 with the setting's case and the library's earlier
-   cases as they were; `npx nx test machinery-data-access` exits 0 with
+   data-access` exits 0 with the setting's case, a case in which one store
+   sets both it and `protectExternalChanges` and each keeps its behaviour,
+   and the library's earlier cases as they were; `npx nx test
+   machinery-data-access` exits 0 with
    criterion 3's role-entry specs and criterion 6's persisted-state specs
    over a fake storage; `npm run check:kits` exits 0.
 9. Route and menu as the Design states, with a `routes.spec.ts` case that
@@ -981,11 +991,16 @@ target gate plain and review once each.
     and find on the WO-221 verifier at beat 4 the same application, its
     ghost and its caption, with the beats where they stood before the
     reload. Switch to WO-226 and back. The
-    WO-221 change remains bound to its original occupant. The VER report carries a `##
-    Walkthrough` section with the dated steps and names each step's
-    screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
-    `docs/evidence/WO-016/walkthrough/`, and states in the verifier's own
-    words what the applied idea changed in the use case. The criterion is
+    WO-221 change remains bound to its original occupant. The verifier files
+    the dated steps and the names of each step's screenshots at 360, 768,
+    1440, about 2080 by 1460 and 3840 by 1620 under
+    `docs/evidence/WO-016/walkthrough/` in
+    `docs/evidence/WO-016/walkthrough.md` under a `## Walkthrough` heading
+    after the executor's record, states there in the verifier's own words
+    what the applied idea changed in the use case, and names that file in the
+    verification's row for this criterion; the verification report keeps the
+    kit's parts (`docs/product/15-what-each-document-says.md`, Verification
+    and final review). The criterion is
     met only when every step completed and that statement is present; a UI
     issue at about 2080 by 1460 or 3840 by 1620 fails it, and one at another
     size is a boarded follow-up.
@@ -1106,14 +1121,19 @@ read `libs/features/machinery/src/testing/fixtures`, which no step creates.
 This order activates only on a launchpad whose starter carries core WO-221's
 `--draft` form. Opening the draft is a named step of the verification
 (WO-024-D031): once `verification-result pass` is recorded, the verifier's
-session writes the draft's body from the Objective, with no launchpad
-identifier in it, which the publish helper refuses in a target's pull
-request, and so with the platform's orders named by number alone as the
-copies are, to `docs/evidence/WO-016/draft-body.md`, opens the draft from the launchpad
-root with `node scripts/worktree.mjs publish WO-016 --target-worktree
---draft --branch feat/order-replay --title ":sparkles: Replay a recorded
-order in the machinery view" --body-file
-docs/evidence/WO-016/draft-body.md` and files
+session writes `docs/evidence/WO-016/draft-body.md`, which opens with the
+level-one heading `# :sparkles: Replay a recorded order in the machinery
+view` and holds the pull request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), its Now taken
+from the Objective, with no launchpad identifier in it, which the publish
+helper refuses in a target's pull request, and so with the platform's
+orders named by number alone as the copies are; opens the draft from the
+launchpad root with `node scripts/worktree.mjs publish WO-016
+--target-worktree --draft --branch feat/order-replay --title ":sparkles:
+Replay a recorded order in the machinery view" --body-file
+docs/evidence/WO-016/draft-body.md`, the full flagged form, because the
+kit's one-command line would derive the branch `feat/machinery-view` from
+this order's file name, which names WO-046's work; and files
 `docs/evidence/WO-016/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft and its workflow runs are a
 final-review obligation and never a criterion. `Target release

@@ -180,7 +180,9 @@ type, schema, data or page: `libs/shared/models/src/lib/` holds
 (`apps/dotln/src/app/app.ts`), and the Tools home lists the works and the
 last reading (`tools-home.ts`). `BasePaths` is `Board`, `Scene`, `Machinery`
 and `Tools`: the scene The Twenty became is at `/scene`, and the twin's
-route does not exist. The catalog's data directory admits only the eight
+route does not exist. At `b8e6fd0`, since WO-049's merge (DotLn-Angular
+#24), `/scene` with no `scene` or `tool` query opens the courses, and The
+Twenty is free play at `/scene?scene=the-twenty`. The catalog's data directory admits only the eight
 batch checkpoints and the summary: `readCheckpoints` in
 `tools/scripts/catalog/check-catalog.mjs` fails with `Unexpected catalog
 data file.` on any other file there (lines 207 to 212), and its pinned
@@ -268,9 +270,9 @@ is how many of them the catalog has.
   (Camp added by WO-048, DotLn-Angular #23). Numbers, Gauntlet and Camp are
   scenes the soldier scene's own demo shelf opens. They are not toys and get
   no entry on the toy shelf, and The Twenty stays the scene's one built toy
-  entry. WO-049, which runs before this order, opens `/scene` on the scene's
-  courses and leaves The Twenty in free play at `/scene?scene=the-twenty`,
-  listed on the course page. The toy's `route` stays `BasePaths.Scene`: the
+  entry. WO-049, merged as DotLn-Angular #24 (`764d205`), opened `/scene` on
+  the scene's courses and left The Twenty in free play at
+  `/scene?scene=the-twenty`, listed on the course page. The toy's `route` stays `BasePaths.Scene`: the
   toy became the scene as a whole, and its link leads to the scene's front
   page. A toy's `route` takes a `BasePaths` value only, a bare path segment
   (`libs/shared/core/src/lib/paths/routes.ts` lines 4 to 9), while the scene
@@ -383,7 +385,9 @@ them on this toy shelf).
 Live-run surfaces at the base: WO-006's served production build and
 Storybook; the menu, the Tools home, the catalog's reading at
 `/tools/catalog/<id>` and the scene at `/scene` (WO-013 to WO-019, present
-at `eb9d227`); the twin's route is absent at `eb9d227`.
+at `eb9d227`), where since WO-049's merge `/scene` opens the course page and
+free play is `/scene?scene=the-twenty`; the twin's route is absent at
+`eb9d227`.
 
 **Deliverables:** the toy type, schema, records and message scope; the
 loader chunk, the store and its events; the routes, the toy shelf, the toy page
@@ -533,11 +537,16 @@ once each.
    from the toy shelf. When the resolution ledger lists an unresolved
    tool, read its label on a toy that names it, whether that toy is one of
    the three or a fourth. The
-   VER report carries a `## Walkthrough` section with the dated steps and
-   names the screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by
-   1620 under `docs/evidence/WO-018/walkthrough/`, and states in the
-   verifier's own words what each of three opened toys would show, as read
-   from the page alone. Met only when every step completed and that
+   verifier files the dated steps and the names of the screenshots at 360,
+   768, 1440, about 2080 by 1460 and 3840 by 1620 under
+   `docs/evidence/WO-018/walkthrough/` in
+   `docs/evidence/WO-018/walkthrough.md` under a `## Walkthrough` heading
+   after the executor's record, states there in the verifier's own words
+   what each of three opened toys would show, as read from the page alone,
+   and names that file in the verification's row for this criterion; the
+   verification report keeps the kit's parts
+   (`docs/product/15-what-each-document-says.md`, Verification and final
+   review). Met only when every step completed and that
    statement is present; a UI issue at about 2080 by 1460 or at 3840 by
    1620 fails the order, and one at another size is a boarded follow-up.
 2. **The records.** `npm run toys:check` exits 0: every record in
@@ -643,12 +652,13 @@ once each.
 screenshots, and `docs/evidence/WO-018/host-qualification.md`.
 
 **Known issues and carry-ins:** The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047 and WO-048 have
-merged since (DotLn-Angular #19 to #23), and in the sequence the head pair,
-WO-049 beside WO-040, then WO-008, WO-045, WO-044, WO-035, WO-046, WO-017
-and WO-016 run before this order, and WO-043 after it. WO-049 makes
-`/scene` the scene's course page, so step 10's case that follows The
-Twenty's status into `/scene` lands there, with The Twenty one link on; step 1
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047, WO-048, WO-049
+and WO-040 have merged since (DotLn-Angular #19 to #25), and in the
+sequence WO-050, then WO-008, WO-045, WO-044, WO-035, WO-046, WO-017
+and WO-016 run before this order, and WO-043 after it. WO-050 opens the
+bare `/scene` on one living soldier, so step 10's case that follows The
+Twenty's status into `/scene` lands there, with The Twenty one link on, in
+free play at `/scene?scene=the-twenty`; step 1
 fast-forwards the target worktree to `main` as it finds it.
 From the 2026-11-01 pass's criteria adversary (its R1
 and R9), carried into this text by the 2026-11-01 second pass: step 1's
@@ -675,14 +685,20 @@ order's own launchpad record paths; they stay as the kit names them and
 the publish command's body file must not name them. This order activates
 only on a launchpad whose starter carries core WO-221's `--draft` form.
 Verification's named step (WO-024-D031): once `verification-result pass`
-is recorded, the verifier's session writes the draft's body from the
-Objective, with no launchpad identifier in it, which the publish helper
-refuses in a target's pull request, to
-`docs/evidence/WO-018/draft-body.md`, opens the draft from the launchpad
-root with `node scripts/worktree.mjs publish WO-018 --target-worktree
---draft --branch feat/toy-shelf --title ":sparkles: Add the toy shelf with
-the run's nineteen toys" --body-file
-docs/evidence/WO-018/draft-body.md` and files
+is recorded, the verifier's session writes
+`docs/evidence/WO-018/draft-body.md`, which opens with the level-one heading
+`# :sparkles: Add the toy shelf with the run's nineteen toys` and holds the
+pull request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), its Now taken
+from the Objective, with no launchpad identifier in it, which the publish
+helper refuses in a target's pull request; opens the draft from the
+launchpad root with `node scripts/worktree.mjs publish WO-018
+--target-worktree --draft --branch feat/toy-shelf --title ":sparkles: Add
+the toy shelf with the run's nineteen toys" --body-file
+docs/evidence/WO-018/draft-body.md`, the full flagged form, because the
+kit's one-command line would derive the branch
+`feat/art-of-war-map-and-toys` from this order's file name, which names
+WO-043's work; and files
 `docs/evidence/WO-018/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft and its workflow runs are a
 final-review obligation and never a criterion. `Target release

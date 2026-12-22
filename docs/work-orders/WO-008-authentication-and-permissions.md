@@ -55,8 +55,8 @@ packages. Amended by the 2026-10-18 main-rules planning pass
 the repairs of receipt 001's known issues.
 **Depends on:** WO-007 merged (hard: the event tiers, interceptors, stores and
 MSW this order extends; merged on 2026-10-24 as DotLn-Angular #5, `2ab4f28`,
-released as `DotLn Angular v0.2.0`). WO-008 follows the head pair of the
-sequence, WO-049 beside WO-040, and runs alone; WO-045 follows it. Amended by the 2026-10-21
+released as `DotLn Angular v0.2.0`). WO-008 follows WO-050, the head of
+the sequence, and runs alone; WO-045 follows it. Amended by the 2026-10-21
 UI planning pass ([planning document](../planning/passes/ui-planning-2026-10-21.md)
 §6 D1 and D4): the release header, the node-spelled draft publish and the
 board's path enum. Amended by the 2026-10-23 standard pass
@@ -128,14 +128,15 @@ for the development `local` build and, from this order, for the production
 `configured` build, so a provider swap changes configuration and nothing in
 the Angular code.
 
-**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-12 at
-`0f03947`, `DotLn Angular v0.15.0`):** the app has no identity,
+**Observed gap (dated 2026-11-09 at `eb9d227`, re-read 2026-12-22 at
+`b8e6fd0`, `DotLn Angular v0.17.1`):** the app has no identity,
 no tokens, no guards and no permission model; no `libs/shared/auth` exists,
 and `package.json` lists no OpenID Connect client and no `jose`. `BasePaths`
 has four members, `Board`, `Scene`, `Machinery` and `Tools`, and
 `ChildPaths` has `Root`, `Catalog` and `Reading`, both in
 `libs/shared/core/src/lib/paths/routes.ts`, the only path enums;
-`apps/dotln/src/app/app.routes.ts` redirects the root to `/scene`,
+`apps/dotln/src/app/app.routes.ts` redirects the root to `/scene` (to
+`/scene/soldier` once WO-050, which runs before this order, has merged),
 lazy-loads the four sub-app features with no guard, and ends with the
 not-found wildcard, whose page is a container of the shell
 (`libs/dotln/shell/src/lib/containers/not-found-page/`). The header holds the
@@ -177,8 +178,9 @@ route. `errorEvents` declares `httpFailed` and `unhandled` only. The
 `type:auth` constraint of the root `eslint.config.mjs` admits `data-access`,
 `events`, `models`, `core` and `util` and neither `ui` nor `i18n`, so a page
 with translated text cannot live in `auth`. The e2e specs at the base
-(`board`, `catalog`, `movement-labels`, `scene`, `scene-demos`,
-`storybook`, `study-messages`, `sub-apps` and the `*.visual.spec.ts` files,
+(`board`, `catalog`, `movement-labels`, `scene`, `scene-courses`,
+`scene-demos`, `storybook`, `study-messages`, `sub-apps` and the
+`*.visual.spec.ts` files,
 with the helper `scene-range.ts`) run without a session. No identity
 provider exists for this project; the operator wants none set up yet and
 the operator's later choice (a hosted provider) must drop in through
@@ -576,10 +578,15 @@ pages and the header link; the matrix tests; the two documents;
     §Discipline. Verification's named step (WO-024-D031): once
     `verification-result pass` is recorded, the verifier's session writes
     the draft's body from the Objective, with no launchpad identifier in
-    it, to `docs/evidence/WO-008/draft-body.md` and opens the draft from the
-    launchpad root, as a plain command with no pipe, redirect, directory
-    change or variable prefix, with
-    `node scripts/worktree.mjs publish WO-008 --target-worktree --draft --branch feat/authentication-and-permissions --title ":sparkles: Add authentication and permissions" --body-file docs/evidence/WO-008/draft-body.md`
+    it, to `docs/evidence/WO-008/draft-body.md`, which opens with the
+    level-one heading `# :sparkles: Add authentication and permissions`,
+    the pull request's title, and holds the pull request form's first five
+    parts (`docs/product/15-what-each-document-says.md`, Pull request), and
+    opens the draft from the launchpad root, as a plain command with no
+    pipe, redirect, directory change or variable prefix, with
+    `node scripts/worktree.mjs publish WO-008`, whose branch,
+    `feat/authentication-and-permissions`, follows from that heading's
+    gitmoji and this order's file name
     (the node spelling is the only form the kit admits for a registered
     target since starter v0.87.0), which commits from the tree without
     moving `HEAD`, pushes the branch and opens the draft pull request; it
@@ -594,14 +601,16 @@ pages and the header link; the matrix tests; the two documents;
     denies the admitted call, the operator's `!`-prefixed run of the same
     command is the recorded fallback.
 19. At final review: read the draft's threads and workflow runs and route
-    each item, write
-    `docs/final-reviews/WO-008/RELEASE-NOTES.md` (the five sections the
-    kit renders on the target Release), record the pass and commit the
+    each item, fill in the version 2 record's `publication` part and run
+    `npm run release -- render WO-008` before the last document gate, read
+    the rendered `PR.md`, `RELEASE-NOTES.md` (the five sections the kit
+    renders on the target Release) and `TARGET-PR.md` in
+    `docs/final-reviews/WO-008/`, record the pass and commit the
     order's records on the order branch (the profile's publish route, step
-    3), run `npm run resume -- target-records`, then step 18's
-    publish command without `--draft` and with the body
-    `docs/final-reviews/WO-008/TARGET-PR.md` (the profile's publish route),
-    which force-pushes with lease against the recorded draft head and
+    3), run `npm run resume -- target-records`, then
+    `node scripts/worktree.mjs publish WO-008`, run once for the target and
+    again for the records (the profile's publish route), whose target
+    publish force-pushes with lease against the recorded draft head and
     reuses the branch and the pull request. No work-in-progress commit, no force-push
     by hand, no manual close.
 
@@ -784,8 +793,10 @@ then the target gate plain and review once each.
    with the lifetime knob short and the refresh-failure knob set and, when
    the refresh runs, land on `/login` with `returnTo`; sign in as the
    `denied` user, find no account link in the header, open `/account` and
-   land on `/denied`, which names the missing permission. The VER report carries a `## Walkthrough` section
-   with the dated steps and names a screenshot of each step at 360, 768,
+   land on `/denied`, which names the missing permission. The verifier files the dated steps in
+   `docs/evidence/WO-008/walkthrough.md` under a `## Walkthrough` heading after
+   the executor's record, names that file in the verification's row for this
+   criterion, names a screenshot of each step at 360, 768,
    1440, about 2080 by 1460 and 3840 by 1620 under
    `docs/evidence/WO-008/walkthrough/` (`ls` lists each named file), reads
    every page at about 2080 by 1460 and at 3840 by 1620, where a UI issue
@@ -794,15 +805,15 @@ then the target gate plain and review once each.
    each step. The criterion is met only when every step completed and that
    statement is present.
 9. `node scripts/target-gate.mjs WO-008 --review` records a passing row for
-   every declared command with no tracked-byte mutation, `npm run
-   i18n:check` among them, which holds every string of the login, denied
-   and account pages and of the mock's own pages to a message in the
-   translation files (rule 9), and
+   every declared command with no tracked-byte mutation; its `lint` row
+   runs `npm run i18n:check`, whose own output in the Preflight record holds
+   every string of the login, denied and account pages and of the mock's own
+   pages to a message in the translation files (rule 9); and
    `npm run test:docs` passes in the launchpad order worktree; the Preflight line ran before the first full gate.
 
 **Evidence gate:** the gate rows, the recorded command outputs, `docs/evidence/WO-008/README.md` (naming the `kid` and the marker), `design/` with `comparisons.md` and the first pair's renders, `docs/evidence/WO-008/walkthrough.md` with its screenshots, and `docs/evidence/WO-008/host-qualification.md`.
 
-**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16), and it stays next after the head pair, which since the 2026-12-14 pass is WO-049 beside WO-040. Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. Where another order merges into the target's `main` while this one runs, the branch integrates again, that integration replaces the started base, and the affected checks are repeated before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
+**Known issues and carry-ins:** Carried from the 2026-10-30 pass's reading of planning receipt 014, its item (d): when the mocked provider errors the public sub-apps stay reachable, because their routes carry an empty permission list and need no session (criterion 4's unchanged e2e specs and criterion 5's `auth` at `null` show it); reopened if the failure matrix shows an ungated sub-app unreachable. Planning receipts 012 and 015 each recorded this order's place behind the sub-app orders and the batches as a known issue against the purpose's critical path; the 2026-11-09 pass answers it by moving this order ahead of everything but the scene orders (D2 and D16), and it stays next after the head of the sequence, which since the 2026-12-22 pass is WO-050. Step 1 checks the current Repository pin, WO-036’s merge, then integrates target `main`. Where another order merges into the target's `main` while this one runs, the branch integrates again, that integration replaces the started base, and the affected checks are repeated before it lands. From the 2026-11-01 pass's criteria adversary (its R1) and the 2026-11-01 second pass's own reading, carried into this text by that second pass: step 1's base guard is an ancestor check and the fast-forward, because the inherited exact-tip guard stops an order whose pin is behind `main`; and criterion 1 reads its file list from the working tree, now with `git status --porcelain`, which names no revision, because `HEAD` is the base until the final review commits, so the earlier `merge-base..HEAD` list was empty at verification and its grep checked nothing. Starter v0.94.0 (update #23 of 2026-10-24) carries
 core's fix for the plan gate's moved-record reader, so criterion 9's
 `npm run test:docs` clause is judged as written and no waiver is carried.
 Starter v0.96.1's plan gate no longer advises on this order's own launchpad record paths (core's answer of 2026-10-24, item 1); they stay as the kit names them and the publish command's body file must not name them. From receipt 008 (the 2026-10-24 pass's refutation), carried

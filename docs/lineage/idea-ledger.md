@@ -4,6 +4,20 @@ Statuses: `adopted`, `preserved`, `raw`, `superseded`, `transformed`, `rejected`
 
 Insert this instance's dated sessions below, newest first.
 
+## 2026-12-22 — planning pass: starter v1.18.1, the soldier scene planned again from the operator's own words, one living soldier filed as its base, and the open orders brought to the new kit
+
+The [planning record](../planning/passes/standard-pass-v1-18-1-a-living-soldier-2026-12-22.md)
+holds the operator's direction that the soldier scene is the app's killer
+app, their correction of how a first pass of the same day read a reference
+they gave, what they had said about the scene since 2026-08-31, a test in a
+browser of a free soldier with a working face, two readings on GPT 6.3 Astra,
+WS-003 written again as seven layers with WO-050 as the first, the rule on
+references recorded in the operator record, and the dispositions from WO-040
+and WO-049. The dispatch is
+`docs/intake/notes/planning-2026-12-22-redo-the-pass.md`, SHA-256
+`51eb8095edac3f2f7bbe6cbab240eee32426ce08e7cb130f2db54423389aed8b`. The pass
+was not an ideation dispatch and adds no ledger entry.
+
 ## 2026-12-14 — planning pass: starter v1.14.0, the scene re-cut around a core, a figure to beat filed as that core, core's answers read, and the open orders read again after lives of their own
 
 The [planning record](../planning/passes/standard-pass-v1-14-0-a-camp-that-holds-2026-12-14.md)

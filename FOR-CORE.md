@@ -305,7 +305,7 @@ grant admits; nothing was lost.
 ## 2026-12-13 — planning pass standard-pass-v1-13-2-lives-of-their-own — how work runs says every open order has a line in the marked list and a standing, and the index and the sequence give an instance no way to say either for a second workstream
 
 ```json
-{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": null }
+{ "kit": "v1.13.2", "stopsNextOrder": false, "answered": "v1.15.0" }
 ```
 
 `docs/product/14-how-work-runs.md` §4 says the queue is the marked list in
@@ -500,3 +500,54 @@ rewrote the links in the standing documents and the pull-request body to the
 filed copies at the records commit, and declared the nine links the order's
 evidence keeps as historical exceptions in `docs/control/doc-baseline.json`
 by hand, as the reviews of two earlier target orders had.
+
+## 2026-12-22 — planning pass standard-pass-v1-18-1-a-living-soldier — plan start writes a pass document whose headings are not the parts the page of forms gives a planning pass
+
+```json
+{ "kit": "v1.18.1", "stopsNextOrder": false, "answered": null }
+```
+
+`npm run plan -- start <slug>` wrote the pass's document with eleven
+headings: Dispatch and capture, Readings, Orders filed and amended, Register,
+Red tags, NoOps, Sequence, Write-backs, Rules recorded, Process cost and
+Validation (`planningSkeleton` in `scripts/lib/planning-document.mjs`). The
+execution guide's paragraph on that command lists the same headings and says
+to fill those sections. The page of forms the same release carries,
+`docs/product/15-what-each-document-says.md`, gives a planning pass eight
+parts in order (Answer, Readings, Earlier fixes, Orders, Declined, Red tags,
+Rules recorded, and Validation and cost) and says a writer fills in the parts
+and adds none. Three of the form's parts have no heading in the skeleton, and
+five of the skeleton's headings are no part of the form. The command printed
+nothing about it. A case of `scripts/test-plan-refutation.mjs` pins the
+skeleton's eleven headings, and nothing compares them with the form.
+
+Expected: the skeleton writes the form's parts, with the two marked blocks
+under Red tags and Rules recorded, and the guide's paragraph names the form.
+Route used: the pass replaced the skeleton's headings with the form's eight
+parts by hand and kept the two marked blocks.
+
+## 2026-12-22 — planning pass standard-pass-v1-18-1-a-living-soldier — the rule on reading the operator's analogies stands where a planning pass is not told to look
+
+```json
+{ "kit": "v1.18.1", "stopsNextOrder": false, "answered": null }
+```
+
+The execution guide says that an operator's situations and analogies are read
+for the shape of the experience they pass on, and that a reference's
+incidental details are not imported. The paragraph stands in
+`docs/product/07-execution-guide.md` under Operator-opened ideation mode. The
+planner's root names that section only for an `ideation:` entry, and neither
+the root's own text nor the section on a planning pass carries the rule.
+
+In this instance a `planning:` session was given a film as an analogy, never
+loaded the paragraph (its transcript holds no line of it), and filed an order
+whose page, address, opening and required test were the film's furniture. Three
+reviews of that draft found fifty-eight things to correct and none questioned
+the reading, because their briefs carry the plan and its records and not this
+rule.
+
+Expected: the rule is in the text every planning session reads, and the brief
+of the review that is given the operator's messages asks whether the plan
+answers the experience in them. Route used: the instance's operator record now
+carries the rule under how the operator directs a session, and the pass was
+planned again from the operator's dated words.

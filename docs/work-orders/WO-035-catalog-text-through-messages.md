@@ -17,8 +17,9 @@ in `ToolsFacade`, `ToolsHomeFacade` and `SceneFacade` (the scene's route
 gains `provideMessageCatalog()`); the reading mapper, the composites
 `concept-reading`, `contents-list`, `work-shelf`, `catalog-search` and
 `reading-history`, the catalog page and the Tools home, and the scene's
-rail, inspector and log mappers, with the course page's mapper WO-049
-adds, rendering translated view models; the
+rail, inspector and log mappers, with the course page's mapper and
+facade that WO-049 added (`course-mapper.ts` for the deck,
+`course.facade.ts` for the hand), rendering translated view models; the
 catalog's own words (work titles, scene labels, row types, kinds and
 statuses) as messages in `apps/dotln/public/i18n/en.json`; specs under a
 prefixed test language; two e2e cases for WO-028-D054; the crawl helper and
@@ -97,9 +98,10 @@ study chunks; DotLn-Angular #21, released as `DotLn Angular v0.14.0`).
 WO-044 (hard: it lands `/tools/studied` and its `StudiedFacade`, which
 steps 5 and 10 route through the translator, with the links from the Tools
 home into each work, the studied counts on chapter rows and the marks on
-nearby links). WO-049 (hard: it lands the scene's course page with its
-facade and `course-mapper.ts`, and the feature's one source of tools,
-`scene-tools.ts`, which steps 2, 9 and 10 and criteria 1, 2 and 4 use).
+nearby links). WO-049 (hard, merged as DotLn-Angular #24: it landed the
+scene's course page with its facade and `course-mapper.ts`, and the
+feature's one source of tools, `scene-tools.ts`, which steps 2, 9 and 10
+and criteria 1, 2 and 4 use).
 **Workstream:** WS-001
 
 <!-- dotln-dependencies:start -->
@@ -152,7 +154,8 @@ shelf, a contents page and readings exactly as before: the same titles,
 definitions, places and provenance notes, the same suggested connections,
 the same reason an untyped concept has no experiment yet, the same faces
 sentence and starting values; they search for a word in a definition and
-find the row; they follow a study's nearby link; they open the scene, choose
+find the row; they follow a study's nearby link; they open the scene's free
+play at `/scene?scene=the-twenty`, choose
 a tool on the rail and read its definition and parameters in the
 inspector, and see the log and a saved composition named. Nothing on screen
 has changed, and that is the point: every one of those strings now arrives
@@ -162,8 +165,8 @@ a key on the page. What the operator learns is that the hard rule now
 covers the last text that was outside it; what they decide is when a second
 language is worth adding.
 
-**Observed gap (checked 2026-11-19 at `6eef542`; read again on 2026-12-14
-at `220a248`, `DotLn Angular v0.16.0`):** the eight bundled
+**Observed gap (checked 2026-11-19 at `6eef542`; read again on 2026-12-22
+at `b8e6fd0`, `DotLn Angular v0.17.1`):** the eight bundled
 `libs/shared/catalog/src/data/tools-*.json` files hold 3,463 rows. At
 `220a248`, 145 have typed transforms, 1,891 have an untyped transform and
 1,427 are background rows, and the fields this order registers contain
@@ -174,7 +177,7 @@ unlinked relations 30,018 and the typed rows' observables, metric names,
 parameter names and units 21,219. WO-048, merged as DotLn-Angular #23,
 typed four of those rows (`aifg-a:346`, `349`, `350` and `351`) and added
 the rail group `mind`, two layer switches and the Camp demo to the scene.
-WO-049 runs before this order and adds messages to the scene and no
+WO-049, merged as DotLn-Angular #24, added messages to the scene and no
 catalog row, and this order's executor measures the figures again at the
 integrated base.
 
@@ -238,8 +241,8 @@ while the mined rows still are one.
   numbers stay data and `paramChoices` in `tool-mapper.ts` still reads them
   from the row, so a translated unit can never lose a choice, and a name
   the scene's own table of choices lacks shows in the reader's language on
-  the inspector and on a card of a course's deck (at `220a248` it is the
-  row's English word, `#choiceLabel` in `scene.facade.ts`).
+  the inspector (at `b8e6fd0` it is the row's English word, `#choiceLabel`
+  in `scene.facade.ts`).
 
   Where the reading or the inspector names a
   face or a parameter through a board-word table of messages, as both do
@@ -249,7 +252,13 @@ while the mined rows still are one.
   words stay messages in their tables and are what
   shows, the row's registered message shows only for a word the table
   lacks, and the inspector keeps its authored definitions for those rows, so
-  nothing on screen changes there either (criterion 6). The catalog's own
+  nothing on screen changes there either (criterion 6). A course's deck
+  names a parameter through `knobLabels()` (`scene.courses.knobs.*` in
+  `scene-labels.ts`) and a choice through its own table in `knob-deck.ts`
+  (the scene's choices with `scene.courses.linear` and
+  `scene.courses.inverseSquare`); both tables stay messages as the
+  board-word tables do, and only a name a table lacks falls back to the
+  row's word, through its registered message. The catalog's own
   words, in `apps/dotln/public/i18n/en.json`: the work titles, the scene
   type labels (the shelf's and the faces'), the row types, and the kind and
   status facet options. Where they show: the Tools home's last reading, the
@@ -479,25 +488,26 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
    worktree's guard refuses one (the profile, §Run the app and its
    checks).
 9. The scene: `provide-scene-feature.ts` provides `MessageCatalog`; the
-   feature's source of tools, `scene-tools.ts`, which WO-049 adds and both
+   feature's source of tools, `scene-tools.ts`, which WO-049 added and both
    the scene's and the course's facades read, registers the works it loads,
    and its retry asks for their scopes again, so a first visit to a course
    registers what its deck names as a first visit to free play does;
    `scene.facade.ts`, `SceneFacade`, names log steps, request notices and
    saved compositions through the translator; `rail-mapper.ts`,
-   `inspector-mapper.ts`, `log-mapper.ts` and `course-mapper.ts`, which
-   WO-049 adds for a course's deck and hand, take translated text,
-   `scene-labels.ts`'s board-word tables and authored definitions keeping
-   their words (Design); a missing message reaches the rail's failed state
-   in free play and the deck's on a course.
+   `inspector-mapper.ts`, `log-mapper.ts`, `course-mapper.ts`, which
+   WO-049 added for a course's deck, and `course.facade.ts`, `CourseFacade`,
+   which builds a course's hand, take translated text, `scene-labels.ts`'s
+   board-word tables, the deck's `knobLabels()` and choice table and
+   authored definitions keeping their words (Design); a missing message
+   reaches the rail's failed state in free play and the deck's on a course.
    Check: `npx nx test scene` exits 0 and `git diff --exit-code
    <integrated base> -- libs/features/scene/src/testing/fixtures` exits 0,
    so no scene definition, composition, schema or known outcome changed.
 10. The prefix specs: `catalog-page.spec.ts`, `studied-page.spec.ts`
     beside the studied page WO-044 creates (new where WO-044 left none), a
     new `tools-home.spec.ts` beside `tools-home.ts`, `scene-page.spec.ts`
-    and a spec beside the course page WO-049 creates (new where WO-049
-    left none) gain the test language
+    and `course-page.spec.ts` beside the course page WO-049 added gain the
+    test language
     of the Design, built in the spec from `en.json`, the study catalogs and
     the derived catalog messages. Give each translated field a value distinct
     from the surrounding message and the other fields. Check the rendered
@@ -532,8 +542,8 @@ with `crawl.mjs`, `crawl-before.json`, `crawl-after.json`,
 16. Launchpad write-back (WS-001 rule 9's last sentence retired; the
     profile's §Catalog and concept studies gains the derivation and the
     registration), then the publish, review and records steps as the profile's route states them
-    (§Publish a change), with the branch `feat/catalog-messages`, the title
-    `:sparkles: Serve the catalog's mined text through the message system`,
+    (§Publish a change), with the branch `feat/catalog-text-through-messages`,
+    the title `:sparkles: Serve the catalog's mined text through the message system`,
     `docs/evidence/WO-035/` and `docs/final-reviews/WO-035/`; the final
     reviewer commits the order's records on the order branch before
     `npm run resume -- target-records` (the profile's publish route, step
@@ -556,11 +566,13 @@ once each.
    and the scene's rail, its inspector with a tool outside the `fight`
    group chosen, its log and a composition saved in The Twenty, and a
    course's deck with a card added from its hand; then the
-   reading of a study with `studyAifg/en.json` intercepted empty. The VER
-   report carries a `## Walkthrough` section with the dated steps and
-   screenshots at 360, 768, 1440 and the operator's sizes (rule 29) under
-   `docs/evidence/WO-035/walkthrough/`, and states in the verifier's own
-   words whether any of those strings read differently from the integrated
+   reading of a study with `studyAifg/en.json` intercepted empty. The
+   verifier files the dated steps and the names of the screenshots at 360,
+   768, 1440 and the operator's sizes (rule 29) under
+   `docs/evidence/WO-035/walkthrough/` in `docs/evidence/WO-035/walkthrough.md`
+   under a `## Walkthrough` heading after the executor's record, names that
+   file in the verification's row for this criterion, and states there in the
+   verifier's own words whether any of those strings read differently from the integrated
    base and what the reader saw with the empty catalog. A UI issue at about
    2080 by 1460 or 3840 by 1620 fails the order; one at another size is a
    boarded follow-up the report names. Met only when every step completed
@@ -579,9 +591,11 @@ once each.
    Design's list (title, definition, the four place parts, provenance note,
    hook clause, untyped reason, unlinked relation title, a typed row's
    observables, metrics, parameter names and units, the names of a
-   parameter's values, shown for Separation's falloff on the inspector and
-   on a card of a course's deck, and the work titles, scene labels, row
-   types, kinds and statuses). For values interpolated into
+   parameter's values, shown for Separation's falloff on the inspector, and
+   the work titles, scene labels, row types, kinds and statuses); and on the
+   Separation card of Open ground's deck both falloff choices read in the
+   test language when its picker opens. For values
+   interpolated into
    another message, assert each field’s distinct test translation at its
    rendered location. In the reading’s place line this includes the row type
    and every populated breadcrumb. The case passes at the candidate and fails at the integrated base, both arms' exit codes in
@@ -625,9 +639,10 @@ once each.
      the rail names the tool (`npx nx test scene`).
    - Under the test language with one hand tool's title removed from its
      catalog scope, `/scene?course=open-ground` opened with no other page of
-     the app opened before it shows the deck's failure with Try again, and
+     the app opened before it shows the deck's failure,
+     `scene.courses.failed` with its `scene.courses.retry` button, and
      neither a raw key nor the tool's English title; once the scope's next
-     response has the title, the loaded scope left as it was, Try again
+     response has the title, the loaded scope left as it was, that button
      requests that scope again and the card names the tool. The case
      provides the feature as its route does, with the feature's own source
      of tools and its `MessageCatalog` and no stand-in for either, and
@@ -636,8 +651,9 @@ once each.
    - In the default language a card's title comes through the translator
      too. With a `MessageCatalog` in the case that drops the first
      registration of a work's messages and takes the next,
-     `/scene?course=open-ground` shows the deck's failure with Try again and
-     no tool's title; Try again registers the work, and each card and each
+     `/scene?course=open-ground` shows the deck's failure,
+     `scene.courses.failed` with its `scene.courses.retry` button, and no
+     tool's title; that button registers the work, and each card and each
      tool of the hand is shown by its title (`npx nx test scene`).
    - In the served build, a browser context that has opened no page of the
      app, with `/scene?course=open-ground` as its first address, shows each
@@ -683,18 +699,20 @@ once each.
 **Known issues and carry-ins:** This order settles WO-028-D044
 (`FUP-277d3741530b7979`) and D054 (`FUP-86db793258214c51`): the hard rule
 reaches the mined text, and until this order lands an order is not judged
-on the mined rows (WS-001 rule 9). In the sequence after the 2026-12-14
-pass it runs after the head pair, WO-049 beside WO-040, and after WO-008,
-WO-045 and WO-044, and before WO-046, WO-017, WO-016, WO-018 and WO-043.
+on the mined rows (WS-001 rule 9). In the sequence after the 2026-12-22
+pass it runs after WO-050, WO-008, WO-045 and WO-044, and before WO-046,
+WO-017, WO-016, WO-018 and WO-043.
 WO-024 merged in DotLn-Angular #21, and WO-037 (#20), WO-047 (#22) and
 WO-048 (#23) changed the scene's facade, the reading and inspector mappers
 and the root catalog after this order's base.
-WO-049 adds the scene's course page, which `/scene` opens; the rail, the
-inspector, the log and the saved list are then in free play at
-`/scene?scene=the-twenty`. A course's deck and hand name each tool by its
-mined title through `course-mapper.ts`, so that mapper takes translated
-text with the rail's, and on the course page a missing title fails in the
-form that page gives a failed load, with its retry. Both pages read the
+WO-049 added the scene's course page, which `/scene` opens; the rail, the
+inspector, the log and the saved list are in free play at
+`/scene?scene=the-twenty`. A course's deck names each tool by its mined
+title through `course-mapper.ts` and its hand through `course.facade.ts`,
+so both take translated text with the rail's, and on the course page a
+missing title fails in the form that page gives a failed load,
+`scene.courses.failed` with its `scene.courses.retry` button. Both pages
+read the
 rail's tools from one source, `scene-tools.ts`, so the registration of a
 work's scope is in that one place and a course opened first registers what
 it names.
@@ -721,12 +739,15 @@ carries core WO-221's `--draft` form. Verification's named step
 (WO-024-D031): once `verification-result pass` is recorded, the verifier's
 session writes the draft's body from the Objective, with no launchpad
 identifier in it, which the publish helper refuses in a target's pull
-request, to `docs/evidence/WO-035/draft-body.md`, opens the draft from the
-launchpad root with `node scripts/worktree.mjs publish WO-035
---target-worktree --draft --branch feat/catalog-messages --title
-":sparkles: Serve the catalog's mined text through the message system"
---body-file
-docs/evidence/WO-035/draft-body.md` and files
+request, to `docs/evidence/WO-035/draft-body.md`, which opens with the
+level-one heading
+`# :sparkles: Serve the catalog's mined text through the message system`,
+the pull request's title, and holds the pull request form's first five
+parts (`docs/product/15-what-each-document-says.md`, Pull request), opens
+the draft from the launchpad root with
+`node scripts/worktree.mjs publish WO-035`, whose branch,
+`feat/catalog-text-through-messages`, follows from that heading's gitmoji
+and this order's file name, and files
 `docs/evidence/WO-035/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft and its workflow runs are a
 final-review obligation and never a criterion. Before

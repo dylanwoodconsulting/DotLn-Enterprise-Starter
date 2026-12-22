@@ -117,7 +117,10 @@ leaves no result or failure row; gate results sit apart without an order.
   `at` in milliseconds from the stage's first row, `kind` one of `step`,
   `effect`, `result`, `denial`, `finish`, `intervention`; an intervention is
   an operator message from a prompt hook, never the host's notification, a
-  hand-back or the lifecycle's own record of a dispatch.
+  hand-back or the lifecycle's own record of a dispatch. An
+  `OperatorMessageHandedOver` row, which the kit writes since starter
+  v1.16.0, is neither an agent event nor an intervention: it repeats an
+  operator message that the prompt hook's own row already records.
 
   The `resume:` dispatch that opened the stage is told by its place and by
   the journal's own mark, as the kit's own count tells it. A stage has an
@@ -129,7 +132,11 @@ leaves no result or failure row; gate results sit apart without an order.
   `explicit-session-entry` or `actor-attested-upgrade-authorship`. Such a row
   names no phase, and the last two no order, so the exporter looks for one in
   the session file between the last row that names another order or phase, or
-  the file's start, and the stage's first operator message.
+  the file's start, and the stage's first operator message. A prompt row
+  that the lifecycle's dispatch row for another phase directly follows
+  belongs to that dispatch, whatever phase the prompt's own row names: a
+  Codex phase asked for in the thread of the phase before it is journaled
+  so.
 
   Where an operator message with the `resume:` prefix comes first, it is that
   dispatch, and the prompt writer records `dispatchOnly` on it: true for the
@@ -160,7 +167,13 @@ leaves no result or failure row; gate results sit apart without an order.
 
   No path, digest, receipt, denial reason, advisory or text is copied. The
   tool is a helper run by hand (rule 26). Everything committed, every spec and
-  the e2e use `libs/features/twin/src/lib/data/synthetic-stage.ts`.
+  the e2e use `libs/features/twin/src/lib/data/synthetic-stage.ts`. The
+  exporter is written for the row shapes and the ordering the installed
+  writers emit, and it reports a row whose shape it cannot class. Criterion
+  1 judges it on the rows its fixture lists, composed in those shapes: by
+  this order's rule on evidence no recorded journal row enters the
+  repository, so a row a judge composes beyond them is a follow-up
+  (`docs/product/14-how-work-runs.md` §3).
 - **The rule** (`libs/shared/twin-model`, `scope:shared`, `type:util`, RxJS
   only, its own types). Agent events are the rows other than interventions,
   numbered in order; gap `g` lies after agent event `g − 1` and before `g`.
@@ -254,7 +267,7 @@ registry unit test requiring Git history (the integration comparison uses the sa
 
 Live-run surfaces: at the base, the `mocked` build served by `nx
 serve-static dotln`, Storybook, MSW and the Machinery menu group
-(`apps/dotln/src/app/app.ts` lines 32 to 40); after step 1, WO-008's sign-in
+(`apps/dotln/src/app/app.ts` lines 31 to 43); after step 1, WO-008's sign-in
 and `/denied`, not yet run here; the operator's journals, which no session
 reads.
 
@@ -299,7 +312,8 @@ menu item; the bundle case; two documents; `docs/evidence/WO-017/`.
 14. Launchpad write-back to `docs/repositories/dotln-angular.md` §Find the
     implementation and WS-001's delivery states. Check: `npm run test:docs`.
     Then publish, review and records as the profile's route states them (§Publish a change), with the
-    branch `feat/twin-first-lane`, the title `:sparkles: Show whether the
+    branch `feat/digital-twin-patience-lane`, which the publish derives from
+    the title's gitmoji and this order's file name, the title `:sparkles: Show whether the
     digital twin would have stepped in where the operator did`, the draft's
     body file `docs/evidence/WO-017/draft-body.md`,
     `docs/evidence/WO-017/` and `docs/final-reviews/WO-017/`.
@@ -327,13 +341,21 @@ then the target gate plain and review once each.
    `codexPromptObserved` row and the lifecycle's `codex-dispatch-phrase` row
    with its mark true, giving no intervention and `unobserved`.
    - A stage a command began, in one case with the installed writer's
-     `observed-cli-dispatch` row, its `dispatch.recorded` true, and in another
-     with an `explicit-session-entry` row: its first operator message, the
+     `observed-cli-dispatch` row, its `dispatch.recorded` true, in another
+     with an `explicit-session-entry` row and in a third with an
+     `actor-attested-upgrade-authorship` row: its first operator message, the
      bare phase phrase marked `dispatchOnly` true, is kept as an intervention
      in its gap and the stage's `opening` reads `none`.
+   - A Codex phase asked for in the thread that ran the phase before it, as
+     its writers emit it: the prompt's row still names the earlier phase and
+     the lifecycle's `codex-dispatch-phrase` row for the new phase follows
+     it. The prompt adds no intervention to the earlier stage, and the new
+     stage's `opening` reads `unobserved`.
    - Supply a tool-result record and its separate PostToolUse timing entry as
      the installed writer emits them. Exactly one contributes a result and the
-     next gap stays in place. A path, digest, receipt, denial reason, advisory
+     next gap stays in place. One `OperatorMessageHandedOver` row in the
+     installed writer's shape, after an operator message, adds no event and
+     no intervention. A path, digest, receipt, denial reason, advisory
      and message text, each seeded in the input, absent from the output; a
      seeded row of an unrecognized shape counted in the line the command
      prints for its session file; and a session file whose rows name the order
@@ -437,11 +459,16 @@ then the target gate plain and review once each.
 10. **Use (WS-001 rules 24 and 29).** The verifier performs the Objective's
     session in the served `mocked` build on the synthetic stage: sign in, open Twin, pick the stage, read its events and
     marks, pick each variant, flip a parameter, export the flip, reload, sign
-    in and return. The VER report's `## Walkthrough` carries the dated steps
-    and a screenshot per step at 360, 768, 1440, about 2080 by 1460 and 3840
-    by 1620 under `docs/evidence/WO-017/walkthrough/`, and says in the
-    verifier's words which interventions a variant matched and missed and
-    what the flip changed. A UI issue at either full size fails it; one at
+    in and return. The verifier files the dated steps and the names of a
+    screenshot per step at 360, 768, 1440, about 2080 by 1460 and 3840 by
+    1620 under `docs/evidence/WO-017/walkthrough/` in
+    `docs/evidence/WO-017/walkthrough.md` under a `## Walkthrough` heading
+    after the executor's record, says there in the verifier's words which
+    interventions a variant matched and missed and what the flip changed, and
+    names that file in the verification's row for this criterion; the
+    verification report keeps the kit's parts
+    (`docs/product/15-what-each-document-says.md`, Verification and final
+    review). A UI issue at either full size fails it; one at
     another size is a boarded follow-up. No screenshot, row or figure of a
     stage exported from the journals enters the evidence, the report or a
     commit: where the operator has exported one on the machine, the verifier
@@ -481,14 +508,17 @@ the checkout it runs from and refuses a tracked destination, is a
 different flow from this order's exporter, local stage-file picker and
 export of a kept flip, and neither order's executor merges them. Opening
 the draft is a named step of the verification (WO-024-D031): once
-`verification-result pass` is recorded, the verifier's session writes the
-draft's body from the Objective, with no launchpad identifier in it, which
-the publish helper refuses in a target's pull request, to
-`docs/evidence/WO-017/draft-body.md`, opens the draft from the launchpad root with `node scripts/worktree.mjs
-publish WO-017 --target-worktree --draft --branch feat/twin-first-lane
---title ":sparkles: Show whether the digital twin would have stepped in
-where the operator did" --body-file docs/evidence/WO-017/draft-body.md`
-and files `docs/evidence/WO-017/preview-pr.json` before it ends; the kit
+`verification-result pass` is recorded, the verifier's session writes
+`docs/evidence/WO-017/draft-body.md`, which opens with the level-one heading
+`# :sparkles: Show whether the digital twin would have stepped in where the
+operator did` and holds the pull request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), its Now taken
+from the Objective, with no launchpad identifier in it, which the publish
+helper refuses in a target's pull request; opens the draft from the
+launchpad root with the kit's line `node scripts/worktree.mjs publish
+WO-017`, for which the helper derives the branch
+`feat/digital-twin-patience-lane`; and files
+`docs/evidence/WO-017/preview-pr.json` before it ends; the kit
 admits the draft form only in that phase. The draft and its workflow runs
 are a final-review obligation and never a criterion. The release headers
 follow WO-012's declared policy.

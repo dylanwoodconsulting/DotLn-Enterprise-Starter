@@ -483,7 +483,13 @@ the reading; the e2e cases and the refreshed baselines; the documents;
    `works` entry, loader chunk, shelf entry, tokens and `@each` entry, the
    pinned totals moved again, and `npm run catalog:join -- --batch
    <source>` rewriting the summary over it (a public-work batch reads no
-   map). Check: `npm run catalog:check`, `npx nx test catalog` and
+   map). Once the seven works are in, WO-018's resolution of the run toys'
+   `tools` runs again against the catalog and rewrites each run toy's
+   resolved ids in both directions: the evidence README records every tool
+   whose resolution was gained, lost or changed, a title the new works make
+   ambiguous is settled in the order's decisions before the inventory is
+   published, and `toys()` stays as WO-018 built it.
+   Check: `npm run catalog:check`, `npx nx test catalog` and
    `npm run toys:check` exit 0, the last over twenty-five records.
 8. The synthesizer and the critic dispatched; findings disposed in the
    decisions; the synthesizer's order in `fan-out.md`;
@@ -556,7 +562,8 @@ the reading; the e2e cases and the refreshed baselines; the documents;
     workers, read against what the two fan-outs used; WS-001's delivery
     states updated by the final review. Check: `npm run test:docs`. Then
     the publish, review and records steps as the profile's route states them (§Publish a change), with
-    the branch `feat/art-of-war-and-new-toys`, the title `:sparkles: Map The
+    the branch `feat/art-of-war-map-pass`, which the publish derives from the
+    title's gitmoji and this order's file name, the title `:sparkles: Map The
     Art of War and design six new toys`, `docs/evidence/WO-043/` and
     `docs/final-reviews/WO-043/`.
 
@@ -576,11 +583,16 @@ target gate plain and review once each.
    War, read the contents and open a concept whose row carries a maxim;
    read a typed tactic's faces; open Toys and find the six new toys; open
    the Meadows toy and follow a tool into its reading; filter the shelf to
-   designed toys. The VER report carries a `## Walkthrough` section with
-   the dated steps and names the screenshots at 360, 768, 1440, about 2080
-   by 1460 and 3840 by 1620 under `docs/evidence/WO-043/walkthrough/`, and
-   states in the verifier's own words what the maxim's reading says and
-   what the Meadows toy would show, as read from the page alone. Met only
+   designed toys. The verifier files the dated steps and the names of the
+   screenshots at 360, 768, 1440, about 2080 by 1460 and 3840 by 1620 under
+   `docs/evidence/WO-043/walkthrough/` in
+   `docs/evidence/WO-043/walkthrough.md` under a `## Walkthrough` heading
+   after the executor's record, states there in the verifier's own words
+   what the maxim's reading says and what the Meadows toy would show, as
+   read from the page alone, and names that file in the verification's row
+   for this criterion; the verification report keeps the kit's parts
+   (`docs/product/15-what-each-document-says.md`, Verification and final
+   review). Met only
    when every step completed and that statement is present; a UI issue at
    about 2080 by 1460 or at 3840 by 1620 fails the order, and one at
    another size is a boarded follow-up.
@@ -641,6 +653,9 @@ target gate plain and review once each.
    For each authored toy, resolve every declared designed-tool id in its
    own source batch and check the toy’s rendered links against that set.
    A valid catalog id belonging to another work fails the comparison.
+   For each run toy, the resolution is recomputed against the integrated
+   catalog, and its rendered link, or its unresolved label where a title has
+   become ambiguous, agrees with the regenerated record.
 6. **Provenance excludes quarantined material.** `cat
    docs/evidence/WO-043/README.md` shows each map and toy worker's label and
    one-line statement that no quarantine file was read, beside the
@@ -689,8 +704,9 @@ target gate plain and review once each.
 `docs/evidence/WO-043/host-qualification.md`.
 
 **Known issues and carry-ins:** WO-035, a hard dependency, moves the work titles out of `reading.ts` into the root message catalog; wherever this text names a shelf title, the executor adds it as a message beside the others at the integrated base, and `reading.ts` keeps the scene types. Carried from planning receipt 012 (2026-10-28), a known issue that still applies: the fan-out's stop has no degraded acceptance path, because the criteria require every chapter and all six toys, so a stop refuses the order instead of shipping part of the mining; a stop is recorded in the decisions file with what was mapped and returns to a planning pass. The base is DotLn-Angular's `main` at
-`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047 and WO-048 have
-merged since (DotLn-Angular #19 to #23); in the sequence this order runs
+`eb9d227` (WO-039's merge); WO-036, WO-037, WO-024, WO-047, WO-048, WO-049
+and WO-040 have merged since (DotLn-Angular #19 to #25); in the sequence
+this order runs
 last, after WO-018; WO-018 and WO-035 merge before
 it activates, and step 1 fast-forwards to `main` as it finds it. From receipts
 008 and 009, kept: the map lives in its own directory, and the committed
@@ -724,13 +740,15 @@ stay as the kit names them and the publish command's body file must not
 name them. This order activates only on a launchpad whose starter carries
 core WO-221's `--draft` form. Verification's named step (WO-024-D031):
 once `verification-result pass` is recorded, the verifier's session writes
-the draft's body from the Objective, with no launchpad identifier in it,
-which the publish helper refuses in a target's pull request, to
-`docs/evidence/WO-043/draft-body.md`, opens the draft from the launchpad
-root with `node scripts/worktree.mjs publish WO-043 --target-worktree
---draft --branch feat/art-of-war-and-new-toys --title ":sparkles: Map The
-Art of War and design six new toys" --body-file
-docs/evidence/WO-043/draft-body.md` and files
+`docs/evidence/WO-043/draft-body.md`, which opens with the level-one heading
+`# :sparkles: Map The Art of War and design six new toys` and holds the pull
+request form's first five parts
+(`docs/product/15-what-each-document-says.md`, Pull request), its Now taken
+from the Objective, with no launchpad identifier in it, which the publish
+helper refuses in a target's pull request; opens the draft from the
+launchpad root with the kit's line `node scripts/worktree.mjs publish
+WO-043`, for which the helper derives the branch
+`feat/art-of-war-map-pass`; and files
 `docs/evidence/WO-043/preview-pr.json` before it ends; the kit admits the
 draft form only in that phase. The draft and its workflow runs are a
 final-review obligation and never a criterion. `Target release

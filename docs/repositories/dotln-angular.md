@@ -7,8 +7,8 @@
 | Application | `apps/dotln`, with its browser tests in `apps/dotln-e2e` |
 | Evidence root | `docs/dotln/` in the target |
 | Workstream | [WS-001](../workstreams/WS-001-dotln-angular.md), which holds the outcome, the house rules and the component taxonomy; [WS-003](../workstreams/WS-003-scene-toolbox.md) holds what the scene gains next |
-| Last reviewed target source | `220a2487acb6271741aee7bc47a426885d3bb6de`, WO-048's merge (#23), 2026-12-14 |
-| Latest target release | `DotLn Angular v0.16.0`, published 2026-12-14 from that merge |
+| Last reviewed target source | `b8e6fd0498476229bbd2f842d52ea960c77b04dd`, WO-040's merge (#25), 2026-12-15 |
+| Latest target release | `DotLn Angular v0.17.1`, published 2026-12-15 from that merge |
 
 A session on an order whose `**Repository:**` line names `dotln-angular` reads this
 profile. The profile is the repo-native convention authority for sessions acting in
@@ -310,11 +310,11 @@ workflow comments, with lexical and scope controls in `tools/board-count.test.mj
 ### The soldier scene
 
 `docs/dev-reference/architecture/scene.md` holds the scene's rules. The map below
-reads the scene as WO-049's reviewed change leaves it, DotLn-Angular #24 over the last
-reviewed source, which awaits the operator's merge: the free play WO-048's merge
-released and the course page beside it ([evidence](../evidence/WO-049/README.md)). The
+reads the scene as `DotLn Angular v0.17.0` released it from WO-049's merge
+(DotLn-Angular #24 at `764d205b`): the free play WO-048's merge released and the
+course page beside it ([evidence](../evidence/WO-049/README.md)). The
 [course decisions](https://github.com/DylanBWood/DotLn-Angular/blob/d28aa0bb296c31a7b7750c5e0b36be5a5195d547/docs/dotln/evidence/WO-049/decisions.md) describe the scoring and worker
-design. The last reviewed source above remains the release reference until that merge.
+design. WO-040's merge, the last reviewed source, changed no file of the scene.
 
 | Responsibility | Source |
 | --- | --- |
@@ -494,26 +494,38 @@ The route, draft at verified, is:
    opens the draft from the launchpad root before the final-review dispatch.
    This is a step of every order's verification, whether or not the order's
    text names it: the session that records the pass opens the draft and files
-   the order's `preview-pr.json` before it ends, because the kit admits the
-   draft form in no later phase (WO-024-D031). The session opens the draft
-   itself and asks nobody, and it runs the helper in exactly the spelling
-   below, with no `cd` before it and no pipe or redirect after it
+   the order's `preview-pr.json` before it ends, because the kit takes a draft
+   at `verified` and in no later phase (WO-024-D031). The session opens the
+   draft itself and asks nobody
    ([the operator record](../operator/README.md), The draft at verification).
+   It writes the draft's body to `docs/evidence/WO-NNN/draft-body.md`, whose
+   opening level-one heading is the pull request's title, and runs the order's
+   publish as the kit prints it, with nothing added:
 
    ```sh
-   node scripts/worktree.mjs publish WO-NNN --target-worktree --draft --branch <type>/<slug> --title <title> --body-file <path>
+   node scripts/worktree.mjs publish WO-NNN
    ```
 
-   It commits from the tree, pushes the branch and opens a draft pull request for
-   the operator and an automated reviewer. The title and the body carry no
-   launchpad identifier, whether an order's, a workstream's or a follow-up's: the
-   helper's lint refuses one in a target's pull request, so a body written from
-   an order's Objective says such things in words.
+   The helper pushes the target's working tree and opens a draft pull request for
+   the operator and an automated reviewer. It reuses the branch the order's record
+   names or derives one from the heading's gitmoji and the order's file name, so
+   `# :sparkles: Add courses` and `WO-999-scene-courses.md` give
+   `feat/scene-courses`, and the reviewed change keeps that branch. The title and
+   the body carry no launchpad identifier, whether an order's, a workstream's or a
+   follow-up's: the helper's lint refuses one in a target's pull request, so a
+   body written from an order's Objective says such things in words. The flagged
+   form that earlier orders name still runs (starter v1.17.0).
 2. Final review collects the pull request's threads into the order's
-   `preview-pr.json` and gives each a route. Where the order declares
-   `Target release notes: reviewed`, the reviewer writes
-   `docs/final-reviews/WO-NNN/RELEASE-NOTES.md`, the five sections the kit renders
-   on the target's Release, before the records are filed.
+   `preview-pr.json` and gives each a route. A final review opened on starter
+   v1.18.0 or later ends with a version 2 record: the reviewer fills in its
+   `publication` part in the forms of
+   [what each document says](../product/15-what-each-document-says.md#pull-request)
+   and runs `npm run release -- render WO-NNN` before the last document gate. The
+   command writes `PR.md`, `RELEASE-NOTES.md` and `TARGET-PR.md` in
+   `docs/final-reviews/WO-NNN/`, and nobody writes those three by hand: a refused
+   line is corrected in the record and rendered again. Where the order declares
+   `Target release notes: reviewed`, the rendered `RELEASE-NOTES.md` holds the five
+   sections the kit puts on the target's Release.
 3. After `final-review-result pass`, the reviewer records the pass, commits the
    order's records on the order branch (the decisions, the evidence directory
    and every verification and final-review report the order has filed, a failed
@@ -535,13 +547,22 @@ The route, draft at verified, is:
    second 2026-11-08 pass, D6); WO-034-D016 records the earlier footer that named
    a commit without them. The launchpad publish form of the order branch refuses
    until the passing final review is in the committed control record (starter
-   v0.122.0). The records body is `docs/final-reviews/WO-NNN/PR.md`, which carries any
-   criterion-records block the pass's stored-body check reads, and the target body
-   sits beside it as `TARGET-PR.md`, carrying no launchpad identifier
-   (WO-023-D020).
-4. The publish helper of step 1, without `--draft`, then reuses the branch and the
-   pull request and marks it ready. The launchpad's own records go up in their own
-   pull request.
+   v0.122.0). The records body is the rendered `docs/final-reviews/WO-NNN/PR.md`,
+   whose judgment table carries any criterion-records block the pass's stored-body
+   check reads, and the target body is the rendered `TARGET-PR.md` beside it,
+   carrying no launchpad identifier (WO-023-D020). The filing leaves links
+   that pointed at the moved records without a destination in the instance.
+   After it the reviewer runs `node scripts/docs-check.mjs`, rewrites each
+   such link in a standing document to the filed copy at the records commit,
+   declares the links the order's evidence keeps in
+   `docs/control/doc-baseline.json`, and names filed copies by their address
+   in the target in the record's `publication` texts, so that the rendered
+   files need no edit by hand.
+4. The command of step 1, run again once the pass and the filed records are
+   committed, publishes the reviewed change: it reuses the draft's branch and pull
+   request and marks it ready. Run once more, it publishes the launchpad's own
+   records from the order branch in their own pull request, and a further run
+   answers that the pull request is already open.
 
    That publish compares the launchpad's code identity on the order branch with its
    merge base (`reviewedLaunchpadIdentity` in `scripts/lib/release-records.mjs`).
@@ -561,15 +582,18 @@ The route, draft at verified, is:
    reads the bound row from committed history, and only then publishes.
 
 These four steps are the whole of an order's publish, review and records steps.
-An order names its branch, its title, its evidence directory and its
-final-review directory and cites this route for the rest.
+An order names its evidence directory and its final-review directory and cites
+this route for the rest: its title is its body's opening heading, and its branch
+follows from that title unless the order's record already names one.
 
-The kit admits only that `node` spelling for a registered target, run plainly from
-the launchpad root at the phases that make the draft and closed forms legal. Raw
-`git`, `gh` and `npm` forms, `npm run worktree -- publish` included, receive no
-registered-target admission, and a helper hidden by a pipe, a redirect, a `cd` or
-a variable prefix gets a near-miss advisory and no admission; both are left to
-host permissions.
+The kit admits only that `node` spelling for a registered target, run from the
+launchpad root at the phases that make the draft and the reviewed change legal.
+Since starter v1.17.0 a publish that a session wrote with only a redirect, a pipe
+to `cat`, `head`, `tail`, `cut` or `echo`, or a `cd` to the launchpad's own root
+added is run as the kit wrote it: the hook answers with the bare command and
+names what it removed. A publish with other work beside it is left as written,
+and the host judges it. Raw `git`, `gh` and `npm` forms, `npm run worktree --
+publish` included, receive no registered-target admission.
 
 The admission compares only the registration's publication fields (`baseBranch`,
 `authorityProfile`, `release`, the roots) and the grants file with `main`'s
@@ -782,6 +806,8 @@ here) and in Git. Earlier versions of this profile are in
 | `DotLn Angular v0.14.0` | WO-024 | #21 | `b6e47f16bf8a1f7a31bb70282ca72ed615c029d5` | 2026-11-21T07:10:47Z |
 | `DotLn Angular v0.15.0` | WO-047 | #22 | `0f03947b3b13466f3b5a12e8113eb0bc810e411a` | 2026-12-01T02:05:24Z |
 | `DotLn Angular v0.16.0` | WO-048 | #23 | `220a2487acb6271741aee7bc47a426885d3bb6de` | 2026-12-14T05:30:42Z |
+| `DotLn Angular v0.17.0` | WO-049 | #24 | `764d205b37d362028e8ee0c27d3f0c6df5e2923d` | 2026-12-15T02:35:40Z |
+| `DotLn Angular v0.17.1` | WO-040 | #25 | `b8e6fd0498476229bbd2f842d52ea960c77b04dd` | 2026-12-15T19:06:39Z |
 
 | Area | Order |
 | --- | --- |
@@ -796,6 +822,8 @@ here) and in Git. Earlier versions of this profile are in
 | Field geometry, editable walls and obstacles, route search, following and replay | WO-036 |
 | Streaks, the two animation aims, counted hits, knockout and squad re-formation | WO-037 |
 | Health, damage and seeded critical hits, the frame's contact feed, floating numbers, health bars, the layer switches, the second scene schema and the shelf of demo scenes | WO-047 |
+| Needs, errands to props, the three ways a piece chooses, need marks, errand lines and the Camp demo | WO-048 |
+| Courses, the figure, the live deck, the attempt runner and its workers, the ghost and rolled courses | WO-049 |
 | The study record, the `motion` and `timeline` families and the movement studies | WO-020 |
 | The `marbles` family and the RxJS studies | WO-021 |
 | The `flow` family and the messaging studies | WO-022 |
@@ -803,6 +831,7 @@ here) and in Git. Earlier versions of this profile are in
 | The `states` family, the enterprise pattern studies and their executable models | WO-023 |
 | The `relations` family and the Gödel, Escher, Bach and Team Topologies studies | WO-024 |
 | The enterprise presentations' compiler-checked lookup tables, the `states` builder's inferred transition, the one model-study loader, the chart axes and the narrow register's heading rule | WO-039 |
+| One presentation shape across both movement batches, the flow studies' state sentences and the chart label sizes read from the stylesheet | WO-040 |
 
 ### Recovery context
 
