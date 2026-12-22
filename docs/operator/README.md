@@ -486,8 +486,8 @@ an audience beyond the operator (2026-11-05, journal row
 - **Human-style actors** (2026-11-30, journal row 2026-11-30T15:37:15Z,
   digest `e60b1385…`): the scene's actors should come to behave like
   people: they chat, and they deal with one another and with their
-  surroundings the way the characters of The Sims do (WS-003's planned
-  items of actor depth, talk and care among them).
+  surroundings the way the characters of The Sims do (WS-003 layers 2 and
+  4).
 - **Hours of play** (2026-12-14, journal row 2026-12-14T07:32:27Z,
   digest `c258c096…`): the operator could picture 30 to 60 seconds with the
   scenes of that day, and the number they want is five to six hours. The
@@ -521,7 +521,7 @@ an audience beyond the operator (2026-11-05, journal row
   between a person and one soldier. The operator wants close to endless
   interactions, made of different body parts, expressions, animations and
   sequences, where sequences join like lego blocks and are not only generated
-  (WS-003 rules 10 and 13).
+  (WS-003 rules 10 and 14).
 - **The WoW tooling app** is the operator's to plan, when they choose; a
   planning pass neither files it nor raises it (2026-11-09, journal row
   2026-11-10T02:12:55Z, digest `2e85ed3e…`).

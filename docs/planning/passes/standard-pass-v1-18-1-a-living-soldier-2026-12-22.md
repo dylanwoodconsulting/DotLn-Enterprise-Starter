@@ -73,16 +73,44 @@ Throwaway pages outside both repositories, on the operator's M3 Max, in the head
 
 ### Three readers on GPT 6.3 Astra
 
-Each ran read-only at effort max, pinned on the command line; the host printed no effective setting.
+Each was launched read-only as `gpt-6.3-astra` at effort max. The host printed no setting it had used, so what ran is what was asked for and not confirmed.
 
 | Reader | Given | What it returned |
 | --- | --- | --- |
 | The meta critic the operator asked for, 9 minutes | Their dated words, the first pass's transcript and its commits | The plan went off course in substance as well as theme: it made the operator a spectator of answers somebody else wrote and took the line that says they author the behaviour out of the purpose. The reading was fixed at the first summary and handed to the researchers as settled; three reviews found 58 things and none questioned it. Worth keeping: the diagnosis of today's soldier, the rule that forbade life at rest, pieces with joins, body and choice kept apart |
 | An independent reading, 17 minutes | Their dated words and the application, and nothing of either plan | Babylon.js in 3D now, one soldier filling the view, courses kept aside, the operator as designer of behaviour, a playable three seconds in their hands first. The best sign of a mind is a reasonable mistake: a soldier who expects the push and can be fooled |
-
 | A critic of this pass's own draft, 9 minutes | Their dated words, the draft of WO-050 and WS-003 and the pictures of the test | Faithful with changes. The draft let the operator direct a performance more than teach a decision, nothing the soldier did cost them anything, a feint could be told from a shove too early, a test of variety could be passed by a loop, and one idea of the operator's had become a fixed destination |
 
 The pass took all eight changes the critic asked for. The soldier has somewhere to be, so that a decision costs something. The operator teaches decisions as lessons and runs an approach again from before it began, beside its ghost. Several pieces can be saved as one. The soldier holds out a hand, and what is done with it matters. The variety test is gone, and the first playable holds the whole exchange. A battle for a base is one of two that layer 6 names. From the second reader the pass took anticipation and the feint, and left out a visible hand for the operator, since the pointer already says where they are.
+
+### What the reviews found
+
+Three reviews read the changed documents on Codex before the refutation: criteria on `gpt-6.3-astra`, design and consistency on `gpt-6.2-sol`, each launched at effort max. The thirteen other orders had three such reviews earlier the same day, whose findings their texts already carry, so these three read what changed since. They returned 44 findings, 28 of them distinct. All are fixed. F, D and K are the criteria, design and consistency reports.
+
+| Finding | Keys | What was done |
+| --- | --- | --- |
+| The list of shipped files had to hold its own digest | F1, D1, K5 | It covers every file but itself, and the check works each digest out again |
+| A saved movement could be offered where only its first piece fits | F2, D2 | It is judged whole; a case where a later piece does not fit |
+| A lesson's while could be ignored | F3 | A row and a control of its own |
+| Footing read the drawn pose, against WS-003 rule 6 | F4, D5 | Footing keeps the weight and the feet as its own state; a replay with springs, gaze and a gesture changed keeps its hash |
+| The design rounds had lost their own criterion | F5, K6, D11 | Criterion 11, and a place for the pair in step 6 |
+| Pressing a drawn part could count as another | F6 | Each of the 23 parts pressed where it is drawn |
+| Work could vanish on a reload, or come back after Forget | F7 | Both are judged over the same browser storage with everything else made anew |
+| A shove and a feint could be told apart before they part | F8 | The two runs are the same frame for frame up to that tick |
+| Two pieces side by side could be played one after the other | F9 | Rows before and after saving, with a control |
+| Again could start from the memory of now | F10, D6 | It opens with the approach, the seed and the memory of the exchange it repeats; the ghost keeps the lessons it ran with; a push follows from the acts and is not recorded |
+| Links, reduced motion after an exchange, a released composition | F11, F12, F13 | A row each |
+| The courses and free play could load Babylon.js too | F14, K4 | The bundle check covers the files they load |
+| An untracked fixture passed | F15, K3 | The second command is back, with its control |
+| No line to watch and none to try | F16 | In the Design and criterion 9 |
+| WO-008 named an address nobody makes | F17, D4, K7 | It names the bare `/scene` |
+| The planning cost table was the last pass's | F18, D3, K1 | Written again over this subject |
+| The gate's timing and the validation table were missing here | F19, D10, K8 | Below |
+| Settings of the readers stated as fact | F20, D12 | Stated as what was asked for |
+| A stage still loading or failed; a press that ends outside the window; a write refused | D7, D9, D8 | A row each |
+| A table broken by a blank line | D13 | Joined |
+| Two gate commands stood where the lifecycle does not read | K2 | In criterion 10's first paragraph |
+| The visual cases, a port and an output of its own, the exact sources | K9, K10, K11 | Steps 6 and 9, criterion 10 and the known issues |
 
 ### The line since the last pass
 
@@ -91,6 +119,7 @@ The pass took all eight changes the critic asked for. The soldier has somewhere 
 | Failed verifications and final reviews | Since receipt 033 of 2026-12-14 | 0 and 0; WO-049 and WO-040 each passed at the first verification and the first final review | `npm run plan -- failures` |
 | Entries of `FOR-CORE.md` the five releases answered | 15 unanswered entries at v1.18.1 | 1, by v1.15.0; two more in part | The kit paths the entries name |
 | Open orders read against the target at `b8e6fd0` and the kit at v1.18.1 | 13 orders | 113 corrections, carried over from the first pass and read again here, and three more for the page the app opens on | `git diff main -- docs/work-orders` |
+| The target gate's time | WO-049's review gate at its reviewed tree | 842,970 ms of command time, 613,160 ms without the install; the browser suite in full 289,563 ms for 238 cases, the visual suite in full 41,313 ms; lint, test and build partly replayed from a cache | WO-049-D025 in the target's records; [which tasks replayed](../../evidence/WO-049/host-qualification.md) |
 | Pending register rows | 61 at entry | 9 disposed: 5 from WO-040's close, 3 whose condition occurred, and the one on Babylon.js, given to WO-050 | `npm run plan -- followups` |
 
 ## Earlier fixes
@@ -305,3 +334,11 @@ The first five are the operator's directions as their record holds them. The res
 
 | Check | Result |
 | --- | --- |
+| The starter update, `chore/starter-v1-18-1` at `509a91a5` | Verified and merged as pull request #92 before either pass of the day |
+| The paths WO-050 names | Each existing path was found at `b8e6fd0`, and each new one lies in a directory that exists or that an earlier step makes |
+| WO-050's first control, at the target's `b8e6fd0` | Read in the released baseline of the front page, which shows a score, and in `scene.routes.ts`. The other controls plant faults in what the order builds |
+| Eleven criteria | One more than ten; the order's placement says why one verification holds them |
+| The three reviews | self-review: found 44; fixed 44; recorded 0. Criteria 20 in 0 h 7 min and 5,931,338 tokens, design 13 in 0 h 10 min and 2,015,596, consistency 11 in 0 h 16 min and 7,877,281 |
+| The criteria review's reading of three messages | All three acted on |
+| Private terms, in the branch's changed files | 0 lines to refuse and 0 to read |
+| Words shared with the operator's captures | 0 runs of twelve |

@@ -10,8 +10,8 @@ The [planning record](../planning/passes/standard-pass-v1-18-1-a-living-soldier-
 holds the operator's direction that the soldier scene is the app's killer
 app, their correction of how a first pass of the same day read a reference
 they gave, what they had said about the scene since 2026-08-31, a test in a
-browser of a free soldier with a working face, three readings on GPT 6.3
-Astra, WS-003 written again as six layers with WO-050 as the first, the rule on
+browser of a free soldier with a working face, three readings launched on
+GPT 6.3 Astra, WS-003 written again as six layers with WO-050 as the first, the rule on
 references recorded in the operator record, and the dispositions from WO-040
 and WO-049. The dispatch is
 `docs/intake/notes/planning-2026-12-22-redo-the-pass.md`, SHA-256

@@ -135,8 +135,9 @@ and `package.json` lists no OpenID Connect client and no `jose`. `BasePaths`
 has four members, `Board`, `Scene`, `Machinery` and `Tools`, and
 `ChildPaths` has `Root`, `Catalog` and `Reading`, both in
 `libs/shared/core/src/lib/paths/routes.ts`, the only path enums;
-`apps/dotln/src/app/app.routes.ts` redirects the root to `/scene` (to
-`/scene/soldier` once WO-050, which runs before this order, has merged),
+`apps/dotln/src/app/app.routes.ts` redirects the root to `/scene` (whose
+bare address opens one living soldier once WO-050, which runs before this
+order, has merged),
 lazy-loads the four sub-app features with no guard, and ends with the
 not-found wildcard, whose page is a container of the shell
 (`libs/dotln/shell/src/lib/containers/not-found-page/`). The header holds the
